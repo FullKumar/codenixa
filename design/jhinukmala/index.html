@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jhinukmala Beach Resort, Inani | Cox's Bazar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fff8ef;color:#123a4a;font-family:"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+img{display:block;object-fit:cover}
+h2{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:700;font-size:64px;line-height:1.02;color:#0b4f6c;letter-spacing:-1px}
+h2 em{font-style:normal;color:#ff6f59}
+.kick{display:inline-block;background:#d9f4f3;color:#0b7c83;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:30px;margin-bottom:20px}
+.btn{display:inline-block;background:#ff6f59;color:#fff;font-weight:700;padding:16px 34px;border-radius:40px;font-size:16px}
+.btn.o{background:transparent;border:2px solid #0b4f6c;color:#0b4f6c}
+.btn.w{background:#fff;color:#0b4f6c}
+section{padding:110px 0}
+.ann{background:#ff6f59;color:#fff;text-align:center;font-size:15px;padding:10px;font-weight:600}
+.ann .bn{font-weight:400;margin-left:10px}
+/* nav */
+.nav{position:absolute;top:44px;width:1920px;z-index:5}
+.nav .wrap{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.95);border-radius:60px;padding:14px 18px 14px 30px;margin-top:20px;box-shadow:0 10px 30px rgba(0,40,60,.12)}
+.logo{display:flex;align-items:center;gap:12px;font-family:Bahnschrift;font-weight:700;font-size:28px;color:#0b4f6c;letter-spacing:-.5px}
+.logo .sh{width:46px;height:46px;border-radius:50% 50% 50% 8px;background:linear-gradient(135deg,#ff6f59,#ffb36b);display:grid;place-items:center;color:#fff;font-size:22px}
+.logo small{display:block;font-family:"Segoe UI";font-weight:600;font-size:11px;letter-spacing:3px;color:#38a3a9;margin-top:-4px}
+.nav ul{list-style:none;display:flex;gap:34px;font-weight:600;font-size:15.5px}
+/* hero */
+.hero{position:relative;height:1060px;overflow:hidden}
+.hero img{width:100%;height:100%;object-position:center 60%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,79,108,.15) 0%,rgba(11,79,108,0) 40%,rgba(11,40,55,.55) 100%)}
+.hero .c{position:absolute;z-index:2;left:0;right:0;top:220px;text-align:center;color:#fff}
+.hero .c .bn{font-size:30px;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.hero h1{font-family:Bahnschrift;font-weight:700;font-size:150px;line-height:.92;letter-spacing:-3px;text-shadow:0 4px 40px rgba(0,40,60,.35);margin:10px 0 20px}
+.hero p{font-size:22px;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.pill{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:90px;width:1380px;background:#fff;border-radius:80px;display:flex;align-items:center;padding:12px 12px 12px 20px;box-shadow:0 20px 50px rgba(0,30,50,.25)}
+.pill .f{flex:1;padding:12px 30px;border-right:1px solid #e3ecee}
+.pill .f:nth-last-child(2){border:none}
+.pill label{display:block;font-size:12.5px;font-weight:700;color:#38a3a9;letter-spacing:1.5px;text-transform:uppercase}
+.pill .v{font-size:20px;font-weight:700;color:#0b4f6c}
+.pill .go{background:#ff6f59;color:#fff;border-radius:60px;padding:26px 46px;font-weight:700;font-size:18px}
+.wave{display:block;width:100%;height:80px;margin-top:-79px;position:relative;z-index:2}
+/* highlights */
+.hl{padding:40px 0 60px}
+.hl .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.hl div.i{display:flex;gap:18px;align-items:center;background:#fff;border-radius:24px;padding:26px;box-shadow:0 6px 24px rgba(11,79,108,.07)}
+.ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;font-family:Bahnschrift;font-weight:700;font-size:24px;color:#fff;flex:none}
+.hl b{display:block;font-size:18px;color:#0b4f6c}
+.hl span{font-size:14.5px;color:#5b7884}
+/* intro */
+.intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.collage img{width:100%;border-radius:30px}
+.collage img:nth-child(1){height:560px;grid-row:1/3}
+.collage img:nth-child(2){height:270px}
+.collage img:nth-child(3){height:270px}
+.intro p{font-size:19px;color:#3f6170;margin:24px 0}
+.intro .bn{font-size:23px;color:#ff6f59;margin-bottom:30px}
+.facts{display:flex;gap:16px;margin-top:34px}
+.facts div{background:#0b4f6c;color:#fff;border-radius:22px;padding:22px 26px;flex:1}
+.facts b{font-family:Bahnschrift;font-size:40px;display:block;line-height:1;color:#7fe0dc}
+.facts span{font-size:14px}
+/* villas */
+.villas{background:#0b4f6c;color:#fff;border-radius:60px 60px 0 0}
+.villas h2{color:#fff}
+.vhead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.vhead p{width:520px;color:#a9d3dd}
+.tabs{display:flex;gap:10px;margin-top:26px}
+.tabs span{border:1.5px solid #3c7f97;border-radius:30px;padding:8px 20px;font-size:14.5px;font-weight:600}
+.tabs span.on{background:#7fe0dc;color:#0b4f6c;border-color:#7fe0dc}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.vc{background:#fff;color:#123a4a;border-radius:34px;display:grid;grid-template-columns:400px 1fr;overflow:hidden}
+.vc{height:360px}
+.vc img{width:100%;height:360px}
+.vc .b{padding:34px 36px}
+.vc h3{font-family:Bahnschrift;font-size:32px;color:#0b4f6c;line-height:1.1}
+.vc .m{font-size:14.5px;color:#5b7884;margin:8px 0 16px}
+.am{display:flex;flex-wrap:wrap;gap:8px}
+.am span{background:#eef8f8;color:#0b6b72;border-radius:20px;padding:5px 13px;font-size:13px;font-weight:600}
+.vc .pr{display:flex;align-items:flex-end;justify-content:space-between;margin-top:24px}
+.vc .pr b{font-family:Bahnschrift;font-size:40px;color:#ff6f59;line-height:1}
+.vc .pr small{display:block;font-size:13px;color:#5b7884}
+.vc .pr a{background:#0b4f6c;color:#fff;border-radius:30px;padding:12px 24px;font-size:14.5px;font-weight:700}
+/* detail */
+.detail{background:#0b4f6c;padding-top:0}
+.dbox{background:#fff8ef;border-radius:40px;padding:60px;display:grid;grid-template-columns:1.25fr 1fr;gap:60px}
+.dg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dg img{width:100%;height:140px;border-radius:18px}
+.dg img:first-child{grid-column:1/5;height:500px;border-radius:28px}
+.dg img.sel{outline:4px solid #ff6f59;outline-offset:-4px}
+.dbox h3{font-family:Bahnschrift;font-size:48px;color:#0b4f6c;line-height:1.05}
+.dbox .rate{display:flex;gap:6px;align-items:center;color:#ff9f1c;font-size:18px;margin:12px 0}
+.dbox .rate span{color:#5b7884;font-size:14.5px;margin-left:6px}
+.sp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}
+.sp div{background:#fff;border-radius:18px;padding:16px;text-align:center;font-size:14px;color:#5b7884}
+.sp b{display:block;font-family:Bahnschrift;font-size:22px;color:#0b4f6c}
+.inc{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:15.5px;color:#3f6170}
+.inc li:before{content:"✓";color:#2bb3b1;font-weight:700;margin-right:10px}
+.book2{display:flex;justify-content:space-between;align-items:center;background:#0b4f6c;color:#fff;border-radius:24px;padding:22px 26px;margin-top:28px}
+.book2 b{font-family:Bahnschrift;font-size:38px;color:#7fe0dc}
+/* day timeline */
+.day .wrap>.top{text-align:center;margin-bottom:60px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;position:relative}
+.tl:before{content:"";position:absolute;left:0;right:0;top:34px;border-top:3px dashed #7fd3d1}
+.st{position:relative;text-align:center}
+.st .t{display:inline-block;background:#ff6f59;color:#fff;font-family:Bahnschrift;font-weight:700;font-size:20px;border-radius:30px;padding:16px 22px;position:relative;z-index:2}
+.st img{width:100%;height:240px;border-radius:26px;margin:26px 0 18px}
+.st h4{font-family:Bahnschrift;font-size:24px;color:#0b4f6c}
+.st p{font-size:15px;color:#5b7884}
+/* offers */
+.offers{background:#ffe9dc}
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px}
+.tk{background:#fff;border-radius:28px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.tk .top{padding:34px 34px 26px;border-bottom:3px dashed #ffd3bf;position:relative}
+.tk .top:before,.tk .top:after{content:"";position:absolute;bottom:-18px;width:34px;height:34px;border-radius:50%;background:#ffe9dc}
+.tk .top:before{left:-17px}.tk .top:after{right:-17px}
+.tk .badge{display:inline-block;background:#0b4f6c;color:#7fe0dc;border-radius:20px;font-size:13px;font-weight:700;padding:5px 14px;margin-bottom:16px}
+.tk h4{font-family:Bahnschrift;font-size:32px;color:#0b4f6c;line-height:1.1}
+.tk p{color:#5b7884;font-size:15.5px;margin-top:10px}
+.tk .bot{padding:26px 34px;display:flex;justify-content:space-between;align-items:center}
+.tk .bot b{font-family:Bahnschrift;font-size:36px;color:#ff6f59}
+.tk .bot s{color:#9fb5bd;font-size:16px;display:block}
+.tk .code{border:2px dashed #2bb3b1;color:#0b7c83;border-radius:12px;padding:8px 14px;font-weight:700;font-size:14px}
+/* dining */
+.dine .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.dimgs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dimgs img{width:100%;height:300px;border-radius:26px}
+.dimgs img:first-child{grid-column:1/3;height:420px}
+.venue{border-bottom:2px solid #ffe0d2;padding:24px 0;display:grid;grid-template-columns:1fr auto;gap:20px}
+.venue h4{font-family:Bahnschrift;font-size:28px;color:#0b4f6c}
+.venue h4 span{font-family:"Segoe UI";font-size:13px;background:#d9f4f3;color:#0b7c83;border-radius:14px;padding:3px 10px;margin-left:10px;vertical-align:middle;font-weight:700}
+.venue p{color:#5b7884;font-size:15.5px}
+.venue .h{text-align:right;font-size:14.5px;color:#5b7884}
+.venue .h b{display:block;color:#ff6f59;font-size:18px}
+.menu{background:#0b4f6c;color:#fff;border-radius:26px;padding:28px 32px;margin-top:30px}
+.menu h5{font-family:Bahnschrift;font-size:22px;color:#7fe0dc;margin-bottom:10px}
+.mi{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dotted #3c7f97;font-size:15.5px}
+/* pools */
+.pools{background:linear-gradient(180deg,#e6f7f6,#fff8ef)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px}
+.pc{background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 10px 30px rgba(11,79,108,.08)}
+.pc img{width:100%;height:300px}
+.pc .b{padding:24px 26px}
+.pc h4{font-family:Bahnschrift;font-size:24px;color:#0b4f6c}
+.pc p{font-size:15px;color:#5b7884}
+.pc .tg{margin-top:12px;font-size:13.5px;font-weight:700;color:#ff6f59}
+/* events */
+.ev .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:70px;align-items:center}
+.ev .big{position:relative}
+.ev .big img{width:100%;height:620px;border-radius:40px}
+.ev .big .note{position:absolute;right:-30px;bottom:40px;background:#fff;border-radius:24px;padding:22px 28px;box-shadow:0 20px 40px rgba(0,30,50,.18);width:300px}
+.ev .big .note b{font-family:Bahnschrift;font-size:34px;color:#ff6f59;display:block;line-height:1}
+.halls{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0}
+.hall{background:#fff;border-radius:22px;padding:22px 24px}
+.hall h5{font-family:Bahnschrift;font-size:21px;color:#0b4f6c}
+.hall p{font-size:14.5px;color:#5b7884}
+.hall .cap{display:flex;gap:14px;margin-top:10px;font-size:13px;font-weight:700;color:#0b7c83}
+/* explore */
+.explore{background:#0b4f6c;color:#fff}
+.explore h2{color:#fff}
+.ex{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;margin-top:50px}
+.route{background:#0e5d7e;border-radius:34px;padding:40px;position:relative;height:620px;overflow:hidden}
+.route svg{position:absolute;inset:0}
+.route .lb{position:absolute;background:#fff;color:#0b4f6c;border-radius:16px;padding:8px 14px;font-size:14px;font-weight:700}
+.route .lb.me{background:#ff6f59;color:#fff}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pl{background:#0e5d7e;border-radius:24px;overflow:hidden;display:flex}
+.pl img{width:150px;height:auto;flex:none}
+.pl .b{padding:18px 20px}
+.pl h5{font-family:Bahnschrift;font-size:21px}
+.pl p{font-size:14px;color:#a9d3dd}
+.pl .d{color:#7fe0dc;font-weight:700;font-size:14px;margin-top:6px}
+.wx{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:40px}
+.wx div{background:rgba(255,255,255,.08);border-radius:20px;padding:18px;text-align:center;font-size:14px;color:#a9d3dd}
+.wx b{display:block;font-family:Bahnschrift;font-size:30px;color:#fff}
+/* reviews */
+.rev .wrap>.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+.sc{display:flex;gap:20px;align-items:center}
+.sc .n{font-family:Bahnschrift;font-size:90px;font-weight:700;color:#ff6f59;line-height:1}
+.sc .s{color:#ff9f1c;font-size:24px;letter-spacing:3px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.rc{background:#fff;border-radius:28px;padding:30px;box-shadow:0 8px 26px rgba(11,79,108,.07)}
+.rc .s{color:#ff9f1c;letter-spacing:2px}
+.rc p{font-size:16px;color:#3f6170;margin:14px 0 22px}
+.rc .w{display:flex;gap:12px;align-items:center}
+.av{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;font-family:Bahnschrift;font-size:18px}
+.rc .w b{display:block;font-size:15.5px;color:#0b4f6c}
+.rc .w small{font-size:13px;color:#5b7884}
+/* club */
+.club{padding:0 0 110px}
+.clubbox{background:linear-gradient(110deg,#ff6f59,#ffa36b);border-radius:44px;color:#fff;padding:70px;display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:center;position:relative;overflow:hidden}
+.clubbox h2{color:#fff}
+.clubbox p{font-size:18px;margin:20px 0 30px;color:#fff3ea}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.perks div{background:rgba(255,255,255,.16);border-radius:22px;padding:22px 24px}
+.perks b{display:block;font-family:Bahnschrift;font-size:22px}
+.perks span{font-size:14.5px;color:#fff3ea}
+/* faq */
+.faq{background:#fff}
+.fgrid2{display:grid;grid-template-columns:1fr 1fr;gap:24px 50px;margin-top:50px}
+.fq{background:#fff8ef;border-radius:22px;padding:24px 28px}
+.fq h5{font-family:Bahnschrift;font-size:21px;color:#0b4f6c;display:flex;justify-content:space-between;gap:20px}
+.fq h5:after{content:"+";color:#ff6f59;font-size:26px;line-height:1}
+.fq p{color:#5b7884;font-size:15.5px;margin-top:8px}
+/* news */
+.news{background:#fff;padding:0 0 110px}
+.nbox{background:#d9f4f3;border-radius:40px;padding:60px 70px;display:flex;justify-content:space-between;align-items:center}
+.nbox h3{font-family:Bahnschrift;font-size:42px;color:#0b4f6c;line-height:1.1}
+.nbox p{color:#3f6170}
+.nf{display:flex;background:#fff;border-radius:50px;padding:8px;width:680px}
+.nf span{flex:1;padding:14px 22px;color:#9fb5bd}
+.nf b{background:#0b4f6c;color:#fff;border-radius:40px;padding:14px 30px}
+footer{background:#08384d;color:#a9d3dd;padding:90px 0 36px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:50px}
+footer h6{font-family:Bahnschrift;font-size:19px;color:#fff;margin-bottom:16px}
+footer ul{list-style:none}
+footer li{padding:4px 0}
+.fb{display:flex;justify-content:space-between;border-top:1px solid #1d5770;margin-top:60px;padding-top:26px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="ann">Winter on the Marine Drive: 3 nights for the price of 2 until 31 January <span class="bn">· শীতের ছুটিতে সমুদ্রের কাছে</span></div>
+<div class="nav"><div class="wrap">
+<div class="logo"><div class="sh">J</div><div>Jhinukmala<small>BEACH RESORT · INANI</small></div></div>
+<ul><li>Villas</li><li>Offers</li><li>Eat &amp; Drink</li><li>Pools &amp; Spa</li><li>Weddings</li><li>Explore</li><li>Gallery</li></ul>
+<a class="btn" style="padding:13px 28px">Book now</a>
+</div></div>
+<div class="hero"><img src="img/cox6.jpg" alt="">
+<div class="c"><div class="bn">ঝিনুকমালা — সাগরের কোলে আপনার ঠিকানা</div><h1>Barefoot<br>on Inani</h1><p>48 villas and cottages on the Marine Drive, 30 km south of Cox's Bazar</p></div>
+<div class="pill">
+<div class="f"><label>Check in</label><div class="v">Thu, 24 Dec 2026</div></div>
+<div class="f"><label>Check out</label><div class="v">Sun, 27 Dec 2026</div></div>
+<div class="f"><label>Guests</label><div class="v">2 adults · 2 children</div></div>
+<div class="f"><label>Villa type</label><div class="v">Any</div></div>
+<div class="go">Search villas</div>
+</div>
+</div>
+<svg class="wave" viewBox="0 0 1920 80" preserveAspectRatio="none"><path d="M0 40 C320 90 640 0 960 40 C1280 80 1600 10 1920 40 V80 H0Z" fill="#fff8ef"/></svg>
+
+<div class="hl"><div class="wrap">
+<div class="i"><div class="ic" style="background:#2bb3b1">40m</div><div><b>Steps to the sand</b><span>Private beach gate from every cottage row</span></div></div>
+<div class="i"><div class="ic" style="background:#ff6f59">3</div><div><b>Outdoor pools</b><span>Including a shallow kids' lagoon</span></div></div>
+<div class="i"><div class="ic" style="background:#ffa36b">1h</div><div><b>From Cox's Bazar Airport</b><span>Resort shuttle ৳ 1,800 per car</span></div></div>
+<div class="i"><div class="ic" style="background:#0b4f6c">4.8</div><div><b>Guest score</b><span>From 1,960 reviews this year</span></div></div>
+</div></div>
+
+<section class="intro" style="padding-top:60px"><div class="wrap">
+<div class="collage"><img src="img/beachpool1.jpg" alt=""><img src="img/cox1.jpg" alt=""><img src="img/sunset3.jpg" alt=""></div>
+<div><span class="kick">Welcome to Jhinukmala</span><h2>Wake up to the <em>longest beach</em> in the world</h2>
+<p>Jhinukmala is a low-rise resort of palm-roofed cottages, sea-view rooms and pool villas, built between the hills and the Bay of Bengal. No high-rise, no crowds, just the sound of waves and a quiet stretch of Inani's coral-stone shore.</p>
+<div class="bn">ভোরে সমুদ্রের ঢেউ, সন্ধ্যায় সূর্যাস্ত — বাকিটা আমরা সামলাব।</div>
+<a class="btn">See all villas</a> &nbsp; <a class="btn o">Watch the film</a>
+<div class="facts"><div><b>48</b><span>Villas &amp; cottages</span></div><div><b>12</b><span>Acres of garden</span></div><div><b>650m</b><span>Of beachfront</span></div></div>
+</div></div></section>
+
+<section class="villas"><div class="wrap">
+<div class="vhead"><div><span class="kick" style="background:#155f80;color:#7fe0dc">Rooms &amp; villas</span><h2>Choose your <em>spot by the sea</em></h2><div class="tabs"><span class="on">All stays</span><span>Sea view</span><span>Private pool</span><span>Family</span><span>Pet friendly</span></div></div><p>All prices are per night for two adults with breakfast, VAT and service charge. Kids under 6 stay and eat free.</p></div>
+<div class="vgrid" id="vg"></div>
+</div></section>
+
+<section class="detail"><div class="wrap"><div class="dbox">
+<div class="dg"><img src="img/hammock.jpg" alt="" style="object-position:center 40%"><img class="sel" src="img/hammock.jpg" alt=""><img src="img/ocean3.jpg" alt=""><img src="img/bfast3.jpg" alt=""><img src="img/sunset5.jpg" alt=""></div>
+<div><span class="kick">Villa in focus</span><h3>Beachfront Cottage with Hammock Deck</h3><div class="rate">★★★★★ <span>4.9 · 312 stays</span></div>
+<p style="color:#3f6170">A thatched two-level cottage on the front row. Sleep upstairs with the windows open to the sea, then take breakfast in the hammock deck below. Outdoor rain shower, and a gate straight onto the sand.</p>
+<div class="sp"><div><b>58 m²</b>Size</div><div><b>King + sofa</b>Beds</div><div><b>3 guests</b>Sleeps</div></div>
+<ul class="inc"><li>Daily breakfast on your deck</li><li>Hammock &amp; daybed</li><li>Outdoor rain shower</li><li>Beach towels &amp; umbrella</li><li>Mini fridge with drinks</li><li>Bicycles to borrow</li><li>Evening turn-down</li><li>Fast Wi-Fi</li></ul>
+<div class="book2"><div><small>From</small><br><b>৳ 18,500</b> / night</div><a class="btn">Book this cottage</a></div>
+</div></div></div></section>
+
+<section class="day"><div class="wrap">
+<div class="top"><span class="kick">A day at Jhinukmala</span><h2>Sunrise to <em>starlight</em></h2></div>
+<div class="tl">
+<div class="st"><span class="t">6:00 AM</span><img src="img/cox4.jpg" alt=""><h4>Sunrise beach walk</h4><p>Guided walk over the coral rocks at low tide.</p></div>
+<div class="st"><span class="t">8:30 AM</span><img src="img/bfast3.jpg" alt=""><h4>Breakfast by the pool</h4><p>Parota, egg bhaji, fresh juice and coffee.</p></div>
+<div class="st"><span class="t">11:00 AM</span><img src="img/cox2.jpg" alt=""><h4>Parasailing &amp; surf</h4><p>Local surf school lessons from ৳ 2,500.</p></div>
+<div class="st"><span class="t">5:15 PM</span><img src="img/cox3.jpg" alt=""><h4>Sunset on the sand</h4><p>Lanterns and tea served at the dune bar.</p></div>
+<div class="st"><span class="t">8:00 PM</span><img src="img/shrimp1.jpg" alt=""><h4>Seafood barbecue</h4><p>Catch of the day grilled on the beach.</p></div>
+</div></div></section>
+
+<section class="offers"><div class="wrap">
+<span class="kick" style="background:#fff">Offers &amp; packages</span><h2>Deals that <em>bring you back</em></h2>
+<div class="ogrid">
+<div class="tk"><div class="top"><span class="badge">Most popular</span><h4>Stay 3, Pay 2</h4><p>Any villa, three nights with breakfast and a sunset boat trip. Weekdays only, until 31 January.</p></div><div class="bot"><div><s>৳ 55,500</s><b>৳ 37,000</b></div><span class="code">STAY3PAY2</span></div></div>
+<div class="tk"><div class="top"><span class="badge">Honeymoon</span><h4>Shells &amp; Stars</h4><p>Two nights in a Pool Villa, private candle-lit beach dinner, 60-minute couple's massage and a cake.</p></div><div class="bot"><div><s>৳ 64,000</s><b>৳ 52,900</b></div><span class="code">HONEYMOON</span></div></div>
+<div class="tk"><div class="top"><span class="badge">Family</span><h4>Sandcastle Weekend</h4><p>Sea-View Deluxe for 2 adults + 2 kids, full board, kids' club, and a Himchari waterfall trip.</p></div><div class="bot"><div><s>৳ 42,000</s><b>৳ 34,500</b></div><span class="code">FAMILY26</span></div></div>
+</div></div></section>
+
+<section class="dine"><div class="wrap">
+<div class="dimgs"><img src="img/beachbar.jpg" alt=""><img src="img/fish2.jpg" alt=""><img src="img/shrimp3.jpg" alt=""></div>
+<div><span class="kick">Eat &amp; drink</span><h2>Fresh off the boat, <em>onto your plate</em></h2>
+<div class="venue"><div><h4>Dheu Kitchen <span>All-day</span></h4><p>Bangladeshi and Asian menu, breakfast buffet and kids' corner by the main pool.</p></div><div class="h"><b>7 AM – 11 PM</b>Main building</div></div>
+<div class="venue"><div><h4>Rupchanda Grill <span>Beachfront</span></h4><p>Pick your fish, crab or lobster from the ice, choose a marinade, we grill it on the sand.</p></div><div class="h"><b>6 PM – 11 PM</b>On the beach</div></div>
+<div class="venue"><div><h4>Dune Bar <span>Sunset</span></h4><p>Green coconuts, mocktails, cha and snacks with your feet in the sand.</p></div><div class="h"><b>3 PM – 12 AM</b>Pool deck</div></div>
+<div class="menu"><h5>Tonight from the grill</h5><div class="mi"><span>Whole rupchanda, garlic &amp; lemon</span><b>৳ 1,450</b></div><div class="mi"><span>Tiger prawns, chilli butter (6 pcs)</span><b>৳ 1,950</b></div><div class="mi"><span>Coral reef crab masala</span><b>৳ 1,700</b></div><div class="mi" style="border:none"><span>Lobster thermidor, half</span><b>৳ 3,800</b></div></div>
+</div></div></section>
+
+<section class="pools"><div class="wrap">
+<span class="kick" style="background:#fff">Pools, spa &amp; activities</span><h2>Things to do <em>between naps</em></h2>
+<div class="pgrid">
+<div class="pc"><img src="img/beachpool2.jpg" alt=""><div class="b"><h4>Ocean Pool</h4><p>30 m lap pool with sea view and swim-up bar.</p><div class="tg">7 AM – 9 PM</div></div></div>
+<div class="pc"><img src="img/beachpool3.jpg" alt=""><div class="b"><h4>Lagoon Kids' Pool</h4><p>60 cm deep with water slides and a lifeguard.</p><div class="tg">Ages 3–12</div></div></div>
+<div class="pc"><img src="img/pool4.jpg" alt=""><div class="b"><h4>Kewra Spa</h4><p>Open-air massage pavilions and a coconut scrub.</p><div class="tg">From ৳ 3,800</div></div></div>
+<div class="pc"><img src="img/cox2.jpg" alt="" style="object-position:center 30%"><div class="b"><h4>Beach activities</h4><p>Surfing, parasailing, beach football and bike rides.</p><div class="tg">Book at the activity desk</div></div></div>
+</div></div></section>
+
+<section class="ev"><div class="wrap">
+<div class="big"><img src="img/sunset5.jpg" alt=""><div class="note"><b>120+</b>beach weddings and holud nights hosted since 2022</div></div>
+<div><span class="kick">Weddings &amp; events</span><h2>Say "kobul" <em>by the sea</em></h2><p style="color:#3f6170;font-size:18px;margin-top:20px">Sunset weddings on the sand, holud nights by the pool, and company retreats in a hall with sea views. Our planner handles flowers, lighting, food and rooms for your guests.</p>
+<div class="halls">
+<div class="hall"><h5>Sunset Lawn</h5><p>Open-air beach lawn with stage.</p><div class="cap"><span>400 guests</span><span>From ৳ 2,20,000</span></div></div>
+<div class="hall"><h5>Shankha Pavilion</h5><p>Air-conditioned hall, sea-facing glass.</p><div class="cap"><span>250 guests</span><span>From ৳ 1,40,000</span></div></div>
+<div class="hall"><h5>Boardroom Kewra</h5><p>Projector, video calls, coffee breaks.</p><div class="cap"><span>20 guests</span><span>৳ 25,000 / day</span></div></div>
+<div class="hall"><h5>Team retreat package</h5><p>Rooms, meals, hall and team games.</p><div class="cap"><span>20–80 people</span><span>৳ 9,500 pp</span></div></div>
+</div>
+<a class="btn">Plan your event</a>
+</div></div></section>
+
+<section class="explore"><div class="wrap">
+<span class="kick" style="background:#155f80;color:#7fe0dc">Location &amp; nearby</span><h2>On the Marine Drive, <em>between hills and sea</em></h2>
+<div class="ex">
+<div class="route"><svg width="100%" height="100%" viewBox="0 0 640 620" preserveAspectRatio="none"><path d="M0 0 H260 C230 200 300 360 250 620 H0Z" fill="#7fd3d1" opacity=".35"/><path d="M290 0 C260 200 330 360 280 620" stroke="#ffd29b" stroke-width="10" fill="none"/><path d="M290 0 C260 200 330 360 280 620" stroke="#0e5d7e" stroke-width="3" stroke-dasharray="10 10" fill="none"/><path d="M380 0 C460 200 400 400 520 620 H640 V0Z" fill="#1d7c6a" opacity=".55"/></svg>
+<div class="lb" style="left:300px;top:40px">Cox's Bazar · 0 km</div><div class="lb" style="left:320px;top:170px">Himchari · 12 km</div><div class="lb me" style="left:330px;top:330px">Jhinukmala · Inani 30 km</div><div class="lb" style="left:300px;top:540px">Teknaf · 80 km</div><div style="position:absolute;left:60px;top:280px;font-family:Bahnschrift;font-size:22px;color:#cdeff0;letter-spacing:3px">BAY OF BENGAL</div></div>
+<div><div class="places">
+<div class="pl"><img src="img/cox1.jpg" alt=""><div class="b"><h5>Inani coral beach</h5><p>Rock pools at low tide, right in front of the resort.</p><div class="d">0.1 km · 2 min walk</div></div></div>
+<div class="pl"><img src="img/cox6.jpg" alt=""><div class="b"><h5>Fishing village</h5><p>Watch boats come in at dawn.</p><div class="d">2 km · 10 min by bike</div></div></div>
+<div class="pl"><img src="img/sunset3.jpg" alt=""><div class="b"><h5>Himchari National Park</h5><p>Waterfall and hill-top viewpoint.</p><div class="d">18 km · 30 min drive</div></div></div>
+<div class="pl"><img src="img/cox4.jpg" alt=""><div class="b"><h5>Cox's Bazar town</h5><p>Markets, Burmese shops, Laboni beach.</p><div class="d">30 km · 50 min drive</div></div></div>
+<div class="pl"><img src="img/cox2.jpg" alt=""><div class="b"><h5>Teknaf &amp; Saint Martin's ferry</h5><p>Day trip to the coral island.</p><div class="d">80 km · 2 h drive</div></div></div>
+<div class="pl"><img src="img/beachbar.jpg" alt=""><div class="b"><h5>Cox's Bazar Airport</h5><p>Daily flights from Dhaka, 1 hour.</p><div class="d">32 km · 1 h with shuttle</div></div></div>
+</div>
+<div class="wx"><div>Dec<b>26°</b>Dry, sunny</div><div>Jan<b>25°</b>Best month</div><div>Mar<b>29°</b>Warm</div><div>Jun<b>30°</b>Monsoon</div><div>Sep<b>30°</b>Green season</div><div>Nov<b>28°</b>Calm sea</div></div>
+</div></div></div></section>
+
+<section class="rev"><div class="wrap">
+<div class="top"><div><span class="kick">Guest reviews</span><h2>Sandy feet, <em>happy faces</em></h2></div><div class="sc"><div class="n">4.8</div><div><div class="s">★★★★★</div><div style="color:#5b7884">1,960 verified reviews · 97% would return</div></div></div></div>
+<div class="rgrid" id="rg"></div>
+</div></section>
+
+<div class="club"><div class="wrap"><div class="clubbox">
+<div><span class="kick" style="background:rgba(255,255,255,.22);color:#fff">Loyalty</span><h2>Join the Shell Club</h2><p>Free to join. Collect one shell for every night you stay and swap them for free nights, spa time and dinners.</p><a class="btn w">Become a member</a></div>
+<div class="perks"><div><b>10% off every stay</b><span>Member rate on all villas, all year</span></div><div><b>5 shells = 1 free night</b><span>In any Garden Room or Sea-View Deluxe</span></div><div><b>Early check-in</b><span>From 10 AM, subject to availability</span></div><div><b>Birthday treat</b><span>Cake and a sunset mocktail on us</span></div></div>
+</div></div></div>
+
+<section class="faq"><div class="wrap">
+<span class="kick">FAQ</span><h2>Good to <em>know</em></h2>
+<div class="fgrid2">
+<div class="fq"><h5>How do I get to the resort from Dhaka?</h5><p>Fly to Cox's Bazar (1 hour) and take our shuttle along the Marine Drive, or come by overnight bus. We can book both.</p></div>
+<div class="fq"><h5>Is the beach safe for swimming?</h5><p>Lifeguards are on duty from 8 AM to 6 PM in front of the resort. Red flags mean no swimming.</p></div>
+<div class="fq"><h5>What are check-in and check-out times?</h5></div>
+<div class="fq"><h5>Do you allow pets?</h5></div>
+<div class="fq"><h5>Can I pay by bKash or card?</h5></div>
+<div class="fq"><h5>Is there a minimum stay on holidays?</h5></div>
+</div></div></section>
+
+<div class="news"><div class="wrap"><div class="nbox"><div><h3>Get the sunset newsletter</h3><p>Flash deals, tide calendars and festival nights. <span class="bn">মাসে একবার, শুধু ভালো খবর।</span></p></div><div class="nf"><span>you@email.com</span><b>Sign me up</b></div></div></div></div>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><div class="logo" style="color:#fff"><div class="sh">J</div><div>Jhinukmala<small>BEACH RESORT · INANI</small></div></div><p style="margin-top:20px;width:330px">A beach resort on the Marine Drive, Inani, Ukhia, Cox's Bazar.</p></div>
+<div><h6>Stay</h6><ul><li>Villas &amp; cottages</li><li>Offers</li><li>Shell Club</li><li>Gift vouchers</li></ul></div>
+<div><h6>Experience</h6><ul><li>Eat &amp; drink</li><li>Kewra Spa</li><li>Activities</li><li>Weddings</li></ul></div>
+<div><h6>Help</h6><ul><li>FAQ</li><li>Getting here</li><li>Policies</li><li>Careers</li></ul></div>
+<div><h6>Contact</h6><ul><li>Marine Drive, Inani, Cox's Bazar</li><li>09XXX-XXXXXX</li><li>hello@jhinukmala.com.bd</li><li>WhatsApp 09XXX-XXXXXX</li></ul></div>
+</div>
+<div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Facebook · Instagram · YouTube · TikTok</span><span>Privacy · Terms · Cookies</span></div>
+</div></footer>
+<script>
+const v=[["room1.jpg","Garden Room","28 m² · Queen bed · Garden patio","৳ 9,800",["Garden patio","AC","Tea kettle","Rain shower"]],
+["ocean3.jpg","Sea-View Deluxe","36 m² · King · Balcony","৳ 13,500",["Sea balcony","Bathtub","Sofa bed","Smart TV"]],
+["hammock.jpg","Beachfront Cottage","58 m² · Two levels · Front row","৳ 18,500",["Hammock deck","Beach gate","Outdoor shower"]],
+["bamboo.jpg","Pool Villa","85 m² · Private plunge pool","৳ 26,000",["Private pool","Butler","Sunset deck","Minibar"]]];
+document.getElementById('vg').innerHTML=v.map(r=>`<div class="vc"><img src="img/${r[0]}"><div class="b"><h3>${r[1]}</h3><div class="m">${r[2]}</div><div class="am">${r[4].map(a=>`<span>${a}</span>`).join('')}</div><div class="pr"><div><small>From / night</small><b>${r[3]}</b></div><a>Select</a></div></div></div>`).join('');
+const r=[["RH","Rumana H.","Dhaka · Family","The kids lived in the lagoon pool. Breakfast had real parota and the staff carried our baby's things to the beach every day.","#2bb3b1"],
+["AS","Arif S.","Chattogram · Couple","We had the Pool Villa for our honeymoon. Private dinner on the beach with lanterns was magical. Will come back on our anniversary.","#ff6f59"],
+["JM","Jessica M.","Singapore · Solo","Quiet, clean and right on the sand. The sunset walk over the coral rocks was the highlight of my Bangladesh trip.","#0b4f6c"],
+["KB","Kamrul B.","Sylhet · Team retreat","We brought 45 people. Rooms, meals, the hall and beach football were well organised. Wi-Fi was good enough for calls.","#ffa36b"]];
+document.getElementById('rg').innerHTML=r.map(x=>`<div class="rc"><div class="s">★★★★★</div><p>${x[3]}</p><div class="w"><div class="av" style="background:${x[4]}">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]}</small></div></div></div>`).join('');
+</script>
+</body>
+</html>

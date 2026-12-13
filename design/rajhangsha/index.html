@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rajhangsha Grand Gulshan | Luxury Hotel in Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f4ede2;color:#16272a;font-family:"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.serif{font-family:Cambria,Georgia,serif}
+h2{font-family:Cambria,Georgia,serif;font-weight:400;font-size:58px;line-height:1.1;color:#0f2e33;letter-spacing:-.5px}
+.eyebrow{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:#a07c45;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:44px;height:1px;background:#a07c45}
+.btn{display:inline-block;padding:16px 34px;background:#b8925a;color:#fff;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;font-size:14px;border:none}
+.btn.dark{background:#0f2e33}
+.btn.line{background:transparent;border:1px solid #0f2e33;color:#0f2e33}
+img{display:block;object-fit:cover}
+/* top bar */
+.util{background:#0a2226;color:#c9d6d4;font-size:13.5px}
+.util .wrap{display:flex;justify-content:space-between;padding:10px 0}
+.util span{margin-right:28px}
+.util b{color:#e0c08c;font-weight:600}
+/* nav */
+.nav{position:absolute;top:42px;left:0;width:1920px;z-index:5;color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.25)}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{width:52px;height:52px;border:1.5px solid #e0c08c;border-radius:50%;display:grid;place-items:center;font-family:Cambria,serif;font-size:26px;color:#e0c08c}
+.logo .t{font-family:Cambria,serif;font-size:27px;letter-spacing:3px;line-height:1}
+.logo .t small{display:block;font-family:"Segoe UI";font-size:11px;letter-spacing:5px;color:#e0c08c;margin-top:6px}
+.nav ul{list-style:none;display:flex;gap:38px;font-size:15px;letter-spacing:.5px}
+.nav .r{display:flex;gap:18px;align-items:center;font-size:14px}
+/* hero */
+.hero{position:relative;height:1000px;overflow:hidden;background:#0f2e33}
+.hero img{width:100%;height:100%;opacity:.85}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,26,30,.85) 0%,rgba(6,26,30,.35) 55%,rgba(6,26,30,.1) 100%)}
+.hero .txt{position:absolute;z-index:2;left:120px;top:270px;color:#fff;width:900px}
+.hero .txt .k{font-size:14px;letter-spacing:6px;color:#e0c08c;text-transform:uppercase}
+.hero h1{font-family:Cambria,serif;font-weight:400;font-size:104px;line-height:1;margin:22px 0 26px;letter-spacing:-1px}
+.hero h1 i{color:#e0c08c}
+.hero p{font-size:21px;color:#dfe8e6;width:660px}
+.hero .bnline{font-family:"Nirmala UI";font-size:24px;color:#e0c08c;margin-top:20px}
+.hero .stars{position:absolute;z-index:2;right:120px;top:300px;color:#fff;text-align:right}
+.hero .stars .s{color:#e0c08c;font-size:28px;letter-spacing:6px}
+.hero .stars div{font-size:14px;letter-spacing:3px;text-transform:uppercase;margin-top:6px}
+.booking{position:relative;z-index:6;margin:-110px auto 0;width:1680px;background:#fff;box-shadow:0 30px 60px rgba(10,34,38,.18);display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr 1fr 300px}
+.booking .f{padding:28px 32px;border-right:1px solid #e8dfd0}
+.booking label{display:block;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a07c45;font-weight:600;margin-bottom:8px}
+.booking .v{font-family:Cambria,serif;font-size:30px;color:#0f2e33;line-height:1.1}
+.booking .v small{font-family:"Segoe UI";font-size:14px;color:#6b7b7c;display:block;margin-top:4px}
+.booking .go{background:#0f2e33;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:17px;letter-spacing:2px;text-transform:uppercase;font-weight:600}
+.booking .go small{font-size:12px;letter-spacing:1px;color:#e0c08c;text-transform:none;font-weight:400;margin-top:6px}
+.trust{display:flex;justify-content:space-between;padding:34px 0 0;color:#5c6d6e;font-size:14.5px}
+.trust b{color:#0f2e33}
+section{padding:96px 0}
+/* welcome */
+.welcome .wrap{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
+.welcome .pics{position:relative;height:620px}
+.welcome .pics img:first-child{width:540px;height:580px}
+.welcome .pics img:last-child{position:absolute;right:0;bottom:0;width:380px;height:360px;border:12px solid #f4ede2}
+.welcome p{font-size:19px;color:#3d5052;margin:28px 0}
+.welcome .bn{font-size:22px;color:#a07c45;border-left:2px solid #b8925a;padding-left:20px;margin:30px 0}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #d8ccb8;margin-top:40px;padding-top:30px}
+.nums b{display:block;font-family:Cambria,serif;font-size:46px;font-weight:400;color:#0f2e33;line-height:1}
+.nums span{font-size:13px;letter-spacing:1px;color:#6b7b7c;text-transform:uppercase}
+/* rooms */
+.rooms{background:#0f2e33;color:#fff}
+.rooms h2{color:#fff}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.head p{width:520px;color:#5c6d6e;font-size:17px}
+.rooms .head p{color:#9fb3b1}
+.roomgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.rc{background:#143a40}
+.rc .im{position:relative;height:290px;overflow:hidden}
+.rc .im img{width:100%;height:100%}
+.rc .tag{position:absolute;top:18px;left:18px;background:#e0c08c;color:#0f2e33;font-size:12px;font-weight:700;letter-spacing:2px;padding:6px 12px;text-transform:uppercase}
+.rc .bd{padding:30px 32px 32px}
+.rc h3{font-family:Cambria,serif;font-weight:400;font-size:31px}
+.rc .meta{color:#9fb3b1;font-size:14.5px;margin:6px 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips span{font-size:12.5px;border:1px solid #2f5a60;padding:4px 11px;color:#cfe0dd}
+.rc .pr{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #2a5258;padding-top:20px}
+.rc .pr b{font-family:Cambria,serif;font-size:34px;font-weight:400;color:#e0c08c}
+.rc .pr b small{font-family:"Segoe UI";font-size:13px;color:#9fb3b1;margin-left:4px}
+.rc .pr a{color:#fff;font-size:13px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #e0c08c;padding-bottom:3px}
+/* room detail */
+.detail .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:80px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:440px 170px;gap:14px}
+.gal img{width:100%;height:100%}
+.gal img:first-child{grid-column:1/4}
+.detail h3{font-family:Cambria,serif;font-size:46px;font-weight:400;color:#0f2e33;line-height:1.1}
+.detail .sub{color:#a07c45;margin:10px 0 24px;font-size:15px;letter-spacing:1px}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #d8ccb8;margin:26px 0}
+.specs div{padding:16px 0;border-bottom:1px solid #d8ccb8;font-size:15.5px}
+.specs div b{display:block;font-size:12px;letter-spacing:2px;color:#8a9a9b;text-transform:uppercase;font-weight:600}
+.incl{list-style:none;columns:2;font-size:15.5px;color:#3d5052;margin-bottom:30px}
+.incl li{padding:5px 0 5px 24px;position:relative}
+.incl li:before{content:"";position:absolute;left:0;top:14px;width:12px;height:1.5px;background:#b8925a}
+.pricebox{background:#fff;padding:26px 30px;display:flex;justify-content:space-between;align-items:center}
+.pricebox .p{font-family:Cambria,serif;font-size:44px;color:#0f2e33}
+.pricebox .p small{font-family:"Segoe UI";font-size:14px;color:#6b7b7c}
+/* offers */
+.offers{background:#ebe1d1}
+.offergrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:30px}
+.of{background:#fff;position:relative}
+.of.big{grid-row:1/3;background:#0f2e33;color:#fff;display:flex;flex-direction:column}
+.of.big img{height:600px;width:100%}
+.of img{width:100%;height:240px}
+.of .bd{padding:28px 30px}
+.of .save{position:absolute;top:20px;right:20px;background:#b8925a;color:#fff;font-weight:700;padding:8px 14px;font-size:14px}
+.of h4{font-family:Cambria,serif;font-size:28px;font-weight:400;color:#0f2e33;margin-bottom:8px}
+.of.big h4{color:#fff;font-size:40px}
+.of p{color:#5c6d6e;font-size:15.5px}
+.of.big p{color:#b5c7c5;font-size:17px}
+.of .ft{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px}
+.of .ft b{font-family:Cambria,serif;font-size:26px;font-weight:400;color:#a07c45}
+.of.big .ft b{color:#e0c08c;font-size:34px}
+/* dining */
+.dining .list{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.dn img{width:100%;height:400px}
+.dn:nth-child(2) img{object-position:center 85%}
+.dn .no{font-family:Cambria,serif;font-size:15px;color:#a07c45;margin:26px 0 6px;letter-spacing:2px}
+.dn h3{font-family:Cambria,serif;font-size:36px;font-weight:400;color:#0f2e33}
+.dn .cu{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#6b7b7c;margin:4px 0 14px}
+.dn p{color:#3d5052;font-size:16px}
+.dn .hrs{display:flex;justify-content:space-between;border-top:1px solid #d8ccb8;margin-top:20px;padding-top:14px;font-size:14.5px}
+/* wellness bento */
+.well{background:#fbf8f2}
+.bento{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:330px 330px;gap:22px}
+.bx{position:relative;overflow:hidden}
+.bx img{width:100%;height:100%}
+.bx .cap{position:absolute;left:0;right:0;bottom:0;padding:30px;background:linear-gradient(0deg,rgba(6,26,30,.9),rgba(6,26,30,0));color:#fff}
+.bx .cap h4{font-family:Cambria,serif;font-size:30px;font-weight:400}
+.bx .cap p{font-size:15px;color:#d6e2e0}
+.bx.tall{grid-row:1/3}
+.bx.txt{background:#0f2e33;color:#fff;padding:44px}
+.bx.txt h4{font-family:Cambria,serif;font-size:34px;font-weight:400;color:#e0c08c;margin-bottom:16px}
+.tr{display:flex;justify-content:space-between;border-bottom:1px solid #2a5258;padding:11px 0;font-size:16px}
+.tr b{color:#e0c08c;font-weight:600}
+/* events */
+.events .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start}
+.events img{width:100%;height:420px;margin-top:40px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#8a9a9b;text-align:left;padding:14px 10px;border-bottom:2px solid #0f2e33;font-weight:600}
+td{padding:20px 10px;border-bottom:1px solid #d8ccb8}
+td:first-child{font-family:Cambria,serif;font-size:22px;color:#0f2e33}
+.evtypes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.evtypes div{background:#fff;padding:22px;font-size:15px;color:#3d5052}
+.evtypes b{display:block;font-family:Cambria,serif;font-weight:400;font-size:21px;color:#0f2e33;margin-bottom:4px}
+/* loyalty */
+.loyal{background:linear-gradient(120deg,#0a2226,#143a40);color:#fff}
+.loyal .wrap{display:grid;grid-template-columns:520px 1fr;gap:80px;align-items:center}
+.loyal h2{color:#fff}
+.loyal p{color:#9fb3b1;margin:24px 0 34px;font-size:18px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tier{border:1px solid #2f5a60;padding:38px 32px;position:relative}
+.tier.g{background:#e0c08c;color:#0f2e33;border-color:#e0c08c}
+.tier .nm{font-family:Cambria,serif;font-size:34px}
+.tier .pt{font-size:13px;letter-spacing:2px;text-transform:uppercase;opacity:.75;margin-bottom:22px}
+.tier ul{list-style:none;font-size:15.5px}
+.tier li{padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
+.tier.g li{border-color:rgba(15,46,51,.2)}
+.card{width:100%;height:150px;border-radius:12px;margin-bottom:26px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;font-size:13px;letter-spacing:2px}
+.card b{font-family:Cambria,serif;font-size:22px;letter-spacing:1px;font-weight:400}
+/* location */
+.loc .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:70px}
+.map{height:560px;background:#e3dccd;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0}
+.pin{position:absolute;left:47%;top:42%;transform:translate(-50%,-100%);background:#0f2e33;color:#fff;padding:12px 18px;font-size:14px;white-space:nowrap}
+.pin:after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:#0f2e33;border-bottom:0}
+.lbl{position:absolute;font-size:13px;color:#5c6d6e;letter-spacing:1px;text-transform:uppercase}
+.near{margin-top:30px}
+.nr{display:grid;grid-template-columns:1fr 110px 120px;padding:18px 0;border-bottom:1px solid #d8ccb8;align-items:center}
+.nr b{font-family:Cambria,serif;font-weight:400;font-size:22px;color:#0f2e33}
+.nr small{display:block;color:#6b7b7c;font-size:14px}
+.nr .d{color:#a07c45;font-weight:600}
+.nr .t{text-align:right;color:#5c6d6e;font-size:14.5px}
+.contactrow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.contactrow div{background:#fff;padding:20px;font-size:14.5px}
+.contactrow b{display:block;font-size:12px;letter-spacing:2px;color:#a07c45;text-transform:uppercase}
+/* reviews */
+.rev{background:#fbf8f2}
+.revtop{display:grid;grid-template-columns:420px 1fr;gap:80px;margin-bottom:60px}
+.score{background:#0f2e33;color:#fff;padding:44px}
+.score .big{font-family:Cambria,serif;font-size:110px;line-height:1;color:#e0c08c}
+.score .big small{font-size:34px;color:#9fb3b1}
+.bars div{display:grid;grid-template-columns:150px 1fr 40px;gap:14px;align-items:center;font-size:14.5px;margin:10px 0}
+.bars i{display:block;height:6px;background:#2a5258;position:relative}
+.bars i em{position:absolute;left:0;top:0;bottom:0;background:#e0c08c}
+.revgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.rv{background:#fff;padding:36px;border-top:3px solid #b8925a}
+.rv .st{color:#b8925a;letter-spacing:3px;font-size:18px}
+.rv q{display:block;font-family:Cambria,serif;font-size:21px;line-height:1.45;color:#16272a;margin:16px 0 26px;quotes:none}
+.who{display:flex;gap:14px;align-items:center}
+.av{width:52px;height:52px;border-radius:50%;background:#0f2e33;color:#e0c08c;display:grid;place-items:center;font-family:Cambria,serif;font-size:19px}
+.who b{display:block;font-size:15.5px}
+.who small{color:#6b7b7c;font-size:13.5px}
+.plat{display:flex;gap:40px;justify-content:center;margin-top:50px;color:#6b7b7c;font-size:15px}
+.plat b{color:#0f2e33;font-family:Cambria,serif;font-size:22px;font-weight:400;margin-right:6px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.q{border-bottom:1px solid #d8ccb8;padding:26px 0}
+.q h5{font-family:Cambria,serif;font-weight:400;font-size:24px;color:#0f2e33;display:flex;justify-content:space-between}
+.q h5:after{content:"+";color:#b8925a;font-family:"Segoe UI";font-weight:300;font-size:30px;line-height:.8}
+.q.open h5:after{content:"\2013"}
+.q p{color:#3d5052;margin-top:12px;font-size:16px;width:90%}
+/* news */
+.news{padding:0 0 96px}
+.newsbox{background:#b8925a;color:#fff;padding:70px 80px;display:grid;grid-template-columns:1fr 720px;gap:60px;align-items:center}
+.newsbox h3{font-family:Cambria,serif;font-weight:400;font-size:46px;line-height:1.1}
+.newsbox p{color:#fbefdc;margin-top:12px}
+.nf{display:flex}
+.nf div{flex:1;background:#fff;color:#8a9a9b;padding:22px 26px;font-size:16px}
+.nf span{background:#0f2e33;padding:22px 34px;font-weight:600;letter-spacing:2px;text-transform:uppercase;font-size:14px}
+.newsbox small{display:block;margin-top:12px;color:#fbefdc;font-size:13px}
+/* gallery strip */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);gap:0}
+.strip img{width:100%;height:220px}
+footer{background:#0a2226;color:#9fb3b1;padding:100px 0 40px;font-size:15px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:60px;padding-bottom:60px;border-bottom:1px solid #1f4147}
+footer h6{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#e0c08c;margin-bottom:20px;font-weight:600}
+footer ul{list-style:none}
+footer li{padding:5px 0}
+.fbot{display:flex;justify-content:space-between;padding-top:30px;font-size:14px}
+.awards{display:flex;gap:14px;margin-top:22px}
+.awards span{white-space:nowrap;border:1px solid #2f5a60;padding:8px 12px;font-size:12px;letter-spacing:1px;color:#cfe0dd}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><div><span>Road 92, Gulshan 2, Dhaka 1212</span><span>Reservations 09XXX-XXXXXX</span><span>stay@rajhangsha.com.bd</span></div><div><span>BDT ৳</span><span>English | <span class="bn" style="margin:0">বাংলা</span></span><span><b>Hangsha Circle</b> member sign in</span></div></div></div>
+<div class="nav"><div class="wrap">
+<div class="logo"><div class="mark">R</div><div class="t">RAJHANGSHA<small>GRAND · GULSHAN</small></div></div>
+<ul><li>Rooms &amp; Suites</li><li>Offers</li><li>Dining</li><li>Spa &amp; Pool</li><li>Meetings &amp; Events</li><li>Weddings</li><li>Location</li></ul>
+<div class="r"><span>Gift cards</span><a class="btn" style="padding:13px 26px">Book a stay</a></div>
+</div></div>
+<div class="hero"><img src="img/roof1.jpg" alt="">
+<div class="txt"><div class="k">Five-star city hotel · Since 2009</div><h1>Above the city,<br><i>at ease.</i></h1><p>212 rooms and suites, a rooftop infinity pool, six places to eat and drink, and a ballroom for 900 guests, ten minutes from the diplomatic zone.</p><div class="bnline">শহরের মাঝে এক টুকরো প্রশান্তি</div></div>
+<div class="stars"><div class="s">★★★★★</div><div>Gulshan · Dhaka</div></div>
+</div>
+<div class="booking">
+<div class="f"><label>Check-in</label><div class="v">Fri, 18 Dec<small>From 2:00 PM</small></div></div>
+<div class="f"><label>Check-out</label><div class="v">Sun, 20 Dec<small>Until 12:00 PM · 2 nights</small></div></div>
+<div class="f"><label>Guests</label><div class="v">2 Adults<small>0 children</small></div></div>
+<div class="f"><label>Rooms</label><div class="v">1 Room<small>Any type</small></div></div>
+<div class="f"><label>Promo code</label><div class="v" style="color:#b5b5b5">Optional<small>Corporate / member</small></div></div>
+<div class="go">Check rates<small>Best rate when you book direct</small></div>
+</div>
+<div class="wrap trust"><span><b>Free</b> cancellation up to 48h before arrival</span><span><b>Late check-out</b> for members until 4 PM</span><span><b>Airport pickup</b> from Hazrat Shahjalal Int'l, 25 min</span><span><b>Pay at hotel</b> with bKash, card or cash</span></div>
+
+<section class="welcome"><div class="wrap">
+<div class="pics"><img src="img/lobby1.jpg" alt=""><img src="img/lobby4.jpg" alt=""></div>
+<div><div class="eyebrow">Welcome</div><h2>A quiet address on the busiest side of Dhaka</h2>
+<p>Rajhangsha Grand sits on a tree-lined lake road in Gulshan 2. Business travellers come for the fast check-in, the club floor and the meeting rooms. Families and wedding parties stay for the rooftop pool, the Sunday brunch and the staff who remember how you take your tea.</p>
+<div class="bn">"রাজহংস" — অতিথিকে রাজার মতো যত্ন, হাঁসের মতো শান্ত পরিবেশে।</div>
+<a class="btn dark">Explore the hotel</a> &nbsp; <a class="btn line">Virtual tour</a>
+<div class="nums"><div><b>212</b><span>Rooms &amp; suites</span></div><div><b>6</b><span>Restaurants &amp; bars</span></div><div><b>9</b><span>Event spaces</span></div><div><b>24/7</b><span>Butler on club floors</span></div></div>
+</div></div></section>
+
+<section class="rooms"><div class="wrap">
+<div class="head"><div><div class="eyebrow">Rooms &amp; suites</div><h2>Six ways to stay</h2></div><p>Every room has blackout curtains, a rain shower, 300 Mbps Wi-Fi and a work desk with universal sockets. Prices are per night for two, including breakfast, VAT and service charge.</p></div>
+<div class="roomgrid" id="rg"></div>
+</div></section>
+
+<section class="detail"><div class="wrap">
+<div class="gal"><img src="img/poster1.jpg" alt=""><img src="img/bath2.jpg" alt=""><img src="img/bfast1.jpg" alt=""><img src="img/ocean1.jpg" alt=""></div>
+<div><div class="eyebrow">Suite in focus</div><h3>The Lakeview Club Suite</h3><div class="sub">Floors 14–17 · Lake and skyline views</div>
+<p style="color:#3d5052;font-size:17px">A separate living room, a four-poster king bed and a marble bath with a soaking tub. Club access includes breakfast, all-day coffee, evening canapés and private check-in on the 17th floor.</p>
+<div class="specs"><div><b>Size</b>72 m² / 775 ft²</div><div><b>Bed</b>King four-poster</div><div><b>Sleeps</b>2 adults + 1 child</div><div><b>View</b>Gulshan Lake</div></div>
+<ul class="incl"><li>Club lounge access</li><li>Soaking tub &amp; rain shower</li><li>Nespresso &amp; tea station</li><li>55" smart TV</li><li>Pressing, 2 pieces daily</li><li>Pillow menu</li><li>Airport transfer one way</li><li>Late check-out 4 PM</li></ul>
+<div class="pricebox"><div class="p">৳ 34,500 <small>/ night incl. taxes</small></div><a class="btn">Reserve suite</a></div>
+</div></div></section>
+
+<section class="offers"><div class="wrap">
+<div class="head"><div><div class="eyebrow">Offers &amp; packages</div><h2>Reasons to stay a little longer</h2></div><p>Book direct on this site to get these rates, plus free Wi-Fi upgrade and member points on every taka spent.</p></div>
+<div class="offergrid">
+<div class="of big"><img src="img/roof3.jpg" alt=""><div class="bd"><h4>Winter Staycation</h4><p>Two nights in a Premier room, breakfast, ৳4,000 dining credit, rooftop pool and kids' club access. Valid weekends until 28 February.</p><div class="ft"><span>From</span><b>৳ 27,900 / 2 nights</b></div></div><div class="save">Save 25%</div></div>
+<div class="of"><img src="img/stones.jpg" alt=""><div class="save">New</div><div class="bd"><h4>Couple's Spa Retreat</h4><p>One night, 90-minute couple's massage and a candlelit dinner at Ember.</p><div class="ft"><span>Per couple</span><b>৳ 22,500</b></div></div></div>
+<div class="of"><img src="img/dine4.jpg" alt=""><div class="bd"><h4>Business Long Stay</h4><p>7+ nights, laundry, daily breakfast and a free meeting room for 4 hours a week.</p><div class="ft"><span>Per night</span><b>৳ 11,200</b></div></div></div>
+<div class="of"><img src="img/ballroom.jpg" alt=""><div class="bd"><h4>Holud &amp; Wedding Nights</h4><p>Bridal suite, decorated room for the family and 10% off the hall booking.</p><div class="ft"><span>From</span><b>৳ 45,000</b></div></div></div>
+<div class="of"><img src="img/pool5.jpg" alt=""><div class="bd"><h4>Day Pass &amp; Lunch</h4><p>Rooftop pool, gym and a two-course lunch, 10 AM to 6 PM on weekdays.</p><div class="ft"><span>Per person</span><b>৳ 4,800</b></div></div></div>
+</div></div></section>
+
+<section class="dining"><div class="wrap">
+<div class="head"><div><div class="eyebrow">Dining &amp; bars</div><h2>Three kitchens worth the trip</h2></div><p>Our chefs buy from Kawran Bazar and farms in Savar every morning. Hotel guests get priority tables; outside guests should book a day ahead at weekends.</p></div>
+<div class="list">
+<div class="dn"><img src="img/dine2.jpg" alt=""><div class="no">01</div><h3>Nolkhagra</h3><div class="cu">All-day dining · Bangladeshi &amp; Asian</div><p>Breakfast with fresh parota and bhuna khichuri, a lunch buffet, and an à la carte dinner with Sylheti shatkora beef and smoked hilsa.</p><div class="hrs"><span>6:30 AM – 11:00 PM</span><span>Buffet ৳ 3,900++</span></div></div>
+<div class="dn"><img src="img/chef1.jpg" alt=""><div class="no">02</div><h3>Ember</h3><div class="cu">Fine dining · Grill &amp; tasting menu</div><p>A seven-course tasting menu cooked over charcoal and wood. Chef's table for eight, booked once a night.</p><div class="hrs"><span>7:00 PM – 11:30 PM</span><span>Tasting ৳ 8,500++</span></div></div>
+<div class="dn"><img src="img/bar3.jpg" alt=""><div class="no">03</div><h3>Kashful Lounge</h3><div class="cu">Rooftop lounge · Mocktails &amp; tea</div><p>Seventeen floors up, with live sitar on Thursdays, high tea every afternoon and mocktails made with local fruit.</p><div class="hrs"><span>3:00 PM – 1:00 AM</span><span>High tea ৳ 2,800++</span></div></div>
+</div></div></section>
+
+<section class="well"><div class="wrap">
+<div class="head"><div><div class="eyebrow">Spa, pool &amp; fitness</div><h2>Swim above the skyline</h2></div><p class="bn" style="color:#a07c45;font-size:20px;width:520px">শরীর ও মনের যত্নে — প্রতিদিন সকাল ৬টা থেকে রাত ১০টা</p></div>
+<div class="bento">
+<div class="bx tall"><img src="img/pool5.jpg" alt=""><div class="cap"><h4>Rooftop infinity pool</h4><p>25 m, heated in winter, separate ladies' hours 7–9 AM daily.</p></div></div>
+<div class="bx"><img src="img/bath3.jpg" alt=""><div class="cap"><h4>Hangsha Spa</h4><p>7 treatment rooms, steam and sauna.</p></div></div>
+<div class="bx txt"><h4>Spa menu</h4><div class="tr"><span>Signature mustard oil massage, 60 min</span><b>৳ 6,500</b></div><div class="tr"><span>Hot stone therapy, 90 min</span><b>৳ 9,200</b></div><div class="tr"><span>Turmeric body polish</span><b>৳ 5,400</b></div><div class="tr"><span>Express foot ritual, 30 min</span><b>৳ 2,900</b></div></div>
+<div class="bx"><img src="img/gym2.jpg" alt=""><div class="cap"><h4>Fitness studio</h4><p>Open 24 hours, personal trainer on request.</p></div></div>
+<div class="bx"><img src="img/bfast1.jpg" alt=""><div class="cap"><h4>In-room dining</h4><p>Breakfast in bed and a 24-hour menu.</p></div></div>
+</div></div></section>
+
+<section class="events"><div class="wrap">
+<div><div class="eyebrow">Meetings &amp; events</div><h2>From a board meeting to a 900-guest reception</h2><p style="color:#3d5052;font-size:18px;margin-top:24px">An events manager plans each booking with you, from seating and AV to the menu and parking. Halls have their own entrance on the lake road.</p><img src="img/ballroom.jpg" alt=""></div>
+<div><table><tr><th>Venue</th><th>Size</th><th>Theatre</th><th>Banquet</th><th>Half-day from</th></tr>
+<tr><td>Rajmahal Ballroom</td><td>1,050 m²</td><td>900</td><td>650</td><td>৳ 4,50,000</td></tr>
+<tr><td>Padma Hall</td><td>420 m²</td><td>350</td><td>240</td><td>৳ 1,80,000</td></tr>
+<tr><td>Meghna Room</td><td>180 m²</td><td>140</td><td>90</td><td>৳ 75,000</td></tr>
+<tr><td>Jamuna Boardroom</td><td>60 m²</td><td>—</td><td>18</td><td>৳ 28,000</td></tr>
+<tr><td>Sky Terrace</td><td>300 m²</td><td>—</td><td>180</td><td>৳ 1,20,000</td></tr></table>
+<div class="evtypes"><div><b>Weddings</b>Holud, biye and bou-bhaat packages with in-house décor.</div><div><b>Conferences</b>4K projection, live streaming, 6-language interpretation booths.</div><div><b>Day meetings</b>Room, coffee breaks and lunch at ৳ 3,200 per person.</div></div>
+<div style="margin-top:34px"><a class="btn dark">Request a proposal</a> &nbsp; <a class="btn line">Download floor plans (PDF)</a></div>
+</div></div></section>
+
+<section class="loyal"><div class="wrap">
+<div><div class="eyebrow">Loyalty programme</div><h2>Hangsha Circle</h2><p>Earn 10 points for every ৳100 spent on rooms, dining and spa. Points never expire while you stay once a year, and you can pay for nights with them.</p><a class="btn">Join free</a></div>
+<div class="tiers">
+<div class="tier"><div class="card" style="background:linear-gradient(135deg,#2f5a60,#143a40);color:#cfe0dd"><span>HANGSHA CIRCLE</span><b>Silver</b></div><div class="nm">Silver</div><div class="pt">On sign-up</div><ul><li>Member rate, 10% off</li><li>Free Wi-Fi upgrade</li><li>Late check-out 2 PM</li></ul></div>
+<div class="tier g"><div class="card" style="background:linear-gradient(135deg,#0f2e33,#2a5258);color:#e0c08c"><span>HANGSHA CIRCLE</span><b>Gold</b></div><div class="nm">Gold</div><div class="pt">10 nights / year</div><ul><li>Room upgrade when available</li><li>15% off dining &amp; spa</li><li>Welcome amenity</li><li>Late check-out 4 PM</li></ul></div>
+<div class="tier"><div class="card" style="background:linear-gradient(135deg,#b8925a,#7d5f33);color:#fff"><span>HANGSHA CIRCLE</span><b>Royal</b></div><div class="nm">Royal</div><div class="pt">30 nights / year</div><ul><li>Club lounge access</li><li>Suite upgrade twice a year</li><li>Free airport transfers</li><li>Personal stay manager</li></ul></div>
+</div></div></section>
+
+<section class="loc"><div class="wrap">
+<div class="map"><svg width="100%" height="100%" viewBox="0 0 800 640" preserveAspectRatio="none"><path d="M520 0 C470 120 560 200 500 300 C440 400 520 500 470 640 L560 640 C600 500 520 400 580 300 C640 200 560 120 610 0Z" fill="#b9cfcc"/><g stroke="#fff" stroke-width="14" fill="none"><path d="M0 250 H800"/><path d="M0 470 H800"/><path d="M250 0 V640"/><path d="M0 90 L800 140"/></g><g stroke="#f4ede2" stroke-width="6" fill="none"><path d="M120 0 V640"/><path d="M380 0 V640"/><path d="M0 360 H500"/><path d="M0 560 H800"/><path d="M650 0 V640"/></g><g fill="#d3c9b5"><rect x="270" y="270" width="90" height="70"/><rect x="140" y="270" width="90" height="70"/><rect x="270" y="380" width="90" height="70"/><rect x="140" y="110" width="90" height="120"/><rect x="670" y="270" width="110" height="170"/><rect x="20" y="380" width="80" height="70"/></g></svg>
+<div class="pin">Rajhangsha Grand</div><div class="lbl" style="left:64%;top:30%">Gulshan Lake</div><div class="lbl" style="left:4%;top:34%">Gulshan Ave</div><div class="lbl" style="left:33%;top:4%">To Airport · 9 km</div><div class="lbl" style="left:6%;top:76%">Gulshan 1 Circle</div><div class="lbl" style="left:84%;top:72%">Baridhara</div></div>
+<div><div class="eyebrow">Location</div><h2>Where you'll be</h2>
+<div class="near">
+<div class="nr"><div><b>Gulshan Lake Park</b><small>Morning walks and jogging track</small></div><span class="d">0.3 km</span><span class="t">4 min walk</span></div>
+<div class="nr"><div><b>Embassy &amp; diplomatic zone</b><small>Baridhara</small></div><span class="d">1.8 km</span><span class="t">8 min drive</span></div>
+<div class="nr"><div><b>Shopping malls &amp; Banani Road 11</b><small>Cafés, brands and nightlife</small></div><span class="d">2.6 km</span><span class="t">12 min drive</span></div>
+<div class="nr"><div><b>Hatirjheel lakefront</b><small>Evening lights and water taxi</small></div><span class="d">5.4 km</span><span class="t">20 min drive</span></div>
+<div class="nr"><div><b>National Parliament House</b><small>Architecture tour</small></div><span class="d">8 km</span><span class="t">30 min drive</span></div>
+<div class="nr"><div><b>Hazrat Shahjalal Int'l Airport</b><small>Hotel car ৳ 2,500 one way</small></div><span class="d">9 km</span><span class="t">25 min drive</span></div>
+</div>
+<div class="contactrow"><div><b>Address</b>Plot 14, Road 92, Gulshan 2, Dhaka</div><div><b>Phone</b>09XXX-XXXXXX</div><div><b>Parking</b>180 cars, valet free for guests</div></div>
+</div></div></section>
+
+<section class="rev"><div class="wrap">
+<div class="revtop"><div class="score"><div class="eyebrow" style="color:#e0c08c">Guest rating</div><div class="big">9.2<small> / 10</small></div><p style="color:#9fb3b1;margin:10px 0 24px">Based on 3,418 verified stays in 2026</p><div class="bars"><div>Cleanliness<i><em style="width:95%"></em></i>9.5</div><div>Staff<i><em style="width:96%"></em></i>9.6</div><div>Location<i><em style="width:91%"></em></i>9.1</div><div>Comfort<i><em style="width:93%"></em></i>9.3</div><div>Value<i><em style="width:84%"></em></i>8.4</div></div></div>
+<div><div class="eyebrow">Reviews</div><h2>What our guests say</h2><p style="color:#3d5052;font-size:18px;margin:22px 0 0;width:640px">We read every review. The general manager replies to each one personally within two days.</p>
+<div class="plat" style="justify-content:flex-start;margin-top:40px"><span><b>4.7</b>Google reviews</span><span><b>9.1</b>Booking sites</span><span><b>4.8</b>Travel forums</span></div></div></div>
+<div class="revgrid" id="rv"></div>
+</div></section>
+
+<div class="strip"><img src="img/lobby4.jpg" alt=""><img src="img/dine4.jpg" alt=""><img src="img/room2.jpg" alt=""><img src="img/roof3.jpg" alt=""><img src="img/bath2.jpg" alt=""><img src="img/bar3.jpg" alt=""></div>
+
+<section class="faq"><div class="wrap">
+<div><div class="eyebrow">FAQ</div><h2>Before you arrive</h2><p style="color:#3d5052;font-size:18px;margin:24px 0 34px">Can't find your answer? Our front desk is on WhatsApp around the clock.</p><a class="btn dark">Chat with front desk</a><p class="bn" style="margin-top:30px;color:#a07c45;font-size:19px">প্রশ্ন থাকলে যেকোনো সময় কল করুন: 09XXX-XXXXXX</p></div>
+<div>
+<div class="q open"><h5>What are check-in and check-out times?</h5><p>Check-in is from 2 PM and check-out is until 12 noon. Early check-in from 8 AM is free when the room is ready, or guaranteed for half the nightly rate.</p></div>
+<div class="q"><h5>Do you offer airport pickup?</h5></div>
+<div class="q open"><h5>Can I pay with bKash or Nagad?</h5><p>Yes. We accept bKash, Nagad, all major cards and cash in taka. Foreign guests can pay in USD at the daily rate.</p></div>
+<div class="q"><h5>Are local couples required to show a marriage certificate?</h5></div>
+<div class="q"><h5>Is the rooftop pool open to children?</h5></div>
+<div class="q"><h5>Do you have halal kitchens and vegetarian menus?</h5></div>
+<div class="q"><h5>What is the cancellation policy?</h5></div>
+</div></div></section>
+
+<div class="news"><div class="wrap"><div class="newsbox"><div><h3>Member rates in your inbox</h3><p>One email a month: new offers, Eid and Pohela Boishakh menus, and early access to wedding dates.</p></div><div><div class="nf"><div>Your email address</div><span>Subscribe</span></div><small>No spam. Unsubscribe in one click.</small></div></div></div></div>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><div class="logo"><div class="mark">R</div><div class="t" style="color:#fff">RAJHANGSHA<small>GRAND · GULSHAN</small></div></div><p style="margin-top:24px;width:320px">A five-star hotel in Gulshan 2, Dhaka. Rooms, dining, spa and events since 2009.</p><div class="awards"><span>5-STAR RATED</span><span>HALAL KITCHEN</span><span>GREEN KEY</span></div></div>
+<div><h6>Stay</h6><ul><li>Rooms &amp; suites</li><li>Club floor</li><li>Offers</li><li>Long stays</li><li>Gift cards</li></ul></div>
+<div><h6>Experience</h6><ul><li>Dining</li><li>Hangsha Spa</li><li>Rooftop pool</li><li>Weddings</li><li>Meetings</li></ul></div>
+<div><h6>About</h6><ul><li>Our story</li><li>Careers</li><li>Press</li><li>Sustainability</li><li>Privacy</li></ul></div>
+<div><h6>Contact</h6><ul><li>Plot 14, Road 92, Gulshan 2</li><li>Dhaka 1212, Bangladesh</li><li>09XXX-XXXXXX</li><li>stay@rajhangsha.com.bd</li></ul></div>
+</div>
+<div class="fbot"><span>© 2026 CodeNixa. All rights reserved.</span><span>Facebook · Instagram · LinkedIn · YouTube</span><span>Terms · Privacy · Accessibility</span></div>
+</div></footer>
+<script>
+const rooms=[["room2.jpg","Deluxe King","32 m² · King bed · City view","৳ 14,500",["Rain shower","Work desk","Smart TV","Minibar"],"Most booked"],
+["room3.jpg","Premier Twin","36 m² · Two singles · Lake view","৳ 16,800",["Lake view","Bathtub","Sofa","Nespresso"],""],
+["ocean1.jpg","Executive Room","38 m² · King · High floor","৳ 19,900",["Club access","Pressing","Late check-out"],"Business"],
+["poster1.jpg","Lakeview Club Suite","72 m² · Four-poster king","৳ 34,500",["Living room","Soaking tub","Butler","Club lounge"],""],
+["bath2.jpg","Family Suite","80 m² · King + twin room","৳ 38,000",["2 bedrooms","Kids' amenities","Pantry"],"Families"],
+["lobby1.jpg","Rajhangsha Suite","165 m² · Penthouse level","৳ 95,000",["Private dining","Terrace","Butler 24/7","Car transfer"],"Signature"]];
+document.getElementById('rg').innerHTML=rooms.map(r=>`<div class="rc"><div class="im"><img src="img/${r[0]}">${r[5]?`<span class="tag">${r[5]}</span>`:''}</div><div class="bd"><h3>${r[1]}</h3><div class="meta">${r[2]}</div><div class="chips">${r[4].map(c=>`<span>${c}</span>`).join('')}</div><div class="pr"><b>${r[3]}<small>/ night</small></b><a>View room</a></div></div></div>`).join('');
+const rv=[["NR","Nusrat Rahman","Stayed Nov 2026 · Couple","We booked the Club Suite for our anniversary. The staff left flowers and a cake without us asking. The rooftop pool at sunset was the best part."],
+["MK","Mark K.","Stayed Oct 2026 · Business","Fast Wi-Fi, quiet rooms and a boardroom that worked first time. The club lounge breakfast saved me every morning before meetings."],
+["YL","Yuki L.","Stayed Aug 2026 · Solo","Safe, calm and close to the embassies. Housekeeping was spotless and the airport car was waiting when I landed at 2 AM."]];
+document.getElementById('rv').innerHTML=rv.map(r=>`<div class="rv"><div class="st">★★★★★</div><q>${r[3]}</q><div class="who"><div class="av">${r[0]}</div><div><b>${r[1]}</b><small>${r[2]}</small></div></div></div>`).join('');
+</script>
+</body>
+</html>

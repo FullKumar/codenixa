@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hashimukh Dental Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;font-family:"Segoe UI",Arial,sans-serif;color:#1d2b53;background:#f2f7ff;font-size:17px;line-height:1.6}
+.bn{font-family:"Nirmala UI",sans-serif}
+.wrap{width:1680px;margin:0 auto}
+h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400}
+h2{font-size:58px;line-height:1.1;letter-spacing:-1px}
+h2 em{color:#3b63d9}
+.pill{display:inline-block;background:#fff;border:1.5px solid #1d2b53;border-radius:40px;padding:7px 18px;font-size:14px;font-weight:700;margin-bottom:22px}
+.pill.y{background:#ffd166;border-color:#ffd166}
+.sec{padding:120px 0}
+.ctr{text-align:center;max-width:900px;margin:0 auto 60px}
+.ctr p{color:#5b6890;font-size:19px;margin-top:16px}
+.bt{display:inline-block;padding:18px 34px;border-radius:50px;font-weight:700;font-size:17px}
+.bt-ink{background:#1d2b53;color:#fff}
+.bt-y{background:#ffd166;color:#1d2b53}
+.bt-o{border:2px solid #1d2b53}
+/* nav */
+.nav{padding:26px 0}
+.nav .wrap{display:flex;align-items:center;background:#fff;border-radius:60px;padding:14px 14px 14px 34px;box-shadow:0 8px 30px rgba(29,43,83,.07)}
+.brand{display:flex;align-items:center;gap:12px;font-family:Georgia,serif;font-size:30px}
+.tooth{width:44px;height:46px;background:#3b63d9;border-radius:22px 22px 10px 10px;position:relative}
+.tooth:after{content:"";position:absolute;left:10px;right:10px;bottom:9px;height:12px;border:4px solid #ffd166;border-top:none;border-radius:0 0 14px 14px}
+.brand small{display:block;font-family:"Segoe UI";font-size:12px;letter-spacing:3px;color:#5b6890;margin-top:-4px}
+.nav ul{display:flex;gap:36px;list-style:none;flex:1;justify-content:center;font-weight:600;color:#3a4670}
+/* hero */
+.hero{padding:50px 0 90px}
+.hero .wrap{display:grid;grid-template-columns:1fr 760px;gap:50px;align-items:center}
+.hero h1{font-size:104px;line-height:.98;letter-spacing:-3px}
+.hero h1 em{color:#3b63d9}
+.hero h1 .u{background:linear-gradient(transparent 62%,#ffd166 62%)}
+.hero .bnl{font-size:28px;color:#3b63d9;margin:22px 0 12px}
+.hero p{font-size:21px;color:#5b6890;max-width:660px}
+.hero .ctas{display:flex;gap:16px;margin-top:36px}
+.hero .rate{display:flex;gap:16px;align-items:center;margin-top:44px}
+.avs{display:flex}
+.avs span{width:52px;height:52px;border-radius:50%;border:3px solid #f2f7ff;margin-left:-12px;display:grid;place-items:center;font-weight:700;font-size:15px;color:#1d2b53}
+.avs span:first-child{margin-left:0}
+.blob{position:relative;height:800px}
+.blob .ph{position:absolute;inset:0 40px 0 60px;border-radius:300px 300px 300px 60px;overflow:hidden;background:#cfe0ff}
+.blob .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.blob .c1{position:absolute;left:0;bottom:90px;background:#fff;border-radius:26px;padding:22px 26px;box-shadow:0 20px 50px rgba(29,43,83,.15);width:310px}
+.blob .c1 b{font-family:Georgia,serif;font-size:22px;font-weight:400}
+.slots{display:flex;gap:8px;margin-top:12px}
+.slots span{background:#e6eeff;border-radius:20px;padding:5px 12px;font-size:14px;font-weight:700}
+.slots span.on{background:#3b63d9;color:#fff}
+.blob .c2{position:absolute;right:0;top:80px;background:#ffd166;border-radius:50%;width:170px;height:170px;display:grid;place-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.2;transform:rotate(-10deg)}
+.blob .c2 b{display:block;font-family:Georgia,serif;font-size:42px;font-weight:400}
+/* strip */
+.strip{background:#1d2b53;color:#fff;padding:34px 0;overflow:hidden}
+.strip .wrap{display:flex;justify-content:space-between;font-family:Georgia,serif;font-size:28px;font-style:italic}
+.strip i{color:#ffd166;font-style:normal}
+/* treatments */
+.tg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tr{background:#fff;border-radius:34px;padding:36px;position:relative;min-height:330px;display:flex;flex-direction:column}
+.tr .ic{width:70px;height:70px;border-radius:24px;display:grid;place-items:center;font-size:30px;margin-bottom:24px}
+.tr h3{font-size:28px}
+.tr .bn{color:#3b63d9;font-size:15px}
+.tr p{color:#5b6890;font-size:15px;margin:10px 0 20px;flex:1}
+.tr .fr{font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.tr .fr span{width:44px;height:44px;border-radius:50%;background:#1d2b53;color:#fff;display:grid;place-items:center}
+.tr.big{background:#3b63d9;color:#fff}.tr.big p{color:#d6e0ff}.tr.big .bn{color:#ffd166}.tr.big .fr span{background:#ffd166;color:#1d2b53}
+/* booking */
+.bk{background:#fff;border-radius:44px;padding:70px;display:grid;grid-template-columns:520px 1fr;gap:70px}
+.bk h2{font-size:52px}
+.bk .lst{margin-top:30px}
+.bk .lst div{display:flex;gap:16px;padding:14px 0;border-bottom:1px dashed #cdd8ee;font-size:17px}
+.bk .lst b{color:#3b63d9}
+.cal{background:#f2f7ff;border-radius:32px;padding:40px}
+.cal h4{font-size:24px;margin-bottom:16px;display:flex;justify-content:space-between}
+.cal h4 small{font-family:"Segoe UI";font-size:15px;color:#5b6890}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:30px}
+.days div{background:#fff;border-radius:20px;padding:14px 0;text-align:center;font-size:14px;color:#5b6890}
+.days div b{display:block;font-family:Georgia,serif;font-size:28px;font-weight:400;color:#1d2b53}
+.days div.on{background:#1d2b53;color:#cfd8f0}.days div.on b{color:#fff}
+.days div.off{opacity:.4}
+.times{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:30px}
+.times span{background:#fff;border-radius:14px;padding:12px 0;text-align:center;font-weight:600;font-size:15px}
+.times span.on{background:#ffd166}
+.times span.x{text-decoration:line-through;color:#a5b0cc}
+.frm{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px}
+.frm div{background:#fff;border-radius:16px;padding:16px 20px;color:#8a95b5}
+.frm div small{display:block;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1d2b53}
+/* clinic */
+.cl .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.cl .pics{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;height:640px}
+.cl .pics img{width:100%;height:100%;object-fit:cover;border-radius:34px}
+.cl .pics img:last-child{margin-top:80px;height:calc(100% - 80px)}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.feat div{background:#fff;border-radius:26px;padding:26px}
+.feat b{font-family:Georgia,serif;font-size:22px;font-weight:400;display:block}
+.feat span{color:#5b6890;font-size:15px}
+/* first visit */
+.fv{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.fv div{border-top:3px solid #1d2b53;padding-top:26px}
+.fv b{font-family:Georgia,serif;font-size:76px;font-weight:400;color:#3b63d9;line-height:1}
+.fv h4{font-size:26px;margin:14px 0 8px}
+.fv p{color:#5b6890}
+/* price menu */
+.menu-sec{background:#1d2b53;color:#fff}
+.menu-sec h2{color:#fff}.menu-sec h2 em{color:#ffd166}
+.menu-sec .ctr p{color:#b9c4e4}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 90px}
+.mi{display:flex;align-items:baseline;gap:14px;padding:22px 0;border-bottom:1px solid #34437a}
+.mi .nm{font-family:Georgia,serif;font-size:24px}
+.mi .nm small{display:block;font-family:"Nirmala UI";font-size:15px;color:#9fb1e6}
+.mi .dots{flex:1;border-bottom:2px dotted #4b5b95;transform:translateY(-6px)}
+.mi .pr{font-weight:700;font-size:22px;color:#ffd166}
+.menu-note{text-align:center;margin-top:40px;color:#b9c4e4}
+/* dentists */
+.dn{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dc{background:#fff;border-radius:34px;overflow:hidden}
+.dc .top{height:250px;display:grid;place-items:center;position:relative}
+.dc .top span{width:150px;height:150px;border-radius:50%;background:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:54px;color:#1d2b53}
+.dc .in{padding:28px}
+.dc h4{font-size:26px}
+.dc .r{color:#3b63d9;font-weight:700}
+.dc p{color:#5b6890;font-size:15px;margin-top:6px}
+.dc .tags{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.dc .tags span{background:#f2f7ff;border-radius:20px;padding:5px 14px;font-size:13px;font-weight:600}
+/* kids */
+.kids{background:#ffd166;border-radius:50px;padding:80px;display:grid;grid-template-columns:1fr 620px;gap:70px;align-items:center;position:relative;overflow:hidden}
+.kids:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#ffe39e;right:-120px;top:-160px}
+.kids h2{font-size:64px}
+.kids ul{list-style:none;margin:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kids li{background:#fff;border-radius:20px;padding:16px 20px;font-weight:600}
+.kids .ph{height:520px;border-radius:300px 300px 40px 40px;overflow:hidden;position:relative}
+.kids .ph img{width:100%;height:100%;object-fit:cover}
+.kids .art{height:520px;border-radius:300px 300px 40px 40px;background:#3b63d9;position:relative;overflow:hidden}
+.tb{position:absolute;left:50%;top:50px;width:260px;height:260px;margin-left:-130px;background:#fff;border-radius:120px 120px 60px 60px}
+.tb:before,.tb:after{content:"";position:absolute;bottom:-50px;width:90px;height:90px;background:#fff;border-radius:0 0 45px 45px}
+.tb:before{left:20px}.tb:after{right:20px}
+.ey{position:absolute;top:95px;width:30px;height:40px;border-radius:50%;background:#1d2b53}
+.ey.l{left:70px}.ey.r{right:70px}
+.mo{position:absolute;left:85px;top:150px;width:90px;height:45px;border:8px solid #1d2b53;border-top:none;border-radius:0 0 60px 60px}
+.ck{position:absolute;top:148px;width:36px;height:20px;border-radius:50%;background:#ffb3b3}
+.ck.l{left:30px}.ck.r{right:30px}
+.art span{position:absolute;font-size:54px}
+.s1{left:60px;top:70px}.s2{right:50px;top:150px;transform:rotate(20deg)}.s3{left:80px;bottom:120px}.s4{right:90px;bottom:170px;font-size:34px!important}
+.art .sp{position:absolute;left:0;right:0;bottom:36px;text-align:center;color:#fff;font-family:Georgia,serif;font-size:28px;line-height:1.3}
+.art .sp span{position:static;font-size:18px}
+/* plans */
+.pl{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.pc{background:#fff;border-radius:40px;padding:48px;display:flex;flex-direction:column}
+.pc.mid{background:#3b63d9;color:#fff;transform:translateY(-16px)}
+.pc h3{font-size:34px}
+.pc .bn{color:#3b63d9}
+.pc.mid .bn{color:#ffd166}
+.pc .p{font-family:Georgia,serif;font-size:62px;margin:20px 0 4px}
+.pc .p small{font-family:"Segoe UI";font-size:17px;color:#8a95b5}
+.pc.mid .p small{color:#cfd8f0}
+.pc ul{list-style:none;margin:20px 0 34px;flex:1}
+.pc li{padding:10px 0;border-bottom:1px solid rgba(29,43,83,.1)}
+.pc.mid li{border-color:rgba(255,255,255,.2)}
+.pc li:before{content:"☺  ";color:#3b63d9}
+.pc.mid li:before{color:#ffd166}
+.pc .bt{text-align:center}
+/* tech */
+.tech .wrap{display:grid;grid-template-columns:780px 1fr;gap:80px;align-items:center}
+.tech img{width:100%;height:560px;object-fit:cover;border-radius:40px}
+.tl{margin-top:30px}
+.tl>div{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid #d6e0f3}
+.tl i{width:64px;height:64px;border-radius:20px;background:#dbe6ff;display:grid;place-items:center;font-style:normal;font-size:26px;color:#3b63d9}
+.tl b{font-family:Georgia,serif;font-size:23px;font-weight:400}
+.tl p{color:#5b6890;font-size:15px}
+/* reviews */
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rc{background:#fff;border-radius:34px;padding:44px}
+.rc .st{color:#f5b301;font-size:22px;letter-spacing:4px}
+.rc p{font-family:Georgia,serif;font-size:22px;line-height:1.45;margin:18px 0 28px}
+.rc .w{display:flex;align-items:center;gap:14px}
+.rc .w span{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+.rc .w small{display:block;color:#8a95b5}
+/* emergency */
+.em{background:#ff6b6b;color:#fff;border-radius:40px;padding:50px 60px;display:grid;grid-template-columns:auto 1fr auto auto;gap:40px;align-items:center}
+.em .ic{width:100px;height:100px;border-radius:50%;background:#fff;color:#ff6b6b;display:grid;place-items:center;font-size:48px;font-weight:700}
+.em h3{font-size:40px}
+.em .bn{font-size:20px;color:#ffe3e3}
+.em .ph{font-family:Georgia,serif;font-size:40px}
+/* insurance */
+.ins{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.ins div{background:#fff;border-radius:24px;height:110px;display:grid;place-items:center;font-family:Georgia,serif;font-size:22px;color:#7d88aa;font-style:italic}
+/* branches */
+.brs{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.bc{background:#fff;border-radius:40px;padding:50px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.bc h3{font-size:36px}
+.bc .bn{color:#3b63d9}
+.bc p{color:#5b6890;margin:14px 0 20px}
+.hrs div{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #cdd8ee;font-size:15px}
+.hrs div b{font-weight:600}
+/* faq */
+.fq .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.fqi{background:#fff;border-radius:28px;padding:30px 36px}
+.fqi h4{font-size:23px;display:flex;justify-content:space-between;gap:20px}
+.fqi h4:after{content:"+";font-family:"Segoe UI";width:36px;height:36px;flex:none;border-radius:50%;background:#f2f7ff;display:grid;place-items:center;font-size:22px;line-height:1}
+.fqi p{color:#5b6890;margin-top:12px}
+/* tips */
+.tips{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+.tp{background:#fff;border-radius:34px;overflow:hidden}
+.tp img{width:100%;height:300px;object-fit:cover}
+.tp div{padding:30px}
+.tp small{font-weight:700;color:#3b63d9;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+.tp h4{font-size:26px;margin-top:6px}
+.tp.txt{background:#dbe6ff;padding:44px;display:flex;flex-direction:column;justify-content:space-between}
+.tp.txt h4{font-size:34px}
+footer{background:#1d2b53;color:#b9c4e4;margin-top:120px;border-radius:60px 60px 0 0;padding:90px 0 0}
+footer .g{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:60px;padding-bottom:60px}
+footer h5{font-family:Georgia,serif;font-size:22px;font-weight:400;color:#fff;margin-bottom:16px}
+footer li{list-style:none;padding:5px 0}
+footer .brand{color:#fff}
+footer .bot{border-top:1px solid #34437a;padding:28px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+<div class="nav"><div class="wrap">
+  <div class="brand"><div class="tooth"></div><div>Hashimukh<small>DENTAL STUDIO</small></div></div>
+  <ul><li>Treatments</li><li>Prices</li><li>Our Dentists</li><li>Kids</li><li>Smile Plans</li><li>Contact</li></ul>
+  <a class="bt bt-ink">Book a Visit</a>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="pill y">Family dental clinic · Gulshan &amp; Bashundhara</span>
+    <h1>Gentle care<br>for a <em>happier</em><br><span class="u">smile.</span></h1>
+    <div class="bnl bn">হাসিমুখে ফিরুন, প্রতিবার।</div>
+    <p>Check-ups, cleaning, braces, implants and kids' dentistry, in a calm studio with clear prices and no rush.</p>
+    <div class="ctas"><a class="bt bt-ink">Book a Check-up · ৳800</a><a class="bt bt-o">See Treatments</a></div>
+    <div class="rate"><div class="avs"><span style="background:#ffd166">NA</span><span style="background:#b8f2e6">RS</span><span style="background:#dbe6ff">MK</span><span style="background:#ffc9c9">TJ</span></div><div><b>4.9 / 5</b> from 1,800+ patient reviews<br><span style="color:#5b6890;font-size:15px">Average wait time: under 10 minutes</span></div></div>
+  </div>
+  <div class="blob">
+    <div class="ph"><img src="img/portrait.jpg" alt=""></div>
+    <div class="c1"><b>Next free slots</b><div style="color:#5b6890;font-size:14px">Today · Gulshan studio</div><div class="slots"><span>4:00</span><span class="on">5:30</span><span>7:00</span></div></div>
+    <div class="c2"><div><b>12</b>years of<br>gentle care</div></div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap"><span>Check-ups</span><i>✦</i><span>Scaling</span><i>✦</i><span>Braces &amp; aligners</span><i>✦</i><span>Implants</span><i>✦</i><span>Root canal</span><i>✦</i><span>Whitening</span><i>✦</i><span>Kids' care</span></div></div>
+
+<section class="sec"><div class="wrap">
+  <div class="ctr"><span class="pill">Treatments</span><h2>Everything your smile<br>needs, <em>in one studio</em></h2><p>Every treatment starts with a check-up and a written plan with prices. <span class="bn">চিকিৎসার আগেই খরচ জানিয়ে দিই।</span></p></div>
+  <div class="tg" id="tg"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="bk">
+  <div>
+    <span class="pill y">Online booking</span>
+    <h2>Pick a day,<br>pick a time,<br><em>that's it.</em></h2>
+    <p style="color:#5b6890;margin-top:18px">No phone queue. You'll get an SMS reminder one day before your visit. <span class="bn">ভিজিটের আগের দিন SMS রিমাইন্ডার পাবেন।</span></p>
+    <div class="lst"><div><b>✓</b> Free re-scheduling up to 4 hours before</div><div><b>✓</b> First check-up includes oral photos</div><div><b>✓</b> Pay at the studio: cash, card or mobile wallet</div></div>
+  </div>
+  <div class="cal">
+    <h4>December 2026 <small>Gulshan studio · Dr. any</small></h4>
+    <div class="days"><div class="on">Tue<b>15</b></div><div>Wed<b>16</b></div><div>Thu<b>17</b></div><div class="off">Fri<b>18</b></div><div>Sat<b>19</b></div><div>Sun<b>20</b></div><div>Mon<b>21</b></div></div>
+    <div class="times"><span class="x">10:00</span><span>11:00</span><span class="x">12:00</span><span>3:00</span><span>4:00</span><span class="on">5:30</span><span>6:00</span><span class="x">6:30</span><span>7:00</span><span>7:30</span><span class="x">8:00</span><span>8:30</span></div>
+    <div class="frm"><div><small>Treatment</small>Check-up &amp; cleaning</div><div><small>Your name</small>Full name</div><div><small>Mobile</small>01XXX-XXXXXX</div></div>
+    <a class="bt bt-ink" style="display:block;text-align:center">Confirm Tue 15 Dec, 5:30 PM</a>
+  </div>
+</div></div></section>
+
+<section class="sec cl" style="padding-top:0"><div class="wrap">
+  <div class="pics"><img src="img/clinic.jpg" alt=""><img src="img/chair.jpg" alt=""></div>
+  <div>
+    <span class="pill">Our studio</span>
+    <h2>Bright rooms, soft music,<br><em>no dental-clinic smell.</em></h2>
+    <p style="color:#5b6890;margin-top:18px;font-size:19px">We designed Hashimukh for people who usually avoid the dentist. Each room is private, every tool is sterilised in a separate unit, and we explain each step before we start.</p>
+    <div class="feat"><div><b>Sterile by default</b><span>Sealed instrument packs, opened in front of you.</span></div><div><b>Private rooms</b><span>Six treatment rooms, no shared chairs.</span></div><div><b>Female dentists</b><span>Available every day on request.</span></div><div><b>Parking &amp; lift</b><span>Easy access for seniors and wheelchairs.</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ctr"><span class="pill">Your first visit</span><h2>What happens when<br>you walk in</h2></div>
+  <div class="fv"><div><b>01</b><h4>Welcome chat</h4><p>Tell us what's bothering you. No forms longer than one page.</p></div><div><b>02</b><h4>Check-up &amp; photos</h4><p>A full exam and intraoral photos you can see on screen.</p></div><div><b>03</b><h4>Your written plan</h4><p>Options, timelines and prices, so you decide without pressure.</p></div><div><b>04</b><h4>Treatment &amp; follow-up</h4><p>Start the same day or book later. We call you after 48 hours.</p></div></div>
+</div></section>
+
+<section class="sec menu-sec"><div class="wrap">
+  <div class="ctr"><span class="pill y">Price menu</span><h2>Honest prices,<br><em>printed upfront</em></h2><p>Final cost depends on your check-up. You'll always get it in writing first. <span class="bn">সব মূল্য টাকায়।</span></p></div>
+  <div class="menu" id="menu"></div>
+  <p class="menu-note">Prices from December 2026. Installments available for braces and implants.</p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="ctr"><span class="pill">Our dentists</span><h2>Friendly faces,<br><em>steady hands</em></h2></div>
+  <div class="dn" id="dn"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="kids">
+  <div style="position:relative">
+    <span class="pill" style="background:#fff">Kids' corner</span>
+    <h2>Little teeth deserve<br>a fun first visit.</h2>
+    <p class="bn" style="font-size:22px;margin-top:14px">শিশুদের জন্য ভয়হীন দাঁতের যত্ন।</p>
+    <ul><li>🦷 Play area &amp; cartoons</li><li>⭐ Sticker reward chart</li><li>🪥 Brushing lessons</li><li>🛡 Fluoride &amp; sealants</li></ul>
+    <a class="bt bt-ink">Book a Kids' Check-up · ৳600</a>
+  </div>
+  <div class="art"><div class="tb"><div class="ey l"></div><div class="ey r"></div><div class="mo"></div><div class="ck l"></div><div class="ck r"></div></div><span class="s1">⭐</span><span class="s2">🪥</span><span class="s3">✨</span><span class="s4">⭐</span><div class="sp">Brush twice a day!<br><span class="bn">দিনে দুইবার ব্রাশ করো!</span></div></div>
+</div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ctr"><span class="pill">Smile plans</span><h2>Yearly plans for<br><em>the whole family</em></h2><p>Pay once a year, visit as planned, and save on treatments.</p></div>
+  <div class="pl" id="pl"></div>
+</div></section>
+
+<section class="sec tech" style="padding-top:0"><div class="wrap">
+  <img src="img/treat.jpg" alt="">
+  <div>
+    <span class="pill">Technology</span>
+    <h2>Modern tools,<br><em>less time in the chair</em></h2>
+    <div class="tl">
+      <div><i>◎</i><div><b>Digital X-ray</b><p>Low-dose images on screen in seconds.</p></div></div>
+      <div><i>▣</i><div><b>Intraoral scanner</b><p>No messy impressions for crowns and aligners.</p></div></div>
+      <div><i>✧</i><div><b>Rotary root canal</b><p>Fewer visits for most root canal cases.</p></div></div>
+      <div><i>☼</i><div><b>Class-B autoclave</b><p>Hospital-grade sterilisation for every tool.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ctr"><span class="pill">Reviews</span><h2>Smiles we've <em>looked after</em></h2></div>
+  <div class="rv">
+    <div class="rc"><div class="st">★★★★★</div><p>“I was scared of dentists for years. They explained everything and it didn't hurt.”</p><div class="w"><span style="background:#ffd166">NA</span><div><b>N. Akter</b><small>Scaling &amp; filling</small></div></div></div>
+    <div class="rc"><div class="st">★★★★★</div><p>“My son actually asks when his next visit is. The kids' room is a big help.”</p><div class="w"><span style="background:#b8f2e6">RS</span><div><b>R. Sultana</b><small>Kids' check-up</small></div></div></div>
+    <div class="rc"><div class="st">★★★★★</div><p>“Got a clear price list for my aligners and a monthly plan. No hidden charges.”</p><div class="w"><span style="background:#dbe6ff">MK</span><div><b>M. Karim</b><small>Clear aligners</small></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-bottom:120px"><div class="wrap"><div class="em">
+  <div class="ic">!</div>
+  <div><h3>Toothache tonight?</h3><div class="bn">দাঁতে ব্যথা? রাত ১১টা পর্যন্ত জরুরি সেবা।</div></div>
+  <div class="ph">09XXX-XXXXXX</div>
+  <a class="bt" style="background:#fff;color:#ff6b6b">Emergency Slot</a>
+</div></div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ctr" style="margin-bottom:40px"><span class="pill">Insurance &amp; corporate</span><h2 style="font-size:46px">Accepted at both studios</h2></div>
+  <div class="ins"><div>Amber Life</div><div>Kolpo Health</div><div>Mayur Insurance</div><div>Rongdhonu Care</div><div>Tara Group</div><div>Pathik Bank Staff</div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ctr"><span class="pill">Visit us</span><h2>Two studios in Dhaka</h2></div>
+  <div class="brs">
+    <div class="bc"><div><h3>Gulshan</h3><div class="bn">গুলশান স্টুডিও</div><p>House 00, Road 00, Gulshan 2, Dhaka<br>Phone: 09XXX-XXXXXX</p><a class="bt bt-ink">Get Directions</a></div><div class="hrs"><div><b>Sat – Thu</b><span>10 AM – 9 PM</span></div><div><b>Friday</b><span>4 PM – 9 PM</span></div><div><b>Emergency</b><span>Until 11 PM</span></div><div><b>Parking</b><span>Basement</span></div></div></div>
+    <div class="bc"><div><h3>Bashundhara</h3><div class="bn">বসুন্ধরা স্টুডিও</div><p>Block 0, Road 00, Bashundhara R/A, Dhaka<br>Phone: 09XXX-XXXXXX</p><a class="bt bt-ink">Get Directions</a></div><div class="hrs"><div><b>Sat – Thu</b><span>11 AM – 9 PM</span></div><div><b>Friday</b><span>Closed</span></div><div><b>Kids' room</b><span>Yes</span></div><div><b>Parking</b><span>Street</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec fq" style="padding-top:0"><div class="wrap">
+  <div style="grid-column:span 2" class="ctr"><span class="pill">FAQ</span><h2>Good questions</h2></div>
+  <div class="fqi"><h4>How often should I get a check-up?</h4><p>For most adults, every six months. Your dentist may suggest a different gap based on your check-up.</p></div>
+  <div class="fqi"><h4>Is scaling painful?</h4><p>Most people feel only light pressure. We can use a numbing gel if your gums are sensitive.</p></div>
+  <div class="fqi"><h4>Do you offer payment in installments?</h4></div>
+  <div class="fqi"><h4>Can I choose a female dentist?</h4></div>
+  <div class="fqi"><h4>What age should my child first visit?</h4></div>
+  <div class="fqi"><h4>Do I need an appointment for emergencies?</h4></div>
+</div></section>
+
+<section class="sec" style="padding-top:0;padding-bottom:0"><div class="wrap">
+  <div class="tips">
+    <div class="tp txt"><div><span class="pill y">Smile tips</span><h4>Simple habits for healthy teeth, from our team.</h4></div><div><p class="bn" style="font-size:19px;margin-bottom:20px">দাঁতের যত্নে সহজ টিপস</p><a class="bt bt-ink">Read the Blog</a></div></div>
+    <div class="tp"><img src="img/teeth.jpg" alt="" style="object-position:center 60%"><div><small>Daily care</small><h4>Brushing right in two minutes</h4></div></div>
+    <div class="tp"><img src="img/check.jpg" alt=""><div><small>Treatments</small><h4>Scaling vs. polishing: what's the difference?</h4></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="g">
+    <div><div class="brand"><div class="tooth"></div><div>Hashimukh<small>DENTAL STUDIO</small></div></div><p style="margin-top:20px">A family dental studio in Gulshan and Bashundhara, Dhaka.</p><p class="bn" style="margin-top:8px">হাসিমুখ — দাঁতের যত্নে পরিবারের বন্ধু।</p></div>
+    <div><h5>Treatments</h5><ul><li>Check-up &amp; scaling</li><li>Braces &amp; aligners</li><li>Implants</li><li>Root canal</li><li>Whitening</li></ul></div>
+    <div><h5>Studio</h5><ul><li>Our dentists</li><li>Price menu</li><li>Smile plans</li><li>Careers</li></ul></div>
+    <div><h5>Contact</h5><ul><li>09XXX-XXXXXX</li><li>hello@hashimukh.com.bd</li><li>Gulshan 2 · Bashundhara R/A</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms</span></div>
+</div></footer>
+<script>
+const tg=[["#dbe6ff","🦷","Check-up & Scaling","চেকআপ ও স্কেলিং","Full exam, cleaning and polish in one visit.","from ৳800"],["#ffe9b0","✨","Teeth Whitening","দাঁত সাদা করা","In-studio whitening with shade check before and after.","from ৳9,000",1],["#c9f5e7","😁","Braces & Aligners","ব্রেস ও অ্যালাইনার","Metal, ceramic or clear aligners with monthly plans.","from ৳45,000"],["#ffd9d9","🔩","Dental Implants","ইমপ্লান্ট","Replace a missing tooth with a fixed implant crown.","from ৳55,000"],["#e6dcff","🩺","Root Canal","রুট ক্যানেল","Save an infected tooth, usually in one or two visits.","from ৳6,500"],["#dbe6ff","👑","Crowns & Bridges","ক্যাপ ও ব্রিজ","Zirconia and ceramic crowns made to match.","from ৳8,000"],["#ffe9b0","🧒","Kids' Dentistry","শিশু দন্তচিকিৎসা","Check-ups, fluoride and fillings for little ones.","from ৳600"],["#c9f5e7","🪥","Gum Care","মাড়ির যত্ন","Deep cleaning for bleeding or swollen gums.","from ৳3,000"]];
+document.getElementById('tg').innerHTML=tg.map(t=>`<div class="tr${t[6]?' big':''}"><div class="ic" style="background:${t[0]}">${t[1]}</div><h3>${t[2]}</h3><div class="bn">${t[3]}</div><p>${t[4]}</p><div class="fr">${t[5]}<span>→</span></div></div>`).join('');
+const mn=[["Consultation & check-up","পরামর্শ ও চেকআপ","800"],["Scaling & polishing","স্কেলিং ও পলিশ","2,500"],["Tooth-coloured filling","ফিলিং","2,000"],["Simple extraction","দাঁত তোলা","1,500"],["Wisdom tooth removal","আক্কেল দাঁত","6,000"],["Root canal (front tooth)","রুট ক্যানেল","6,500"],["Zirconia crown","জিরকোনিয়া ক্যাপ","14,000"],["Teeth whitening","দাঁত সাদা করা","9,000"],["Metal braces (full)","ব্রেস","45,000"],["Clear aligners (full)","অ্যালাইনার","1,20,000"],["Single implant with crown","ইমপ্লান্ট","55,000"],["Digital X-ray (OPG)","ডিজিটাল এক্স-রে","1,000"]];
+document.getElementById('menu').innerHTML=mn.map(m=>`<div class="mi"><div class="nm">${m[0]}<small>${m[1]}</small></div><div class="dots"></div><div class="pr">৳${m[2]}</div></div>`).join('');
+const dn=[["#dbe6ff","NH","Dr. Nabila Haque","Lead Dentist","BDS, MS (Prosthodontics)",["Crowns","Implants"]],["#ffe9b0","SR","Dr. Saif Rahman","Orthodontist","BDS, FCPS (Orthodontics)",["Braces","Aligners"]],["#c9f5e7","TM","Dr. Tahmina Mitu","Paediatric Dentist","BDS, MS (Paediatric)",["Kids","Fluoride"]],["#ffd9d9","AK","Dr. Asif Kamal","Endodontist","BDS, MS (Conservative)",["Root canal","Fillings"]]];
+document.getElementById('dn').innerHTML=dn.map(d=>`<div class="dc"><div class="top" style="background:${d[0]}"><span>${d[1]}</span></div><div class="in"><h4>${d[2]}</h4><div class="r">${d[3]}</div><p>${d[4]}</p><div class="tags">${d[5].map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+const pl=[["Solo Smile","একক প্ল্যান","3,500",["2 check-ups a year","2 scaling sessions","1 digital X-ray","10% off treatments"]],["Family of Four","পারিবারিক প্ল্যান","11,000",["2 check-ups each","2 scaling sessions each","Kids' fluoride twice","15% off treatments","Priority evening slots"]],["Senior Care","প্রবীণ প্ল্যান","4,500",["3 check-ups a year","Gum care session","Denture check","15% off treatments"]]];
+document.getElementById('pl').innerHTML=pl.map((p,i)=>`<div class="pc${i==1?' mid':''}"><h3>${p[0]}</h3><div class="bn">${p[1]}</div><div class="p">৳${p[2]}<small> / year</small></div><ul>${p[3].map(x=>`<li>${x}</li>`).join('')}</ul><a class="bt ${i==1?'bt-y':'bt-ink'}">Choose Plan</a></div>`).join('');
+</script>
+</body>
+</html>

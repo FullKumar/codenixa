@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Probaho Specialized Hospital</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;font-family:"Segoe UI",Arial,sans-serif;color:#1b2b44;background:#f4f8fb;font-size:17px;line-height:1.55}
+.bn{font-family:"Nirmala UI",sans-serif}
+.wrap{width:1680px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+h2{font-family:"Segoe UI Semibold","Segoe UI";font-size:46px;line-height:1.15;color:#0b2545;letter-spacing:-.5px}
+.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#0f9488;margin-bottom:14px}
+.sec{padding:110px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px}
+.sec-head p{max-width:560px;color:#55657c}
+.btn{display:inline-block;padding:16px 30px;border-radius:10px;font-weight:600;font-size:16px}
+.btn-teal{background:#0f9488;color:#fff}
+.btn-navy{background:#0b2545;color:#fff}
+.btn-line{border:2px solid #0b2545;color:#0b2545}
+/* top bar */
+.topbar{background:#0b2545;color:#c6d4e6;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;height:46px;align-items:center}
+.topbar b{color:#fff}
+.topbar .em{background:#e23d4b;color:#fff;padding:5px 14px;border-radius:30px;font-weight:700}
+/* nav */
+.nav{background:#fff;box-shadow:0 2px 14px rgba(11,37,69,.06)}
+.nav .wrap{display:flex;align-items:center;height:92px;gap:50px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mk{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0f9488,#0b2545);position:relative}
+.logo .mk:before,.logo .mk:after{content:"";position:absolute;background:#fff;border-radius:3px}
+.logo .mk:before{left:22px;top:12px;width:8px;height:28px}
+.logo .mk:after{left:12px;top:22px;width:28px;height:8px}
+.logo b{display:block;font-size:24px;color:#0b2545;line-height:1}
+.logo small{font-size:12px;letter-spacing:2.5px;color:#0f9488;font-weight:700}
+.menu{display:flex;gap:34px;font-weight:600;color:#33445c;flex:1}
+.nav .btn{padding:13px 24px}
+/* hero */
+.hero{background:linear-gradient(180deg,#e3f1f4 0%,#f4f8fb 100%);padding:70px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1fr 760px;gap:60px;align-items:center}
+.hero h1{font-size:76px;line-height:1.04;color:#0b2545;letter-spacing:-1.5px;font-family:"Segoe UI Semibold","Segoe UI"}
+.hero h1 em{font-style:normal;color:#0f9488}
+.hero .bnl{font-size:26px;color:#0f9488;margin:18px 0 14px}
+.hero p.lead{font-size:20px;color:#4a5b72;max-width:680px}
+.hero .ctas{margin:34px 0 40px;display:flex;gap:16px}
+.hero .trust{display:flex;gap:40px}
+.hero .trust div b{display:block;font-size:34px;color:#0b2545}
+.hero .trust div{color:#5d6d82;font-size:15px}
+.hero-img{position:relative;height:640px}
+.hero-img img{width:100%;height:100%;object-fit:cover;border-radius:28px 28px 0 0}
+.hero-img .badge{position:absolute;left:-40px;bottom:60px;background:#fff;border-radius:16px;padding:20px 26px;box-shadow:0 20px 40px rgba(11,37,69,.15);display:flex;gap:14px;align-items:center}
+.hero-img .badge .dot{width:46px;height:46px;border-radius:50%;background:#dff5f2;display:grid;place-items:center;color:#0f9488;font-weight:800;font-size:22px}
+/* booking */
+.book{position:relative;margin-top:-10px}
+.book .card{background:#fff;border-radius:22px;box-shadow:0 30px 60px rgba(11,37,69,.12);padding:34px 40px}
+.book .tabs{display:flex;gap:8px;margin-bottom:24px}
+.book .tabs span{padding:10px 20px;border-radius:30px;background:#eef3f8;font-weight:600;font-size:15px;color:#4a5b72}
+.book .tabs span.on{background:#0b2545;color:#fff}
+.book .row{display:grid;grid-template-columns:repeat(4,1fr) 220px;gap:18px;align-items:end}
+.fld label{display:block;font-size:13px;font-weight:700;color:#7a889b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.fld div{border:1.5px solid #d8e2ec;border-radius:10px;padding:15px 16px;font-size:16px;color:#1b2b44;display:flex;justify-content:space-between}
+.fld div:after{content:"\25BE";color:#0f9488}
+.fld div.in:after{content:none}
+.book .go{background:#0f9488;color:#fff;text-align:center;padding:17px;border-radius:10px;font-weight:700}
+.book .note{margin-top:16px;font-size:14px;color:#7a889b}
+/* quick */
+.quick{padding:70px 0 0}
+.quick .wrap{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.qa{background:#fff;border-radius:18px;padding:26px 22px;border:1px solid #e2eaf2}
+.qa .ic{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;margin-bottom:16px}
+.qa b{display:block;font-size:18px;color:#0b2545}
+.qa span{font-size:14px;color:#6b7a8f}
+/* depts */
+.depts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.dp{background:#fff;border-radius:18px;padding:30px;border:1px solid #e2eaf2;position:relative}
+.dp .n{position:absolute;right:26px;top:24px;font-size:14px;color:#a6b3c3;font-weight:700}
+.dp .ic{width:58px;height:58px;border-radius:50%;background:#e3f4f2;display:grid;place-items:center;color:#0f9488;font-size:26px;margin-bottom:20px}
+.dp h3{font-size:22px;color:#0b2545;margin-bottom:4px}
+.dp .bn{color:#0f9488;font-size:15px;margin-bottom:10px}
+.dp p{font-size:15px;color:#64748b}
+.dp.dark{background:#0b2545;border-color:#0b2545}
+.dp.dark h3{color:#fff}.dp.dark p{color:#aebdd0}.dp.dark .ic{background:#163a63;color:#5ee0d2}
+/* doctors */
+.dsearch{background:#0b2545;border-radius:24px;padding:38px 40px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 200px;gap:16px;margin-bottom:40px}
+.dsearch .fld label{color:#8fa6c2}
+.dsearch .fld div{border-color:#24456e;color:#fff;background:#102f55}
+.dsearch .go{background:#2dd4bf;color:#0b2545;font-weight:800;border-radius:10px;display:grid;place-items:center;align-self:end;height:56px}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.doc{background:#fff;border-radius:20px;padding:30px;border:1px solid #e2eaf2}
+.doc .av{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:700;color:#fff;margin-bottom:18px}
+.doc h4{font-size:20px;color:#0b2545}
+.doc .sp{color:#0f9488;font-weight:600;font-size:15px}
+.doc .q{font-size:14px;color:#6b7a8f;margin:6px 0 16px}
+.doc .meta{display:flex;justify-content:space-between;border-top:1px dashed #d8e2ec;padding-top:14px;font-size:14px;color:#4a5b72}
+.doc .meta b{color:#0b2545}
+.doc .bk{margin-top:16px;display:block;text-align:center;border:1.5px solid #0f9488;color:#0f9488;border-radius:10px;padding:10px;font-weight:700;font-size:15px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:820px 1fr;gap:90px;align-items:center}
+.collage{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 300px;gap:18px}
+.collage img{width:100%;height:100%;object-fit:cover;border-radius:20px}
+.collage img:first-child{grid-row:span 2}
+.about ul{list-style:none;margin:30px 0}
+.about li{padding:16px 0 16px 46px;border-bottom:1px solid #dfe7ef;position:relative;font-size:18px}
+.about li:before{content:"\2713";position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:#0f9488;color:#fff;display:grid;place-items:center;font-size:15px}
+/* packages */
+.pk-wrap{background:#e3f1f4}
+.pks{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pk{background:#fff;border-radius:22px;padding:34px 30px;display:flex;flex-direction:column}
+.pk.feat{background:#0b2545;color:#fff}
+.pk .tag{align-self:flex-start;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;padding:6px 12px;border-radius:20px;background:#e3f4f2;color:#0f9488;margin-bottom:18px}
+.pk.feat .tag{background:#2dd4bf;color:#0b2545}
+.pk h3{font-size:25px;color:#0b2545}
+.pk.feat h3{color:#fff}
+.pk .bn{font-size:15px;color:#0f9488;margin-bottom:16px}
+.pk.feat .bn{color:#5ee0d2}
+.pk .pr{font-size:44px;font-weight:700;color:#0b2545}
+.pk.feat .pr{color:#fff}
+.pk .pr s{font-size:18px;color:#94a3b8;font-weight:400;margin-left:8px}
+.pk ul{list-style:none;margin:20px 0 26px;flex:1}
+.pk li{font-size:15px;padding:7px 0;border-bottom:1px solid rgba(100,116,139,.15)}
+.pk .btn{text-align:center}
+/* facilities */
+.fac{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px}
+.fc{position:relative;border-radius:22px;overflow:hidden;height:440px}
+.fc img{width:100%;height:100%;object-fit:cover}
+.fc .cap{position:absolute;left:0;right:0;bottom:0;padding:30px;background:linear-gradient(0deg,rgba(11,37,69,.92),rgba(11,37,69,0));color:#fff}
+.fc .cap h3{font-size:26px}
+.fc .cap p{font-size:15px;color:#cfe0ef}
+/* journey */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative}
+.steps:before{content:"";position:absolute;left:8%;right:8%;top:38px;border-top:2px dashed #9fc9c5}
+.st{text-align:center;padding:0 20px;position:relative}
+.st .c{width:76px;height:76px;margin:0 auto 22px;border-radius:50%;background:#fff;border:3px solid #0f9488;display:grid;place-items:center;font-size:26px;font-weight:800;color:#0f9488}
+.st h4{font-size:20px;color:#0b2545}
+.st p{font-size:15px;color:#64748b}
+/* emergency */
+.emer{background:#c8283a;color:#fff;padding:60px 0;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.05) 0 30px,transparent 30px 60px)}
+.emer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px;align-items:center}
+.emer h2{color:#fff;font-size:44px}
+.emer .bn{font-size:22px;color:#ffd5da;margin-top:10px}
+.emer .bx{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:26px}
+.emer .bx b{display:block;font-size:30px}
+.emer .bx span{font-size:15px;color:#ffe0e4}
+/* insurance */
+.ins{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.ins div{height:110px;background:#fff;border:1px solid #e2eaf2;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:20px;color:#7c8ba0;letter-spacing:.5px;text-align:center;line-height:1.1}
+.ins div small{display:block;font-weight:600;font-size:12px;letter-spacing:2px;color:#a7b4c4}
+.corp{margin-top:40px;background:#0b2545;border-radius:24px;padding:50px 56px;display:grid;grid-template-columns:1fr 1fr 1fr 260px;gap:40px;color:#fff;align-items:center}
+.corp h3{font-size:30px}
+.corp p{color:#aebdd0;font-size:15px}
+.corp b{font-size:40px;color:#2dd4bf;display:block}
+/* report */
+.report .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.rp-card{background:#fff;border-radius:24px;padding:50px;border:1px solid #e2eaf2}
+.rp-card .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0}
+.rp-list{background:linear-gradient(135deg,#0f9488,#0b6e66);border-radius:24px;padding:50px;color:#fff}
+.rp-list h3{font-size:30px;margin-bottom:20px}
+.rp-item{background:rgba(255,255,255,.12);border-radius:14px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.rp-item small{display:block;color:#c9f1ec;font-size:13px}
+.rp-item span{background:#fff;color:#0b6e66;font-weight:700;padding:8px 16px;border-radius:8px;font-size:14px}
+/* testimonials */
+.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tc{background:#fff;border-radius:22px;padding:36px;border:1px solid #e2eaf2}
+.tc .stars{color:#f5a524;font-size:20px;letter-spacing:3px}
+.tc p{font-size:17px;margin:16px 0 24px;color:#33445c}
+.tc .who{display:flex;gap:14px;align-items:center}
+.tc .ini{width:54px;height:54px;border-radius:50%;background:#0b2545;color:#fff;display:grid;place-items:center;font-weight:700}
+.tc .who small{display:block;color:#7a889b}
+/* blog */
+.blog{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.bl{background:#fff;border-radius:22px;overflow:hidden;border:1px solid #e2eaf2}
+.bl img{width:100%;height:260px;object-fit:cover}
+.bl div{padding:28px}
+.bl small{color:#0f9488;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px}
+.bl h4{font-size:22px;color:#0b2545;margin:8px 0}
+.bl p{color:#64748b;font-size:15px}
+/* branches */
+.br{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.bc{background:#fff;border-radius:22px;border:1px solid #e2eaf2;overflow:hidden}
+.bc .map{height:180px;background:#dbe9f0;background-image:linear-gradient(#c9dde7 2px,transparent 2px),linear-gradient(90deg,#c9dde7 2px,transparent 2px);background-size:46px 46px;position:relative}
+.bc .map:after{content:"";position:absolute;left:50%;top:44%;width:30px;height:30px;border-radius:50% 50% 50% 0;background:#e23d4b;transform:rotate(-45deg);box-shadow:0 0 0 8px rgba(226,61,75,.2)}
+.bc .map i{position:absolute;left:0;right:0;top:110px;height:16px;background:#fff;transform:rotate(-8deg)}
+.bc .in{padding:28px}
+.bc h4{font-size:22px;color:#0b2545}
+.bc p{font-size:15px;color:#64748b;margin:6px 0 12px}
+.bc .tg{font-size:13px;font-weight:700;color:#0f9488}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:560px 1fr;gap:80px}
+.fq{background:#fff;border:1px solid #e2eaf2;border-radius:16px;padding:24px 30px;margin-bottom:14px}
+.fq h4{font-size:19px;color:#0b2545;display:flex;justify-content:space-between}
+.fq h4:after{content:"+";color:#0f9488;font-size:26px;line-height:1}
+.fq.open h4:after{content:"\2212"}
+.fq p{margin-top:12px;color:#5d6d82;font-size:16px}
+/* app */
+.app{background:linear-gradient(120deg,#0b2545,#12406b);border-radius:30px;padding:70px;color:#fff;display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:center}
+.app h2{color:#fff}
+.app .stores{display:flex;gap:14px;margin-top:30px}
+.app .stores span{background:#000;border:1px solid #3a5a80;border-radius:12px;padding:12px 24px;font-weight:600}
+.phone{height:340px;border-radius:30px;background:#0f2f53;border:1px solid #2a4f7a;padding:30px;display:grid;gap:12px}
+.phone div{background:#173e6a;border-radius:14px;padding:16px 20px;display:flex;justify-content:space-between}
+.phone div b{color:#2dd4bf}
+/* footer */
+footer{background:#081a31;color:#9fb0c6;margin-top:110px;padding:90px 0 0}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px}
+footer h5{color:#fff;font-size:17px;margin-bottom:18px}
+footer li{list-style:none;padding:5px 0;font-size:15px}
+footer .logo b{color:#fff}
+footer .bot{border-top:1px solid #1d3452;padding:26px 0;display:flex;justify-content:space-between;font-size:14px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <div>Open 24/7 &nbsp;·&nbsp; <span class="bn">সপ্তাহের ৭ দিন, ২৪ ঘণ্টা সেবা</span> &nbsp;·&nbsp; Satmasjid Road, Dhanmondi</div>
+  <div>Appointments <b>09XXX-XXXXXX</b> &nbsp;&nbsp; <span class="em">Emergency: 09XXX-XXXXXX</span></div>
+</div></div>
+<div class="nav"><div class="wrap">
+  <div class="logo"><div class="mk"></div><div><b>Probaho</b><small>SPECIALIZED HOSPITAL</small></div></div>
+  <div class="menu"><a>Find a Doctor</a><a>Departments</a><a>Health Packages</a><a>Diagnostics</a><a>Patients &amp; Visitors</a><a>Corporate</a></div>
+  <a class="btn btn-line">Report Download</a><a class="btn btn-teal">Book Appointment</a>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">250-bed multi-specialty hospital · Dhanmondi</span>
+    <h1>Care that flows<br>around <em>your family.</em></h1>
+    <div class="bnl bn">আপনার পরিবারের পাশে, প্রতিটি মুহূর্তে।</div>
+    <p class="lead">32 departments, 140+ consultants and a 24-hour emergency team under one roof. Book a doctor in under a minute and get your reports online.</p>
+    <div class="ctas"><a class="btn btn-teal">Book an Appointment</a><a class="btn btn-line">Explore Departments</a></div>
+    <div class="trust"><div><b>140+</b>Consultants</div><div><b>32</b>Departments</div><div><b>24/7</b>Emergency &amp; ICU</div><div><b>3</b>City branches</div></div>
+  </div>
+  <div class="hero-img"><img src="img/corridor.jpg" alt=""><div class="badge"><div class="dot">✓</div><div><b>Next slot today</b><br><span style="color:#64748b;font-size:14px">Medicine OPD · 4:30 PM</span></div></div></div>
+</div></section>
+
+<section class="book"><div class="wrap"><div class="card">
+  <div class="tabs"><span class="on">Doctor Appointment</span><span>Diagnostic Test</span><span>Health Check-up</span><span>Video Consultation</span></div>
+  <div class="row">
+    <div class="fld"><label>Branch</label><div>Dhanmondi</div></div>
+    <div class="fld"><label>Department</label><div>Cardiology</div></div>
+    <div class="fld"><label>Doctor</label><div>Any available doctor</div></div>
+    <div class="fld"><label>Date</label><div>Tue, 15 Dec 2026</div></div>
+    <a class="go">Check Slots</a>
+  </div>
+  <div class="note">You will get an SMS confirmation with your serial number. <span class="bn">সিরিয়াল নম্বর SMS-এ পাঠানো হবে।</span></div>
+</div></div></section>
+
+<section class="quick"><div class="wrap" id="quick"></div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Centres of excellence</span><h2>32 departments,<br>one connected team</h2></div><p>Every department shares one patient record, so your doctor, lab and pharmacy always see the same history.</p></div>
+  <div class="depts" id="depts"></div>
+</div></section>
+
+<section class="sec" style="background:#fff"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Find a doctor</span><h2>Search 140+ consultants</h2></div><p>Filter by specialty, branch, day or language. See fees and the next free slot before you book.</p></div>
+  <div class="dsearch">
+    <div class="fld"><label>Doctor name or specialty</label><div>e.g. "Cardiologist" or "Dr. Rahat"</div></div>
+    <div class="fld"><label>Branch</label><div>All branches</div></div>
+    <div class="fld"><label>Day</label><div>Any day</div></div>
+    <div class="fld"><label>Gender</label><div>Any</div></div>
+    <a class="go">Search</a>
+  </div>
+  <div class="docs" id="docs"></div>
+</div></section>
+
+<section class="sec about"><div class="wrap">
+  <div class="collage"><img src="img/surgery.jpg" alt=""><img src="img/scan.jpg" alt=""><img src="img/child.jpg" alt=""></div>
+  <div>
+    <span class="eyebrow">Why Probaho</span>
+    <h2>Modern medicine with a familiar, calm feel</h2>
+    <p style="margin-top:18px;color:#55657c;font-size:18px">We built Probaho so families in Dhaka would not need to run between clinics. Consultation, tests, surgery and follow-up all happen here, with one file and one helpdesk.</p>
+    <p class="bn" style="margin-top:12px;color:#0f9488;font-size:18px">এক ছাদের নিচে পরামর্শ, পরীক্ষা ও চিকিৎসা।</p>
+    <ul><li>10 modular operation theatres and a 40-bed ICU / CCU</li><li>In-house lab with most routine reports in 24 hours</li><li>Patient care desk that speaks Bangla and English</li><li>Transparent pricing shown before every test</li></ul>
+    <a class="btn btn-navy">About the Hospital</a>
+  </div>
+</div></section>
+
+<section class="sec pk-wrap"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Health check-up packages</span><h2>Plan a check-up, not a<br>day of waiting</h2></div><p>Each package includes consultation, a single sample collection visit and a doctor review of your results.</p></div>
+  <div class="pks" id="pks"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Facilities</span><h2>Spaces built for recovery</h2></div><a class="btn btn-line">Virtual Tour</a></div>
+  <div class="fac">
+    <div class="fc"><img src="img/ward.jpg" alt=""><div class="cap"><h3>General &amp; Shared Wards</h3><p>Clean, well-lit wards with nurse stations on every floor.</p></div></div>
+    <div class="fc"><img src="img/room.jpg" alt=""><div class="cap"><h3>Private Cabins</h3><p>Single and deluxe cabins from ৳4,500 / night.</p></div></div>
+    <div class="fc"><img src="img/steth.jpg" alt=""><div class="cap"><h3>Outpatient Clinics</h3><p>60 consultation rooms, morning and evening shifts.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="background:#fff;padding-top:90px;padding-bottom:90px"><div class="wrap">
+  <div style="text-align:center;margin-bottom:60px"><span class="eyebrow">Your visit, step by step</span><h2>From booking to follow-up</h2></div>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="emer"><div class="wrap">
+  <div><h2>Emergency &amp; Ambulance</h2><div class="bn">জরুরি প্রয়োজনে এখনই কল করুন</div></div>
+  <div class="bx"><b>09XXX-XXXXXX</b><span>24-hour emergency desk</span></div>
+  <div class="bx"><b>ICU Ambulance</b><span>Dhaka city dispatch with trained staff</span></div>
+  <div class="bx"><b>Ground floor</b><span>Separate emergency entrance, Gate 2</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Insurance &amp; corporate tie-ups</span><h2>Cashless care with our partners</h2></div><p>Show your card at the front desk. Our insurance desk handles pre-approval for planned admissions.</p></div>
+  <div class="ins" id="ins"></div>
+  <div class="corp">
+    <div><h3>Corporate Health Programme</h3><p>Annual check-ups, on-site camps and priority appointments for your staff.</p></div>
+    <div><b>120+</b><p>Partner companies across Dhaka and Chattogram</p></div>
+    <div><b>15%</b><p>Discount on listed tests for enrolled employees</p></div>
+    <a class="btn btn-teal" style="text-align:center">Talk to Our Team</a>
+  </div>
+</div></section>
+
+<section class="sec report" style="background:#fff"><div class="wrap">
+  <div class="rp-card">
+    <span class="eyebrow">Online reports</span>
+    <h2>Download your test report</h2>
+    <p style="color:#64748b;margin-top:10px">Enter the invoice number from your receipt and the mobile number you gave at registration. <span class="bn">রিপোর্ট ডাউনলোড করুন ঘরে বসেই।</span></p>
+    <div class="row2">
+      <div class="fld"><label>Invoice / Lab ID</label><div class="in" style="justify-content:flex-start">PSH-2026-</div></div>
+      <div class="fld"><label>Mobile number</label><div class="in" style="justify-content:flex-start">01XXX-XXXXXX</div></div>
+    </div>
+    <a class="btn btn-teal">Get My Report</a>
+  </div>
+  <div class="rp-list">
+    <h3>Recent reports (sample)</h3>
+    <div class="rp-item"><div>Complete Blood Count<small>Ready · 14 Dec 2026</small></div><span>PDF</span></div>
+    <div class="rp-item"><div>Lipid Profile<small>Ready · 14 Dec 2026</small></div><span>PDF</span></div>
+    <div class="rp-item"><div>Chest X-ray (PA view)<small>Ready · 13 Dec 2026</small></div><span>PDF</span></div>
+    <div class="rp-item"><div>Echocardiogram<small>Processing · expected in 24 hours</small></div><span style="background:#ffffff55;color:#fff">Wait</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Patient stories</span><h2>What families tell us</h2></div><p>Shared with permission. Names shortened for privacy.</p></div>
+  <div class="tst" id="tst"></div>
+</div></section>
+
+<section class="sec" style="background:#fff"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Health library</span><h2>Simple guides from our doctors</h2></div><a class="btn btn-line">All Articles</a></div>
+  <div class="blog">
+    <div class="bl"><img src="img/child.jpg" alt=""><div><small>Child health</small><h4>Winter coughs: when to see a paediatrician</h4><p>Signs to watch at home and what to bring to the visit.</p></div></div>
+    <div class="bl"><img src="img/scan.jpg" alt=""><div><small>Diagnostics</small><h4>CT or MRI? A short guide for patients</h4><p>What each scan is used for and how to prepare.</p></div></div>
+    <div class="bl"><img src="img/steth.jpg" alt=""><div><small>Heart health</small><h4>Five numbers to know after 40</h4><p>Blood pressure, sugar, cholesterol and more, explained.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Our branches</span><h2>Three hospitals in Dhaka</h2></div><p>Same doctors' roster, same records. Visit the one closest to you.</p></div>
+  <div class="br">
+    <div class="bc"><div class="map"><i></i></div><div class="in"><h4>Probaho Dhanmondi</h4><p>House 00, Road 00, Dhanmondi, Dhaka</p><span class="tg">Main hospital · Emergency · ICU</span></div></div>
+    <div class="bc"><div class="map"><i></i></div><div class="in"><h4>Probaho Mirpur</h4><p>Plot 00, Section 10, Mirpur, Dhaka</p><span class="tg">OPD · Diagnostics · Maternity</span></div></div>
+    <div class="bc"><div class="map"><i></i></div><div class="in"><h4>Probaho Uttara</h4><p>Sector 00, Uttara, Dhaka</p><span class="tg">OPD · Day surgery · Dialysis</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec faq" style="background:#fff"><div class="wrap">
+  <div><span class="eyebrow">FAQ</span><h2>Questions patients often ask</h2><p style="margin-top:18px;color:#64748b">Can't find your answer? Call the patient care desk at 09XXX-XXXXXX.</p><p class="bn" style="margin-top:10px;color:#0f9488">সাধারণ প্রশ্ন ও উত্তর</p></div>
+  <div>
+    <div class="fq open"><h4>How do I book an appointment?</h4><p>Use the booking box on this page, call the hotline or visit the front desk. You will get an SMS with your serial number.</p></div>
+    <div class="fq"><h4>Can I cancel or change my appointment?</h4></div>
+    <div class="fq"><h4>What should I bring on my first visit?</h4></div>
+    <div class="fq"><h4>Do you accept insurance and corporate cards?</h4></div>
+    <div class="fq"><h4>What are the visiting hours for admitted patients?</h4></div>
+    <div class="fq"><h4>How do I get my reports if I lose the receipt?</h4></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-bottom:0"><div class="wrap"><div class="app">
+  <div><span class="eyebrow" style="color:#2dd4bf">Probaho app</span><h2>Your hospital file, in your pocket</h2><p style="color:#aebdd0;margin-top:16px;font-size:18px">Book visits, pay bills, see prescriptions and download reports. <span class="bn">অ্যাপে সব তথ্য এক জায়গায়।</span></p><div class="stores"><span>Get it on Google Play</span><span>Download on the App Store</span></div></div>
+  <div class="phone"><div>Next appointment<b>Tue 4:30 PM</b></div><div>Lipid Profile<b>Ready</b></div><div>Pending bill<b>৳ 0</b></div><div>Prescriptions<b>3 saved</b></div></div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="logo"><div class="mk"></div><div><b>Probaho</b><small>SPECIALIZED HOSPITAL</small></div></div><p style="margin-top:20px;font-size:15px">A 250-bed multi-specialty hospital serving Dhaka families since 2014.</p><p class="bn" style="margin-top:10px">সেবাই আমাদের প্রবাহ।</p></div>
+    <div><h5>Patients</h5><ul><li>Find a Doctor</li><li>Book Appointment</li><li>Report Download</li><li>Visiting Hours</li><li>Billing Help</li></ul></div>
+    <div><h5>Departments</h5><ul><li>Cardiology</li><li>Neurology</li><li>Orthopaedics</li><li>Gynae &amp; Obs</li><li>Paediatrics</li></ul></div>
+    <div><h5>Hospital</h5><ul><li>About Us</li><li>Careers</li><li>Corporate Care</li><li>News</li><li>Contact</li></ul></div>
+    <div><h5>Contact</h5><ul><li>Emergency: 09XXX-XXXXXX</li><li>Appointments: 09XXX-XXXXXX</li><li>info@probaho.com.bd</li><li>Dhanmondi, Dhaka</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Patient Rights</span></div>
+</div></footer>
+
+<script>
+const q=[["#0f9488","+","Book Appointment","Pick doctor & time"],["#0b2545","D","Find a Doctor","140+ consultants"],["#2563eb","T","Book a Test","Lab & imaging"],["#7c3aed","R","Reports","Download online"],["#e23d4b","!","Ambulance","24/7 dispatch"],["#d97706","V","Video Consult","Talk from home"]];
+document.getElementById('quick').innerHTML=q.map(a=>`<div class="qa"><div class="ic" style="background:${a[0]}">${a[1]}</div><b>${a[2]}</b><span>${a[3]}</span></div>`).join('');
+const d=[["♥","Cardiology","হৃদরোগ","ECG, echo, cath lab and cardiac rehab."],["✦","Neurology","স্নায়ুরোগ","Stroke care, EEG and nerve studies."],["⚕","Orthopaedics","অস্থিরোগ","Joint, spine and sports injury care."],["♀","Gynae & Obstetrics","গাইনি ও প্রসূতি","Antenatal care and safe delivery."],["☺","Paediatrics","শিশুরোগ","Newborn to teen care and vaccines."],["◉","Nephrology","কিডনি রোগ","Dialysis unit with 20 stations."],["✚","General Surgery","সার্জারি","Laparoscopic and day-case surgery."],["◐","Gastroenterology","পরিপাকতন্ত্র","Endoscopy and liver clinic."],["☼","Dermatology","চর্মরোগ","Skin, hair and allergy clinic."],["◎","ENT","নাক কান গলা","Hearing tests and sinus care."],["✧","Medicine","মেডিসিন","Diabetes, BP and general OPD."],["→","View all 32","সব বিভাগ","See every department and clinic hours."]];
+document.getElementById('depts').innerHTML=d.map((x,i)=>`<div class="dp${i==11?' dark':''}"><span class="n">${String(i+1).padStart(2,'0')}</span><div class="ic">${x[0]}</div><h3>${x[1]}</h3><div class="bn">${x[2]}</div><p>${x[3]}</p></div>`).join('');
+const docs=[["RH","Dr. Rahat Hasnain","Cardiology","MBBS, MD (Cardiology)","Sat–Thu","৳1,200","#0f9488"],["NS","Dr. Nusrat Sabrin","Gynae & Obstetrics","MBBS, FCPS (Gynae)","Sun–Wed","৳1,000","#0b2545"],["TA","Dr. Tanvir Alam","Orthopaedics","MBBS, MS (Ortho)","Sat–Tue","৳1,000","#2563eb"],["FK","Dr. Farzana Kabir","Paediatrics","MBBS, DCH","Daily","৳800","#7c3aed"],["MI","Dr. Mahbub Islam","Neurology","MBBS, MD (Neuro)","Mon–Thu","৳1,500","#d97706"],["SR","Dr. Sadia Rahman","Dermatology","MBBS, DDV","Sat–Wed","৳900","#db2777"],["AH","Dr. Arif Hossain","Nephrology","MBBS, MD (Nephro)","Sun–Thu","৳1,200","#0891b2"],["LM","Dr. Lubna Mahmud","Medicine","MBBS, FCPS (Med)","Daily","৳800","#059669"]];
+document.getElementById('docs').innerHTML=docs.map(x=>`<div class="doc"><div class="av" style="background:${x[6]}">${x[0]}</div><h4>${x[1]}</h4><div class="sp">${x[2]}</div><div class="q">${x[3]}</div><div class="meta"><span>Days: <b>${x[4]}</b></span><span>Fee: <b>${x[5]}</b></span></div><a class="bk">Book a Slot</a></div>`).join('');
+const pks=[["Basic","Basic Health Check","বেসিক চেকআপ","2,500","3,400",["CBC, blood sugar (F)","Urine routine","Serum creatinine","Chest X-ray","Physician consultation"]],["Women","Women's Wellness","নারী স্বাস্থ্য","5,900","7,800",["Thyroid (TSH)","Pap smear","USG whole abdomen","Vitamin D","Gynae consultation"]],["Most booked","Executive Check-up","এক্সিকিউটিভ চেকআপ","8,500","11,200",["Lipid profile & HbA1c","ECG & echo","Liver & kidney panel","Chest X-ray","Cardiology review"]],["60+","Senior Citizen Care","প্রবীণ সেবা","7,200","9,600",["Bone density scan","ECG & lipid profile","Eye & ENT check","Kidney panel","Medicine consultation"]]];
+document.getElementById('pks').innerHTML=pks.map((p,i)=>`<div class="pk${i==2?' feat':''}"><span class="tag">${p[0]}</span><h3>${p[1]}</h3><div class="bn">${p[2]}</div><div class="pr">৳${p[3]}<s>৳${p[4]}</s></div><ul>${p[5].map(l=>`<li>✓ ${l}</li>`).join('')}</ul><a class="btn ${i==2?'btn-teal':'btn-navy'}">Book Package</a></div>`).join('');
+const st=[["1","Book","Online, app or hotline"],["2","Check-in","Show your SMS at the desk"],["3","Consult","Meet your doctor on time"],["4","Tests","Same-floor lab & imaging"],["5","Follow-up","Reports & advice online"]];
+document.getElementById('steps').innerHTML=st.map(s=>`<div class="st"><div class="c">${s[0]}</div><h4>${s[1]}</h4><p>${s[2]}</p></div>`).join('');
+const ins=[["SHIELDLIFE","INSURANCE"],["NIRAPOD","GENERAL"],["MEGHNA","CARE PLAN"],["DOEL","ASSURANCE"],["PADMA","HEALTH"],["SOBUJ","TAKAFUL"]];
+document.getElementById('ins').innerHTML=ins.map(i=>`<div>${i[0]}<small>${i[1]}</small></div>`).join('');
+const t=[["SA","S. Ahmed","Father of a patient, Mirpur","The paediatric team explained every step to us. Booking the follow-up from the app took two minutes."],["RK","R. Khatun","Patient, Dhanmondi","I did my full check-up in one morning and got the reports on my phone the next day. Very organised."],["MH","M. Haque","Corporate client, Gulshan","Our staff health camp was well planned. The team kept to the schedule and shared a clear summary."]];
+document.getElementById('tst').innerHTML=t.map(x=>`<div class="tc"><div class="stars">★★★★★</div><p>“${x[3]}”</p><div class="who"><div class="ini">${x[0]}</div><div><b>${x[1]}</b><small>${x[2]}</small></div></div></div>`).join('');
+</script>
+</body>
+</html>

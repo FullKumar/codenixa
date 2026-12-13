@@ -1,0 +1,46 @@
+# GhorBazar image credits
+
+All photos are from Unsplash, free to use under the Unsplash License (https://unsplash.com/license).
+
+- img/tomato.jpg: https://unsplash.com/photos/paOhdpqcYuY
+- img/onion.jpg: https://unsplash.com/photos/SSIwIRCu7bM
+- img/potato.jpg: https://unsplash.com/photos/R6jzDKIM-0c
+- img/carrot.jpg: https://unsplash.com/photos/GHRT9j21m2M
+- img/chili.jpg: https://unsplash.com/photos/4ijhsBXLY0c
+- img/eggs.jpg: https://unsplash.com/photos/leOh1CzRZVQ
+- img/rice.jpg: https://unsplash.com/photos/qM8PlclZGg4
+- img/dal.jpg: https://unsplash.com/photos/J5KMugvdP44
+- img/fish.jpg: https://unsplash.com/photos/7CDmNCJdcc8
+- img/fish2.jpg: https://unsplash.com/photos/buf2kUxGOXU
+- img/chicken.jpg: https://unsplash.com/photos/oqZ7gu3ytDg
+- img/banana.jpg: https://unsplash.com/photos/Wim9GsDlHEU
+- img/mango.jpg: https://unsplash.com/photos/RnbBIt2WoJw
+- img/apple.jpg: https://unsplash.com/photos/jf6EbeBE8UQ
+- img/milk.jpg: https://unsplash.com/photos/8Pp9M13xuzs
+- img/spice.jpg: https://unsplash.com/photos/1YhSMc1IywE
+- img/spice2.jpg: https://unsplash.com/photos/PDBnKupmi7E
+- img/vegbasket.jpg: https://unsplash.com/photos/26LFdL8exMo
+- img/market.jpg: https://unsplash.com/photos/GPxxXAbzsXU
+- img/bag.jpg: https://unsplash.com/photos/8RaUEd8zD-U
+- img/carrot2.jpg: https://unsplash.com/photos/yNB8niq1qCk
+- img/chili2.jpg: https://unsplash.com/photos/S3qKDfaFe-4
+- img/eggs2.jpg: https://unsplash.com/photos/ya3a7-6OGXM
+- img/dalbhat.jpg: https://unsplash.com/photos/t-OO1RUgvt4
+- img/greens.jpg: https://unsplash.com/photos/0ZlbO-dJ3Zw
+- img/cucumber.jpg: https://unsplash.com/photos/UrLT3x0x9sA
+- img/cucumber2.jpg: https://unsplash.com/photos/5OExikUBy0U
+- img/lemon.jpg: https://unsplash.com/photos/Hn70XJd3uqI
+- img/garlic.jpg: https://unsplash.com/photos/ZnYs2sGzfvo
+- img/gingermix.jpg: https://unsplash.com/photos/11bAu2GgOcU
+- img/cauli2.jpg: https://unsplash.com/photos/zNsSGYXaeP8
+- img/orange.jpg: https://unsplash.com/photos/7Jbx0dZyJkw
+- img/watermelon.jpg: https://unsplash.com/photos/MLhzDGWnKPk
+- img/vegmarket.jpg: https://unsplash.com/photos/Zaiuy5dKeCk
+- img/beef.jpg: https://unsplash.com/photos/ZKv9WGWMOLk
+- img/beef2.jpg: https://unsplash.com/photos/JHWfH8V2INk
+- img/shrimp2.jpg: https://unsplash.com/photos/WTPMcV1NZuY
+- img/yogurt.jpg: https://unsplash.com/photos/NFHeBysjCTI
+- img/yogurt2.jpg: https://unsplash.com/photos/g3F-FOlf51M
+- img/tea.jpg: https://unsplash.com/photos/P5wfT_V3OmE
+- img/oil2.jpg: https://unsplash.com/photos/iCgfwfqgdzo
+- img/dates2.jpg: https://unsplash.com/photos/5t6D43cwOcY

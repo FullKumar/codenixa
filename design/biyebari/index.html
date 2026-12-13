@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BiyeBari Weddings &amp; Decor — Holud, Biye, Bou-bhat planning in Dhaka</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; background: #FFF8EC; color: #3A1F12; font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+.bn { font-family: "Nirmala UI", sans-serif; }
+.wrap { width: 1680px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: Cambria, Georgia, serif; font-weight: 700; color: #3A1F12; line-height: 1.12; }
+h2 { font-size: 58px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; color: #C2185B; margin-bottom: 16px; }
+.eyebrow::before { content: ""; width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #F2B705 0 35%, #E8730C 36% 60%, #F2B705 61%); }
+.sec { padding: 110px 0; }
+.sechead { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 54px; }
+.sechead p { width: 560px; color: #6B4A36; font-size: 18px; }
+.btn { display: inline-block; padding: 18px 34px; border-radius: 40px; font-weight: 700; font-size: 17px; text-decoration: none; }
+.btn-p { background: #C2185B; color: #fff; }
+.btn-o { border: 2px solid #3A1F12; color: #3A1F12; }
+.btn-y { background: #F2B705; color: #3A1F12; }
+/* garland border */
+.garland { height: 26px; background: radial-gradient(circle at 13px 13px, #F2B705 0 8px, #E8730C 9px 12px, transparent 13px) repeat-x; background-size: 30px 26px; }
+.garland.pink { background: radial-gradient(circle at 13px 13px, #F7A8C4 0 8px, #C2185B 9px 12px, transparent 13px) repeat-x; background-size: 30px 26px; }
+
+/* top + nav */
+.topbar { background: #C2185B; color: #FFE7F0; font-size: 15px; }
+.topbar .wrap { display: flex; justify-content: space-between; padding: 11px 0; }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+.logo { display: flex; align-items: center; gap: 14px; }
+.logo .mark { width: 58px; height: 58px; border-radius: 50%; background: #F2B705; display: grid; place-items: center; border: 4px solid #E8730C; font-family: "Nirmala UI"; font-size: 26px; font-weight: 700; color: #C2185B; }
+.logo b { font-family: Cambria, serif; font-size: 34px; display: block; line-height: 1; }
+.logo small { font-family: "Nirmala UI"; font-size: 15px; color: #C2185B; }
+nav ul { list-style: none; display: flex; gap: 40px; font-weight: 600; font-size: 17px; }
+nav .navr { display: flex; gap: 18px; align-items: center; }
+nav .phone { font-weight: 700; color: #6B4A36; }
+
+/* hero */
+.hero { padding: 40px 0 90px; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 760px 1fr; gap: 70px; align-items: center; }
+.hero h1 { font-size: 92px; letter-spacing: -1px; }
+.hero h1 em { color: #C2185B; font-style: italic; }
+.hero h1 span { background: linear-gradient(transparent 62%, #F9D65C 62%); }
+.hero .bnline { font-size: 30px; color: #E8730C; margin: 26px 0 18px; font-weight: 700; }
+.hero p.lead { font-size: 20px; color: #6B4A36; width: 640px; }
+.hero .ctas { display: flex; gap: 18px; margin: 38px 0 50px; }
+.hstats { display: flex; gap: 0; border-top: 2px dashed #E8B98F; padding-top: 30px; }
+.hstats div { flex: 1; }
+.hstats b { font-family: Cambria; font-size: 46px; color: #C2185B; display: block; line-height: 1; }
+.hstats span { font-size: 15px; color: #6B4A36; }
+.collage { position: relative; height: 820px; }
+.collage .c1 { position: absolute; left: 90px; top: 0; width: 480px; height: 640px; border-radius: 240px 240px 24px 24px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 60px rgba(120,40,10,.18); }
+.collage .c2 { position: absolute; right: 0; top: 70px; width: 330px; height: 420px; border-radius: 24px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 60px rgba(120,40,10,.18); }
+.collage .c3 { position: absolute; right: 40px; bottom: 0; width: 390px; height: 270px; border-radius: 24px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 30px 60px rgba(120,40,10,.18); }
+.collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.collage .badge { position: absolute; left: 0; bottom: 110px; background: #fff; border-radius: 20px; padding: 20px 26px; box-shadow: 0 20px 40px rgba(120,40,10,.15); display: flex; gap: 16px; align-items: center; }
+.collage .badge i { width: 54px; height: 54px; border-radius: 50%; background: #FDE8A0; display: grid; place-items: center; font-style: normal; font-size: 26px; }
+.collage .badge b { display: block; font-size: 18px; }
+.collage .badge span { font-size: 14px; color: #6B4A36; }
+.sun { position: absolute; width: 180px; height: 180px; border-radius: 50%; background: repeating-conic-gradient(#F2B705 0 10deg, #E8730C 10deg 20deg); left: 20px; top: -30px; opacity: .9; }
+.sun::after { content: ""; position: absolute; inset: 30px; border-radius: 50%; background: #FFF8EC; }
+
+/* events */
+.events { background: #fff; }
+.evgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.ev { border-radius: 26px; overflow: hidden; background: #FFF8EC; border: 1px solid #F1DEC6; }
+.ev .ph { height: 380px; position: relative; }
+.ev .ph img { width: 100%; height: 100%; object-fit: cover; }
+.ev .ph .tag { position: absolute; left: 20px; top: 20px; background: #fff; border-radius: 30px; padding: 6px 16px; font-size: 14px; font-weight: 700; color: #C2185B; }
+.ev .tx { padding: 28px 28px 32px; }
+.ev h3 { font-size: 30px; }
+.ev .bnt { font-size: 18px; color: #E8730C; font-weight: 700; margin: 4px 0 12px; }
+.ev p { color: #6B4A36; font-size: 16px; }
+
+/* packages */
+.pkgs { background: #3A1F12; color: #FBE9D4; position: relative; }
+.pkgs h2, .pkgs h3 { color: #fff; }
+.pkgs .sechead p { color: #E5C8AE; }
+.pkgs .eyebrow { color: #F2B705; }
+.pkgrid { display: grid; grid-template-columns: 1fr 1.08fr 1fr; gap: 30px; align-items: stretch; }
+.pk { border-radius: 30px; padding: 46px 42px; background: #4C2A19; border: 1px solid #6A3E27; }
+.pk.hot { background: #C2185B; border: 0; transform: translateY(-16px); box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.pk .nm { font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #F2B705; font-weight: 700; }
+.pk.hot .nm { color: #FFE27A; }
+.pk h3 { font-size: 40px; margin: 10px 0 4px; }
+.pk .bnt { font-size: 18px; color: #F7C59F; }
+.pk .price { font-family: Cambria; font-size: 64px; color: #fff; margin: 26px 0 4px; line-height: 1; }
+.pk .price small { font-size: 20px; color: #E5C8AE; font-family: "Segoe UI"; }
+.pk .note { font-size: 15px; color: #E5C8AE; margin-bottom: 26px; }
+.pk ul { list-style: none; border-top: 1px solid rgba(255,255,255,.18); padding-top: 22px; }
+.pk li { padding: 9px 0 9px 34px; position: relative; font-size: 16px; }
+.pk li::before { content: ""; position: absolute; left: 0; top: 13px; width: 18px; height: 18px; border-radius: 50%; background: #F2B705; box-shadow: inset 0 0 0 5px #E8730C; }
+.pk .btn { margin-top: 30px; width: 100%; text-align: center; }
+.pk .ribbon { display: inline-block; background: #F2B705; color: #3A1F12; font-weight: 800; font-size: 13px; border-radius: 20px; padding: 5px 14px; margin-bottom: 14px; letter-spacing: 1px; }
+
+/* themes */
+.themes .tgrid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 330px 330px; gap: 24px; }
+.th { position: relative; border-radius: 26px; overflow: hidden; }
+.th img { width: 100%; height: 100%; object-fit: cover; }
+.th.big { grid-row: span 2; }
+.th .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 60px 28px 24px; background: linear-gradient(transparent, rgba(40,15,5,.85)); color: #fff; }
+.th .cap b { font-family: Cambria; font-size: 28px; display: block; }
+.th .cap span { font-size: 15px; color: #FDE1C2; }
+.th .cap .from { position: absolute; right: 24px; bottom: 26px; background: #F2B705; color: #3A1F12; font-weight: 800; border-radius: 20px; padding: 6px 14px; font-size: 15px; }
+.chips { display: flex; gap: 12px; }
+.chips span { padding: 10px 22px; border-radius: 30px; border: 2px solid #E8B98F; font-weight: 600; font-size: 15px; }
+.chips span.on { background: #3A1F12; color: #fff; border-color: #3A1F12; }
+
+/* venues + calendar */
+.vc { background: #FDF0D8; }
+.vc .wrap { display: grid; grid-template-columns: 1fr 760px; gap: 60px; }
+.vtable { background: #fff; border-radius: 26px; overflow: hidden; margin-top: 34px; border: 1px solid #F1DEC6; }
+.vrow { display: grid; grid-template-columns: 2.1fr 1fr 1fr 1.1fr; padding: 22px 30px; border-bottom: 1px solid #F4E6D2; align-items: center; font-size: 16px; }
+.vrow.h { background: #3A1F12; color: #fff; font-weight: 700; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+.vrow b { font-family: Cambria; font-size: 21px; display: block; }
+.vrow small { color: #8A6A55; }
+.cap { }
+.pill { font-style: normal; display: inline-block; padding: 4px 14px; border-radius: 20px; font-size: 14px; font-weight: 700; }
+.pill.g { background: #E2F3DF; color: #22652B; }
+.pill.y { background: #FFF0C2; color: #8A5A00; }
+.pill.r { background: #FBDDE8; color: #A3134B; }
+.cal { background: #fff; border-radius: 30px; padding: 40px; border: 1px solid #F1DEC6; box-shadow: 0 20px 50px rgba(120,60,10,.08); }
+.cal .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.cal .top h3 { font-size: 32px; }
+.cal .arr { display: flex; gap: 10px; }
+.cal .arr span { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #E8B98F; display: grid; place-items: center; font-weight: 700; }
+.cgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.cgrid .d { height: 78px; border-radius: 14px; padding: 8px 10px; font-weight: 700; font-size: 17px; position: relative; background: #F4FAF2; color: #22652B; }
+.cgrid .d small { position: absolute; left: 10px; bottom: 6px; font-size: 11px; font-weight: 600; }
+.cgrid .d.b { background: #FBDDE8; color: #A3134B; }
+.cgrid .d.l { background: #FFF0C2; color: #8A5A00; }
+.cgrid .d.x { background: transparent; }
+.cgrid .d.sel { outline: 3px solid #C2185B; }
+.cgrid .wd { text-align: center; font-size: 13px; font-weight: 700; color: #8A6A55; text-transform: uppercase; padding-bottom: 4px; }
+.legend { display: flex; gap: 26px; margin-top: 22px; font-size: 14px; color: #6B4A36; }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; margin-right: 8px; vertical-align: -2px; }
+
+/* builder */
+.builder .wrap { display: grid; grid-template-columns: 1fr 520px; gap: 40px; }
+.bpanel { background: #fff; border-radius: 30px; padding: 50px; border: 1px solid #F1DEC6; }
+.bstep { margin-bottom: 38px; }
+.bstep h4 { font-size: 24px; margin-bottom: 16px; display: flex; gap: 14px; align-items: center; }
+.bstep h4 i { font-style: normal; width: 38px; height: 38px; border-radius: 50%; background: #C2185B; color: #fff; display: grid; place-items: center; font-family: "Segoe UI"; font-size: 17px; }
+.opts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.opt { border: 2px solid #F1DEC6; border-radius: 18px; padding: 18px; font-weight: 700; font-size: 16px; position: relative; }
+.opt span { display: block; font-weight: 400; color: #8A6A55; font-size: 14px; }
+.opt.on { border-color: #C2185B; background: #FFF1F6; }
+.opt.on::after { content: "✓"; position: absolute; right: 14px; top: 12px; width: 26px; height: 26px; border-radius: 50%; background: #C2185B; color: #fff; display: grid; place-items: center; font-size: 14px; }
+.opts3 { grid-template-columns: repeat(3, 1fr); }
+.slider { height: 10px; border-radius: 6px; background: linear-gradient(90deg, #C2185B 0 46%, #F1DEC6 46%); position: relative; margin: 30px 0 12px; }
+.slider::after { content: ""; position: absolute; left: 46%; top: -11px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 4px solid #C2185B; transform: translateX(-50%); }
+.srow { display: flex; justify-content: space-between; font-size: 14px; color: #8A6A55; }
+.summary { background: #3A1F12; color: #FBE9D4; border-radius: 30px; padding: 46px; position: relative; overflow: hidden; }
+.summary h3 { color: #fff; font-size: 34px; margin-bottom: 24px; }
+.summary .ln { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px dashed rgba(255,255,255,.2); font-size: 16px; }
+.summary .tot { margin-top: 26px; }
+.summary .tot small { color: #E5C8AE; font-size: 15px; }
+.summary .tot b { display: block; font-family: Cambria; font-size: 62px; color: #F2B705; line-height: 1.1; }
+.summary .btn { width: 100%; text-align: center; margin-top: 26px; }
+.summary p.fine { font-size: 13px; color: #CBAA8E; margin-top: 16px; }
+.summary .mg { position: absolute; right: -60px; top: -60px; width: 200px; height: 200px; border-radius: 50%; background: repeating-conic-gradient(#F2B705 0 12deg, #E8730C 12deg 24deg); opacity: .35; }
+
+/* catering */
+.cater { background: #fff; }
+.mgrid { display: grid; grid-template-columns: 560px 1fr 1fr 1fr; gap: 26px; }
+.mimg { border-radius: 26px; overflow: hidden; position: relative; }
+.mimg img { width: 100%; height: 100%; object-fit: cover; }
+.mimg .over { position: absolute; left: 24px; bottom: 24px; right: 24px; background: rgba(255,248,236,.95); border-radius: 18px; padding: 18px 22px; }
+.mimg .over b { font-family: Cambria; font-size: 22px; }
+.menu { border-radius: 26px; padding: 36px 32px; border: 2px dashed #E8B98F; background: #FFFBF3; }
+.menu .mh { font-size: 14px; text-transform: uppercase; letter-spacing: 2px; color: #C2185B; font-weight: 800; }
+.menu h3 { font-size: 30px; margin: 6px 0 2px; }
+.menu .bnt { color: #E8730C; font-weight: 700; font-size: 17px; }
+.menu ul { list-style: none; margin: 22px 0; }
+.menu li { padding: 9px 0; border-bottom: 1px solid #F4E6D2; font-size: 16px; display: flex; justify-content: space-between; }
+.menu li em { color: #8A6A55; font-style: normal; font-size: 14px; }
+.menu .pp { font-family: Cambria; font-size: 40px; color: #3A1F12; }
+.menu .pp small { font-family: "Segoe UI"; font-size: 15px; color: #8A6A55; }
+
+/* portfolio */
+.pgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.pf { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-radius: 28px; overflow: hidden; border: 1px solid #F1DEC6; height: 380px; grid-template-rows: 380px; }
+.pf img { width: 100%; height: 100%; object-fit: cover; }
+.pf .tx { padding: 36px; display: flex; flex-direction: column; }
+.pf .when { font-size: 14px; color: #C2185B; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.pf h3 { font-size: 32px; margin: 10px 0; }
+.pf p { color: #6B4A36; font-size: 16px; }
+.pf .meta { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+.pf .meta span { background: #FDF0D8; border-radius: 20px; padding: 5px 14px; font-size: 14px; font-weight: 600; }
+
+/* process */
+.process { background: #C2185B; color: #fff; }
+.process h2 { color: #fff; }
+.process .eyebrow { color: #FFE27A; }
+.process .sechead p { color: #FFD3E3; }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; position: relative; }
+.steps::before { content: ""; position: absolute; left: 40px; right: 40px; top: 39px; border-top: 3px dotted #FFC0D8; }
+.st { position: relative; }
+.st .n { width: 80px; height: 80px; border-radius: 50%; background: #F2B705; color: #3A1F12; font-family: Cambria; font-size: 34px; font-weight: 700; display: grid; place-items: center; border: 6px solid #C2185B; box-shadow: 0 0 0 3px #F2B705; }
+.st h4 { color: #fff; font-size: 24px; margin: 24px 0 8px; }
+.st .w { font-size: 14px; color: #FFE27A; font-weight: 700; }
+.st p { font-size: 15px; color: #FFE0EC; margin-top: 8px; }
+
+/* team */
+.tgrid2 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.tm { background: #fff; border-radius: 26px; padding: 40px 30px; text-align: center; border: 1px solid #F1DEC6; }
+.av { width: 130px; height: 130px; border-radius: 50%; margin: 0 auto 22px; display: grid; place-items: center; font-family: Cambria; font-size: 46px; font-weight: 700; color: #fff; }
+.tm h4 { font-size: 26px; }
+.tm .r { color: #C2185B; font-weight: 700; font-size: 15px; margin: 4px 0 12px; }
+.tm p { font-size: 15px; color: #6B4A36; }
+
+/* testimonials */
+.testi { background: #FDF0D8; }
+.qgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.q { background: #fff; border-radius: 26px; padding: 40px; position: relative; }
+.q::before { content: "\201C"; font-family: Georgia; font-size: 120px; line-height: 1; color: #F2B705; position: absolute; right: 30px; top: 10px; }
+.q .stars { color: #E8730C; font-size: 20px; letter-spacing: 3px; }
+.q p { font-size: 18px; margin: 16px 0 28px; color: #3A1F12; }
+.q .who { display: flex; gap: 16px; align-items: center; }
+.q .who .i { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 20px; }
+.q .who b { display: block; font-size: 17px; }
+.q .who span { font-size: 14px; color: #8A6A55; }
+
+/* faq */
+.faq .wrap { display: grid; grid-template-columns: 520px 1fr; gap: 80px; }
+.fq { border-bottom: 2px solid #F1DEC6; padding: 26px 0; }
+.fq h4 { font-size: 23px; display: flex; justify-content: space-between; }
+.fq h4 span { color: #C2185B; font-family: "Segoe UI"; }
+.fq p { color: #6B4A36; margin-top: 10px; font-size: 16px; }
+.faq .help { background: #fff; border-radius: 26px; padding: 34px; margin-top: 36px; border: 1px solid #F1DEC6; }
+
+/* enquiry */
+.enq .box { display: grid; grid-template-columns: 640px 1fr; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(120,60,10,.12); }
+.enq .left { position: relative; }
+.enq .left img { width: 100%; height: 100%; object-fit: cover; }
+.enq .left .ov { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(58,31,18,.1), rgba(58,31,18,.85)); color: #fff; padding: 50px; display: flex; flex-direction: column; justify-content: flex-end; }
+.enq .left h3 { color: #fff; font-size: 44px; }
+.enq .left p { color: #FBE9D4; margin-top: 14px; }
+.enq .left .ct { margin-top: 26px; font-size: 16px; line-height: 2; }
+.form { padding: 60px; }
+.form h2 { font-size: 46px; }
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; }
+.fld label { font-size: 14px; font-weight: 700; color: #6B4A36; display: block; margin-bottom: 8px; }
+.fld div { border: 2px solid #F1DEC6; border-radius: 14px; padding: 16px 18px; color: #A68A75; font-size: 16px; background: #FFFBF3; }
+.fld.full { grid-column: span 2; }
+.fld .ta { height: 120px; }
+.form .btn { margin-top: 28px; }
+
+/* footer */
+footer { background: #2A150B; color: #D8BBA3; padding-top: 90px; }
+.fgrid2 { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr; gap: 50px; padding-bottom: 60px; }
+footer h5 { font-family: Cambria; color: #fff; font-size: 21px; margin-bottom: 20px; }
+footer ul { list-style: none; line-height: 2.2; font-size: 16px; }
+footer .logo b { color: #fff; } footer .logo small { color: #F7A8C4; }
+footer .about { margin-top: 22px; font-size: 16px; width: 400px; }
+footer .news div { display: flex; margin-top: 10px; }
+footer .news span { flex: 1; background: #3D2215; border-radius: 30px 0 0 30px; padding: 14px 20px; color: #A07F68; }
+footer .news b { background: #F2B705; color: #2A150B; padding: 14px 22px; border-radius: 0 30px 30px 0; }
+.copy { border-top: 1px solid #4A2C1C; padding: 26px 0; display: flex; justify-content: space-between; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Now booking the Winter 2026–27 wedding season · <span class="bn">শীতের বিয়ের বুকিং চলছে</span></span><span>Hotline 09XXX-XXXXXX · hello@biyebari.com.bd</span></div></div>
+<nav><div class="wrap">
+  <div class="logo"><div class="mark">বি</div><div><b>BiyeBari</b><small>বিয়েবাড়ি · Weddings &amp; Decor</small></div></div>
+  <ul><li>Events</li><li>Packages</li><li>Decor Themes</li><li>Venues</li><li>Catering</li><li>Portfolio</li><li>FAQ</li></ul>
+  <div class="navr"><span class="phone">09XXX-XXXXXX</span><a class="btn btn-p">Get a free quote</a></div>
+</div></nav>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Wedding planners · Dhaka &amp; Chattogram</div>
+    <h1>Holud, biye &amp; bou-bhat — <em>planned</em> like <span>family</span> would.</h1>
+    <div class="bnline bn">আপনার বিয়ের প্রতিটি মুহূর্ত, আমাদের যত্নে।</div>
+    <p class="lead">One team for decor, stage, catering, lights and guest flow. You choose the feeling, we handle the vendors, the timings and the late-night calls.</p>
+    <div class="ctas"><a class="btn btn-p">Build my package</a><a class="btn btn-o">See past weddings</a></div>
+    <div class="hstats">
+      <div><b>640+</b><span>weddings since 2014</span></div>
+      <div><b>38</b><span>partner venues</span></div>
+      <div><b>4.9★</b><span>average couple rating</span></div>
+    </div>
+  </div>
+  <div class="collage">
+    <div class="sun"></div>
+    <div class="c1"><img src="img/bride_veil.jpg" style="object-position:50% 20%"></div>
+    <div class="c2"><img src="img/haldi_umbrella.jpg" style="object-position:45% 40%"></div>
+    <div class="c3"><img src="img/henna_marigold.jpg"></div>
+    <div class="badge"><i>🌼</i><div><b>Next free Friday</b><span>29 Jan 2027 · 2 halls left</span></div></div>
+  </div>
+</div></section>
+<div class="garland"></div>
+
+<section class="sec events"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">What we plan</div><h2>Every day of the wedding,<br>under one roof</h2></div><p>Most families book us for all three days. Some just need the holud stage. Either way, you get the same planner from first call to the last guest leaving.</p></div>
+  <div class="evgrid" id="evgrid"></div>
+</div></section>
+
+<section class="sec pkgs"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">Packages</div><h2>Clear prices, no surprise bills</h2></div><p>All prices include decor, stage, lighting, sound and an on-site coordinator. Catering is priced per guest and added on top. VAT extra.</p></div>
+  <div class="pkgrid">
+    <div class="pk"><div class="nm">Holud only</div><h3>Shonar Holud</h3><div class="bnt bn">সোনার হলুদ</div><div class="price">৳1,85,000</div><div class="note">One evening · up to 250 guests</div>
+      <ul><li>Marigold &amp; kula stage with swing</li><li>Fairy-light canopy for 2,500 sq ft</li><li>Dhol team &amp; DJ for 4 hours</li><li>Mehedi artist (2 hours)</li><li>1 coordinator + 6 floor crew</li></ul><a class="btn btn-y">Choose Shonar Holud</a></div>
+    <div class="pk hot"><span class="ribbon">MOST BOOKED</span><div class="nm">Holud + Biye</div><h3>Purno Biye</h3><div class="bnt bn">পূর্ণ বিয়ে</div><div class="price">৳4,50,000</div><div class="note" style="color:#FFD3E3">Two days · up to 600 guests</div>
+      <ul><li>Everything in Shonar Holud</li><li>Biye stage with floral backdrop</li><li>Entry walkway &amp; photo booth</li><li>Bride &amp; groom entry choreography</li><li>Guest seating plan &amp; welcome desk</li><li>2 coordinators + 14 floor crew</li></ul><a class="btn btn-y">Choose Purno Biye</a></div>
+    <div class="pk"><div class="nm">3-day wedding</div><h3>Rajkiyo</h3><div class="bnt bn">রাজকীয়</div><div class="price">৳9,80,000</div><div class="note">Holud, biye &amp; bou-bhat · up to 1,200 guests</div>
+      <ul><li>Custom theme designed for you</li><li>Glass walkway or floral canopy</li><li>LED wall &amp; live music on biye night</li><li>Bou-bhat stage &amp; family lounge</li><li>Dedicated lead planner for 3 months</li></ul><a class="btn btn-y">Choose Rajkiyo</a></div>
+  </div>
+</div></section>
+
+<section class="sec themes"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">Decor themes</div><h2>Pick a look, then make it yours</h2></div><div class="chips"><span class="on">All themes</span><span>Holud</span><span>Biye</span><span>Bou-bhat</span><span>Outdoor</span></div></div>
+  <div class="tgrid">
+    <div class="th big"><img src="img/stage_flowers.jpg" style="object-position:50% 50%"><div class="cap"><b>Rani Pink Mughal</b><span>Pink &amp; white floral wall, chandelier drapes</span><div class="from">from ৳2,40,000</div></div></div>
+    <div class="th"><img src="img/marigold1.jpg"><div class="cap"><b>Gada Phool Mela</b><span>All-marigold holud with kula &amp; kulo</span><div class="from">from ৳95,000</div></div></div>
+    <div class="th"><img src="img/walkway_flowers.jpg"><div class="cap"><b>Glass Walk Garden</b><span>Lit glass aisle with flower beds</span><div class="from">from ৳3,10,000</div></div></div>
+    <div class="th"><img src="img/stage_deco.jpg"><div class="cap"><b>Lal Golap Classic</b><span>Red &amp; gold stage, velvet sofa</span><div class="from">from ৳1,60,000</div></div></div>
+    <div class="th"><img src="img/floral_canopy.jpg" style="object-position:50% 30%"><div class="cap"><b>Phooler Chhaduni</b><span>Floral canopy for akdh &amp; outdoor</span><div class="from">from ৳1,35,000</div></div></div>
+  </div>
+</div></section>
+
+<section class="sec vc"><div class="wrap">
+  <div>
+    <div class="eyebrow">Partner venues</div><h2>Halls we know inside out</h2>
+    <p style="color:#6B4A36;margin-top:18px;width:700px">We have worked in each of these halls many times, so we know the load-in gates, the power limits and the best corner for the stage.</p>
+    <div class="vtable">
+      <div class="vrow h"><span>Venue</span><span>Seated</span><span>Standing</span><span>Status (Jan)</span></div>
+      <div class="vrow"><div><b>Kadamtola Convention Hall</b><small>Uttara Sector 7</small></div><span>650</span><span>1,000</span><span><i class="pill y">3 dates left</i></span></div>
+      <div class="vrow"><div><b>Shapla Roof Garden</b><small>Gulshan 2 · open air</small></div><span>220</span><span>400</span><span><i class="pill g">Open</i></span></div>
+      <div class="vrow"><div><b>Jhinuk Banquet</b><small>Dhanmondi 27</small></div><span>480</span><span>750</span><span><i class="pill r">Fully booked</i></span></div>
+      <div class="vrow"><div><b>Nodir Paar Resort Lawn</b><small>Purbachal · outdoor</small></div><span>900</span><span>1,500</span><span><i class="pill g">Open</i></span></div>
+      <div class="vrow"><div><b>Golpata Community Hall</b><small>Mirpur DOHS</small></div><span>350</span><span>550</span><span><i class="pill y">5 dates left</i></span></div>
+    </div>
+  </div>
+  <div class="cal">
+    <div class="top"><div><div class="eyebrow" style="margin-bottom:6px">Availability</div><h3>January 2027</h3></div><div class="arr"><span>‹</span><span>›</span></div></div>
+    <div class="cgrid" id="cal"></div>
+    <div class="legend"><span><i style="background:#E2F3DF"></i>Open</span><span><i style="background:#FFF0C2"></i>1 team left</span><span><i style="background:#FBDDE8"></i>Booked</span></div>
+  </div>
+</div></section>
+
+<section class="sec builder"><div class="wrap">
+  <div class="bpanel">
+    <div class="eyebrow">Package builder</div><h2 style="margin-bottom:40px">Build your quote in 2 minutes</h2>
+    <div class="bstep"><h4><i>1</i>Which days do you need?</h4>
+      <div class="opts"><div class="opt on">Gaye Holud<span>evening</span></div><div class="opt on">Biye<span>main day</span></div><div class="opt">Bou-bhat<span>reception</span></div><div class="opt">Akdh / Engagement<span>small</span></div></div></div>
+    <div class="bstep"><h4><i>2</i>How many guests on the biggest day?</h4>
+      <div class="slider"></div><div class="srow"><span>100</span><span><b style="color:#C2185B;font-size:17px">550 guests</b></span><span>1,200+</span></div></div>
+    <div class="bstep"><h4><i>3</i>Decor level</h4>
+      <div class="opts opts3"><div class="opt">Simple &amp; neat<span>mostly fabric &amp; lights</span></div><div class="opt on">Full floral<span>fresh flowers, 2 stages</span></div><div class="opt">Signature<span>custom theme, walkway</span></div></div></div>
+    <div class="bstep" style="margin-bottom:0"><h4><i>4</i>Extras</h4>
+      <div class="opts"><div class="opt on">Mehedi artist<span>৳12,000</span></div><div class="opt">Dhol &amp; DJ<span>৳28,000</span></div><div class="opt on">Photo booth<span>৳18,000</span></div><div class="opt">Fireworks (outdoor)<span>৳45,000</span></div></div></div>
+  </div>
+  <div class="summary">
+    <div class="mg"></div>
+    <h3>Your estimate</h3>
+    <div class="ln"><span>Gaye Holud · full floral</span><b>৳1,65,000</b></div>
+    <div class="ln"><span>Biye · full floral, 550 guests</span><b>৳2,90,000</b></div>
+    <div class="ln"><span>Mehedi artist</span><b>৳12,000</b></div>
+    <div class="ln"><span>Photo booth</span><b>৳18,000</b></div>
+    <div class="ln"><span>Coordinator team (2 days)</span><b>Included</b></div>
+    <div class="ln"><span>Catering (Kacchi menu × 550)</span><b>৳5,77,500</b></div>
+    <div class="tot"><small>Estimated total</small><b>৳10,62,500</b><small>Pay 30% to confirm your date</small></div>
+    <a class="btn btn-y">Send me this quote</a>
+    <p class="fine">Final price depends on venue, date and flower season. A planner will call within 24 hours. <span class="bn">২৪ ঘণ্টার মধ্যে কল করব।</span></p>
+  </div>
+</div></section>
+
+<section class="sec cater"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">Catering menus</div><h2>Food the guests will talk about</h2></div><p>Cooked by our own bawarchi team on site. Tasting session for 6 family members is free with every Purno Biye and Rajkiyo package.</p></div>
+  <div class="mgrid">
+    <div class="mimg"><img src="img/biryani2.jpg"><div class="over"><b>Free tasting</b><div style="font-size:15px;color:#6B4A36">Book a Friday slot at our Banani kitchen</div></div></div>
+    <div class="menu"><div class="mh">Holud night</div><h3>Holud Platter</h3><div class="bnt bn">হলুদের প্লেট</div>
+      <ul><li>Chicken roast <em>half</em></li><li>Polao with ghee <em>basmati</em></li><li>Beef rezala <em>slow cooked</em></li><li>Shahi jorda <em>dessert</em></li><li>Borhani &amp; soft drinks <em>unlimited</em></li></ul>
+      <div class="pp">৳780 <small>per guest</small></div></div>
+    <div class="menu" style="background:#FFF1F6;border-color:#F3A9C6"><div class="mh">Wedding day</div><h3>Biye Kacchi</h3><div class="bnt bn">বিয়ের কাচ্চি</div>
+      <ul><li>Mutton kacchi biryani <em>Old Dhaka style</em></li><li>Chicken roast <em>quarter</em></li><li>Jali kabab <em>2 pcs</em></li><li>Firni in clay pot <em>dessert</em></li><li>Borhani, salad, drinks <em>unlimited</em></li></ul>
+      <div class="pp">৳1,050 <small>per guest</small></div></div>
+    <div class="menu"><div class="mh">Reception</div><h3>Bou-bhat Bangali</h3><div class="bnt bn">বৌভাতের ভোজ</div>
+      <ul><li>Plain rice &amp; shukto <em>starter</em></li><li>Rui kalia &amp; chingri malaikari <em>fish</em></li><li>Mutton curry <em>bone-in</em></li><li>Mishti doi &amp; roshogolla <em>sweets</em></li><li>Paan station <em>at exit</em></li></ul>
+      <div class="pp">৳920 <small>per guest</small></div></div>
+  </div>
+</div></section>
+
+<section class="sec portfolio"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">Portfolio</div><h2>Recent weddings we planned</h2></div><a class="btn btn-o">View all 640 events</a></div>
+  <div class="pgrid">
+    <div class="pf"><img src="img/couple_pose.jpg" style="object-position:50% 30%"><div class="tx"><div class="when">Dec 2025 · Uttara</div><h3>N &amp; R — a red &amp; gold biye</h3><p>Lal Golap Classic stage, 720 guests, kacchi for all and a surprise flower shower at the entry.</p><div class="meta"><span>720 guests</span><span>Purno Biye</span><span>2 days</span></div></div></div>
+    <div class="pf"><img src="img/haldi_smile.jpg" style="object-position:50% 25%"><div class="tx"><div class="when">Feb 2026 · Gulshan</div><h3>S &amp; T — rooftop holud</h3><p>A small marigold holud for 180 guests on a roof garden, with dhol, swing and a mehedi corner.</p><div class="meta"><span>180 guests</span><span>Shonar Holud</span><span>Outdoor</span></div></div></div>
+    <div class="pf"><img src="img/couple_sofa.jpg" style="object-position:50% 30%"><div class="tx"><div class="when">Mar 2026 · Chattogram</div><h3>A &amp; F — three-day Rajkiyo</h3><p>Custom ivory-and-green theme across three days, 1,100 guests and a live qawwali on bou-bhat night.</p><div class="meta"><span>1,100 guests</span><span>Rajkiyo</span><span>3 days</span></div></div></div>
+    <div class="pf"><img src="img/haldi_bride.jpg" style="object-position:30% 40%"><div class="tx"><div class="when">Nov 2026 · Purbachal</div><h3>M &amp; J — riverside holud</h3><p>Open-air marigold holud on a resort lawn, with fairy-light canopy and a 10-piece dhol team.</p><div class="meta"><span>400 guests</span><span>Custom</span><span>Outdoor</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec process"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">How it works</div><h2>From first call to bidaay</h2></div><p>A typical 2-day wedding takes us about 10 weeks to plan. Shorter timelines are possible for smaller events.</p></div>
+  <div class="steps">
+    <div class="st"><div class="n">1</div><h4>Free meeting</h4><div class="w">Week 1</div><p>We meet the family, hear the wishes and check dates.</p></div>
+    <div class="st"><div class="n">2</div><h4>Quote &amp; date lock</h4><div class="w">Week 1–2</div><p>Clear quote, 30% advance, venue held in your name.</p></div>
+    <div class="st"><div class="n">3</div><h4>Theme design</h4><div class="w">Week 3–5</div><p>3D stage mock-ups, colour board and flower list.</p></div>
+    <div class="st"><div class="n">4</div><h4>Food tasting</h4><div class="w">Week 6</div><p>Taste the menu and fix the final guest count.</p></div>
+    <div class="st"><div class="n">5</div><h4>Run sheet</h4><div class="w">Week 8–9</div><p>Minute-by-minute plan shared with both families.</p></div>
+    <div class="st"><div class="n">6</div><h4>Wedding days</h4><div class="w">Week 10</div><p>We set up overnight and run the show. You just enjoy.</p></div>
+  </div>
+</div></section>
+<div class="garland pink"></div>
+
+<section class="sec team"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">Our team</div><h2>The people at your wedding</h2></div><p>A small core team of planners, designers and a head chef, with 120+ trained floor crew on call during the season.</p></div>
+  <div class="tgrid2">
+    <div class="tm"><div class="av" style="background:#C2185B">FA</div><h4>Farzana Akter</h4><div class="r">Founder &amp; Lead Planner</div><p>12 years planning weddings. Knows every hall manager in Uttara by name.</p></div>
+    <div class="tm"><div class="av" style="background:#E8730C">RH</div><h4>Rafiul Hasan</h4><div class="r">Decor &amp; Stage Designer</div><p>Draws every stage in 3D before a single flower is ordered.</p></div>
+    <div class="tm"><div class="av" style="background:#1F4D2B">MK</div><h4>Mahbub Kabir</h4><div class="r">Head Bawarchi</div><p>Old Dhaka kacchi recipe from his grandfather, cooked for 1,200 guests at a time.</p></div>
+    <div class="tm"><div class="av" style="background:#8A5A00">TS</div><h4>Tania Sultana</h4><div class="r">Guest &amp; Family Coordinator</div><p>Handles seating, elders, VIP guests and the bidaay timing.</p></div>
+  </div>
+</div></section>
+
+<section class="sec testi"><div class="wrap">
+  <div class="sechead"><div><div class="eyebrow">Kind words</div><h2>What families told us</h2></div><p>Rated 4.9 out of 5 by 310 couples and parents after their events.</p></div>
+  <div class="qgrid">
+    <div class="q"><div class="stars">★★★★★</div><p>“My mother cried when she saw the holud stage. They kept every promise and nobody from our side had to run around on the day.”</p><div class="who"><div class="i" style="background:#C2185B">NR</div><div><b>N. Rahman</b><span>Bride · Uttara, Dec 2025</span></div></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>“Clear quote from the start, no hidden charges. The kacchi was the best our relatives had eaten at a wedding in years.”</p><div class="who"><div class="i" style="background:#E8730C">SH</div><div><b>S. Hossain</b><span>Father of the groom · Mirpur</span></div></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>“We planned from London and only landed one week before. The WhatsApp updates with photos made it so easy.”</p><div class="who"><div class="i" style="background:#1F4D2B">AF</div><div><b>A. Ferdous</b><span>Couple · Chattogram, Mar 2026</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec faq"><div class="wrap">
+  <div>
+    <div class="eyebrow">FAQ</div><h2>Questions families ask us</h2>
+    <p style="color:#6B4A36;margin-top:18px">Can’t find your answer? Call or message us, we reply within the hour in the daytime.</p>
+    <div class="help"><b style="font-family:Cambria;font-size:24px">Talk to a planner</b><p class="bn" style="color:#E8730C;font-weight:700;margin:6px 0 14px">সরাসরি কথা বলুন</p><p style="color:#6B4A36">09XXX-XXXXXX · 10am–9pm, every day</p><a class="btn btn-p" style="margin-top:20px">Book a free meeting</a></div>
+  </div>
+  <div>
+    <div class="fq"><h4>How early should we book? <span>–</span></h4><p>For Friday dates from November to February, 4–6 months ahead. Weekday and summer dates can often be done in 4–6 weeks.</p></div>
+    <div class="fq"><h4>Can we bring our own caterer? <span>+</span></h4></div>
+    <div class="fq"><h4>Do you work outside Dhaka? <span>+</span></h4></div>
+    <div class="fq"><h4>What happens if it rains on an outdoor holud? <span>+</span></h4></div>
+    <div class="fq"><h4>How do payments work? <span>+</span></h4></div>
+    <div class="fq"><h4>Can we change the theme after booking? <span>+</span></h4></div>
+  </div>
+</div></section>
+
+<section class="sec enq" style="padding-top:20px"><div class="wrap">
+  <div class="box">
+    <div class="left"><img src="img/hands_henna_ring.jpg" style="object-position:50% 50%"><div class="ov"><h3>Let’s plan your wedding</h3><p class="bn" style="font-size:20px">চলুন, শুরু করি একসাথে</p><div class="ct">Studio: House 18, Road 11, Banani, Dhaka<br>Phone: 09XXX-XXXXXX<br>Open daily 10am – 9pm</div></div></div>
+    <div class="form">
+      <div class="eyebrow">Enquiry</div><h2>Tell us about your big day</h2>
+      <div class="fgrid">
+        <div class="fld"><label>Your name</label><div>e.g. Nusrat Jahan</div></div>
+        <div class="fld"><label>Phone / WhatsApp</label><div>01XXX-XXXXXX</div></div>
+        <div class="fld"><label>Wedding date</label><div>Fri, 29 Jan 2027</div></div>
+        <div class="fld"><label>Guests (approx.)</label><div>500 – 700</div></div>
+        <div class="fld"><label>Events needed</label><div>Holud + Biye</div></div>
+        <div class="fld"><label>Budget range</label><div>৳8 – 12 lakh</div></div>
+        <div class="fld full"><label>Anything else?</label><div class="ta">Colours you love, venue in mind, family traditions…</div></div>
+      </div>
+      <a class="btn btn-p">Send enquiry</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid2">
+    <div><div class="logo"><div class="mark">বি</div><div><b>BiyeBari</b><small>বিয়েবাড়ি · Weddings &amp; Decor</small></div></div><p class="about">Wedding planning, decor and catering for Bangladeshi families since 2014. Dhaka, Chattogram and Sylhet.</p></div>
+    <div><h5>Events</h5><ul><li>Gaye Holud</li><li>Biye</li><li>Bou-bhat</li><li>Akdh &amp; Engagement</li></ul></div>
+    <div><h5>Company</h5><ul><li>About us</li><li>Portfolio</li><li>Careers</li><li>Partner venues</li></ul></div>
+    <div><h5>Help</h5><ul><li>FAQ</li><li>Payment terms</li><li>Cancellation policy</li><li>Contact</li></ul></div>
+    <div class="news"><h5>Wedding ideas, monthly</h5><p>Decor trends and season dates, once a month.</p><div><span>Your email</span><b>Join</b></div></div>
+  </div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Banani, Dhaka · 09XXX-XXXXXX</span></div>
+</div></footer>
+
+<script>
+const ev=[["haldi_smile.jpg","Gaye Holud","গায়ে হলুদ","Marigold stages, swings, dhol and a mehedi corner for the whole family.","Evening","50% 20%"],
+["bride_red2.jpg","Biye","বিয়ে","The main day. Grand stage, entry walk, seating for elders and a smooth bidaay.","Main day","50% 25%"],
+["bride_garland.jpg","Bou-bhat","বৌভাত","Reception at the groom’s side, warm and relaxed, with a Bengali feast.","Reception","50% 20%"],
+["mandap_couple.jpg","Akdh & Engagement","আকদ ও এনগেজমেন্ট","Small, close-family events at home or in a hall, set up in a day.","Small","50% 50%"]];
+document.getElementById('evgrid').innerHTML=ev.map(e=>`<div class="ev"><div class="ph"><img src="img/${e[0]}" style="object-position:${e[5]}"><span class="tag">${e[4]}</span></div><div class="tx"><h3>${e[1]}</h3><div class="bnt bn">${e[2]}</div><p>${e[3]}</p></div></div>`).join('');
+let c='';['Sat','Sun','Mon','Tue','Wed','Thu','Fri'].forEach(d=>c+=`<div class="wd">${d}</div>`);
+c+='<div class="d x"></div>'.repeat(6);
+const booked=[1,2,8,9,15,16,23,30],lim=[10,22,24,31];
+for(let i=1;i<=31;i++){let cl=booked.includes(i)?'b':lim.includes(i)?'l':'';let s=booked.includes(i)?'Booked':lim.includes(i)?'1 left':'Open';if(i==29)cl+=' sel';c+=`<div class="d ${cl}">${i}<small>${s}</small></div>`;}
+document.getElementById('cal').innerHTML=c;
+</script>
+</body>
+</html>

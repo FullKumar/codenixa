@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BidyutNode — Cloud VPS and dedicated servers in Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#0a0c0f;color:#e8ecef;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.w{width:1680px;margin:0 auto}
+.mono{font-family:Consolas,"Courier New",monospace}
+.bn{font-family:"Nirmala UI",sans-serif}
+h1,h2,h3{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.5px}
+h2{font-size:60px;line-height:1.05}
+.lime{color:#c8f53c}
+.tag{font-family:Consolas,monospace;font-size:15px;color:#c8f53c;letter-spacing:1px;margin-bottom:20px;display:block}
+.tag:before{content:"// "}
+.sub{font-size:20px;color:#9aa4ad;max-width:760px;margin-top:22px}
+.sec{padding:80px 0;border-top:1px solid #1b2027}
+.btn{display:inline-block;padding:17px 32px;font-weight:700;font-size:17px;border-radius:6px}
+.bl{background:#c8f53c;color:#0a0c0f}
+.bo{border:1px solid #3a434d;color:#e8ecef}
+.grid-bg{background-image:linear-gradient(#141920 1px,transparent 1px),linear-gradient(90deg,#141920 1px,transparent 1px);background-size:60px 60px}
+.status{background:#0f1317;border-bottom:1px solid #1b2027;font-family:Consolas,monospace;font-size:14px;color:#8a949d;padding:10px 0}
+.status .w{display:flex;justify-content:space-between}
+.g{color:#4ade80}
+nav{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{font-family:Bahnschrift;font-size:30px;font-weight:700;display:flex;align-items:center;gap:12px}
+.logo i{width:40px;height:40px;background:#c8f53c;clip-path:polygon(55% 0,10% 58%,45% 58%,35% 100%,90% 40%,55% 40%,70% 0);display:block}
+.menu{display:flex;gap:38px;font-size:16px;color:#b6bec6}
+.navr{display:flex;gap:14px;align-items:center}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 820px;gap:70px;padding:70px 0 90px;align-items:center}
+.pill{display:inline-flex;gap:10px;align-items:center;border:1px solid #2a323b;border-radius:999px;padding:8px 18px;font-size:15px;color:#b6bec6;font-family:Consolas}
+.pill b{background:#c8f53c;color:#0a0c0f;border-radius:999px;padding:1px 10px;font-size:12px}
+.hero h1{font-size:104px;line-height:.98;margin:30px 0 0;letter-spacing:-3px}
+.hero .bnl{font-size:26px;color:#c8f53c;margin-top:22px}
+.term{background:#0f1317;border:1px solid #232a32;border-radius:14px;overflow:hidden;box-shadow:0 40px 100px rgba(200,245,60,.08)}
+.term .bar{display:flex;gap:8px;padding:16px 20px;border-bottom:1px solid #1d232a;align-items:center}
+.term .bar u{width:12px;height:12px;border-radius:50%;background:#2a323b;display:block;text-decoration:none}
+.term .bar span{margin-left:auto;font-family:Consolas;font-size:13px;color:#6b757e}
+.term pre{font-family:Consolas,monospace;font-size:17px;line-height:1.75;padding:28px 30px;color:#c3cbd2;white-space:pre}
+.c1{color:#c8f53c}.c2{color:#6b757e}.c3{color:#7dd3fc}.c4{color:#4ade80}.c5{color:#fbbf24}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid #1d232a;border-radius:14px}
+.metrics div{padding:36px 34px;border-right:1px solid #1d232a}
+.metrics div:last-child{border:0}
+.metrics b{font-family:Bahnschrift;font-size:52px;font-weight:600;display:block;line-height:1}
+.metrics small{color:#8a949d;font-size:15px;font-family:Consolas}
+/* configurator */
+.cfg{display:grid;grid-template-columns:1fr 520px;gap:30px;margin-top:60px}
+.panel{background:#0f1317;border:1px solid #1d232a;border-radius:14px;padding:40px}
+.sl{margin:10px 0 36px}
+.sl .top{display:flex;justify-content:space-between;font-size:17px;margin-bottom:16px}
+.sl .top b{font-family:Consolas;color:#c8f53c;font-size:19px}
+.track{height:8px;background:#1d232a;border-radius:4px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:#c8f53c;border-radius:4px}
+.track em{position:absolute;top:50%;width:28px;height:28px;border-radius:50%;background:#0a0c0f;border:4px solid #c8f53c;transform:translate(-50%,-50%)}
+.ticks{display:flex;justify-content:space-between;font-family:Consolas;font-size:13px;color:#5d666f;margin-top:12px}
+.opts{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:14px}
+.opt{border:1px solid #2a323b;border-radius:8px;padding:16px 10px;text-align:center;font-size:15px;color:#b6bec6}
+.opt small{display:block;color:#5d666f;font-family:Consolas;font-size:12px}
+.opt.on{border-color:#c8f53c;color:#fff;background:rgba(200,245,60,.06)}
+.lbl{font-size:15px;color:#8a949d;font-family:Consolas;margin-top:6px}
+.sum h3{font-size:26px}
+.sum .line{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed #232a32;font-size:16px;color:#b6bec6}
+.sum .line b{color:#fff;font-family:Consolas;font-weight:400}
+.price{font-family:Bahnschrift;font-size:82px;font-weight:700;line-height:1;margin-top:30px}
+.price small{font-size:20px;color:#8a949d;font-weight:400}
+/* plans table */
+.ptab{width:100%;border-collapse:collapse;margin-top:56px;font-size:17px}
+.ptab th{text-align:left;font-family:Consolas;font-weight:400;color:#6b757e;font-size:14px;padding:16px 24px;border-bottom:1px solid #232a32;text-transform:uppercase;letter-spacing:1px}
+.ptab td{padding:24px;border-bottom:1px solid #1b2027}
+.ptab tr.hot td{background:rgba(200,245,60,.05)}
+.ptab td:first-child{font-family:Bahnschrift;font-size:22px;font-weight:600}
+.ptab .pr{font-family:Bahnschrift;font-size:26px;font-weight:600}
+.ptab .pr small{font-size:15px;color:#8a949d;font-weight:400}
+.ptab .dep{border:1px solid #3a434d;border-radius:6px;padding:10px 20px;font-size:15px;font-weight:600;display:inline-block}
+.ptab tr.hot .dep{background:#c8f53c;color:#0a0c0f;border-color:#c8f53c}
+.badge{font-family:Consolas;font-size:12px;background:#c8f53c;color:#0a0c0f;padding:2px 8px;border-radius:4px;margin-left:10px;vertical-align:middle}
+.cyc{display:inline-flex;border:1px solid #2a323b;border-radius:8px;padding:4px;font-size:15px;font-family:Consolas}
+.cyc span{padding:10px 20px;border-radius:6px;color:#8a949d}
+.cyc .on{background:#1d232a;color:#fff}
+/* dedicated */
+.ded{display:grid;grid-template-columns:600px 1fr;gap:30px;margin-top:56px}
+.ded .ph{border-radius:14px;overflow:hidden;position:relative;min-height:640px}
+.ded .ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.ded .ph div{position:absolute;left:26px;bottom:26px;right:26px;background:rgba(10,12,15,.85);border:1px solid #2a323b;border-radius:10px;padding:20px;font-family:Consolas;font-size:14px;color:#b6bec6}
+.dcards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dcard{background:#0f1317;border:1px solid #1d232a;border-radius:14px;padding:32px}
+.dcard h3{font-size:26px}
+.dcard .cpu{font-family:Consolas;color:#c8f53c;font-size:15px;margin:6px 0 18px}
+.spec{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;font-size:15px;color:#9aa4ad}
+.spec b{color:#e8ecef;font-weight:600;display:block;font-size:17px}
+.dcard .foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;padding-top:20px;border-top:1px solid #1d232a}
+.dcard .foot b{font-family:Bahnschrift;font-size:30px}
+.stock{font-family:Consolas;font-size:13px;color:#4ade80}
+/* map */
+.mapwrap{display:grid;grid-template-columns:1fr 520px;gap:40px;margin-top:56px}
+.map{background:#0f1317;border:1px solid #1d232a;border-radius:14px;height:560px;position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%)}
+.pin i{display:block;width:18px;height:18px;border-radius:50%;background:#c8f53c;box-shadow:0 0 0 8px rgba(200,245,60,.18),0 0 0 18px rgba(200,245,60,.07)}
+.pin span{position:absolute;left:28px;top:-12px;white-space:nowrap;background:#0a0c0f;border:1px solid #2a323b;border-radius:6px;padding:6px 12px;font-family:Consolas;font-size:14px}
+.pin.edge i{background:#7dd3fc;box-shadow:0 0 0 8px rgba(125,211,252,.15)}
+.lat .row{display:grid;grid-template-columns:170px 1fr 80px;align-items:center;gap:16px;margin:18px 0;font-size:16px}
+.lat .t{height:14px;background:#1d232a;border-radius:3px}
+.lat .t i{display:block;height:100%;border-radius:3px;background:#c8f53c}
+.lat .row b{font-family:Consolas;text-align:right;font-weight:400}
+/* dashboard */
+.dash{margin-top:56px;background:#0f1317;border:1px solid #1d232a;border-radius:14px;overflow:hidden}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 30px;border-bottom:1px solid #1d232a}
+.dtabs{display:flex;gap:30px;font-size:15px;color:#8a949d}
+.dtabs .on{color:#fff;border-bottom:2px solid #c8f53c;padding-bottom:6px}
+.dbody{display:grid;grid-template-columns:1fr 460px}
+.servers{padding:26px 30px;border-right:1px solid #1d232a}
+.srv{display:grid;grid-template-columns:30px 1.6fr 1fr 1fr 1fr 120px;align-items:center;padding:16px 0;border-bottom:1px solid #1b2027;font-size:15px}
+.srv.h{color:#6b757e;font-family:Consolas;font-size:13px;text-transform:uppercase}
+.srv b{font-weight:600}.srv small{display:block;color:#6b757e;font-family:Consolas;font-size:13px}
+.led{width:10px;height:10px;border-radius:50%;background:#4ade80}
+.spark{height:28px}
+.mon{padding:26px 30px}
+.mbox{border:1px solid #1d232a;border-radius:10px;padding:20px;margin-bottom:16px}
+.mbox .tt{display:flex;justify-content:space-between;font-size:14px;color:#8a949d;font-family:Consolas}
+.mbox b{font-family:Bahnschrift;font-size:34px;font-weight:600}
+/* features */
+.feat{display:grid;grid-template-columns:780px 1fr;gap:60px;margin-top:20px;align-items:start}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#1d232a;border:1px solid #1d232a;border-radius:14px;overflow:hidden}
+.fgrid div{background:#0a0c0f;padding:32px}
+.fgrid h3{font-size:22px;margin-bottom:8px}
+.fgrid p{font-size:15px;color:#8a949d}
+.fgrid i{font-style:normal;font-family:Consolas;color:#c8f53c;font-size:14px;display:block;margin-bottom:14px}
+/* uptime */
+.up{background:#0f1317;border:1px solid #1d232a;border-radius:14px;padding:40px;margin-top:56px}
+.uprow{display:grid;grid-template-columns:260px 1fr 110px;gap:24px;align-items:center;margin:18px 0}
+.ubars{display:flex;gap:3px;height:40px}
+.ubars i{flex:1;background:#4ade80;border-radius:2px;opacity:.85}
+.ubars i.wa{background:#fbbf24}
+.ubars i.re{background:#f87171}
+.uprow b{font-family:Consolas;font-weight:400;text-align:right;color:#4ade80}
+/* dc photos */
+.dcg{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:330px 330px;gap:16px;margin-top:56px}
+.dcg div{border-radius:14px;overflow:hidden;position:relative}
+.dcg img{width:100%;height:100%;object-fit:cover}
+.dcg .big{grid-row:span 2}
+.dcg .txt{background:#c8f53c;color:#0a0c0f;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.dcg .txt b{font-family:Bahnschrift;font-size:64px;line-height:1}
+.dcspec{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.dcspec div{border:1px solid #1d232a;border-radius:14px;padding:26px}
+.dcspec b{display:block;font-family:Bahnschrift;font-size:24px}
+.dcspec small{color:#8a949d;font-size:15px}
+/* use cases */
+.ucs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px}
+.uc{border:1px solid #1d232a;border-radius:14px;padding:34px;background:linear-gradient(180deg,#0f1317,#0a0c0f)}
+.uc .n{font-family:Consolas;color:#5d666f;font-size:14px}
+.uc h3{font-size:28px;margin:60px 0 10px}
+.uc p{font-size:15px;color:#8a949d}
+.uc .rec{margin-top:20px;font-family:Consolas;font-size:14px;color:#c8f53c}
+/* compare */
+.cmp{width:100%;border-collapse:collapse;margin-top:50px;font-size:17px}
+.cmp th,.cmp td{padding:20px 26px;border:1px solid #1d232a;text-align:left}
+.cmp th{font-family:Bahnschrift;font-size:24px;font-weight:600;background:#0f1317}
+.cmp th small{display:block;font-family:Consolas;font-weight:400;font-size:14px;color:#8a949d}
+.cmp td:first-child{color:#8a949d;width:420px}
+.cmp .y{color:#c8f53c}.cmp .n{color:#4a535c}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.rev{border:1px solid #1d232a;border-radius:14px;padding:36px;background:#0f1317}
+.rev p{font-size:19px;color:#d4dadf}
+.rev .who{display:flex;gap:14px;align-items:center;margin-top:28px}
+.av{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-family:Consolas;font-weight:700;color:#0a0c0f}
+.who b{display:block}.who small{color:#6b757e;font-family:Consolas;font-size:13px}
+/* support */
+.sup{display:grid;grid-template-columns:640px 1fr;gap:70px;align-items:center}
+.sup .ph{border-radius:14px;overflow:hidden;height:640px}
+.sup .ph img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.sl2{margin-top:36px;border:1px solid #1d232a;border-radius:14px}
+.sl2 div{display:grid;grid-template-columns:240px 1fr 160px;padding:22px 28px;border-bottom:1px solid #1d232a;font-size:16px;align-items:center}
+.sl2 div:last-child{border:0}
+.sl2 b{font-family:Bahnschrift;font-size:20px}
+.sl2 span{color:#8a949d}
+.sl2 em{font-style:normal;font-family:Consolas;color:#c8f53c;text-align:right}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;margin-top:56px}
+.qa{border:1px solid #1d232a;border-radius:12px;padding:28px 30px}
+.qa h3{font-size:21px;display:flex;justify-content:space-between;gap:20px}
+.qa h3:after{content:"+";font-family:Consolas;color:#c8f53c}
+.qa p{color:#8a949d;font-size:16px;margin-top:10px}
+.cta{border:1px solid #2a323b;border-radius:18px;padding:80px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;position:relative;overflow:hidden}
+.cta h2{font-size:72px}
+.cta pre{font-family:Consolas;font-size:18px;background:#0f1317;border:1px solid #232a32;border-radius:10px;padding:20px 26px;color:#c3cbd2;margin-top:28px;display:inline-block}
+footer{border-top:1px solid #1b2027;margin-top:80px;padding:80px 0 40px;color:#8a949d;font-size:15px}
+.fg{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:50px}
+footer h4{color:#e8ecef;font-family:Consolas;font-weight:400;font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:16px}
+footer p{margin:8px 0}
+.copy{display:flex;justify-content:space-between;border-top:1px solid #1b2027;margin-top:60px;padding-top:28px;font-family:Consolas;font-size:14px}
+</style>
+</head>
+<body>
+<div class="status"><div class="w"><span><span class="g">●</span> All systems operational · DHK-1 · DHK-2 · SGP-1</span><span>BDIX peering 40 Gbps · IPv6 ready · <span class="bn">বাংলায় টেকনিক্যাল সাপোর্ট</span></span></div></div>
+<div class="grid-bg">
+<div class="w">
+<nav>
+  <div class="logo"><i></i>BidyutNode</div>
+  <div class="menu"><span>Cloud VPS</span><span>Dedicated</span><span>Kubernetes</span><span>Object Storage</span><span>Pricing</span><span>Docs</span><span>Status</span></div>
+  <div class="navr"><span style="color:#b6bec6">Sign in</span><span class="btn bl">Create account</span></div>
+</nav>
+<section class="hero">
+  <div>
+    <span class="pill"><b>NEW</b> AMD EPYC 9004 nodes live in DHK-2 →</span>
+    <h1>Deploy a Dhaka VPS in <span class="lime">47 seconds.</span></h1>
+    <p class="bn bnl">দেশের ডেটা সেন্টারে, ডেভেলপারদের জন্য তৈরি ক্লাউড সার্ভার</p>
+    <p class="sub">NVMe cloud servers, bare-metal machines and private networks on BDIX. Billed by the hour in taka, paid with card, bKash or bank.</p>
+    <div style="display:flex;gap:14px;margin-top:40px"><span class="btn bl">Deploy a server — from ৳450/mo</span><span class="btn bo">Read the API docs</span></div>
+  </div>
+  <div class="term">
+    <div class="bar"><u></u><u></u><u></u><span>~/projects/bazar-api — bnode</span></div>
+<pre><span class="c2">$</span> <span class="c1">bnode</span> server create \
+    <span class="c3">--name</span> bazar-api-01 <span class="c3">--region</span> dhk-2 \
+    <span class="c3">--plan</span> c2-4gb <span class="c3">--image</span> ubuntu-24.04 \
+    <span class="c3">--ssh-key</span> laptop-ed25519
+<span class="c2">→ allocating NVMe volume ............</span> <span class="c4">ok</span>
+<span class="c2">→ attaching private network 10.20.0.0/16</span> <span class="c4">ok</span>
+<span class="c2">→ booting ubuntu-24.04 ...............</span> <span class="c4">ok</span>
+<span class="c4">✔ server ready in 47s</span>
+
+  id        srv_8f2k1q
+  ipv4      103.XX.XX.21
+  ipv6      2400:XXXX::21
+  region    Dhaka · DHK-2 (BDIX)
+  billing   ৳1.25 / hour  (cap ৳850 / month)
+
+<span class="c2">$</span> <span class="c1">ssh</span> root@103.XX.XX.21
+<span class="c5">Welcome to Ubuntu 24.04 LTS</span> <span class="c2">— load 0.02, mem 6%</span></pre>
+  </div>
+</section>
+<div class="metrics" style="margin-bottom:80px">
+  <div><b>2<span class="lime">ms</span></b><small>to BDIX ISPs from DHK-2</small></div>
+  <div><b>47<span class="lime">s</span></b><small>average boot to SSH</small></div>
+  <div><b>99.99<span class="lime">%</span></b><small>network SLA, credits auto-applied</small></div>
+  <div><b>10<span class="lime">G</span></b><small>uplink per host, unmetered BDIX</small></div>
+  <div><b>৳<span class="lime">0</span></b><small>for inbound traffic &amp; snapshots ≤ 20 GB</small></div>
+</div>
+</div>
+</div>
+
+<div class="w">
+<section class="sec">
+  <span class="tag">configure</span>
+  <h2>Build the exact server you need.</h2>
+  <p class="sub">Drag the sliders. Price updates live, and you only pay for the hours it runs.</p>
+  <div class="cfg">
+    <div class="panel">
+      <div class="sl"><div class="top"><span>vCPU (AMD EPYC, dedicated threads)</span><b>4 vCPU</b></div><div class="track"><i style="width:37%"></i><em style="left:37%"></em></div><div class="ticks"><span>1</span><span>2</span><span>4</span><span>8</span><span>12</span><span>16</span><span>24</span><span>32</span></div></div>
+      <div class="sl"><div class="top"><span>Memory (DDR5 ECC)</span><b>8 GB</b></div><div class="track"><i style="width:30%"></i><em style="left:30%"></em></div><div class="ticks"><span>1 GB</span><span>4 GB</span><span>8 GB</span><span>16 GB</span><span>32 GB</span><span>64 GB</span><span>128 GB</span></div></div>
+      <div class="sl"><div class="top"><span>NVMe storage</span><b>160 GB</b></div><div class="track"><i style="width:22%"></i><em style="left:22%"></em></div><div class="ticks"><span>25 GB</span><span>160 GB</span><span>320 GB</span><span>640 GB</span><span>1 TB</span><span>2 TB</span></div></div>
+      <div class="sl"><div class="top"><span>International bandwidth</span><b>4 TB</b></div><div class="track"><i style="width:40%"></i><em style="left:40%"></em></div><div class="ticks"><span>1 TB</span><span>2 TB</span><span>4 TB</span><span>8 TB</span><span>10 TB</span></div></div>
+      <div class="lbl">Operating system</div>
+      <div class="opts"><div class="opt on">Ubuntu<small>24.04 LTS</small></div><div class="opt">Debian<small>12</small></div><div class="opt">AlmaLinux<small>9</small></div><div class="opt">Rocky<small>9</small></div><div class="opt">Windows<small>Server 2022</small></div><div class="opt">Custom<small>ISO</small></div></div>
+      <div class="lbl" style="margin-top:30px">Region</div>
+      <div class="opts" style="grid-template-columns:repeat(3,1fr)"><div class="opt on">Dhaka DHK-2<small>BDIX · 2 ms</small></div><div class="opt">Dhaka DHK-1<small>BDIX · 3 ms</small></div><div class="opt">Singapore SGP-1<small>global · 38 ms</small></div></div>
+    </div>
+    <div class="panel sum">
+      <h3>Your server</h3>
+      <div class="mono" style="color:#6b757e;font-size:14px;margin-bottom:16px">c-custom · dhk-2</div>
+      <div class="line"><span>4 vCPU</span><b>৳ 1,120</b></div>
+      <div class="line"><span>8 GB RAM</span><b>৳ 640</b></div>
+      <div class="line"><span>160 GB NVMe</span><b>৳ 320</b></div>
+      <div class="line"><span>4 TB international</span><b>৳ 200</b></div>
+      <div class="line"><span>Daily backups (+20%)</span><b>৳ 456</b></div>
+      <div class="line"><span>IPv4 + IPv6</span><b>included</b></div>
+      <div class="price">৳2,736<small> /month</small></div>
+      <div class="mono" style="color:#8a949d;font-size:14px;margin-top:10px">≈ ৳3.75/hour · VAT shown at checkout</div>
+      <div style="display:flex;gap:12px;margin-top:30px"><span class="btn bl" style="flex:1;text-align:center">Deploy now</span><span class="btn bo">Save config</span></div>
+      <div style="margin-top:24px;font-size:14px;color:#8a949d">Pay with card, bKash, Nagad or bank transfer. Prepaid balance or monthly invoice for companies.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><span class="tag">cloud vps plans</span><h2>Fixed plans, priced in taka.</h2></div>
+    <div class="cyc"><span class="on">Hourly</span><span>Monthly</span><span>Yearly −15%</span></div>
+  </div>
+  <table class="ptab">
+    <tr><th>Plan</th><th>vCPU</th><th>Memory</th><th>NVMe</th><th>Transfer</th><th>Hourly</th><th>Monthly</th><th></th></tr>
+    <tr><td>nano-1</td><td>1</td><td>1 GB</td><td>25 GB</td><td>1 TB</td><td class="mono">৳0.65</td><td class="pr">৳450<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+    <tr><td>s1-2gb</td><td>1</td><td>2 GB</td><td>50 GB</td><td>2 TB</td><td class="mono">৳1.10</td><td class="pr">৳750<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+    <tr class="hot"><td>c2-4gb <span class="badge">POPULAR</span></td><td>2</td><td>4 GB</td><td>80 GB</td><td>3 TB</td><td class="mono">৳1.25</td><td class="pr">৳850<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+    <tr><td>c4-8gb</td><td>4</td><td>8 GB</td><td>160 GB</td><td>4 TB</td><td class="mono">৳3.30</td><td class="pr">৳2,250<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+    <tr><td>c8-16gb</td><td>8</td><td>16 GB</td><td>320 GB</td><td>6 TB</td><td class="mono">৳6.40</td><td class="pr">৳4,350<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+    <tr><td>m8-32gb</td><td>8</td><td>32 GB</td><td>480 GB</td><td>8 TB</td><td class="mono">৳9.50</td><td class="pr">৳6,450<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+    <tr><td>c16-64gb</td><td>16</td><td>64 GB</td><td>960 GB</td><td>10 TB</td><td class="mono">৳18.90</td><td class="pr">৳12,800<small>/mo</small></td><td><span class="dep">Deploy</span></td></tr>
+  </table>
+  <p class="mono" style="color:#6b757e;font-size:14px;margin-top:20px">* BDIX traffic is unmetered on every plan. Transfer limits apply to international traffic only.</p>
+</section>
+
+<section class="sec">
+  <span class="tag">bare metal</span>
+  <h2>Dedicated servers, racked in Dhaka.</h2>
+  <p class="sub">Single-tenant machines with full root, IPMI access and 4-hour hardware replacement.</p>
+  <div class="ded">
+    <div class="ph"><img src="img/rack.jpg" alt=""><div><span class="c4">●</span> DHK-2 · Hall B · Row 07<br>412 machines online · 38 ready to deploy</div></div>
+    <div class="dcards" id="dcards"></div>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="tag">network</span>
+  <h2>Close to your users. <span class="lime">Really close.</span></h2>
+  <div class="mapwrap">
+    <div class="map">
+      <svg width="100%" height="100%" viewBox="0 0 1120 560" id="dots"></svg>
+      <div class="pin" style="left:46%;top:40%"><i></i><span>DHK-1 · Tejgaon</span></div>
+      <div class="pin" style="left:49%;top:47%"><i></i><span>DHK-2 · Purbachal</span></div>
+      <div class="pin edge" style="left:55%;top:62%"><i></i><span>Edge · Chattogram</span></div>
+      <div class="pin edge" style="left:41%;top:28%"><i></i><span>Edge · Rajshahi</span></div>
+      <div class="pin" style="left:80%;top:86%"><i></i><span>SGP-1 · Singapore</span></div>
+      <div class="pin edge" style="left:12%;top:52%"><i></i><span>PoP · Mumbai</span></div>
+      <div style="position:absolute;left:28px;bottom:24px;font-family:Consolas;font-size:14px;color:#8a949d"><span class="lime">●</span> data centre &nbsp;&nbsp; <span style="color:#7dd3fc">●</span> edge / PoP</div>
+    </div>
+    <div class="panel lat">
+      <h3 style="font-size:26px">Round-trip latency</h3>
+      <div class="mono" style="color:#6b757e;font-size:14px">ping from a Dhaka home broadband line, ms (lower is better)</div>
+      <div class="row"><span>BidyutNode DHK-2</span><div class="t"><i style="width:3%"></i></div><b>2 ms</b></div>
+      <div class="row"><span>BidyutNode DHK-1</span><div class="t"><i style="width:4%"></i></div><b>3 ms</b></div>
+      <div class="row"><span>Chattogram edge</span><div class="t"><i style="width:7%;background:#7dd3fc"></i></div><b>6 ms</b></div>
+      <div class="row"><span>Singapore cloud</span><div class="t"><i style="width:28%;background:#4a535c"></i></div><b>38 ms</b></div>
+      <div class="row"><span>Mumbai cloud</span><div class="t"><i style="width:40%;background:#4a535c"></i></div><b>54 ms</b></div>
+      <div class="row"><span>Frankfurt cloud</span><div class="t"><i style="width:100%;background:#4a535c"></i></div><b>168 ms</b></div>
+      <div style="border-top:1px solid #1d232a;margin-top:26px;padding-top:22px;font-size:15px;color:#9aa4ad">Direct peering with 30+ Bangladeshi ISPs and mobile operators through BDIX, plus two international transit providers.</div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="tag">console</span>
+  <h2>A console that stays out of your way.</h2>
+  <div class="dash">
+    <div class="dhead"><div class="logo" style="font-size:22px"><i style="width:28px;height:28px"></i>console</div><div class="dtabs"><span class="on">Servers</span><span>Volumes</span><span>Networks</span><span>Firewalls</span><span>Snapshots</span><span>API tokens</span><span>Billing</span></div><span class="btn bl" style="padding:10px 20px;font-size:15px">+ New server</span></div>
+    <div class="dbody">
+      <div class="servers" id="srv"></div>
+      <div class="mon">
+        <div class="mbox"><div class="tt"><span>bazar-api-01 · CPU</span><span>24h</span></div><b>18%</b>
+          <svg width="100%" height="70" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0,55 L20,50 40,52 60,40 80,44 100,30 120,38 140,35 160,20 180,28 200,26 220,40 240,36 260,22 280,30 300,18 320,25 340,32 360,28 380,35 400,30" fill="none" stroke="#c8f53c" stroke-width="2"/></svg></div>
+        <div class="mbox"><div class="tt"><span>bazar-api-01 · Network</span><span>in / out</span></div><b>212 <span style="font-size:18px;color:#8a949d">Mbps</span></b>
+          <svg width="100%" height="70" viewBox="0 0 400 70" preserveAspectRatio="none"><path d="M0,40 L25,35 50,42 75,30 100,33 125,20 150,28 175,22 200,30 225,18 250,25 275,15 300,22 325,30 350,20 375,26 400,18" fill="none" stroke="#7dd3fc" stroke-width="2"/><path d="M0,58 L25,55 50,57 75,50 100,54 125,46 150,52 175,48 200,55 225,44 250,50 275,46 300,52 325,55 350,47 375,52 400,49" fill="none" stroke="#4a535c" stroke-width="2"/></svg></div>
+        <div class="mbox"><div class="tt"><span>This month</span><span>prepaid balance ৳18,400</span></div><b>৳6,912</b><div class="mono" style="font-size:13px;color:#6b757e">5 servers · 2 volumes · 1 load balancer</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="feat">
+    <div>
+      <span class="tag">api first</span>
+      <h2>Everything in the console is in the API.</h2>
+      <p class="sub">REST API, a CLI, and a Terraform provider. Automate deploys from your CI pipeline in a few lines.</p>
+      <div class="term" style="margin-top:40px">
+        <div class="bar"><u></u><u></u><u></u><span>deploy.sh</span></div>
+<pre style="font-size:16px"><span class="c2"># create a snapshot before every release</span>
+<span class="c1">curl</span> -X POST https://api.bidyutnode.com.bd/v1/snapshots \
+  -H <span class="c5">"Authorization: Bearer $BNODE_TOKEN"</span> \
+  -d <span class="c5">'{"server":"srv_8f2k1q","name":"pre-v2.4"}'</span>
+
+<span class="c2"># then scale up for Eid sale traffic</span>
+<span class="c1">bnode</span> server resize srv_8f2k1q <span class="c3">--plan</span> c8-16gb</pre>
+      </div>
+    </div>
+    <div class="fgrid">
+      <div><i>01</i><h3>Snapshots &amp; backups</h3><p>One-click snapshots, daily automated backups with 14-day retention.</p></div>
+      <div><i>02</i><h3>Cloud firewall</h3><p>Stateful rules applied at the network edge, free on every server.</p></div>
+      <div><i>03</i><h3>Private networking</h3><p>Isolated VPCs between servers at 10 Gbps, no transfer charges.</p></div>
+      <div><i>04</i><h3>Floating IPs</h3><p>Move an IP between servers in seconds for simple failover.</p></div>
+      <div><i>05</i><h3>Load balancers</h3><p>Managed L4/L7 balancing with free Let's Encrypt SSL.</p></div>
+      <div><i>06</i><h3>Block volumes</h3><p>Attach up to 10 TB of NVMe storage, resize without reboot.</p></div>
+      <div><i>07</i><h3>DDoS protection</h3><p>Always-on filtering up to 400 Gbps on every IP.</p></div>
+      <div><i>08</i><h3>Managed Kubernetes</h3><p>Free control plane. Pay only for worker nodes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end">
+    <div><span class="tag">status</span><h2>90 days, in public.</h2></div>
+    <span class="mono" style="color:#8a949d">status.bidyutnode.com.bd</span>
+  </div>
+  <div class="up" id="up"></div>
+</section>
+
+<section class="sec">
+  <span class="tag">facility</span>
+  <h2>Our own racks. Not someone else's.</h2>
+  <p class="sub">Two Tier III certified data halls in Dhaka, run by our own engineers on site, around the clock.</p>
+  <div class="dcg">
+    <div class="big"><img src="img/drives.jpg" alt=""></div>
+    <div><img src="img/fans.jpg" alt=""></div>
+    <div class="txt"><span class="mono" style="font-size:14px">// power</span><div><b>2N</b><div style="font-weight:600;margin-top:8px">Redundant power feeds, UPS and diesel generators with 72-hour fuel on site</div></div></div>
+    <div class="txt" style="background:#0f1317;color:#e8ecef;border:1px solid #1d232a"><span class="mono" style="font-size:14px;color:#c8f53c">// cooling</span><div><b>N+1</b><div style="font-weight:600;margin-top:8px;color:#9aa4ad">Precision cooling with hot-aisle containment</div></div></div>
+    <div><img src="img/green.jpg" alt=""></div>
+  </div>
+  <div class="dcspec">
+    <div><b>1,200+ racks</b><small>across DHK-1 and DHK-2</small></div>
+    <div><b>Fire suppression</b><small>Clean-agent gas, zone-wise</small></div>
+    <div><b>Biometric access</b><small>Mantrap entry, 24/7 CCTV</small></div>
+    <div><b>Colocation</b><small>1U to full racks from ৳6,500/mo</small></div>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="tag">managed or not</span>
+  <h2>Do it yourself, or let us run it.</h2>
+  <table class="cmp">
+    <tr><th></th><th>Unmanaged<small>you have root, we keep the hardware running</small></th><th style="color:#c8f53c">Managed<small>+ ৳2,500/server/month</small></th></tr>
+    <tr><td>Hardware, network and hypervisor</td><td class="y">✓ included</td><td class="y">✓ included</td></tr>
+    <tr><td>OS install and security patches</td><td class="n">— you</td><td class="y">✓ weekly</td></tr>
+    <tr><td>Control panel setup (cPanel, Plesk or none)</td><td class="n">— you</td><td class="y">✓ on request</td></tr>
+    <tr><td>Monitoring and alert response</td><td>Email alerts</td><td class="y">✓ engineer on call 24/7</td></tr>
+    <tr><td>Backup restore help</td><td>Self-service</td><td class="y">✓ we restore for you</td></tr>
+    <tr><td>Performance tuning (Nginx, MySQL, PHP-FPM)</td><td class="n">—</td><td class="y">✓ included</td></tr>
+    <tr><td>Response time</td><td>Within 4 hours</td><td class="y">Within 15 minutes</td></tr>
+  </table>
+</section>
+
+<section class="sec">
+  <span class="tag">developers say</span>
+  <h2>Shipped by teams across Bangladesh</h2>
+  <div class="revs">
+    <div class="rev"><p>“We moved our delivery app API from Singapore to DHK-2. Average response time dropped from 140 ms to 22 ms for riders on mobile data.”</p><div class="who"><div class="av" style="background:#c8f53c">NI</div><div><b>Nafis I.</b><small>CTO, logistics startup</small></div></div></div>
+    <div class="rev"><p>“Hourly billing in taka and paying by bKash means I can spin up a test cluster for a weekend and it costs me less than lunch.”</p><div class="who"><div class="av" style="background:#7dd3fc">SR</div><div><b>Sadia R.</b><small>Freelance DevOps engineer</small></div></div></div>
+    <div class="rev"><p>“Their engineer joined our call at 2 am during a DDoS on launch night. Real people, real knowledge. That is rare.”</p><div class="who"><div class="av" style="background:#fbbf24">AK</div><div><b>Arif K.</b><small>Lead dev, ed-tech platform</small></div></div></div>
+  </div>
+</section>
+
+<section class="sec sup">
+  <div class="ph"><img src="img/tech.jpg" alt=""></div>
+  <div>
+    <span class="tag">support</span>
+    <h2>Engineers answer. Not scripts.</h2>
+    <p class="sub">Every ticket goes to a Linux engineer in our Dhaka NOC. Bangla or English, whatever is easier for you.</p>
+    <p class="bn" style="font-size:22px;color:#c8f53c;margin-top:14px">রাত ৩টায়ও সমস্যা হলে আমরা আছি।</p>
+    <div class="sl2">
+      <div><b>Ticket</b><span>From console, with server context attached</span><em>~12 min</em></div>
+      <div><b>Live chat</b><span>Engineers online 24/7</span><em>~3 min</em></div>
+      <div><b>Phone</b><span>09XXX-XXXXXX (NOC hotline)</span><em>24/7</em></div>
+      <div><b>Community forum</b><span>2,400 developers sharing configs</span><em>open</em></div>
+      <div><b>Docs</b><span>180+ tutorials, API reference</span><em>EN / বাংলা</em></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="tag">faq</span>
+  <h2>Before you deploy</h2>
+  <div class="faq">
+    <div class="qa"><h3>How does hourly billing work?</h3><p>Servers are billed per hour from a prepaid balance, capped at the monthly price. Delete a server and billing stops the same hour.</p></div>
+    <div class="qa"><h3>Can I pay with bKash or Nagad?</h3><p>Yes. Top up your balance with bKash, Nagad, card or bank transfer. Companies can get monthly invoices with VAT.</p></div>
+    <div class="qa"><h3>Is BDIX traffic really unmetered?</h3></div>
+    <div class="qa"><h3>Do you offer Windows servers?</h3></div>
+    <div class="qa"><h3>Can I bring my own IP addresses?</h3></div>
+    <div class="qa"><h3>What is your SLA credit policy?</h3></div>
+  </div>
+</section>
+
+<section class="cta grid-bg">
+  <div>
+    <h2>Your first server is <span class="lime">৳500 on us.</span></h2>
+    <p class="sub">Sign up, verify your phone number, and get ৳500 credit to try any plan for 30 days.</p>
+    <pre><span class="c2">$</span> <span class="c1">curl</span> -sL get.bidyutnode.com.bd | sh</pre>
+  </div>
+  <span class="btn bl" style="font-size:22px;padding:24px 44px">Create free account</span>
+</section>
+</div>
+
+<footer>
+  <div class="w">
+    <div class="fg">
+      <div><div class="logo" style="color:#e8ecef"><i></i>BidyutNode</div><p style="margin-top:18px;max-width:360px">Cloud VPS, dedicated servers and colocation in Dhaka, Bangladesh.</p><p>Plot 00, Purbachal, Dhaka</p><p>09XXX-XXXXXX · NOC 24/7</p></div>
+      <div><h4>Products</h4><p>Cloud VPS</p><p>Dedicated servers</p><p>Kubernetes</p><p>Object storage</p><p>Colocation</p></div>
+      <div><h4>Developers</h4><p>Docs</p><p>API reference</p><p>CLI</p><p>Terraform</p><p>Community</p></div>
+      <div><h4>Company</h4><p>About</p><p>Data centres</p><p>Careers</p><p>Blog</p></div>
+      <div><h4>Legal</h4><p>Terms</p><p>SLA</p><p>Acceptable use</p><p>Privacy</p></div>
+    </div>
+    <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span><span class="g">●</span> All systems operational</span></div>
+  </div>
+</footer>
+<script>
+const D=[["EPYC Starter","AMD EPYC 4344P · 8 cores","64 GB DDR5","2 × 1 TB NVMe","1 Gbps unmetered","1 × IPv4 + /64","৳14,500"],["EPYC Pro","AMD EPYC 9124 · 16 cores","128 GB DDR5","2 × 1.92 TB NVMe","10 Gbps BDIX","5 × IPv4 + /56","৳26,900"],["Xeon Storage","Intel Xeon Silver · 12 cores","96 GB DDR4","4 × 8 TB HDD + 2 × 960 GB","1 Gbps unmetered","1 × IPv4 + /64","৳21,500"],["EPYC Max","AMD EPYC 9354 · 32 cores","256 GB DDR5","4 × 3.84 TB NVMe","10 Gbps + 40G private","13 × IPv4 + /56","৳48,000"]];
+document.getElementById('dcards').innerHTML=D.map(d=>`<div class="dcard"><h3>${d[0]}</h3><div class="cpu">${d[1]}</div><div class="spec"><div><b>${d[2]}</b>memory</div><div><b>${d[3]}</b>storage</div><div><b>${d[4]}</b>network</div><div><b>${d[5]}</b>IP addresses</div></div><div class="foot"><div><b>${d[6]}</b><span style="color:#8a949d"> /mo</span></div><span class="stock">● ready in 2 hours</span></div></div>`).join('');
+// dot map
+let s='';const rnd=(a=>()=>(a=(a*9301+49297)%233280)/233280)(7);
+for(let y=20;y<560;y+=22)for(let x=20;x<1120;x+=22){
+ const nx=x/1120,ny=y/560;
+ let land=(nx>0.05&&nx<0.32&&ny>0.15&&ny<0.75&&(ny<0.5||nx>0.12+((ny-0.5)*0.4)))  // india-ish west block
+  ||(nx>0.3&&nx<0.62&&ny>0.1&&ny<0.7&&!(nx>0.52&&ny>0.62))
+  ||(nx>0.62&&nx<0.75&&ny>0.15&&ny<0.8)
+  ||(nx>0.72&&nx<0.86&&ny>0.55&&ny<0.95&&nx<0.72+((ny-0.5)*0.4))
+  ||(nx>0.75&&nx<0.97&&ny>0.05&&ny<0.45);
+ if(land) s+=`<circle cx="${x}" cy="${y}" r="${rnd()>0.92?3.2:2.4}" fill="${rnd()>0.9?'#3a434d':'#232a32'}"/>`;}
+s+=`<path d="M515,224 C600,368 760,420 896,481" stroke="#c8f53c" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 6"/><path d="M515,224 C380,210 250,262 134,291" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 6"/><path d="M549,262 L616,347" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 6"/><path d="M515,224 L459,157" stroke="#7dd3fc" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="6 6"/>`;
+document.getElementById('dots').innerHTML=s;
+const S=[["bazar-api-01","c2-4gb · ubuntu 24.04","dhk-2","103.XX.XX.21","2 vCPU / 4 GB"],["bazar-api-02","c2-4gb · ubuntu 24.04","dhk-2","103.XX.XX.22","2 vCPU / 4 GB"],["bazar-db","m8-32gb · debian 12","dhk-2","10.20.0.5 (private)","8 vCPU / 32 GB"],["bazar-worker","c4-8gb · ubuntu 24.04","dhk-1","103.XX.XX.40","4 vCPU / 8 GB"],["staging","s1-2gb · alma 9","sgp-1","128.XX.XX.9","1 vCPU / 2 GB"],["ci-runner","c8-16gb · ubuntu 24.04","dhk-1","103.XX.XX.41","8 vCPU / 16 GB"]];
+const sp=()=>{let p='M0,20';for(let i=1;i<=12;i++)p+=` L${i*10},${6+Math.round(rnd()*18)}`;return `<svg class="spark" width="120" height="28" viewBox="0 0 120 28"><path d="${p}" fill="none" stroke="#c8f53c" stroke-width="1.5"/></svg>`};
+document.getElementById('srv').innerHTML=`<div class="srv h"><span></span><span>Name</span><span>Region</span><span>IP</span><span>Size</span><span>CPU 1h</span></div>`+S.map(r=>`<div class="srv"><span class="led"></span><div><b>${r[0]}</b><small>${r[1]}</small></div><span class="mono">${r[2]}</span><span class="mono" style="font-size:14px">${r[3]}</span><span>${r[4]}</span>${sp()}</div>`).join('');
+const R=[["DHK-2 · Compute","100.00%",[]],["DHK-1 · Compute","99.99%",[41]],["SGP-1 · Compute","100.00%",[]],["Block storage","99.98%",[22,23]],["Network · BDIX","100.00%",[]],["Network · International","99.97%",[63]],["API &amp; console","99.99%",[12]]];
+document.getElementById('up').innerHTML=R.map(r=>`<div class="uprow"><span>${r[0]}</span><div class="ubars">${Array.from({length:90},(_,i)=>`<i class="${r[2].includes(i)?(i==63?'re':'wa'):''}"></i>`).join('')}</div><b>${r[1]}</b></div>`).join('')+`<div class="uprow mono" style="font-size:13px;color:#6b757e"><span></span><div style="display:flex;justify-content:space-between"><span>90 days ago</span><span>today</span></div><span></span></div>`;
+</script>
+</body>
+</html>

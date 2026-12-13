@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Velora Residences | Private Residences in Gulshan &amp; Baridhara</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--em:#0d1d19;--em2:#132a24;--em3:#1c3a32;--gd:#c9b07a;--gd2:#e3d3ad;--sg:#e7ebe5;--ink:#15211d;--mut:#8ea39a;--ln:rgba(201,176,122,.28)}
+body{width:1920px;background:var(--em);color:#d9e0db;font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.65}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.sans{font-family:"Segoe UI",Arial,sans-serif}
+.ey{font-family:"Segoe UI",Arial,sans-serif;font-size:13px;letter-spacing:5px;text-transform:uppercase;color:var(--gd)}
+.t1{font-weight:400;font-size:64px;line-height:1.08;color:#f3efe6;letter-spacing:-.5px}
+.t1 i{color:var(--gd)}
+.lt .t1{color:var(--ink)}
+.lt{background:var(--sg);color:#3c4a44}
+.lt .ey{color:#8a7341}
+.btn{display:inline-block;font-family:"Segoe UI",Arial;font-size:13px;letter-spacing:4px;text-transform:uppercase;padding:18px 34px;border:1px solid var(--gd);color:var(--gd)}
+.btn.f{background:var(--gd);color:var(--em)}
+.lt .btn{border-color:var(--ink);color:var(--ink)}
+.lt .btn.f{background:var(--ink);color:var(--gd2)}
+.sec{padding:76px 0}
+.hd{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:60px}
+.hd p{max-width:600px;justify-self:end;color:var(--mut)}
+.lt .hd p{color:#5e6c66}
+.rule{height:1px;background:var(--ln)}
+/* top/nav */
+.top{border-bottom:1px solid var(--ln);font-family:"Segoe UI";font-size:13px;letter-spacing:2px;color:var(--mut)}
+.top .wrap{display:flex;justify-content:space-between;height:46px;align-items:center}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:120px}
+.nav .l,.nav .r{display:flex;gap:42px;font-family:"Segoe UI";font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#c3cdc7}
+.nav .r{justify-content:flex-end;align-items:center}
+.mono{text-align:center}
+.mono .v{width:58px;height:58px;border:1px solid var(--gd);transform:rotate(45deg);margin:0 auto 14px;display:flex;align-items:center;justify-content:center}
+.mono .v span{transform:rotate(-45deg);font-size:28px;color:var(--gd);font-style:italic}
+.mono b{display:block;font-weight:400;font-size:24px;letter-spacing:10px;color:#f3efe6}
+.mono small{font-family:"Segoe UI";font-size:11px;letter-spacing:6px;color:var(--mut)}
+/* hero */
+.hero{height:900px;position:relative;background:url(img/hero.jpg) center 55%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,29,25,.55) 0,rgba(13,29,25,.1) 35%,rgba(13,29,25,.25) 65%,rgba(13,29,25,.95) 100%)}
+.hero .in{position:absolute;left:0;right:0;top:120px;text-align:center}
+.hero h1{font-weight:400;font-size:112px;line-height:1;color:#fff;letter-spacing:-1px}
+.hero h1 i{color:var(--gd2)}
+.hero .bnl{font-size:30px;color:#efe6cf;margin-top:24px}
+.hero .ey{color:#efe6cf}
+.qs{position:absolute;left:50%;transform:translateX(-50%);bottom:70px;width:1680px;display:grid;grid-template-columns:repeat(4,1fr) 260px;background:rgba(13,29,25,.72);border:1px solid var(--ln);backdrop-filter:blur(6px)}
+.qs div{padding:26px 32px;border-right:1px solid var(--ln)}
+.qs label{display:block;font-family:"Segoe UI";font-size:11px;letter-spacing:4px;color:var(--gd);text-transform:uppercase}
+.qs span{font-size:22px;color:#fff}
+.qs .go{background:var(--gd);color:var(--em);display:flex;align-items:center;justify-content:center;font-family:"Segoe UI";letter-spacing:4px;font-size:14px;font-weight:600;border:0}
+/* intro */
+.intro{text-align:center;padding:100px 0 84px}
+.intro p.big{font-size:40px;line-height:1.4;color:#f3efe6;max-width:1300px;margin:30px auto 0}
+.intro p.big i{color:var(--gd)}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.nums div{padding:40px 0;border-right:1px solid var(--ln)}
+.nums div:last-child{border:0}
+.nums b{display:block;font-weight:400;font-size:60px;color:var(--gd);line-height:1.1}
+.nums span{font-family:"Segoe UI";font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--mut)}
+/* collection */
+.col{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.rc .im{height:480px;background-size:cover;background-position:center;position:relative}
+.rc .im span{position:absolute;top:22px;left:22px;font-family:"Segoe UI";font-size:11px;letter-spacing:3px;text-transform:uppercase;background:rgba(243,239,230,.92);color:var(--ink);padding:7px 12px}
+.rc .no{font-size:15px;color:#8a7341;font-style:italic;margin-top:24px}
+.rc h3{font-weight:400;font-size:32px;color:var(--ink);line-height:1.15}
+.rc .ar{font-family:"Segoe UI";font-size:14px;color:#5e6c66;letter-spacing:1px;margin:4px 0 16px}
+.rc .sp{display:flex;gap:0;border-top:1px solid #c7cec7;border-bottom:1px solid #c7cec7;font-family:"Segoe UI";font-size:14px;color:#3c4a44}
+.rc .sp div{flex:1;padding:12px 0}
+.rc .sp b{display:block;font-family:Georgia;font-weight:400;font-size:20px;color:var(--ink)}
+.rc .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.rc .pr b{font-weight:400;font-size:28px;color:var(--ink)}
+.rc .pr a{font-family:"Segoe UI";font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#8a7341;border-bottom:1px solid #8a7341}
+/* signature */
+.sig{position:relative;height:820px;background:url(img/lounge.jpg) center 60%/cover}
+.sig:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,29,25,.96) 0,rgba(13,29,25,.8) 38%,rgba(13,29,25,0) 70%)}
+.sig .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+.sig .bx{width:700px}
+.sig p{color:#b9c6c0;margin:24px 0 36px}
+.sig dl{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln);margin-bottom:40px}
+.sig dl div{padding:18px 0;border-bottom:1px solid var(--ln)}
+.sig dt{font-family:"Segoe UI";font-size:11px;letter-spacing:4px;color:var(--gd);text-transform:uppercase}
+.sig dd{font-size:24px;color:#fff}
+/* plan */
+.plw{display:grid;grid-template-columns:1040px 1fr;gap:70px;align-items:start}
+.pln{border:1px solid var(--ln);padding:50px;position:relative;height:700px;background:var(--em2)}
+.pln .o{position:absolute;left:50px;top:50px;right:50px;bottom:90px;border:3px solid var(--gd)}
+.r2{position:absolute;border:1.5px solid var(--gd);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:17px;color:var(--gd2);text-align:center;font-style:italic}
+.r2 small{font-family:"Segoe UI";font-style:normal;font-size:12px;letter-spacing:2px;color:var(--mut)}
+.r2.h{background:rgba(201,176,122,.1)}
+.pln .cap{position:absolute;left:50px;bottom:34px;font-family:"Segoe UI";font-size:12px;letter-spacing:3px;color:var(--mut);text-transform:uppercase}
+.pln .cmp{position:absolute;right:50px;bottom:26px;width:44px;height:44px;border:1px solid var(--gd);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--gd);font-size:15px}
+.lvl{display:flex;gap:0;margin:24px 0 30px;border:1px solid var(--ln)}
+.lvl span{flex:1;text-align:center;padding:14px;font-family:"Segoe UI";font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--mut);border-right:1px solid var(--ln)}
+.lvl span:last-child{border:0}
+.lvl span.on{background:var(--gd);color:var(--em)}
+.rl div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--ln);font-size:17px}
+.rl div span:last-child{color:var(--gd2);font-family:"Segoe UI";font-size:15px}
+/* gallery */
+.gl{display:grid;grid-template-columns:1.2fr .8fr 1fr;grid-template-rows:330px 330px;gap:16px}
+.gl div{background-size:cover;background-position:center;position:relative}
+.gl .a{grid-row:span 2}
+.gl div i{position:absolute;left:24px;bottom:20px;color:#fff;font-size:20px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+/* services */
+.svc{display:grid;grid-template-columns:760px 1fr;gap:90px;align-items:center}
+.svc .im{height:680px;background:url(img/pool.jpg) center/cover;position:relative}
+.svc .im:after{content:"";position:absolute;left:-24px;top:-24px;right:24px;bottom:24px;border:1px solid var(--gd);z-index:-1}
+.sl{margin-top:40px}
+.sl>div{display:grid;grid-template-columns:90px 1fr;padding:24px 0;border-bottom:1px solid var(--ln)}
+.sl em{font-size:30px;color:var(--gd)}
+.sl b{font-weight:400;font-size:25px;color:#f3efe6;display:block}
+.sl span{color:var(--mut);font-size:16px}
+/* map */
+.mapw{display:grid;grid-template-columns:1fr 520px;gap:0;border:1px solid #c7cec7}
+.mp{height:640px;position:relative;background:#dfe4dd;overflow:hidden}
+.mp .lk{position:absolute;background:#c3d0cb;border-radius:46% 54% 40% 60%/50% 40% 60% 50%}
+.mp .rd{position:absolute;background:#f3f5f2;height:12px}
+.mp .gn{position:absolute;background:#ced9c8;border-radius:6px}
+.mp .lb{position:absolute;font-family:"Segoe UI";font-size:12px;letter-spacing:4px;color:#6f7d77;text-transform:uppercase}
+.mk{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:10px;font-family:"Segoe UI";font-size:14px;color:var(--ink);white-space:nowrap}
+.mk i{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
+.mk.v i{width:30px;height:30px;background:var(--gd);box-shadow:0 0 0 10px rgba(201,176,122,.3)}
+.mk.v{font-family:Georgia;font-size:20px;font-style:italic}
+.mside{background:#fff;padding:50px}
+.mside h3{font-weight:400;font-size:32px;color:var(--ink);margin-bottom:20px}
+.mside div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #e1e5df;font-size:17px}
+.mside div b{font-weight:400;color:#8a7341;font-style:italic}
+/* progress */
+.tl{display:grid;grid-template-columns:repeat(6,1fr);position:relative;margin-top:20px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:11px;height:1px;background:var(--ln)}
+.tl:after{content:"";position:absolute;left:0;width:61%;top:10px;height:3px;background:var(--gd)}
+.ms{padding-right:30px;position:relative}
+.ms i{display:block;width:23px;height:23px;border-radius:50%;border:1px solid var(--gd);background:var(--em);margin-bottom:24px;position:relative;z-index:1}
+.ms.d i{background:var(--gd)}
+.ms.n i{box-shadow:0 0 0 8px rgba(201,176,122,.25);background:var(--gd2)}
+.ms small{font-family:"Segoe UI";font-size:12px;letter-spacing:3px;color:var(--gd);text-transform:uppercase}
+.ms b{display:block;font-weight:400;font-size:22px;color:#f3efe6;margin:4px 0}
+.ms span{font-size:15px;color:var(--mut)}
+.prow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:60px}
+.prow div{height:300px;background-size:cover;background-position:center;position:relative}
+.prow div b{position:absolute;left:0;bottom:0;background:var(--em);font-weight:400;font-style:italic;color:var(--gd2);padding:10px 20px;font-size:16px}
+/* finance */
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #c7cec7;background:#fff}
+.fin .l{padding:60px;border-right:1px solid #c7cec7}
+.fin .r{padding:60px;background:var(--ink);color:#d9e0db}
+.fr{margin:26px 0}
+.fr .a{display:flex;justify-content:space-between;font-family:"Segoe UI";font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#5e6c66}
+.fr .v{font-size:30px;color:var(--ink);border-bottom:1px solid #c7cec7;padding:6px 0 12px;display:flex;justify-content:space-between}
+.fr .v small{font-family:"Segoe UI";font-size:14px;color:#8a7341;align-self:flex-end}
+.fin .r .big{font-size:78px;color:var(--gd);line-height:1;margin:20px 0 8px}
+.fin .r .ln{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--ln);font-size:17px}
+.fin .r .ln span:last-child{color:#fff}
+/* spec */
+.spg{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ln)}
+.spg div{padding:40px 40px 40px 0;border-bottom:1px solid var(--ln)}
+.spg div:nth-child(3n+2),.spg div:nth-child(3n){padding-left:40px;border-left:1px solid var(--ln)}
+.spg em{font-size:16px;color:var(--gd)}
+.spg b{display:block;font-weight:400;font-size:27px;color:#f3efe6;margin:8px 0}
+.spg span{color:var(--mut);font-size:16px}
+/* viewing */
+.view{display:grid;grid-template-columns:1fr 820px}
+.view .ph{background:linear-gradient(0deg,rgba(13,29,25,.92) 0,rgba(13,29,25,.2) 55%,rgba(13,29,25,0) 100%),url(img/lobby.jpg) center/cover;position:relative}
+.view .ph>div{position:absolute;left:60px;bottom:60px;right:60px}
+.view .ph h2{font-weight:400;font-size:72px;line-height:1.02;color:#fff;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.view .fm{background:var(--em2);padding:64px 80px}
+.fl{border-bottom:1px solid var(--ln);padding:14px 0 12px;margin-bottom:22px}
+.fl label{display:block;font-family:"Segoe UI";font-size:11px;letter-spacing:4px;color:var(--gd);text-transform:uppercase}
+.fl span{font-size:22px;color:#6f8079}
+.fl span.v{color:#f3efe6}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.ch{display:flex;gap:12px;margin:8px 0 30px}
+.ch span{border:1px solid var(--ln);padding:10px 18px;font-family:"Segoe UI";font-size:13px;letter-spacing:2px;color:var(--mut)}
+.ch span.on{border-color:var(--gd);color:var(--gd);background:rgba(201,176,122,.08)}
+/* advisors */
+.adv{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.ad{border:1px solid #c7cec7;padding:40px;background:#fff;text-align:center}
+.ad .mn{width:110px;height:110px;border-radius:50%;border:1px solid #8a7341;margin:0 auto 22px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#8a7341;font-style:italic;background:var(--sg)}
+.ad b{display:block;font-weight:400;font-size:26px;color:var(--ink)}
+.ad span{font-family:"Segoe UI";font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#5e6c66}
+.ad p{font-size:16px;margin-top:14px;color:#5e6c66}
+/* quotes */
+.qq{text-align:center;max-width:1300px;margin:0 auto}
+.qq .qm{font-size:120px;line-height:.5;color:var(--gd)}
+.qq p{font-size:42px;line-height:1.35;color:#f3efe6;font-style:italic;margin:30px 0}
+.who{display:inline-flex;align-items:center;gap:16px;text-align:left}
+.who .c{width:60px;height:60px;border-radius:50%;border:1px solid var(--gd);display:flex;align-items:center;justify-content:center;color:var(--gd);font-size:20px;font-style:italic}
+.who b{display:block;font-weight:400;color:#fff}
+.who small{font-family:"Segoe UI";font-size:13px;color:var(--mut);letter-spacing:1px}
+.q2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:80px}
+.q2 div.c2{border:1px solid var(--ln);padding:44px}
+.q2 p{font-size:21px;color:#d9e0db;margin-bottom:26px}
+/* faq */
+.fq{display:grid;grid-template-columns:600px 1fr;gap:100px}
+.qa{border-bottom:1px solid #c7cec7;padding:28px 0}
+.qa h4{font-weight:400;font-size:25px;color:var(--ink);display:flex;justify-content:space-between}
+.qa h4:after{content:"+";color:#8a7341;font-family:"Segoe UI";font-weight:300;font-size:30px;line-height:1}
+.qa p{color:#5e6c66;margin-top:12px;font-size:17px}
+/* footer */
+.ft{padding:90px 0 0}
+.ft .cta{text-align:center;padding-bottom:80px;border-bottom:1px solid var(--ln)}
+.ft .cta h2{font-weight:400;font-size:90px;line-height:1.05;color:#f3efe6}
+.ft .cta h2 i{color:var(--gd)}
+.ft .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;padding:70px 0;font-family:"Segoe UI";font-size:15px;color:var(--mut)}
+.ft h5{font-family:"Segoe UI";font-size:12px;letter-spacing:4px;color:var(--gd);font-weight:400;margin-bottom:18px}
+.ft li{list-style:none;margin-bottom:10px}
+.ft .bt{border-top:1px solid var(--ln);padding:28px 0;display:flex;justify-content:space-between;font-family:"Segoe UI";font-size:13px;letter-spacing:1px;color:var(--mut)}
+.fin .r .btn.f{background:var(--gd);color:var(--em);border-color:var(--gd)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>PRIVATE VIEWINGS BY APPOINTMENT ONLY</span><span class="bn" style="letter-spacing:0;font-size:15px">গুলশান · বারিধারা · বনানী</span><span>CONCIERGE 09XXX-XXXXXX</span></div></div>
+<div class="nav"><div class="wrap">
+ <div class="l"><span>Residences</span><span>The Lakehouse</span><span>Craft</span></div>
+ <div class="mono"><div class="v"><span>V</span></div><b>VELORA</b><small>RESIDENCES · DHAKA</small></div>
+ <div class="r"><span>Journal</span><span>Contact</span><a class="btn">Private Viewing</a></div>
+</div></div>
+
+<div class="hero">
+ <div class="in"><div class="ey">Gulshan · Baridhara · Banani</div><h1>Quiet luxury,<br><i>by the lake.</i></h1><div class="bnl bn">শহরের মাঝেই নিরিবিলি আভিজাত্য</div></div>
+ <div class="qs"><div><label>Neighbourhood</label><span>Gulshan 2</span></div><div><label>Residence</label><span>Penthouse</span></div><div><label>Bedrooms</label><span>4 +</span></div><div><label>Investment</label><span>৳ 10 – 20 Cr</span></div><div class="go">VIEW RESIDENCES</div></div>
+</div>
+
+<section class="intro"><div class="wrap">
+ <div class="ey">The Velora way</div>
+ <p class="big">We build only a handful of homes each year. Every one sits on a <i>quiet, tree-lined road</i>, has no more than one residence per floor, and is finished to the level our families would want to live in themselves.</p>
+ <p class="bn" style="font-size:24px;color:var(--gd2);margin-top:26px">প্রতি তলায় একটি মাত্র রেসিডেন্স</p>
+ <div class="nums"><div><b>14</b><span>residences delivered</span></div><div><b>1</b><span>residence per floor</span></div><div><b>6,200</b><span>sft average size</span></div><div><b>3</b><span>lakefront addresses</span></div></div>
+</div></section>
+
+<section class="sec lt"><div class="wrap">
+ <div class="hd"><div><div class="ey">The collection · 2026</div><h2 class="t1">Four addresses,<br><i>each one of a kind.</i></h2></div><p>Prices shown are starting prices including two car parks and a private storage room. Full price lists are shared after a private viewing.</p></div>
+ <div class="col">
+  <div class="rc"><div class="im" style="background-image:url(img/living.jpg)"><span>Ready to move</span></div><div class="no">No. I</div><h3>The Lakehouse</h3><div class="ar">Gulshan 2 · lakefront</div><div class="sp"><div><b>6,850</b>sft</div><div><b>5</b>bedrooms</div><div><b>9</b>floors</div></div><div class="pr"><b>৳ 18.5 Cr</b><a>Details</a></div></div>
+  <div class="rc"><div class="im" style="background-image:url(img/facade.jpg)"><span>Under construction</span></div><div class="no">No. II</div><h3>Velora Kadam</h3><div class="ar">Baridhara · diplomatic zone</div><div class="sp"><div><b>5,400</b>sft</div><div><b>4</b>bedrooms</div><div><b>7</b>floors</div></div><div class="pr"><b>৳ 13.2 Cr</b><a>Details</a></div></div>
+  <div class="rc"><div class="im" style="background-image:url(img/kitchen2.jpg)"><span>2 remaining</span></div><div class="no">No. III</div><h3>The Krishnachura</h3><div class="ar">Banani · road 11 quiet end</div><div class="sp"><div><b>4,650</b>sft</div><div><b>4</b>bedrooms</div><div><b>10</b>floors</div></div><div class="pr"><b>৳ 9.8 Cr</b><a>Details</a></div></div>
+  <div class="rc"><div class="im" style="background-image:url(img/coast.jpg)"><span>Pre-launch</span></div><div class="no">No. IV</div><h3>Velora Sky Villas</h3><div class="ar">Gulshan 1 · rooftop pool</div><div class="sp"><div><b>8,200</b>sft</div><div><b>5</b>bedrooms</div><div><b>Duplex</b>layout</div></div><div class="pr"><b>৳ 24 Cr</b><a>Details</a></div></div>
+ </div>
+</div></section>
+
+<section class="sig"><div class="wrap"><div class="bx">
+ <div class="ey">Signature residence</div>
+ <h2 class="t1">The Lakehouse<br><i>Penthouse, Level 9</i></h2>
+ <p>A full-floor home with a wraparound terrace facing Gulshan Lake. Morning light in the bedrooms, sunsets in the living hall, and a private lift that opens straight into your foyer.</p>
+ <dl><div><dt>Interior</dt><dd>6,850 sft</dd></div><div><dt>Terrace</dt><dd>1,400 sft</dd></div><div><dt>Bedrooms</dt><dd>5 en-suite</dd></div><div><dt>Parking</dt><dd>3 cars</dd></div><div><dt>Ceiling height</dt><dd>11 ft</dd></div><div><dt>Price</dt><dd>৳ 22.4 Cr</dd></div></dl>
+ <div style="display:flex;gap:16px"><a class="btn f">Request Brochure</a><a class="btn">Virtual Tour</a></div>
+</div></div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="hd"><div><div class="ey">Floor plan</div><h2 class="t1">Drawn for <i>living,</i><br>not for counting rooms.</h2></div><p>Formal and family spaces are kept apart, with a separate service entrance and staff quarters so your home stays private.</p></div>
+ <div class="plw">
+  <div class="pln"><div class="o">
+   <div class="r2 h" style="left:0;top:0;width:420px;height:300px">Grand living<small>34' × 22'</small></div>
+   <div class="r2" style="left:420px;top:0;width:250px;height:300px">Dining<small>20' × 18'</small></div>
+   <div class="r2" style="left:670px;top:0;width:264px;height:190px">Master suite<small>22' × 18'</small></div>
+   <div class="r2" style="left:670px;top:190px;width:130px;height:150px">Dress<small>10' × 9'</small></div>
+   <div class="r2" style="left:800px;top:190px;width:134px;height:150px">Bath<small>12' × 9'</small></div>
+   <div class="r2" style="left:0;top:300px;width:210px;height:256px">Family lounge<small>18' × 16'</small></div>
+   <div class="r2" style="left:210px;top:300px;width:200px;height:130px">Foyer &amp; lift<small>private</small></div>
+   <div class="r2" style="left:210px;top:430px;width:200px;height:126px">Powder<small>6' × 5'</small></div>
+   <div class="r2" style="left:410px;top:300px;width:260px;height:256px">Kitchen &amp; pantry<small>22' × 14'</small></div>
+   <div class="r2" style="left:670px;top:340px;width:264px;height:216px">Bedroom II<small>17' × 15'</small></div>
+  </div><div class="cap">Level 9 · Penthouse · Not to scale</div><div class="cmp">N</div></div>
+  <div>
+   <div class="ey">The Lakehouse · Penthouse</div>
+   <div class="lvl"><span class="on">Level 9</span><span>Level 10</span><span>Terrace</span></div>
+   <div class="rl">
+    <div><span>Grand living</span><span>748 sft</span></div><div><span>Formal dining</span><span>360 sft</span></div><div><span>Master suite with dress &amp; bath</span><span>612 sft</span></div><div><span>Bedrooms II – V</span><span>255 – 290 sft</span></div><div><span>Kitchen, pantry &amp; store</span><span>420 sft</span></div><div><span>Family lounge</span><span>288 sft</span></div><div><span>Staff quarters (2)</span><span>180 sft</span></div><div><span>Wraparound terrace</span><span>1,400 sft</span></div>
+   </div>
+   <a class="btn f" style="margin-top:36px">Download Plan PDF</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="hd"><div><div class="ey">Interiors</div><h2 class="t1">Calm rooms,<br><i>honest materials.</i></h2></div><p>Stone, oak and brushed brass, chosen to age well in Dhaka's climate. Photographs from completed Velora residences.</p></div>
+ <div class="gl">
+  <div class="a" style="background-image:url(img/hall.jpg)"><i>Living hall, The Lakehouse</i></div>
+  <div style="background-image:url(img/kitchen.jpg)"><i>Chef's kitchen</i></div>
+  <div style="background-image:url(img/bath.jpg)"><i>Master bath</i></div>
+  <div style="background-image:url(img/corridor.jpg)"><i>Lift lobby</i></div>
+  <div style="background-image:url(img/reception.jpg)"><i>Residents' lobby</i></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+ <div class="svc"><div class="im"></div>
+  <div><div class="ey">Residents' services</div><h2 class="t1">Everything taken care of,<br><i>quietly.</i></h2>
+   <div class="sl">
+    <div><em>I</em><div><b>Temperature-controlled pool</b><span>Indoor lap pool with sun deck and changing suites.</span></div></div>
+    <div><em>II</em><div><b>Concierge &amp; valet</b><span>Twenty-four hour front desk, valet parking and deliveries.</span></div></div>
+    <div><em>III</em><div><b>Wellness floor</b><span>Gym, steam room and a private yoga studio.</span></div></div>
+    <div><em>IV</em><div><b>Full power backup</b><span>Silent generators and solar panels for common areas.</span></div></div>
+    <div><em>V</em><div><b>Discreet security</b><span>Trained guards, access cards and number plate cameras.</span></div></div>
+   </div></div>
+ </div>
+</div></section>
+
+<section class="sec lt"><div class="wrap">
+ <div class="hd"><div><div class="ey">Neighbourhood</div><h2 class="t1">Gulshan Lake,<br><i>at your doorstep.</i></h2></div><p>The Lakehouse is on a quiet residential lane off the lake road, five minutes from embassies, clubs and international schools.</p></div>
+ <div class="mapw">
+  <div class="mp">
+   <div class="lk" style="left:240px;top:-60px;width:300px;height:780px;transform:rotate(14deg)"></div>
+   <div class="gn" style="left:820px;top:400px;width:200px;height:150px"></div>
+   <div class="rd" style="left:-50px;top:200px;width:1300px;transform:rotate(-4deg)"></div>
+   <div class="rd" style="left:-50px;top:470px;width:1300px;transform:rotate(3deg)"></div>
+   <div class="rd" style="left:620px;top:0;width:12px;height:700px"></div>
+   <div class="rd" style="left:900px;top:0;width:12px;height:700px"></div>
+   <div class="lb" style="left:300px;top:330px;transform:rotate(-76deg)">Gulshan Lake</div>
+   <div class="lb" style="left:845px;top:465px">Park</div>
+   <div class="mk v" style="left:560px;top:320px"><i></i>The Lakehouse</div>
+   <div class="mk" style="left:760px;top:140px"><i></i>Embassy row</div>
+   <div class="mk" style="left:970px;top:280px"><i></i>Club &amp; gym</div>
+   <div class="mk" style="left:700px;top:580px"><i></i>International school</div>
+   <div class="mk" style="left:130px;top:560px"><i></i>Hospital</div>
+   <div class="mk" style="left:120px;top:110px"><i></i>Fine dining</div>
+  </div>
+  <div class="mside"><h3>Minutes away</h3>
+   <div><span>Gulshan 2 circle</span><b>4 min</b></div><div><span>Diplomatic zone</span><b>6 min</b></div><div><span>International schools</span><b>7 min</b></div><div><span>Private hospital</span><b>9 min</b></div><div><span>Airport</span><b>22 min</b></div><div><span>Banani lake walk</span><b>5 min</b></div><div><span>Shopping &amp; dining</span><b>3 min</b></div>
+   <p class="bn" style="margin-top:24px;font-size:18px;color:#5e6c66">লেকের পাশে হাঁটার পথ, মাত্র দুই মিনিট</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="hd"><div><div class="ey">Construction journal · Velora Kadam</div><h2 class="t1">Built slowly,<br><i>and on schedule.</i></h2></div><p>Owners receive a monthly letter from the project architect, with photographs and an honest note on anything that changed.</p></div>
+ <div class="tl">
+  <div class="ms d"><i></i><small>Mar 2025</small><b>Ground breaking</b><span>Soil test, piling and basement.</span></div>
+  <div class="ms d"><i></i><small>Oct 2025</small><b>Structure</b><span>Seven floors and roof slab cast.</span></div>
+  <div class="ms d"><i></i><small>Apr 2026</small><b>Façade</b><span>Stone cladding and glazing.</span></div>
+  <div class="ms n"><i></i><small>Now · Dec 2026</small><b>Interiors</b><span>Marble floors and joinery, 55% done.</span></div>
+  <div class="ms"><i></i><small>May 2027</small><b>Landscape</b><span>Pool, garden and lighting.</span></div>
+  <div class="ms"><i></i><small>Sep 2027</small><b>Handover</b><span>Keys and owners' welcome.</span></div>
+ </div>
+</div></section>
+
+<section class="sec lt"><div class="wrap">
+ <div class="hd"><div><div class="ey">Private financing</div><h2 class="t1">A plan that suits<br><i>your portfolio.</i></h2></div><p>Pay through a staged plan linked to construction, or arrange a home loan through our private banking partners. Figures below are an example only.</p></div>
+ <div class="fin">
+  <div class="l">
+   <div class="fr"><div class="a"><span>Residence</span></div><div class="v">Velora Kadam, Level 5<small>5,400 sft</small></div></div>
+   <div class="fr"><div class="a"><span>Price</span></div><div class="v">৳ 13,20,00,000<small>incl. 2 car parks</small></div></div>
+   <div class="fr"><div class="a"><span>Down payment</span><span>40%</span></div><div class="v">৳ 5,28,00,000<small>staged over 12 months</small></div></div>
+   <div class="fr"><div class="a"><span>Finance term</span><span>Rate 9.25%</span></div><div class="v">15 years<small>partner bank</small></div></div>
+  </div>
+  <div class="r"><div class="ey">Estimated monthly payment</div><div class="big">৳ 8,15,200</div><div class="bn" style="color:var(--gd2);font-size:20px">মাসিক আনুমানিক কিস্তি</div>
+   <div style="margin-top:30px"><div class="ln"><span>Loan amount</span><span>৳ 7,92,00,000</span></div><div class="ln"><span>Total interest</span><span>৳ 6,75,36,000</span></div><div class="ln"><span>Registration (est.)</span><span>As per government rate</span></div></div>
+   <a class="btn f" style="margin-top:36px">Speak to Finance Advisor</a></div>
+ </div>
+</div></section>
+
+
+<section class="view">
+ <div class="ph"><div><div class="ey" style="color:#efe6cf">Private viewing</div><h2>Come and see it<br><i style="color:var(--gd2)">in person.</i></h2></div></div>
+ <div class="fm"><div class="ey">Request an appointment</div><h3 class="t1" style="font-size:46px;margin:10px 0 40px">We will host you personally.</h3>
+  <div class="two"><div class="fl"><label>Name</label><span>Your full name</span></div><div class="fl"><label>Mobile</label><span>01XXX-XXXXXX</span></div></div>
+  <div class="two"><div class="fl"><label>Residence</label><span class="v">The Lakehouse ▾</span></div><div class="fl"><label>Preferred date</label><span class="v">Sunday, 20 December</span></div></div>
+  <div class="fl" style="border:0;margin-bottom:0"><label>Viewing type</label></div>
+  <div class="ch"><span class="on">In person</span><span>Video call</span><span>Evening viewing</span><span>Send a car</span></div>
+  <div class="fl"><label>Message (optional)</label><span>Anything we should prepare for your visit</span></div>
+  <a class="btn f" style="margin-top:10px">Request Viewing</a>
+  <p class="sans" style="font-size:14px;color:var(--mut);margin-top:20px">Your details are kept private and never shared with third parties.</p>
+ </div>
+</section>
+
+<section class="sec lt"><div class="wrap">
+ <div class="hd"><div><div class="ey">Your advisors</div><h2 class="t1">One advisor,<br><i>from first visit to keys.</i></h2></div><p>Our advisors do not work on commission targets. Their job is to answer your questions honestly.</p></div>
+ <div class="adv">
+  <div class="ad"><div class="mn">ZC</div><b>Zarin Chowdhury</b><span>Senior advisor · Gulshan</span><p>Handles The Lakehouse and Sky Villas.</p></div>
+  <div class="ad"><div class="mn">IR</div><b>Imtiaz Rashid</b><span>Advisor · Baridhara</span><p>Handles Velora Kadam and resale homes.</p></div>
+  <div class="ad"><div class="mn">MS</div><b>Maliha Sultana</b><span>Overseas clients</span><p>Video viewings for buyers abroad.</p></div>
+  <div class="ad"><div class="mn">OF</div><b>Omar Faruq</b><span>Finance advisor</span><p>Payment plans and bank coordination.</p></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="qq"><div class="ey">Residents</div><div class="qm" style="margin-top:40px">&ldquo;</div>
+  <p>We looked at many apartments in Gulshan. Velora was the only one where the finished home matched the drawings exactly, down to the door handles.</p>
+  <div class="who"><div class="c">NA</div><div><b>N. Ahsan</b><small>Owner, The Lakehouse · Level 6</small></div></div></div>
+ <div class="q2">
+  <div class="c2"><p>Buying from London felt simple. Every month we received a letter and photos, and the handover happened on the promised date.</p><div class="who"><div class="c">TK</div><div><b>T. Karim</b><small>Owner, The Krishnachura</small></div></div></div>
+  <div class="c2"><p class="bn">একটি তলায় একটি পরিবার — এই শান্ত পরিবেশটাই আমাদের সবচেয়ে ভালো লেগেছে।</p><div class="who"><div class="c">FR</div><div><b>F. Rahman</b><small>Owner, Velora Kadam</small></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec lt"><div class="wrap">
+ <div class="fq">
+  <div><div class="ey">Questions</div><h2 class="t1">Before your<br><i>first viewing.</i></h2><p style="margin-top:24px;color:#5e6c66">Our concierge is happy to answer anything else on 09XXX-XXXXXX.</p></div>
+  <div>
+   <div class="qa"><h4>Can I customise the interior layout?</h4><p>Yes, for residences still under construction. Our interior team works with you on finishes and room layout up to the brickwork stage.</p></div>
+   <div class="qa"><h4>Are the residences freehold?</h4></div>
+   <div class="qa"><h4>What are the monthly service charges?</h4></div>
+   <div class="qa"><h4>Do you offer resale or rental management?</h4></div>
+   <div class="qa"><h4>How do overseas buyers complete the purchase?</h4></div>
+  </div>
+ </div>
+</div></section>
+
+<footer class="ft"><div class="wrap">
+ <div class="cta"><div class="ey">Velora Residences</div><h2 style="margin-top:20px">A home you will<br><i>never want to leave.</i></h2><div style="margin-top:40px;display:flex;gap:16px;justify-content:center"><a class="btn f">Book a Private Viewing</a><a class="btn">Call 09XXX-XXXXXX</a></div></div>
+ <div class="cols">
+  <div><div class="mono" style="text-align:left"><b>VELORA</b><small>RESIDENCES · DHAKA</small></div><p style="margin-top:20px">Sales gallery: House 7, Lake Drive Lane, Gulshan 2, Dhaka 1212</p><p>By appointment, Sunday to Thursday</p></div>
+  <div><h5>RESIDENCES</h5><ul><li>The Lakehouse</li><li>Velora Kadam</li><li>The Krishnachura</li><li>Sky Villas</li></ul></div>
+  <div><h5>OWNERS</h5><ul><li>Owner portal</li><li>Construction journal</li><li>Service requests</li></ul></div>
+  <div><h5>CONTACT</h5><ul><li>09XXX-XXXXXX</li><li>concierge@velora.com.bd</li><li class="bn">বাংলা</li></ul></div>
+ </div>
+ <div class="bt"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms</span></div>
+</div></footer>
+</body>
+</html>

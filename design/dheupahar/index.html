@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dheu Pahar Tours — Bangladesh, trip by trip</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f2f5ef;color:#0b1f1e;font-family:"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+.bn{font-family:"Nirmala UI",sans-serif}
+.wrap{width:1680px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+:root{--teal:#0e4d4a;--teal2:#14635f;--lime:#c8f169;--ink:#0b1f1e;--mist:#f2f5ef;--line:#d6dfd3}
+h1,h2,h3{font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.02}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal2)}
+.eyebrow:before{content:"";width:28px;height:3px;background:var(--teal2);border-radius:3px}
+.sechead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:38px;gap:60px}
+.sechead h2{font-size:60px;margin-top:14px;max-width:1150px}
+.sechead p{max-width:480px;color:#46605d;font-size:18px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-line{border:2px solid var(--ink);color:var(--ink)}
+section{padding:84px 0}
+
+/* top bar */
+.topbar{background:var(--ink);color:#c9d6d3;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;height:44px;align-items:center}
+.topbar b{color:var(--lime)}
+.topbar span{margin-left:28px}
+/* nav */
+.nav{background:var(--mist)}
+.nav .wrap{display:flex;align-items:center;height:96px;gap:56px}
+.logo{display:flex;align-items:center;gap:14px;font-family:"Segoe UI Black";font-size:28px;letter-spacing:-.02em}
+.logo i{width:48px;height:48px;border-radius:14px;background:var(--teal);position:relative;overflow:hidden;display:block}
+.logo i:before{content:"";position:absolute;left:6px;bottom:10px;border-left:14px solid transparent;border-right:14px solid transparent;border-bottom:22px solid var(--lime)}
+.logo i:after{content:"";position:absolute;left:-6px;right:-6px;bottom:-14px;height:22px;border-radius:50%;border-top:4px solid #fff}
+.logo small{display:block;font-family:"Nirmala UI";font-size:13px;font-weight:400;color:#46605d;letter-spacing:0}
+.menu{display:flex;gap:38px;font-weight:600;font-size:17px;flex:1}
+.menu a.on{color:var(--teal2);border-bottom:3px solid var(--lime);padding-bottom:4px}
+.navr{display:flex;gap:16px;align-items:center}
+.navr .ph{font-weight:700;margin-right:10px}
+
+/* hero */
+.hero{position:relative;height:840px;border-radius:40px;overflow:hidden;width:1840px;margin:0 auto}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,30,28,.82) 0%,rgba(7,30,28,.45) 50%,rgba(7,30,28,.05) 100%)}
+.hero .in{position:relative;z-index:2;padding:110px 120px 0;color:#fff}
+.hero .tag{display:inline-flex;gap:10px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);padding:10px 20px;border-radius:99px;font-size:15px;font-weight:600}
+.hero .tag b{background:var(--lime);color:var(--ink);border-radius:99px;padding:2px 10px}
+.hero h1{font-size:132px;margin:30px 0 20px;max-width:1100px}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .bnl{font-size:30px;margin-bottom:16px;color:#e1ece8}
+.hero p{font-size:21px;max-width:640px;color:#d9e6e2}
+.hero .chips{position:absolute;right:80px;top:110px;z-index:2;display:flex;flex-direction:column;gap:14px}
+.hero .chip{background:rgba(255,255,255,.92);border-radius:22px;padding:16px 22px;width:290px;display:flex;gap:14px;align-items:center}
+.hero .chip .d{width:50px;height:50px;border-radius:14px;background:var(--teal);color:var(--lime);display:grid;place-items:center;font-family:"Segoe UI Black";font-size:18px}
+.hero .chip b{display:block;font-size:17px}
+.hero .chip span{font-size:14px;color:#46605d}
+
+/* search widget */
+.search{position:relative;z-index:5;margin:-170px auto 0;width:1680px;background:#fff;border-radius:32px;box-shadow:0 30px 70px rgba(7,30,28,.18);padding:34px 40px 40px}
+.tabs{display:flex;gap:10px;margin-bottom:28px}
+.tabs span{padding:12px 24px;border-radius:99px;background:var(--mist);font-weight:700;font-size:16px;display:flex;gap:10px;align-items:center}
+.tabs span.on{background:var(--ink);color:#fff}
+.tabs span svg{width:20px;height:20px}
+.fields{display:grid;grid-template-columns:1.3fr 1fr 1fr .9fr auto;gap:16px;align-items:stretch}
+.f{border:2px solid var(--line);border-radius:20px;padding:14px 22px}
+.f label{display:block;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#6d837f}
+.f b{font-size:21px;display:block;margin-top:2px}
+.f small{color:#6d837f;font-size:14px}
+.fields .go{height:auto;border-radius:20px;padding:0 44px;font-size:19px}
+.popular{margin-top:22px;font-size:15px;color:#46605d;display:flex;gap:12px;align-items:center}
+.popular span{background:var(--mist);padding:6px 14px;border-radius:99px;font-weight:600;color:var(--ink)}
+
+/* stats */
+.stats{padding:70px 0 20px}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.stats .s{padding:34px 30px 0 0}
+.stats .s b{font-family:"Segoe UI Black";font-size:72px;letter-spacing:-.03em;display:block;line-height:1}
+.stats .s b sup{font-size:34px;color:var(--teal2)}
+.stats .s span{color:#46605d;font-size:17px}
+
+/* destinations */
+.dest{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.dcard{position:relative;border-radius:30px;overflow:hidden;height:450px;color:#fff}
+.dcard.wide{grid-column:span 2}
+.dcard img{width:100%;height:100%;object-fit:cover}
+.dcard:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(4,22,20,.85))}
+.dcard .t{position:absolute;left:30px;right:30px;bottom:28px;z-index:2}
+.dcard .t h3{font-size:38px}
+.dcard .t .bn{font-size:18px;opacity:.9}
+.dcard .t .meta{display:flex;justify-content:space-between;margin-top:12px;font-size:15px;align-items:center}
+.dcard .t .meta b{background:var(--lime);color:var(--ink);padding:6px 14px;border-radius:99px}
+.dcard .n{position:absolute;top:24px;left:24px;z-index:2;background:rgba(255,255,255,.92);color:var(--ink);border-radius:99px;padding:6px 16px;font-weight:700;font-size:14px}
+
+/* packages */
+.pk-bg{background:var(--teal);color:#fff}
+.pk-bg .eyebrow{color:var(--lime)}.pk-bg .eyebrow:before{background:var(--lime)}
+.pk-bg .sechead p{color:#b9d1cd}
+.filters{display:flex;gap:12px;margin-bottom:36px}
+.filters span{border:1.5px solid rgba(255,255,255,.35);padding:10px 22px;border-radius:99px;font-weight:600;font-size:15px}
+.filters span.on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pkg{background:#fff;color:var(--ink);border-radius:30px;overflow:hidden;display:flex;flex-direction:column}
+.pkg .ph{height:250px;position:relative}
+.pkg .ph img{width:100%;height:100%;object-fit:cover}
+.pkg .ph .days{position:absolute;left:20px;top:20px;background:var(--ink);color:var(--lime);font-weight:800;border-radius:99px;padding:8px 16px;font-size:15px}
+.pkg .ph .save{position:absolute;right:20px;top:20px;background:var(--lime);color:var(--ink);font-weight:800;border-radius:99px;padding:8px 16px;font-size:14px}
+.pkg .bd{padding:28px 30px 30px;display:flex;flex-direction:column;flex:1}
+.pkg h3{font-size:28px;letter-spacing:-.01em}
+.pkg .bn{color:#46605d;font-size:16px;margin:4px 0 16px}
+.pkg ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.pkg li{background:var(--mist);border-radius:10px;padding:6px 12px;font-size:14px;font-weight:600}
+.pkg .pr{display:flex;justify-content:space-between;align-items:flex-end;border-top:1.5px dashed var(--line);padding-top:20px;margin-top:auto}
+.pkg .pr small{display:block;color:#6d837f;font-size:14px}
+.pkg .pr b{font-family:"Segoe UI Black";font-size:34px}
+.pkg .pr s{color:#8aa09c;font-size:16px;margin-left:8px}
+.pkg .pr .btn{height:50px;padding:0 24px;font-size:15px}
+
+/* seasons */
+.seasons{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:2px solid var(--ink);border-radius:30px;overflow:hidden}
+.sea{padding:34px 28px;border-right:2px solid var(--ink);min-height:280px;display:flex;flex-direction:column}
+.sea:last-child{border-right:0}
+.sea .m{font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#6d837f}
+.sea h3{font-size:30px;margin:10px 0 4px}
+.sea .bn{color:var(--teal2);font-size:18px;margin-bottom:16px}
+.sea p{font-size:15px;color:#46605d}
+.sea .go{margin-top:auto;font-weight:700;font-size:15px;padding-top:16px}
+.sea.hot{background:var(--lime)}
+
+/* itinerary */
+.itin{display:grid;grid-template-columns:780px 1fr;gap:70px;align-items:start}
+.itin .pic{position:relative;border-radius:34px;overflow:hidden;height:800px}
+.itin .pic img{width:100%;height:100%;object-fit:cover}
+.itin .pic .card{position:absolute;left:30px;bottom:30px;right:30px;background:#fff;border-radius:24px;padding:24px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.itin .pic .card div b{display:block;font-size:22px;font-family:"Segoe UI Black"}
+.itin .pic .card div span{font-size:14px;color:#6d837f}
+.timeline{margin-top:36px;position:relative}
+.day{display:grid;grid-template-columns:110px 1fr;gap:28px;padding-bottom:30px;position:relative}
+.day:before{content:"";position:absolute;left:54px;top:70px;bottom:0;width:2px;background:repeating-linear-gradient(var(--teal2) 0 8px,transparent 8px 16px)}
+.day:last-child:before{display:none}
+.day .no{width:110px;height:70px;border-radius:20px;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-family:"Segoe UI Black";font-size:22px}
+.day h4{font-size:24px;font-weight:800;margin-bottom:6px}
+.day p{color:#46605d;font-size:16px}
+.day .tg{display:flex;gap:8px;margin-top:10px}
+.day .tg span{font-size:13px;font-weight:700;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:4px 12px}
+
+/* cruise */
+.cruise{background:var(--ink);color:#fff;border-radius:40px;width:1840px;margin:0 auto;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.cruise .tx{padding:80px 90px}
+.cruise .tx .eyebrow{color:var(--lime)}.cruise .tx .eyebrow:before{background:var(--lime)}
+.cruise h2{font-size:72px;margin:18px 0 18px}
+.cruise .bn{font-size:24px;color:var(--lime);margin-bottom:20px}
+.cruise p{color:#b9c9c6;font-size:18px;max-width:620px}
+.cruise .cab{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0}
+.cruise .cab div{border:1.5px solid rgba(255,255,255,.2);border-radius:20px;padding:20px}
+.cruise .cab small{color:#9db3af;font-size:14px;display:block}
+.cruise .cab b{font-family:"Segoe UI Black";font-size:28px;display:block;margin:4px 0}
+.cruise .cab span{font-size:14px;color:#c9d6d3}
+.cruise .imgs{display:grid;grid-template-rows:440px 318px;gap:12px;padding:12px 12px 12px 0;height:794px}
+.cruise .imgs img{width:100%;height:100%;object-fit:cover;border-radius:28px}
+.cruise .imgs .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;min-height:0;height:318px}
+
+/* custom trip / group */
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grp{border-radius:30px;padding:36px 40px;min-height:340px;display:flex;flex-direction:column;background:#fff;border:2px solid var(--line)}
+.grp .ic{width:66px;height:66px;border-radius:20px;background:var(--mist);display:grid;place-items:center;margin-bottom:26px}
+.grp .ic svg{width:34px;height:34px}
+.grp h3{font-size:32px;margin-bottom:12px}
+.grp p{color:#46605d}
+.grp .lst{margin-top:20px;font-size:15px;font-weight:600;display:grid;gap:8px}
+.grp .lst div:before{content:"✓";color:var(--teal2);margin-right:10px;font-weight:900}
+.grp.feat{background:var(--lime);border-color:var(--lime)}
+.grp.feat .ic{background:var(--ink)}
+.grp .from{margin-top:auto;padding-top:24px;font-weight:800;font-size:18px}
+
+/* why */
+.why{display:grid;grid-template-columns:560px 1fr;gap:80px}
+.why h2{font-size:72px;margin:16px 0 22px}
+.why .bn{font-size:24px;color:var(--teal2);margin-bottom:18px}
+.why .lead{color:#46605d;font-size:18px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:2px solid var(--ink)}
+.w{padding:36px 36px 36px 0;border-bottom:1.5px solid var(--line)}
+.w:nth-child(odd){border-right:1.5px solid var(--line)}
+.w:nth-child(even){padding-left:36px}
+.w b{font-family:"Segoe UI Black";font-size:20px;color:var(--teal2)}
+.w h4{font-size:26px;font-weight:800;margin:8px 0}
+.w p{color:#46605d;font-size:16px}
+
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.g{background:#fff;border-radius:28px;padding:34px 26px;text-align:center;border:2px solid var(--line)}
+.av{width:110px;height:110px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font-family:"Segoe UI Black";font-size:36px;color:#fff}
+.g h4{font-size:21px;font-weight:800}
+.g .r{color:#6d837f;font-size:15px}
+.g .lang{display:flex;gap:6px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.g .lang span{font-size:12px;font-weight:700;background:var(--mist);border-radius:99px;padding:4px 10px}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:250px 250px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:24px}
+.gal .a{grid-column:span 2;grid-row:span 2}
+.gal .b{grid-column:span 2}
+.gal .c{grid-column:span 1}
+.hash{display:flex;gap:16px;align-items:center;margin-top:26px;color:#46605d}
+.hash b{color:var(--ink)}
+
+/* testimonials */
+.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.q{background:#fff;border-radius:30px;padding:40px;border:2px solid var(--line);display:flex;flex-direction:column}
+.q .stars{color:#e0a100;font-size:22px;letter-spacing:3px}
+.q p{font-size:19px;margin:18px 0 28px}
+.q .bn{font-size:17px;color:var(--teal2);margin:-12px 0 26px}
+.q .who{display:flex;gap:16px;align-items:center;margin-top:auto}
+.q .who .av{width:60px;height:60px;font-size:20px;margin:0}
+.q .who b{display:block}
+.q .who span{font-size:14px;color:#6d837f}
+.q.dark{background:var(--teal);color:#fff;border-color:var(--teal)}
+.q.dark .bn{color:var(--lime)}.q.dark .who span{color:#b9d1cd}
+
+/* blog */
+.blog{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:26px}
+.post .im{height:280px;border-radius:28px;overflow:hidden;margin-bottom:22px}
+.post .im img{width:100%;height:100%;object-fit:cover}
+.post .cat{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}
+.post h3{font-family:"Segoe UI";font-weight:800;font-size:27px;letter-spacing:-.01em;margin:10px 0;line-height:1.2}
+.post p{color:#46605d;font-size:16px}
+.post .rd{margin-top:14px;font-size:14px;color:#6d837f}
+.post.big .im{height:360px}
+.post.big h3{font-size:34px}
+
+/* stays */
+.stays{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.st{background:#fff;border-radius:26px;padding:28px;border:2px solid var(--line)}
+.st .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.st .mono{width:56px;height:56px;border-radius:16px;background:var(--mist);display:grid;place-items:center;font-family:Georgia;font-style:italic;font-size:24px;color:var(--teal)}
+.st .rt{font-weight:800;background:var(--ink);color:var(--lime);border-radius:10px;padding:4px 10px;font-size:14px}
+.st h4{font-size:21px;font-weight:800}
+.st .loc{color:#6d837f;font-size:15px}
+.st .pr{margin-top:16px;font-size:15px;color:#46605d}
+.st .pr b{font-size:22px;color:var(--ink)}
+
+/* emi */
+.emi{background:var(--lime);border-radius:40px;width:1840px;margin:0 auto;padding:70px 80px;display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.emi h2{font-size:70px;margin:16px 0}
+.emi .bn{font-size:24px;margin-bottom:16px}
+.emi p{font-size:18px;color:#25403d;max-width:620px}
+.calc{background:#fff;border-radius:30px;padding:40px}
+.calc .row{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1.5px solid var(--line);font-size:18px}
+.calc .row b{font-weight:800}
+.calc .months{display:flex;gap:10px;margin:22px 0}
+.calc .months span{flex:1;text-align:center;border:2px solid var(--line);border-radius:14px;padding:12px 0;font-weight:700}
+.calc .months span.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.calc .tot{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.calc .tot b{font-family:"Segoe UI Black";font-size:46px}
+.pays{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.pays span{background:rgba(11,31,30,.08);border-radius:12px;padding:10px 18px;font-weight:700;font-size:15px}
+
+/* faq */
+.faq{display:grid;grid-template-columns:520px 1fr;gap:80px}
+.faq h2{font-size:68px;margin:16px 0}
+.faq .help{margin-top:30px;background:#fff;border-radius:26px;padding:30px;border:2px solid var(--line)}
+.faq .help b{font-size:22px}
+.qa{border-top:2px solid var(--ink)}
+.qi{border-bottom:1.5px solid var(--line);padding:28px 0}
+.qi .qq{display:flex;justify-content:space-between;font-size:22px;font-weight:800;gap:30px}
+.qi .qq i{font-style:normal;width:40px;height:40px;border-radius:50%;background:var(--mist);display:grid;place-items:center;flex:none;font-size:22px}
+.qi.open .qq i{background:var(--lime)}
+.qi .aa{color:#46605d;margin-top:12px;max-width:900px}
+
+/* newsletter */
+.cta{background:var(--teal);color:#fff;border-radius:40px;width:1840px;margin:0 auto;padding:70px 100px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+.cta:before{content:"";position:absolute;right:-120px;top:-160px;width:560px;height:560px;border-radius:50%;border:70px solid rgba(200,241,105,.12)}
+.cta h2{font-size:64px;max-width:820px}
+.cta .bn{color:var(--lime);font-size:22px;margin-top:14px}
+.sub{display:flex;background:#fff;border-radius:99px;padding:8px;width:620px;position:relative;z-index:2}
+.sub span{flex:1;color:#6d837f;padding:0 24px;display:flex;align-items:center;font-size:18px}
+
+/* footer */
+footer{background:var(--ink);color:#b6c6c3;margin-top:84px;padding:80px 0 36px}
+footer .logo>div{font-size:28px!important;margin:0!important}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:60px}
+footer .logo{color:#fff}
+footer .logo small{color:#9db3af}
+footer h5{color:#fff;font-size:17px;margin-bottom:20px}
+footer .col div{margin-bottom:12px;font-size:16px}
+footer p{font-size:16px;margin-top:20px;max-width:380px}
+.fbot{border-top:1px solid rgba(255,255,255,.12);margin-top:70px;padding-top:30px;display:flex;justify-content:space-between;font-size:15px}
+.soc{display:flex;gap:10px;margin-top:24px}
+.soc span{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div><b>●</b> Winter season open — Sajek &amp; Sundarbans batches filling fast <span class="bn">শীতের ট্যুর বুকিং চলছে</span></div>
+  <div><span>Hotline 09XXX-XXXXXX</span><span>WhatsApp 01XXX-XXXXXX</span><span>Mon–Sat, 10am–8pm</span></div>
+</div></div>
+
+<div class="nav"><div class="wrap">
+  <div class="logo"><i></i><div>Dheu Pahar<small>ঢেউ পাহাড় ট্যুরস</small></div></div>
+  <div class="menu"><a class="on">Tours</a><a>Destinations</a><a>Group &amp; Corporate</a><a>Sundarbans Cruise</a><a>Stays</a><a>Travel Guide</a></div>
+  <div class="navr"><span class="ph">09XXX-XXXXXX</span><a class="btn btn-line">Sign in</a><a class="btn btn-dark">Plan my trip</a></div>
+</div></div>
+
+<div class="hero">
+  <img src="img/sajek_houses.jpg" alt="">
+  <div class="in">
+    <span class="tag"><b>NEW</b> 2026–27 winter calendar is live</span>
+    <h1>Hills, waves &amp; <em>wild</em> rivers.</h1>
+    <div class="bnl bn">পাহাড়, সমুদ্র আর নদী — সব এক প্ল্যানে।</div>
+    <p>Small-group and private tours across Bangladesh. Fixed dates, local guides, honest prices — from a weekend in Sajek to a 3-night launch in the Sundarbans.</p>
+  </div>
+  <div class="chips">
+    <div class="chip"><div class="d">3D</div><div><b>Sajek Cloud Weekend</b><span>Next batch · 19 Dec</span></div></div>
+    <div class="chip"><div class="d">4D</div><div><b>Sundarbans Launch</b><span>6 cabins left</span></div></div>
+    <div class="chip"><div class="d">2D</div><div><b>Sreemangal Tea Trail</b><span>From ৳6,900</span></div></div>
+  </div>
+</div>
+
+<div class="search">
+  <div class="tabs">
+    <span class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>Tour packages</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V5h10v3"/></svg>Hotels &amp; resorts</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M7 21l2-4M17 21l-2-4M4 11h16"/></svg>Bus &amp; launch</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Custom trip</span>
+  </div>
+  <div class="fields">
+    <div class="f"><label>Where to</label><b>Sajek Valley, Rangamati</b><small>Hill tracts · 3 tours available</small></div>
+    <div class="f"><label>Start date</label><b>Fri, 19 Dec 2026</b><small>Weekend batch</small></div>
+    <div class="f"><label>Travellers</label><b>2 adults, 1 child</b><small>Double room</small></div>
+    <div class="f"><label>Budget</label><b>৳8k – ৳15k</b><small>per person</small></div>
+    <a class="btn btn-lime go">Search tours →</a>
+  </div>
+  <div class="popular">Popular now: <span>Cox's Bazar</span><span>Saint Martin</span><span>Sreemangal</span><span>Bandarban</span><span>Kaptai Lake</span><span>Sundarbans</span></div>
+</div>
+
+<div class="stats"><div class="wrap">
+  <div class="s"><b>11<sup>yrs</sup></b><span>running trips around Bangladesh</span></div>
+  <div class="s"><b>38k<sup>+</sup></b><span>travellers hosted since 2015</span></div>
+  <div class="s"><b>64</b><span>fixed-date departures every month</span></div>
+  <div class="s"><b>4.8<sup>/5</sup></b><span>average rating from 6,200 reviews</span></div>
+</div></div>
+
+<section style="padding-top:80px"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">Destinations</span><h2>Where Bangladesh is at its best</h2></div><p>Eight places we know by heart. Every tour is run by guides who grew up nearby. <span class="bn">যেখানে যাবেন, আমরা চিনি।</span></p></div>
+  <div class="dest">
+    <div class="dcard wide"><span class="n">12 tours</span><img src="img/cox_boat.jpg" alt=""><div class="t"><h3>Cox's Bazar &amp; Inani</h3><div class="bn">কক্সবাজার — বিশ্বের দীর্ঘতম সৈকত</div><div class="meta"><span>Beach · 2–4 days</span><b>from ৳7,500</b></div></div></div>
+    <div class="dcard"><span class="n">6 tours</span><img src="img/sajek_morning.jpg" alt="" style="object-position:center 30%"><div class="t"><h3>Sajek Valley</h3><div class="bn">সাজেক ভ্যালি</div><div class="meta"><span>Hills · 3 days</span><b>from ৳8,900</b></div></div></div>
+    <div class="dcard"><span class="n">5 tours</span><img src="img/sund_lake.jpg" alt=""><div class="t"><h3>Sundarbans</h3><div class="bn">সুন্দরবন</div><div class="meta"><span>Forest · 3–4 days</span><b>from ৳14,500</b></div></div></div>
+    <div class="dcard"><span class="n">7 tours</span><img src="img/tea_train.jpg" alt=""><div class="t"><h3>Sreemangal</h3><div class="bn">শ্রীমঙ্গল — চায়ের দেশ</div><div class="meta"><span>Tea · 2 days</span><b>from ৳6,900</b></div></div></div>
+    <div class="dcard"><span class="n">4 tours</span><img src="img/bd_waterfall.jpg" alt=""><div class="t"><h3>Bandarban</h3><div class="bn">বান্দরবান</div><div class="meta"><span>Trek · 4 days</span><b>from ৳11,200</b></div></div></div>
+    <div class="dcard wide"><span class="n">3 tours</span><img src="img/stm_boat.jpg" alt=""><div class="t"><h3>Saint Martin's Island</h3><div class="bn">সেন্টমার্টিন — নীল জলের দ্বীপ</div><div class="meta"><span>Island · 3 days</span><b>from ৳12,800</b></div></div></div>
+  </div>
+</div></section>
+
+<section class="pk-bg"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">Fixed-date packages</span><h2>Pick a date. We handle the rest.</h2></div><p>Transport from Dhaka, stays, meals, entry fees and a guide are included. You only pack. <span class="bn">ঢাকা থেকে ঢাকা — সব খরচ একসাথে।</span></p></div>
+  <div class="filters"><span class="on">All tours</span><span>Weekend (2–3 days)</span><span>Family friendly</span><span>Trekking</span><span>Couples</span><span>Under ৳10,000</span></div>
+  <div class="pkgs" id="pkgs"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">When to go</span><h2>A season for every trip</h2></div><p>Bangladesh changes a lot through the year. Here is where we send people, month by month.</p></div>
+  <div class="seasons">
+    <div class="sea"><div class="m">Nov – Feb</div><h3>Winter</h3><div class="bn">শীত</div><p>Clear skies at the beach, calm sea to Saint Martin, deer season in the Sundarbans.</p><div class="go">14 tours →</div></div>
+    <div class="sea hot"><div class="m">Dec – Jan</div><h3>Peak</h3><div class="bn">ভরা মৌসুম</div><p>Holidays and school breaks. Book 3–4 weeks early for Cox's Bazar and Sajek.</p><div class="go">Book early →</div></div>
+    <div class="sea"><div class="m">Mar – Apr</div><h3>Spring</h3><div class="bn">বসন্ত</div><p>Tea gardens turn bright green. Good time for Sreemangal and Lawachara forest.</p><div class="go">6 tours →</div></div>
+    <div class="sea"><div class="m">Jun – Aug</div><h3>Monsoon</h3><div class="bn">বর্ষা</div><p>Haors fill up, waterfalls run full. Houseboat trips in Tanguar Haor.</p><div class="go">5 tours →</div></div>
+    <div class="sea"><div class="m">Aug – Sep</div><h3>Lilies</h3><div class="bn">শাপলার বিল</div><p>Red water lily fields at sunrise. Short day trips from Dhaka by car.</p><div class="go">3 tours →</div></div>
+    <div class="sea"><div class="m">Oct</div><h3>Autumn</h3><div class="bn">শরৎ</div><p>Kash flowers and soft clouds over the hills. Quiet, cheaper, beautiful.</p><div class="go">8 tours →</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="wrap itin">
+  <div class="pic"><img src="img/kaptai_boat.jpg" alt="">
+    <div class="card"><div><b>3D / 2N</b><span>Duration</span></div><div><b>12 max</b><span>Group size</span></div><div><b>AC bus</b><span>From Dhaka</span></div><div><b>৳9,400</b><span>Per person</span></div></div>
+  </div>
+  <div>
+    <span class="eyebrow">Itinerary preview</span>
+    <h2 style="font-size:64px;margin-top:14px">Rangamati &amp; Sajek, day by day</h2>
+    <p class="bn" style="font-size:22px;color:#14635f;margin-top:10px">কাপ্তাই লেক থেকে মেঘের রাজ্যে</p>
+    <div class="timeline">
+      <div class="day"><div class="no">Night</div><div><h4>Leave Dhaka by AC sleeper bus</h4><p>Pick-up from Kalabagan at 10:30pm. Blankets and water on board. Arrive Khagrachari early morning.</p><div class="tg"><span>Bus</span><span>Snacks</span></div></div></div>
+      <div class="day"><div class="no">Day 1</div><div><h4>Jeep up to Sajek, sunset at Konglak</h4><p>Breakfast in town, then the army-escorted jeep convoy. Check in to a hill cottage, short walk to Konglak Para for sunset.</p><div class="tg"><span>Jeep</span><span>Cottage stay</span><span>BBQ dinner</span></div></div></div>
+      <div class="day"><div class="no">Day 2</div><div><h4>Sunrise above the clouds</h4><p>Wake at 5:30 for the cloud view from Helipad. Visit Ruilui Para, lunch with a local family, free evening.</p><div class="tg"><span>Sunrise</span><span>Village walk</span></div></div></div>
+      <div class="day"><div class="no">Day 3</div><div><h4>Kaptai Lake boat day</h4><p>Drive to Rangamati. Private boat on Kaptai Lake, hanging bridge, Shuvolong falls. Night bus back to Dhaka.</p><div class="tg"><span>Boat</span><span>Lunch on island</span></div></div></div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:10px"><a class="btn btn-dark">Book this tour</a><a class="btn btn-line">Download full PDF</a></div>
+  </div>
+</div></section>
+
+<div class="cruise">
+  <div class="tx">
+    <span class="eyebrow">Sundarbans launch cruise</span>
+    <h2>Three nights on the river. Zero rush.</h2>
+    <div class="bn">সুন্দরবনে লঞ্চে ৩ রাত</div>
+    <p>Our 22-cabin launch leaves Khulna every Thursday from November to March. Forest walks at Kotka and Kochikhali, canal trips by country boat, and fresh fish cooked on deck. Forest permits and armed guard included.</p>
+    <div class="cab">
+      <div><small>Shared cabin</small><b>৳14,500</b><span>4 berths, common bath</span></div>
+      <div><small>Couple cabin</small><b>৳19,800</b><span>Private bath, window</span></div>
+      <div><small>Deluxe deck</small><b>৳24,500</b><span>Front view, AC</span></div>
+    </div>
+    <a class="btn btn-lime">See cruise dates →</a>
+  </div>
+  <div class="imgs">
+    <img src="img/sund_water.jpg" alt="">
+    <div class="two"><img src="img/sund_deer.jpg" alt=""><img src="img/tiger.jpg" alt=""></div>
+  </div>
+</div>
+
+<section><div class="wrap why">
+  <div><span class="eyebrow">Why Dheu Pahar</span><h2>Small groups. Real guides. No surprises.</h2><div class="bn">আমরা যা বলি, ট্যুরে তাই পাবেন।</div><p class="lead">We started as three friends taking colleagues to Bandarban. Eleven years later we still cap groups at 12 and still pick up the phone at 2am.</p><a class="btn btn-dark" style="margin-top:30px">Read our story</a></div>
+  <div class="wgrid">
+    <div class="w"><b>01</b><h4>Price you see is the price</h4><p>Jeep, boat, permits, guide tips — listed before you pay. No extra charge on the road.</p></div>
+    <div class="w"><b>02</b><h4>Groups of 12, never 40</h4><p>Smaller groups move faster, eat better and actually get the sunrise spot.</p></div>
+    <div class="w"><b>03</b><h4>Local guides on every trip</h4><p>Our guides live in the hills, the forest edge and by the sea. They know the people.</p></div>
+    <div class="w"><b>04</b><h4>Safety first</h4><p>Life jackets on every boat, first-aid trained leaders, and 24/7 support line.</p></div>
+    <div class="w"><b>05</b><h4>Free date change</h4><p>Change your batch up to 7 days before departure at no cost.</p></div>
+    <div class="w"><b>06</b><h4>Women-only batches</h4><p>Monthly trips led by women guides for solo and group women travellers.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">Meet the guides</span><h2>The people who'll take you there</h2></div><p>Every guide is trained in first aid and has at least four years on the trail.</p></div>
+  <div class="guides">
+    <div class="g"><div class="av" style="background:#0e4d4a">RT</div><h4>Rafiq Tanchangya</h4><div class="r">Hill tracts lead · 9 yrs</div><div class="lang"><span>Bangla</span><span>English</span><span>Chakma</span></div></div>
+    <div class="g"><div class="av" style="background:#c2861c">NS</div><h4>Nusrat Sultana</h4><div class="r">Women-only batches · 6 yrs</div><div class="lang"><span>Bangla</span><span>English</span></div></div>
+    <div class="g"><div class="av" style="background:#3c6e3a">MH</div><h4>Mizan Howlader</h4><div class="r">Sundarbans · 12 yrs</div><div class="lang"><span>Bangla</span><span>Hindi</span></div></div>
+    <div class="g"><div class="av" style="background:#1d3f6e">AK</div><h4>Arif Kabir</h4><div class="r">Coastal &amp; island · 7 yrs</div><div class="lang"><span>Bangla</span><span>English</span></div></div>
+    <div class="g"><div class="av" style="background:#8a3b4c">SD</div><h4>Sumi Debnath</h4><div class="r">Tea country · 5 yrs</div><div class="lang"><span>Bangla</span><span>Sylheti</span><span>English</span></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">From our trips</span><h2>Photos our travellers sent back</h2></div><p>Tag your photos with #DheuPaharTrips and we may feature them here.</p></div>
+  <div class="gal">
+    <img class="a" src="img/cox_woman.jpg" alt="" style="object-position:center 35%">
+    <img class="b" src="img/lilies_house.jpg" alt="">
+    <img class="c" src="img/cox_parasail.jpg" alt="">
+    <img class="c" src="img/kaptai_canoe.jpg" alt="">
+    <img class="c" src="img/stm_sunset.jpg" alt="">
+    <img class="c" src="img/cox_ball.jpg" alt="">
+    <img class="b" src="img/boat_field.jpg" alt="">
+  </div>
+  <div class="hash"><b>#DheuPaharTrips</b> · 4,800 photos shared this year · <span class="bn">আপনার ছবিও পাঠান</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">Reviews</span><h2>What travellers say</h2></div><p>4.8 out of 5 from 6,200 reviews after real trips.</p></div>
+  <div class="tst">
+    <div class="q"><div class="stars">★★★★★</div><p>"First time taking my parents to the Sundarbans. The cabin was clean, the food was great and the guide was patient with my father's knee."</p><div class="who"><div class="av" style="background:#0e4d4a">TA</div><div><b>Tahmina A.</b><span>Sundarbans cruise · Jan 2026</span></div></div></div>
+    <div class="q dark"><div class="stars">★★★★★</div><p>"Our office tour of 140 people went without a single problem. One contact person, one invoice, everyone back on time."</p><div class="bn">"পরের বছরও এদের সাথেই যাব।"</div><div class="who"><div class="av" style="background:#c8f169;color:#0b1f1e">RH</div><div><b>Rakibul H.</b><span>HR lead · Corporate trip to Cox's Bazar</span></div></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>"Did the women-only Sajek trip alone. Felt safe the whole time and made four new friends. The sunrise was unreal."</p><div class="who"><div class="av" style="background:#8a3b4c">FJ</div><div><b>Farzana J.</b><span>Sajek Cloud Weekend · Oct 2026</span></div></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">Travel guide</span><h2>Tips before you go</h2></div><a class="btn btn-line">All articles →</a></div>
+  <div class="blog">
+    <div class="post big"><div class="im"><img src="img/stm_beach.jpg" alt=""></div><div class="cat">Island guide</div><h3>Saint Martin in 2026: ship timings, permits and where to stay</h3><p>Everything that changed this season, explained simply, plus a packing list for three nights on the island.</p><div class="rd">8 min read · 02 Dec 2026</div></div>
+    <div class="post"><div class="im"><img src="img/lilies_pink.jpg" alt=""></div><div class="cat">Day trip</div><h3>Water lily season: the best day trips from Dhaka</h3><p class="bn">ঢাকার কাছেই শাপলার বিল — কখন যাবেন, কিভাবে যাবেন।</p><div class="rd">5 min read</div></div>
+    <div class="post"><div class="im"><img src="img/cox_sand.jpg" alt=""></div><div class="cat">Beach</div><h3>Cox's Bazar on a budget: a 2-day plan under ৳6,000</h3><p>Bus, beach, Marine Drive and Himchari, without overspending.</p><div class="rd">6 min read</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="sechead"><div><span class="eyebrow">Partner stays</span><h2>Places we trust to host you</h2></div><p>Every partner is visited by our team at least twice a year.</p></div>
+  <div class="stays">
+    <div class="st"><div class="top"><div class="mono">M</div><span class="rt">9.1</span></div><h4>Meghla Hill Cottage</h4><div class="loc">Sajek Valley</div><div class="pr">From <b>৳3,800</b> / night</div></div>
+    <div class="st"><div class="top"><div class="mono">S</div><span class="rt">8.8</span></div><h4>Saikat Bay Inn</h4><div class="loc">Kolatoli, Cox's Bazar</div><div class="pr">From <b>৳4,500</b> / night</div></div>
+    <div class="st"><div class="top"><div class="mono">C</div><span class="rt">9.3</span></div><h4>Cha-Bagan Eco Lodge</h4><div class="loc">Sreemangal</div><div class="pr">From <b>৳3,200</b> / night</div></div>
+    <div class="st"><div class="top"><div class="mono">N</div><span class="rt">8.6</span></div><h4>Nilachal Ridge Camp</h4><div class="loc">Bandarban</div><div class="pr">From <b>৳2,700</b> / night</div></div>
+  </div>
+</div></section>
+
+<div class="emi">
+  <div><span class="eyebrow" style="color:#0b1f1e">Pay your way</span><h2>Book now, pay in easy parts</h2><div class="bn">০% কিস্তিতে ট্যুর — ৩ থেকে ৬ মাস</div><p>0% EMI on tours above ৳15,000 with major bank credit cards. Or hold your seat with 30% advance and pay the rest a week before you leave.</p>
+  <div class="pays"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Credit / debit card</span><span>Bank transfer</span><span>Cash at office</span></div></div>
+  <div class="calc">
+    <div class="row"><span>Sundarbans Launch · couple cabin × 2</span><b>৳39,600</b></div>
+    <div class="row"><span>Processing fee</span><b>৳0</b></div>
+    <div class="months"><span>3 months</span><span class="on">6 months</span><span>9 months</span><span>12 months</span></div>
+    <div class="tot"><div><span style="color:#6d837f">Monthly payment</span><br><b>৳6,600</b></div><a class="btn btn-dark">Check EMI →</a></div>
+  </div>
+</div>
+
+<section><div class="wrap faq">
+  <div><span class="eyebrow">FAQ</span><h2>Good questions</h2><p class="bn" style="font-size:20px;color:#14635f">আরও কিছু জানতে চান? কল করুন।</p>
+    <div class="help"><b>Still unsure?</b><p style="color:#46605d;margin:8px 0 18px">Talk to a trip planner. We reply on WhatsApp in under 10 minutes during office hours.</p><a class="btn btn-dark">Chat with us</a></div></div>
+  <div class="qa">
+    <div class="qi open"><div class="qq">What is included in the package price?<i>−</i></div><div class="aa">Return transport from Dhaka, all stays, meals listed in the itinerary, jeep/boat hire, entry fees, permits and a guide. Personal snacks and shopping are not included.</div></div>
+    <div class="qi"><div class="qq">How much advance do I need to pay?<i>+</i></div></div>
+    <div class="qi"><div class="qq">Can I join a group tour alone?<i>+</i></div></div>
+    <div class="qi"><div class="qq">What happens if a trip is cancelled due to weather?<i>+</i></div></div>
+    <div class="qi"><div class="qq">Do you arrange pickup from Chattogram or Sylhet?<i>+</i></div></div>
+    <div class="qi"><div class="qq">Are the tours safe for children and older parents?<i>+</i></div></div>
+    <div class="qi"><div class="qq">Do I need a permit for Sajek or the Sundarbans?<i>+</i></div></div>
+  </div>
+</div></section>
+
+<div class="cta">
+  <div><h2>Get new tour dates before they sell out.</h2><div class="bn">প্রতি মাসে নতুন ট্যুরের খবর, সবার আগে।</div></div>
+  <div class="sub"><span>Your email or phone number</span><a class="btn btn-lime">Subscribe</a></div>
+</div>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div class="col"><div class="logo"><i></i><div>Dheu Pahar<small>ঢেউ পাহাড় ট্যুরস</small></div></div><p>Small-group and private tours across Bangladesh since 2015. Licensed tour operator (demo).</p><div class="soc"><span>f</span><span>in</span><span>yt</span><span>ig</span></div></div>
+    <div class="col"><h5>Tours</h5><div>Weekend trips</div><div>Sundarbans cruise</div><div>Trekking</div><div>Women-only</div><div>Corporate</div></div>
+    <div class="col"><h5>Destinations</h5><div>Cox's Bazar</div><div>Sajek Valley</div><div>Sreemangal</div><div>Bandarban</div><div>Saint Martin</div></div>
+    <div class="col"><h5>Help</h5><div>Booking policy</div><div>Refunds</div><div>Packing lists</div><div>EMI options</div><div>Contact</div></div>
+    <div class="col"><h5>Office</h5><div>Level 5, House 12, Road 7</div><div>Dhanmondi, Dhaka</div><div>09XXX-XXXXXX</div><div>hello@dheupahar.com.bd</div><div class="bn">শনি–বৃহস্পতি, সকাল ১০টা–রাত ৮টা</div></div>
+  </div>
+  <div class="fbot"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Sitemap</span></div>
+</div></footer>
+
+<script>
+const P=[
+ ["sajek_morning","3D / 2N","Sajek Cloud Weekend","সাজেক — মেঘের উপর সূর্যোদয়",["AC bus","Cottage","5 meals","Jeep"],"৳8,900","৳10,500","Save ৳1,600"],
+ ["cox_boat","3D / 2N","Cox's Bazar &amp; Inani Escape","কক্সবাজার — ইনানী, হিমছড়ি",["AC bus","Sea-view hotel","Marine Drive"],"৳7,500","",""],
+ ["sund_deer","4D / 3N","Sundarbans by Launch","সুন্দরবন — কটকা, কচিখালী",["Launch","All meals","Forest permit"],"৳14,500","৳16,000","6 cabins left"],
+ ["tea_train","2D / 1N","Sreemangal Tea Trail","শ্রীমঙ্গল — চা বাগান ও লাউয়াছড়া",["Train","Eco lodge","Tea tasting"],"৳6,900","",""],
+ ["bd_waterfall","4D / 3N","Bandarban Falls Trek","বান্দরবান — নাফাখুম ট্রেক",["Trek","Homestay","Guide","Boat"],"৳11,200","",""],
+ ["stm_boat","3D / 2N","Saint Martin Island Stay","সেন্টমার্টিন — দ্বীপে দুই রাত",["Ship","Beach resort","Cycle"],"৳12,800","৳14,000","Hot"]];
+document.getElementById('pkgs').innerHTML=P.map(p=>`<div class="pkg"><div class="ph"><img src="img/${p[0]}.jpg"><span class="days">${p[1]}</span>${p[7]?`<span class="save">${p[7]}</span>`:''}</div><div class="bd"><h3>${p[2]}</h3><div class="bn">${p[3]}</div><ul>${p[4].map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr"><div><small>per person from</small><b>${p[5]}</b>${p[6]?`<s>${p[6]}</s>`:''}</div><a class="btn btn-dark">View tour</a></div></div></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pipili Bakehouse — Café & Bakery, Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fff7f3;color:#3b2420;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.serif{font-family:Cambria,Georgia,serif;font-style:italic;font-weight:400}
+h1,h2,h3{font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-1px;line-height:1.02}
+h2{font-size:68px}
+.eyebrow{display:inline-block;background:#ffd9d3;color:#b5475a;font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;padding:8px 18px;border-radius:99px;margin-bottom:22px}
+.btn{display:inline-block;padding:18px 34px;border-radius:99px;font-weight:700;font-size:18px;text-decoration:none}
+.btn-pink{background:#e8607a;color:#fff;box-shadow:0 10px 24px rgba(232,96,122,.35)}
+.btn-cocoa{background:#3b2420;color:#fff7f3}
+.btn-line{border:2px solid #3b2420;color:#3b2420}
+section{position:relative}
+.pad{padding:74px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.sec-head p{max-width:520px;font-size:19px;color:#6d4f49}
+
+/* top bar */
+.topbar{background:#3b2420;color:#ffe7df;font-size:15px;padding:11px 0}
+.topbar .wrap{display:flex;justify-content:space-between}
+.topbar b{color:#ffc4b8}
+/* nav */
+.nav{padding:26px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:14px;font-family:"Segoe UI Black";font-size:32px;letter-spacing:-1px}
+.logo-mark{width:58px;height:58px;border-radius:50%;background:#e8607a;display:grid;place-items:center;color:#fff;font-size:28px;position:relative}
+.logo-mark:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#a8dcc6;right:-3px;top:-2px;border:3px solid #fff7f3}
+.logo small{display:block;font-family:"Segoe UI";font-weight:600;font-size:13px;letter-spacing:3px;color:#b5475a;text-transform:uppercase;margin-top:-4px}
+.navlinks{display:flex;gap:38px;font-weight:600;font-size:17px}
+.navright{display:flex;align-items:center;gap:18px}
+.cart{width:54px;height:54px;border-radius:50%;background:#ffe1da;display:grid;place-items:center;font-weight:800;position:relative}
+.cart i{position:absolute;top:-4px;right:-4px;background:#3b2420;color:#fff;font-style:normal;font-size:12px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+
+/* hero */
+.hero{padding:30px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1fr 760px;gap:60px;align-items:center}
+.hero h1{font-size:118px;letter-spacing:-4px}
+.hero h1 em{font-family:Cambria,Georgia,serif;font-style:italic;font-weight:400;color:#e8607a;letter-spacing:-2px}
+.hero .lead{font-size:22px;color:#6d4f49;max-width:640px;margin:30px 0 16px}
+.hero .bnline{font-size:22px;color:#b5475a;margin-bottom:38px}
+.hero-ctas{display:flex;gap:16px;margin-bottom:52px}
+.hero-stats{display:flex;gap:18px}
+.hero-stats div{background:#fff;border-radius:24px;padding:20px 26px;box-shadow:0 8px 30px rgba(59,36,32,.07)}
+.hero-stats b{display:block;font-family:"Segoe UI Black";font-size:34px}
+.hero-stats span{font-size:15px;color:#7a5b55}
+.arch{position:relative;height:760px}
+.arch .main{position:absolute;right:0;top:0;width:600px;height:740px;border-radius:300px 310px 40px 40px;overflow:hidden;background:#ffd9d3}
+.arch .main img{width:100%;height:100%;object-fit:cover}
+.arch .bubble{position:absolute;left:0;bottom:30px;width:300px;height:300px;border-radius:50%;overflow:hidden;border:10px solid #fff7f3}
+.arch .bubble img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;background:#fff;border-radius:20px;padding:14px 20px;box-shadow:0 12px 30px rgba(59,36,32,.12);font-size:15px}
+.tag b{display:block;font-size:19px}
+.tag .pr{color:#e8607a;font-weight:800}
+.t1{left:40px;top:120px}
+.t2{right:-20px;bottom:150px}
+.sticker{position:absolute;left:150px;top:330px;width:150px;height:150px;border-radius:50%;background:#a8dcc6;display:grid;place-items:center;text-align:center;font-family:"Segoe UI Black";font-size:20px;line-height:1.05;transform:rotate(-12deg)}
+.sticker small{display:block;font-family:"Segoe UI";font-size:13px;font-weight:600}
+
+/* marquee */
+.marq{background:#e8607a;color:#fff;padding:24px 0;overflow:hidden;white-space:nowrap;font-family:"Segoe UI Black";font-size:34px;letter-spacing:-.5px}
+.marq span{margin:0 26px}
+.marq .dot{color:#ffd9d3}
+
+/* oven schedule */
+.oven{background:#fff7f3}
+.oven-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.oven-card{background:#fff;border-radius:30px;padding:30px 26px;border:2px dashed #f2c3ba;position:relative}
+.oven-card .time{font-family:"Segoe UI Black";font-size:40px;color:#e8607a}
+.oven-card h4{font-size:21px;margin:10px 0 6px}
+.oven-card p{font-size:15px;color:#7a5b55}
+.oven-card .st{position:absolute;top:22px;right:22px;font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#a8dcc6;color:#1f5140}
+.oven-card .st.soon{background:#ffe9a8;color:#7a5a00}
+.oven-card .st.out{background:#eee;color:#888}
+
+/* menu */
+.menu{background:#ffeae5;border-radius:70px;margin:0 40px}
+.mtabs{display:flex;gap:12px;margin-bottom:50px}
+.mtabs span{padding:14px 28px;border-radius:99px;background:#fff;font-weight:700;font-size:17px}
+.mtabs span.on{background:#3b2420;color:#fff}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px 90px}
+.mcat h3{font-size:34px;display:flex;align-items:center;gap:14px;margin-bottom:20px;letter-spacing:-.5px}
+.mcat h3 .bn{font-size:20px;font-weight:400;color:#b5475a;letter-spacing:0}
+.mrow{display:flex;align-items:baseline;gap:12px;padding:14px 0;border-bottom:1px dashed #e3b5ab}
+.mrow .nm{font-weight:700;font-size:19px}
+.mrow .ds{font-size:15px;color:#7a5b55;display:block;font-weight:400}
+.mrow .fill{flex:1}
+.mrow .p{font-family:"Segoe UI Black";font-size:22px;color:#b5475a;white-space:nowrap}
+.badge{font-size:11px;font-weight:800;background:#a8dcc6;color:#1f5140;padding:3px 8px;border-radius:6px;margin-left:8px;vertical-align:middle;letter-spacing:.5px}
+.badge.new{background:#ffe9a8;color:#7a5a00}
+
+/* bestsellers */
+.bs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.bs-card{background:#fff;border-radius:34px;overflow:hidden;box-shadow:0 10px 34px rgba(59,36,32,.07)}
+.bs-card .ph{height:340px;position:relative}
+.bs-card .ph img{width:100%;height:100%;object-fit:cover}
+.bs-card .heart{position:absolute;top:18px;right:18px;background:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700}
+.bs-card .bd{padding:24px 26px 28px}
+.bs-card h4{font-size:23px;margin-bottom:4px}
+.bs-card p{font-size:15px;color:#7a5b55;margin-bottom:18px}
+.bs-card .row{display:flex;justify-content:space-between;align-items:center}
+.bs-card .price{font-family:"Segoe UI Black";font-size:27px}
+.bs-card .add{background:#e8607a;color:#fff;border-radius:99px;padding:10px 20px;font-weight:700;font-size:15px}
+
+/* cake builder */
+.builder{background:#3b2420;color:#fff7f3;border-radius:70px;margin:0 40px;overflow:hidden}
+.builder .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.builder h2 em{font-family:Cambria,Georgia,serif;font-weight:400;color:#ffb3a5}
+.builder .eyebrow{background:#5a3a34;color:#ffc4b8}
+.builder .lead{color:#dcc4bd;font-size:20px;margin:22px 0 40px;max-width:640px}
+.steps{display:grid;gap:18px}
+.step{background:#4a2f2a;border-radius:26px;padding:24px 28px;display:grid;grid-template-columns:60px 1fr;gap:20px;align-items:start}
+.step .n{width:54px;height:54px;border-radius:50%;background:#e8607a;display:grid;place-items:center;font-family:"Segoe UI Black";font-size:22px}
+.step h4{font-size:20px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{border:1.5px solid #7a5550;border-radius:99px;padding:6px 16px;font-size:15px}
+.chips span.on{background:#ffd9d3;color:#3b2420;border-color:#ffd9d3;font-weight:700}
+.builder-vis{position:relative;height:720px}
+.builder-vis .img{position:absolute;inset:0 0 0 0;border-radius:44px;overflow:hidden}
+.builder-vis .img img{width:100%;height:100%;object-fit:cover}
+.quote{position:absolute;left:-50px;bottom:50px;background:#fff7f3;color:#3b2420;border-radius:30px;padding:30px 34px;width:400px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.quote h5{font-size:15px;text-transform:uppercase;letter-spacing:2px;color:#b5475a;margin-bottom:14px}
+.quote .ln{display:flex;justify-content:space-between;font-size:16px;padding:6px 0;border-bottom:1px solid #f1ddd8}
+.quote .tot{display:flex;justify-content:space-between;font-family:"Segoe UI Black";font-size:28px;margin:14px 0 18px}
+.quote .btn{width:100%;text-align:center;padding:15px}
+
+/* combos */
+.combo-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:28px}
+.combo{border-radius:40px;padding:44px;position:relative;overflow:hidden;min-height:440px;display:flex;flex-direction:column}
+.combo.c1{background:#ffd9d3}
+.combo.c2{background:#d7efe4}
+.combo.c3{background:#fff1c4}
+.combo .lbl{font-weight:800;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#b5475a}
+.combo h3{font-size:44px;margin:14px 0 12px;letter-spacing:-1px}
+.combo ul{list-style:none;font-size:17px;margin-bottom:26px}
+.combo li{padding:4px 0}
+.combo li:before{content:"\2022  ";color:#e8607a;font-weight:900}
+.combo .pr{margin-top:auto;display:flex;align-items:baseline;gap:14px}
+.combo .pr b{font-family:"Segoe UI Black";font-size:50px}
+.combo .pr s{color:#8a6b65;font-size:20px}
+.combo .circ{position:absolute;right:-50px;top:-50px;width:260px;height:260px;border-radius:50%;overflow:hidden;border:10px solid rgba(255,255,255,.7)}
+.combo .circ img{width:100%;height:100%;object-fit:cover}
+.combo.c1 h3,.combo.c1 .lbl{max-width:360px}
+.combo .bn{font-size:18px;color:#6d4f49;margin-bottom:12px}
+
+/* coffee */
+.coffee .wrap{display:grid;grid-template-columns:780px 1fr;gap:90px;align-items:center}
+.coffee-imgs{display:grid;grid-template-columns:1fr 1fr;gap:22px;height:600px}
+.coffee-imgs div{border-radius:36px;overflow:hidden}
+.coffee-imgs div:first-child{margin-top:80px}
+.coffee-imgs img{width:100%;height:100%;object-fit:cover}
+.drinks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.drink{background:#fff;border-radius:22px;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 6px 20px rgba(59,36,32,.06)}
+.drink b{font-size:18px}
+.drink span{display:block;font-size:14px;color:#7a5b55}
+.drink .p{font-family:"Segoe UI Black";font-size:21px;color:#b5475a}
+
+/* order */
+.order{background:#d7efe4;border-radius:70px;margin:0 40px}
+.order-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ocard{background:#fff;border-radius:34px;padding:40px}
+.ocard .ic{width:74px;height:74px;border-radius:24px;background:#a8dcc6;display:grid;place-items:center;font-family:"Segoe UI Black";font-size:30px;color:#1f5140;margin-bottom:24px}
+.ocard h3{font-size:30px;margin-bottom:10px;letter-spacing:-.5px}
+.ocard p{color:#5d6b64;font-size:17px;margin-bottom:20px}
+.ocard ul{list-style:none;font-size:16px}
+.ocard li{padding:9px 0;border-top:1px solid #e3efe9;display:flex;justify-content:space-between}
+.ocard li b{color:#1f5140}
+.apps{display:flex;gap:18px;align-items:center;margin-top:44px;background:#fff;border-radius:30px;padding:26px 36px;justify-content:space-between}
+.apps .t{font-size:20px;font-weight:700}
+.apps .t span{display:block;font-weight:400;font-size:16px;color:#5d6b64}
+.apps .phone{font-family:"Segoe UI Black";font-size:34px;color:#1f5140}
+
+/* catering */
+.cater .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.cater-img{height:560px;border-radius:44px 44px 300px 44px;overflow:hidden}
+.cater-img img{width:100%;height:100%;object-fit:cover}
+.events{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:36px 0}
+.ev{border:2px solid #f2c3ba;border-radius:26px;padding:24px}
+.ev h4{font-size:21px}
+.ev p{font-size:15px;color:#7a5b55}
+.ev .from{display:block;margin-top:10px;font-weight:800;color:#b5475a}
+
+/* story */
+.story{background:#ffeae5;border-radius:70px;margin:0 40px}
+.story .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:90px;align-items:center}
+.story-imgs{position:relative;height:600px}
+.story-imgs .a{position:absolute;left:0;top:0;width:470px;height:500px;border-radius:40px;overflow:hidden}
+.story-imgs .b{position:absolute;right:0;bottom:0;width:360px;height:380px;border-radius:200px 200px 40px 40px;overflow:hidden;border:12px solid #ffeae5}
+.story-imgs img{width:100%;height:100%;object-fit:cover}
+.story p{font-size:19px;color:#6d4f49;margin-bottom:18px}
+.story .big{font-family:Cambria,Georgia,serif;font-style:italic;font-size:32px;line-height:1.3;color:#3b2420;margin:10px 0 26px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.timeline div{border-top:4px solid #e8607a;padding-top:14px}
+.timeline b{font-family:"Segoe UI Black";font-size:28px;display:block}
+.timeline span{font-size:15px;color:#7a5b55}
+
+/* bakers */
+.team-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+.team-photo{border-radius:36px;overflow:hidden;grid-row:span 2}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.baker{background:#fff;border-radius:30px;padding:30px;box-shadow:0 8px 26px rgba(59,36,32,.06)}
+.av{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-family:"Segoe UI Black";font-size:22px;color:#fff;margin-bottom:18px}
+.baker h4{font-size:22px}
+.baker .role{color:#b5475a;font-weight:700;font-size:15px;margin-bottom:10px}
+.baker p{font-size:15px;color:#7a5b55}
+.promise{grid-column:span 3;background:#3b2420;color:#fff7f3;border-radius:30px;padding:34px 40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.promise b{font-family:"Segoe UI Black";font-size:40px;color:#ffb3a5;display:block}
+.promise span{font-size:15px;color:#dcc4bd}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:260px;gap:18px}
+.gal div{border-radius:28px;overflow:hidden}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal .tall{grid-row:span 2}
+.gal .wide{grid-column:span 2}
+
+/* reviews */
+.reviews{background:#3b2420;color:#fff7f3;border-radius:70px;margin:0 40px}
+.reviews .eyebrow{background:#5a3a34;color:#ffc4b8}
+.reviews .sec-head p{color:#dcc4bd}
+.rv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rv{background:#4a2f2a;border-radius:32px;padding:36px}
+.rv .stars{color:#ffc857;font-size:22px;letter-spacing:3px;margin-bottom:14px}
+.rv p{font-size:18px;color:#f1e1dc;margin-bottom:24px}
+.rv .who{display:flex;gap:14px;align-items:center}
+.rv .who .av{margin:0;width:54px;height:54px;font-size:18px}
+.rv .who b{display:block}
+.rv .who span{font-size:14px;color:#c9aea7}
+.score{display:flex;gap:40px;align-items:center}
+.score b{font-family:"Segoe UI Black";font-size:84px;line-height:1}
+.score span{color:#dcc4bd;font-size:16px}
+
+/* locations */
+.loc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.loc{background:#fff;border-radius:36px;overflow:hidden;box-shadow:0 10px 30px rgba(59,36,32,.07)}
+.loc .map{height:230px;background:#ffeae5;position:relative;overflow:hidden}
+.loc .map svg{position:absolute;inset:0}
+.pin{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50% 50% 50% 0;rotate:-45deg;background:#e8607a;border:6px solid #fff;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.loc .bd{padding:32px}
+.loc h3{font-size:32px;letter-spacing:-.5px}
+.loc .addr{color:#7a5b55;margin:6px 0 18px;font-size:16px}
+.hrs{font-size:16px}
+.hrs div{display:flex;justify-content:space-between;padding:7px 0;border-top:1px dashed #edcfc8}
+.open{display:inline-block;background:#d7efe4;color:#1f5140;font-weight:700;font-size:13px;border-radius:99px;padding:5px 12px;margin-bottom:12px}
+
+/* newsletter */
+.news{background:#e8607a;color:#fff;border-radius:70px;margin:0 40px;padding:90px 0;overflow:hidden}
+.news .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:center}
+.news h2{font-size:64px}
+.news p{font-size:20px;opacity:.92;margin-top:16px}
+.stamp{display:grid;grid-template-columns:repeat(8,1fr);gap:10px;margin-top:30px;max-width:620px}
+.stamp i{aspect-ratio:1;border-radius:50%;border:2.5px dashed rgba(255,255,255,.7);display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.stamp i.f{background:#fff;color:#e8607a;border-style:solid;border-color:#fff}
+.form{background:#fff;border-radius:99px;padding:10px;display:flex;gap:10px}
+.form div{flex:1;padding:16px 24px;color:#a58d88;font-size:18px}
+.form .btn{padding:18px 36px}
+.small{font-size:15px;opacity:.85;margin-top:16px}
+
+/* footer */
+footer{padding:90px 0 0}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px;border-bottom:2px dashed #edcfc8}
+.fgrid h5{font-size:16px;text-transform:uppercase;letter-spacing:2px;color:#b5475a;margin-bottom:18px}
+.fgrid a{display:block;color:#3b2420;text-decoration:none;padding:5px 0;font-size:17px}
+.fgrid p{color:#7a5b55;font-size:16px;margin-top:16px}
+.social{display:flex;gap:10px;margin-top:22px}
+.social span{width:46px;height:46px;border-radius:50%;background:#ffe1da;display:grid;place-items:center;font-weight:800;font-size:14px}
+.fbot{display:flex;justify-content:space-between;padding-top:30px;font-size:15px;color:#7a5b55}
+.pay{display:flex;gap:10px}
+.pay span{border:1.5px solid #e3b5ab;border-radius:10px;padding:5px 12px;font-weight:700;font-size:13px}
+.bigword{font-family:"Segoe UI Black";font-size:240px;letter-spacing:-10px;color:#ffe1da;line-height:1.05;margin-top:30px;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><span>Fresh croissants every morning from <b>7:00 AM</b> · Free delivery over ৳1,500 in Dhanmondi & Mohammadpur</span><span class="bn">আজকের অর্ডার, আজকেই ডেলিভারি</span><span>Hotline: 09XXX-XXXXXX</span></div></div>
+
+<header class="nav"><div class="wrap">
+  <div class="logo"><div class="logo-mark">p</div><div>pipili<small>bakehouse · café</small></div></div>
+  <nav class="navlinks"><span>Menu</span><span>Fresh Today</span><span>Custom Cakes</span><span>Coffee Bar</span><span>Catering</span><span>Our Story</span><span>Find Us</span></nav>
+  <div class="navright"><a class="btn btn-line" style="padding:13px 26px">Sign in</a><div class="cart">Bag<i>3</i></div></div>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Dhanmondi · Uttara · Bashundhara</span>
+    <h1>baked at dawn,<br><em>gone by</em> dusk.</h1>
+    <p class="lead">Small-batch croissants, layer cakes and slow-proofed loaves, made by hand in our Dhanmondi kitchen every single morning. Order ahead, pick up warm, or let us bring it to your door.</p>
+    <p class="bnline bn">ভোরের ওভেন থেকে সরাসরি আপনার টেবিলে।</p>
+    <div class="hero-ctas"><a class="btn btn-pink">Order for today</a><a class="btn btn-cocoa">Design a custom cake</a></div>
+    <div class="hero-stats">
+      <div><b>42</b><span>things baked daily</span></div>
+      <div><b>4.9★</b><span>from 3,200+ orders</span></div>
+      <div><b>45 min</b><span>avg. delivery</span></div>
+    </div>
+  </div>
+  <div class="arch">
+    <div class="main"><img src="img/hero.jpg" alt=""></div>
+    <div class="bubble"><img src="img/pour.jpg" alt=""></div>
+    <div class="sticker"><div>no<br>preservatives<small>ever. promise.</small></div></div>
+    <div class="tag t1"><b>Butter Croissant</b>warm till 11 AM · <span class="pr">৳180</span></div>
+    <div class="tag t2"><b>Iced Spanish Latte</b>with house condensed milk · <span class="pr">৳320</span></div>
+  </div>
+</div></section>
+
+<div class="marq"><span>croissants</span><span class="dot">✿</span><span>sourdough</span><span class="dot">✿</span><span class="bn">মিষ্টি দই চিজকেক</span><span class="dot">✿</span><span>cupcakes</span><span class="dot">✿</span><span>brown-butter cookies</span><span class="dot">✿</span><span>flat whites</span><span class="dot">✿</span><span>birthday cakes</span><span class="dot">✿</span><span>donuts</span></div>
+
+<section class="oven pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Fresh from the oven</span><h2>Today’s bake board</h2></div><p>We bake in small rounds all day, so things come out warm at set times. Green means it’s on the shelf right now.</p></div>
+  <div class="oven-grid">
+    <div class="oven-card"><span class="st">On shelf</span><div class="time">7:00</div><h4>Croissants & pain au chocolat</h4><p>Plain, almond, chocolate</p></div>
+    <div class="oven-card"><span class="st">On shelf</span><div class="time">8:30</div><h4>Sourdough & milk bread</h4><p>Country loaf, seeded, shokuban</p></div>
+    <div class="oven-card"><span class="st">On shelf</span><div class="time">10:00</div><h4>Cinnamon & cardamom buns</h4><p>Glazed with jaggery syrup</p></div>
+    <div class="oven-card"><span class="st soon">In 25 min</span><div class="time">1:00</div><h4>Brown-butter cookies</h4><p>Choc chip, pistachio, oat</p></div>
+    <div class="oven-card"><span class="st soon">Later</span><div class="time">3:30</div><h4>Donuts & cupcakes</h4><p>For the after-school rush</p></div>
+    <div class="oven-card"><span class="st out">Evening</span><div class="time">6:00</div><h4>Garlic knots & focaccia</h4><p>Savoury round, till sold out</p></div>
+  </div>
+</div></section>
+
+<section class="menu pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">The menu</span><h2>Everything we bake</h2></div><p><span class="bn">সব দাম ভ্যাট সহ।</span> Prices include VAT. Allergen info is printed on every box and on the tag in the display case.</p></div>
+  <div class="mtabs"><span class="on">All</span><span>Viennoiserie</span><span>Cakes & Slices</span><span>Cookies & Donuts</span><span>Breads</span><span>Savoury</span><span>Drinks</span></div>
+  <div class="mgrid">
+    <div class="mcat"><h3>Viennoiserie <span class="bn">ভিয়েনোয়াজরি</span></h3>
+      <div class="mrow"><span class="nm">Butter Croissant<span class="ds">72-layer, French-style butter</span></span><span class="fill"></span><span class="p">৳180</span></div>
+      <div class="mrow"><span class="nm">Pain au Chocolat<span class="badge">BESTSELLER</span><span class="ds">Two batons of dark chocolate</span></span><span class="fill"></span><span class="p">৳220</span></div>
+      <div class="mrow"><span class="nm">Cardamom Knot<span class="badge new">NEW</span><span class="ds">Laminated dough, elach sugar</span></span><span class="fill"></span><span class="p">৳200</span></div>
+    </div>
+    <div class="mcat"><h3>Cakes & Slices <span class="bn">কেক ও স্লাইস</span></h3>
+      <div class="mrow"><span class="nm">Mishti Doi Cheesecake<span class="badge">SIGNATURE</span><span class="ds">Baked cheesecake, sweet yoghurt, berry glaze</span></span><span class="fill"></span><span class="p">৳380</span></div>
+      <div class="mrow"><span class="nm">Strawberry Cream Slice<span class="ds">Vanilla sponge, fresh strawberries</span></span><span class="fill"></span><span class="p">৳340</span></div>
+      <div class="mrow"><span class="nm">Triple Chocolate Fudge<span class="ds">Dark, milk and white ganache</span></span><span class="fill"></span><span class="p">৳360</span></div>
+    </div>
+    <div class="mcat"><h3>Cookies & Donuts <span class="bn">কুকিজ ও ডোনাট</span></h3>
+      <div class="mrow"><span class="nm">Brown-Butter Choc Chip<span class="ds">Crisp edge, soft middle</span></span><span class="fill"></span><span class="p">৳150</span></div>
+      <div class="mrow"><span class="nm">Classic Sugar Donut<span class="ds">Brioche dough, fried to order</span></span><span class="fill"></span><span class="p">৳140</span></div>
+      <div class="mrow"><span class="nm">Hazelnut Choco Donut<span class="ds">Hazelnut cocoa filling</span></span><span class="fill"></span><span class="p">৳190</span></div>
+    </div>
+    <div class="mcat"><h3>Breads & Savoury <span class="bn">রুটি ও নোনতা</span></h3>
+      <div class="mrow"><span class="nm">Country Sourdough Loaf<span class="ds">48-hour ferment, 800g</span></span><span class="fill"></span><span class="p">৳450</span></div>
+      <div class="mrow"><span class="nm">Japanese Milk Bread<span class="ds">Soft, pull-apart loaf</span></span><span class="fill"></span><span class="p">৳320</span></div>
+      <div class="mrow"><span class="nm">Chicken Tikka Puff<span class="ds">Flaky pastry, smoky filling</span></span><span class="fill"></span><span class="p">৳160</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Most loved</span><h2>This week’s bestsellers</h2></div><a class="btn btn-line">See full shop →</a></div>
+  <div class="bs-grid">
+    <div class="bs-card"><div class="ph"><img src="img/cheesecake.jpg" alt=""><span class="heart">♥ 1.2k</span></div><div class="bd"><h4>Mishti Doi Cheesecake</h4><p>Whole 8" cake · serves 10</p><div class="row"><span class="price">৳2,400</span><span class="add">+ Add</span></div></div></div>
+    <div class="bs-card"><div class="ph"><img src="img/chococroissant.jpg" alt=""><span class="heart">♥ 980</span></div><div class="bd"><h4>Pain au Chocolat Box</h4><p>Box of 6 · baked this morning</p><div class="row"><span class="price">৳1,250</span><span class="add">+ Add</span></div></div></div>
+    <div class="bs-card"><div class="ph"><img src="img/cupcakes.jpg" alt=""><span class="heart">♥ 860</span></div><div class="bd"><h4>Sprinkle Party Cupcakes</h4><p>Box of 9 · vanilla bean</p><div class="row"><span class="price">৳1,350</span><span class="add">+ Add</span></div></div></div>
+    <div class="bs-card"><div class="ph"><img src="img/loaf.jpg" alt=""><span class="heart">♥ 740</span></div><div class="bd"><h4>Country Sourdough</h4><p>800g loaf · sliced on request</p><div class="row"><span class="price">৳450</span><span class="add">+ Add</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="builder pad"><div class="wrap">
+  <div>
+    <span class="eyebrow">Custom cakes</span>
+    <h2>Build your cake <em>in four steps</em></h2>
+    <p class="lead">Birthdays, gaye holud, office farewells. Pick a size and flavour, add a message, and see the price before you pay. Order 48 hours ahead. <span class="bn">যেকোনো অনুষ্ঠানের জন্য কাস্টম কেক।</span></p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h4>Choose a size</h4><div class="chips"><span>1 lb</span><span class="on">2 lb · serves 12</span><span>3 lb</span><span>Two tier</span></div></div></div>
+      <div class="step"><div class="n">2</div><div><h4>Pick a flavour</h4><div class="chips"><span>Vanilla bean</span><span class="on">Strawberry cream</span><span>Red velvet</span><span>Chocolate fudge</span><span>Mango</span></div></div></div>
+      <div class="step"><div class="n">3</div><div><h4>Finish & colour</h4><div class="chips"><span class="on">Buttercream</span><span>Naked</span><span>Fondant</span><span>Blush pink</span><span>Mint</span></div></div></div>
+      <div class="step"><div class="n">4</div><div><h4>Your message</h4><div class="chips"><span class="on">“Shubho Jonmodin, Tumpa!”</span><span>Add candles</span><span>Add topper</span></div></div></div>
+    </div>
+  </div>
+  <div class="builder-vis">
+    <div class="img"><img src="img/berrycake.jpg" alt=""></div>
+    <div class="quote"><h5>Your cake estimate</h5>
+      <div class="ln"><span>2 lb strawberry cream</span><b>৳2,600</b></div>
+      <div class="ln"><span>Buttercream, blush pink</span><b>৳200</b></div>
+      <div class="ln"><span>Message + candles</span><b>৳0</b></div>
+      <div class="tot"><span>Total</span><span>৳2,800</span></div>
+      <a class="btn btn-pink">Pay 50% advance</a></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Boxes & deals</span><h2>Combos that save you a little</h2></div><p>Mix-and-match boxes for tea time, office mornings and weekend guests. Prices below already include the discount.</p></div>
+  <div class="combo-grid">
+    <div class="combo c1"><div class="circ"><img src="img/display.jpg" alt=""></div><span class="lbl">Weekday breakfast</span><h3>Morning Box<br>for Two</h3><p class="bn">সকালের নাস্তা, দুজনের জন্য</p><ul><li>2 butter croissants</li><li>1 pain au chocolat + 1 cardamom knot</li><li>2 hot lattes or masala chai</li><li>Before 11 AM, Sunday–Thursday</li></ul><div class="pr"><b>৳990</b><s>৳1,240</s></div></div>
+    <div class="combo c2"><span class="lbl">Tea time</span><h3>Adda Box</h3><ul><li>6 cookies, any mix</li><li>4 mini cupcakes</li><li>Thermos of milk tea (4 cups)</li></ul><div class="pr"><b>৳1,450</b><s>৳1,720</s></div></div>
+    <div class="combo c3"><span class="lbl">Office pack</span><h3>Meeting Platter</h3><ul><li>12 assorted pastries</li><li>6 savoury puffs</li><li>Plates & napkins included</li></ul><div class="pr"><b>৳3,600</b><s>৳4,200</s></div></div>
+  </div>
+</div></section>
+
+<section class="coffee pad" style="padding-top:20px"><div class="wrap">
+  <div class="coffee-imgs"><div><img src="img/latte.jpg" alt=""></div><div><img src="img/interior2.jpg" alt=""></div></div>
+  <div>
+    <span class="eyebrow">The coffee bar</span>
+    <h2>Good coffee to go with good butter.</h2>
+    <p style="font-size:20px;color:#6d4f49;margin-top:22px">Our espresso is a medium roast from a small roaster in Chattogram hill country. Milk is local and fresh daily. Oat milk is ৳40 extra.</p>
+    <div class="drinks">
+      <div class="drink"><div><b>Flat White</b><span>Double shot, silky milk</span></div><span class="p">৳260</span></div>
+      <div class="drink"><div><b>Iced Spanish Latte</b><span>House condensed milk</span></div><span class="p">৳320</span></div>
+      <div class="drink"><div><b>Gur Cold Brew</b><span>Date-palm jaggery syrup</span></div><span class="p">৳340</span></div>
+      <div class="drink"><div><b>Masala Chai</b><span>Ginger, clove, cardamom</span></div><span class="p">৳160</span></div>
+      <div class="drink"><div><b>Hot Chocolate</b><span>70% dark, whipped cream</span></div><span class="p">৳300</span></div>
+      <div class="drink"><div><b>Lemon Mint Cooler</b><span>Fresh, no syrup</span></div><span class="p">৳220</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="order pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow" style="background:#fff;color:#1f5140">Ordering & delivery</span><h2>Three easy ways to get it</h2></div><p style="color:#4b5d55">Order on this site, call the hotline, or message us. Pay with bKash, Nagad, card or cash on delivery.</p></div>
+  <div class="order-grid">
+    <div class="ocard"><div class="ic">1</div><h3>Pick up in store</h3><p>Order ahead and skip the queue. We’ll text you when your box is packed.</p><ul><li><span>Ready in</span> <b>15 minutes</b></li><li><span>Early pickup from</span><b>7 AM</b></li><li><span>Gift box & ribbon</span><b>Free</b></li></ul></div>
+    <div class="ocard"><div class="ic">2</div><h3>Home delivery</h3><p>Our own riders carry cakes flat in cooled boxes, so nothing gets squashed.</p><ul><li><span>Dhanmondi, Mohammadpur</span> <b>৳60</b></li><li><span>Gulshan, Banani, Uttara</span> <b>৳100</b></li><li><span>Free over</span> <b>৳1,500</b></li></ul></div>
+    <div class="ocard"><div class="ic">3</div><h3>Scheduled orders</h3><p>Set a date and time slot up to 14 days ahead for birthdays and events.</p><ul><li><span>Custom cakes</span> <b>48 hrs ahead</b></li><li><span>Platters</span> <b>24 hrs ahead</b></li><li><span>Change or cancel till</span><b>6 PM, day before</b></li></ul></div>
+  </div>
+  <div class="apps"><div class="t">Rather talk to a person?<span class="bn">ফোন করুন সকাল ৮টা থেকে রাত ১০টা পর্যন্ত</span></div><div class="phone">09XXX-XXXXXX</div><a class="btn btn-cocoa">Start an order</a></div>
+</div></section>
+
+<section class="cater pad"><div class="wrap">
+  <div class="cater-img"><img src="img/display3.jpg" alt=""></div>
+  <div>
+    <span class="eyebrow">Events & catering</span>
+    <h2>Dessert tables for any size of crowd.</h2>
+    <p style="font-size:20px;color:#6d4f49;margin-top:20px">From a 20-person office breakfast to a 300-guest wedding dessert table, we plan the menu, bake it, set it up and clear it away.</p>
+    <div class="events">
+      <div class="ev"><h4>Birthday parties</h4><p>Cake, cupcakes, cookie favours</p><span class="from">from ৳6,500</span></div>
+      <div class="ev"><h4>Office mornings</h4><p>Pastries, puffs, coffee urns</p><span class="from">from ৳280 / person</span></div>
+      <div class="ev"><h4>Holud & weddings</h4><p>Dessert table, styled & staffed</p><span class="from">from ৳45,000</span></div>
+      <div class="ev"><h4>Corporate gifting</h4><p>Branded boxes, Eid hampers</p><span class="from">from ৳850 / box</span></div>
+    </div>
+    <a class="btn btn-pink">Request a catering quote</a>
+  </div>
+</div></section>
+
+<section class="story pad"><div class="wrap">
+  <div class="story-imgs"><div class="a"><img src="img/interior.jpg" alt=""></div><div class="b"><img src="img/display2.jpg" alt=""></div></div>
+  <div>
+    <span class="eyebrow" style="background:#fff">Our story</span>
+    <h2>Named after the ants that found us first.</h2>
+    <p class="big">“The first week we opened, the ants found our sugar before the customers did. So we named the bakery after them.”</p>
+    <p>Pipili started in 2019 as one oven in a rented Dhanmondi flat, baking for friends on Facebook. Today we run a proper kitchen with 22 bakers, but we still laminate every croissant by hand and still use real butter, real vanilla and fresh eggs.</p>
+    <p class="bn">পিঁপড়ারা মিষ্টি চেনে — তাই আমাদের নাম পিপিলি।</p>
+    <div class="timeline">
+      <div><b>2019</b><span>Home oven, Dhanmondi</span></div>
+      <div><b>2021</b><span>First shop opens</span></div>
+      <div><b>2023</b><span>Uttara branch</span></div>
+      <div><b>2025</b><span>Bashundhara + coffee bar</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">The kitchen</span><h2>Meet our bakers</h2></div><p>Our day starts at 3:30 AM. Every baker trains for six months before they work the croissant bench on their own.</p></div>
+  <div class="team-grid">
+    <div class="team-photo"><img src="img/knead.jpg" alt=""></div>
+    <div class="baker"><div class="av" style="background:#e8607a">NR</div><h4>Nabila Rahman</h4><div class="role">Head Baker & Co-founder</div><p>Trained in pastry for four years. Still tastes every first batch of the day.</p></div>
+    <div class="baker"><div class="av" style="background:#6fb89a">TH</div><h4>Tanvir Hossain</h4><div class="role">Bread Lead</div><p>Looks after our sourdough starter, “Bhola”, now six years old.</p></div>
+    <div class="baker"><div class="av" style="background:#d9a441">SA</div><h4>Sumaiya Akter</h4><div class="role">Cake Designer</div><p>Has piped more than 4,000 birthday messages, in two scripts.</p></div>
+    <div class="promise">
+      <div><b>3:30</b><span>AM, when the first oven goes on</span></div>
+      <div><b>100%</b><span>butter, never margarine</span></div>
+      <div><b>0</b><span>leftovers sold next day; they go to a shelter</span></div>
+      <div><b>22</b><span>bakers across three kitchens</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Gallery</span><h2>From our display case</h2></div><p>Tag us <b>@pipili.bakehouse</b> and we’ll share our favourites every Friday.</p></div>
+  <div class="gal">
+    <div class="tall"><img src="img/pinkcup.jpg" alt=""></div>
+    <div class="wide"><img src="img/cakeslice.jpg" alt=""></div>
+    <div><img src="img/donuts.jpg" alt=""></div>
+    <div class="tall"><img src="img/cookiestack.jpg" alt=""></div>
+    <div><img src="img/orangecake.jpg" alt=""></div>
+    <div class="wide"><img src="img/bread.jpg" alt=""></div>
+  </div>
+</div></section>
+
+<section class="reviews pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Reviews</span><h2>What our regulars say</h2></div><div class="score"><b>4.9</b><span>average from<br>3,200+ verified orders</span></div></div>
+  <div class="rv-grid">
+    <div class="rv"><div class="stars">★★★★★</div><p>“The croissants are properly flaky, the kind that leave crumbs all over your shirt. I pre-order for 7 AM pickup on my way to work twice a week.”</p><div class="who"><div class="av" style="background:#e8607a">FK</div><div><b>Farhana K.</b><span>Dhanmondi · regular since 2022</span></div></div></div>
+    <div class="rv"><div class="stars">★★★★★</div><p>“Ordered a two-tier cake for my daughter’s birthday. The online price was exactly what I paid, it arrived flat and perfect, and the strawberry cream was not too sweet.”</p><div class="who"><div class="av" style="background:#6fb89a">RA</div><div><b>Rashed A.</b><span>Uttara · custom cake</span></div></div></div>
+    <div class="rv"><div class="stars">★★★★★</div><p class="bn" style="font-size:19px">“মিষ্টি দই চিজকেকটা অসাধারণ! অফিসের সবাই আবার অর্ডার করতে বলেছে। ডেলিভারিও সময়মতো এসেছে।”</p><div class="who"><div class="av" style="background:#d9a441">MS</div><div><b>Mehnaz S.</b><span>Gulshan · office platter</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="sec-head"><div><span class="eyebrow">Locations & hours</span><h2>Come say hello</h2></div><p>All three shops have seating, free Wi-Fi and a baby-changing room. Bashundhara has parking for 12 cars.</p></div>
+  <div class="loc-grid" id="locs"></div>
+</div></section>
+
+<section class="news"><div class="wrap">
+  <div>
+    <h2>Join the Crumb Club.</h2>
+    <p>Get our weekly “fresh this week” email, early access to Eid and Puja hampers, and a stamp card that lives in your account. Your 8th coffee is on us.</p>
+    <div class="stamp"><i class="f">✓</i><i class="f">✓</i><i class="f">✓</i><i class="f">✓</i><i class="f">✓</i><i></i><i></i><i>FREE</i></div>
+  </div>
+  <div>
+    <div class="form"><div>Your email or phone number</div><a class="btn btn-cocoa">Join free</a></div>
+    <p class="small bn">প্রতি বৃহস্পতিবার একটি ইমেইল। স্প্যাম নয়, প্রতিশ্রুতি।</p>
+    <p class="small">One email every Thursday. Unsubscribe any time.</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div><div class="logo"><div class="logo-mark">p</div><div>pipili<small>bakehouse · café</small></div></div><p>Small-batch bakery and coffee bar in Dhaka. Baked by hand every morning since 2019.</p><div class="social"><span>fb</span><span>ig</span><span>yt</span><span>tk</span></div></div>
+    <div><h5>Shop</h5><a>Fresh today</a><a>Whole cakes</a><a>Custom cakes</a><a>Gift boxes</a><a>Gift cards</a></div>
+    <div><h5>Visit</h5><a>Dhanmondi</a><a>Uttara</a><a>Bashundhara</a><a>Catering</a><a>Careers</a></div>
+    <div><h5>Help</h5><a>Delivery areas</a><a>Allergens</a><a>Refunds</a><a>FAQ</a><a>Contact</a></div>
+    <div><h5>Contact</h5><a>Hotline: 09XXX-XXXXXX</a><a>hello@pipili.com.bd</a><a>Kitchen: Road 7, Dhanmondi, Dhaka</a><p class="bn">প্রতিদিন সকাল ৭টা – রাত ১০টা</p></div>
+  </div>
+  <div class="fbot"><span>© 2026 CodeNixa. All rights reserved.</span><div class="pay"><span>bKash</span><span>Nagad</span><span>VISA</span><span>Mastercard</span><span>COD</span></div><span>Privacy · Terms</span></div>
+  <div class="bigword">pipili</div>
+</div></footer>
+
+<script>
+const locs=[
+ ["Dhanmondi","Flagship · Road 7, Dhanmondi","Open now · closes 10 PM",[["Sun–Thu","7:00 AM – 10:00 PM"],["Friday","8:00 AM – 11:00 PM"],["Saturday","7:00 AM – 10:00 PM"]]],
+ ["Uttara","Sector 7, near the lake park","Open now · closes 10 PM",[["Sun–Thu","7:30 AM – 10:00 PM"],["Friday","8:00 AM – 11:00 PM"],["Saturday","7:30 AM – 10:00 PM"]]],
+ ["Bashundhara","Block C · coffee bar + parking","Open now · closes 11 PM",[["Sun–Thu","8:00 AM – 11:00 PM"],["Friday","9:00 AM – 11:30 PM"],["Saturday","8:00 AM – 11:00 PM"]]]];
+const roads=n=>{let s='<svg width="100%" height="100%" viewBox="0 0 540 230" preserveAspectRatio="none">';
+ const c=['#ffd9d3','#fff','#d7efe4'];
+ s+=`<rect x="${30+n*40}" y="20" width="140" height="90" rx="14" fill="#d7efe4"/><rect x="${330-n*30}" y="130" width="170" height="80" rx="14" fill="#fff1c4"/>`;
+ s+=`<path d="M0 ${70+n*20} C 180 ${40+n*30}, 300 ${160-n*20}, 540 ${120+n*10}" stroke="#fff" stroke-width="18" fill="none"/>`;
+ s+=`<path d="M${200+n*40} 0 L ${260+n*20} 230" stroke="#fff" stroke-width="12" fill="none"/>`;
+ s+=`<path d="M0 190 L 540 ${170-n*20}" stroke="#fff" stroke-width="8" fill="none"/></svg>`;return s};
+document.getElementById('locs').innerHTML=locs.map((l,i)=>`<div class="loc"><div class="map">${roads(i)}<div class="pin"></div></div><div class="bd"><span class="open">● ${l[2]}</span><h3>${l[0]}</h3><div class="addr">${l[1]}</div><div class="hrs">${l[3].map(h=>`<div><span>${h[0]}</span><b>${h[1]}</b></div>`).join('')}</div></div></div>`).join('');
+</script>
+</body>
+</html>

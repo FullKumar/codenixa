@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dupur Box — Home-style lunch delivery, Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f5f7fc;color:#141a33;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.mono{font-family:Consolas,"Courier New",monospace}
+h1,h2,h3,h4{font-family:"Segoe UI Semibold","Segoe UI",sans-serif;font-weight:600;letter-spacing:-1.5px;line-height:1.05}
+h2{font-size:64px}
+.pad{padding:96px 0}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-family:Consolas,monospace;font-size:15px;letter-spacing:1px;text-transform:uppercase;color:#1d3fbf;margin-bottom:20px}
+.kicker:before{content:"";width:28px;height:3px;background:#ff5b3a}
+.head{display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:end;margin-bottom:52px}
+.head p{color:#4a5275;font-size:19px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 30px;border-radius:10px;font-weight:600;font-size:18px}
+.b-tom{background:#ff5b3a;color:#fff}
+.b-blue{background:#1d3fbf;color:#fff}
+.b-white{background:#fff;color:#1d3fbf}
+.b-ghost{border:2px solid rgba(255,255,255,.5);color:#fff}
+.b-line{border:2px solid #1d3fbf;color:#1d3fbf}
+
+/* promo */
+.promo{background:#ff5b3a;color:#fff;font-size:15px;padding:10px 0;text-align:center}
+.promo b{background:#fff;color:#ff5b3a;border-radius:5px;padding:1px 8px;margin:0 6px;font-family:Consolas,monospace}
+/* nav */
+.nav{background:#fff;border-bottom:1px solid #e1e6f5;padding:20px 0}
+.nav .wrap{display:flex;align-items:center;gap:40px}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Segoe UI Semibold";font-size:30px;letter-spacing:-1px}
+.box-ic{width:50px;height:50px;background:#1d3fbf;border-radius:10px;position:relative}
+.box-ic:before{content:"";position:absolute;left:-4px;right:-4px;top:10px;height:7px;background:#ff5b3a;border-radius:3px}
+.box-ic:after{content:"";position:absolute;left:21px;top:2px;width:8px;height:8px;border:3px solid #1d3fbf;border-bottom:none;border-radius:6px 6px 0 0;top:-6px}
+.logo b{color:#1d3fbf}
+.deliver{display:flex;align-items:center;gap:10px;background:#f0f3fd;border-radius:10px;padding:10px 16px;font-size:15px}
+.deliver span{color:#4a5275}
+.navlinks{display:flex;gap:30px;font-size:17px;font-weight:600;margin-left:auto}
+.cut{font-family:Consolas,monospace;background:#141a33;color:#fff;border-radius:10px;padding:10px 16px;font-size:15px}
+.cut b{color:#ffb199}
+
+/* hero */
+.hero{background:#1d3fbf;color:#fff;padding:80px 0 0;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:820px 1fr;gap:60px}
+.hero .kicker{color:#c9d4ff}
+.hero h1{font-size:104px;letter-spacing:-4px;line-height:.98}
+.hero h1 span{color:#ffb199}
+.hero .bn-h{font-size:34px;margin:22px 0 18px;color:#dfe5ff}
+.hero .lead{font-size:21px;color:#c9d4ff;max-width:680px;margin-bottom:36px}
+.check{background:#fff;border-radius:14px;padding:10px;display:flex;gap:10px;max-width:740px;color:#141a33}
+.check div{flex:1;padding:14px 18px;border-right:1px solid #e1e6f5;font-size:16px}
+.check div small{display:block;font-family:Consolas,monospace;font-size:12px;color:#6b7395;text-transform:uppercase;letter-spacing:1px}
+.check div b{font-size:18px}
+.hero-meta{display:flex;gap:34px;margin:30px 0 80px;font-size:16px;color:#c9d4ff}
+.hero-meta b{color:#fff}
+.hero-vis{position:relative;height:700px}
+.tray{position:absolute;right:0;top:0;width:760px;height:560px;border-radius:24px;overflow:hidden;border:12px solid #fff}
+.tray img{width:100%;height:100%;object-fit:cover}
+.lid{position:absolute;right:60px;top:-14px;background:#ff5b3a;color:#fff;font-family:Consolas,monospace;font-size:14px;padding:6px 14px;border-radius:6px;transform:rotate(3deg)}
+.ticket{position:absolute;left:0;bottom:30px;width:380px;background:#fff;color:#141a33;border-radius:16px;padding:26px 28px;box-shadow:0 30px 60px rgba(0,0,0,.25);font-family:Consolas,monospace;font-size:15px}
+.ticket h5{font-family:"Segoe UI";font-size:13px;letter-spacing:2px;color:#6b7395;margin-bottom:10px}
+.ticket .r{display:flex;justify-content:space-between;padding:5px 0}
+.ticket .dash{border-top:2px dashed #d7ddf0;margin:10px 0}
+.ticket .tot{font-size:20px;font-weight:700}
+.ticket .eta{margin-top:14px;background:#e9fbe9;color:#17752e;border-radius:8px;padding:8px 12px;font-family:"Segoe UI";font-weight:600}
+.chip-float{position:absolute;right:40px;bottom:60px;background:#141a33;color:#fff;border-radius:14px;padding:18px 22px;font-size:15px;width:300px}
+.chip-float b{display:block;font-size:22px;color:#ffb199}
+
+/* stats */
+.stats{background:#fff;border-bottom:1px solid #e1e6f5}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stats div.s{padding:40px 30px;border-left:1px solid #e1e6f5}
+.stats div.s:last-child{border-right:1px solid #e1e6f5}
+.stats b{display:block;font-family:"Segoe UI Semibold";font-size:50px;letter-spacing:-2px;color:#1d3fbf}
+.stats span{font-size:16px;color:#4a5275}
+
+/* how */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid #d7ddf0;border-radius:18px;overflow:hidden;background:#fff}
+.how{padding:40px 36px;border-right:1px solid #d7ddf0;position:relative}
+.how:last-child{border-right:none}
+.how .n{font-family:Consolas,monospace;font-size:15px;color:#ff5b3a;margin-bottom:60px}
+.how h3{font-size:30px;margin-bottom:12px}
+.how p{color:#4a5275;font-size:17px}
+.how .t{position:absolute;top:36px;right:34px;font-family:Consolas,monospace;font-size:14px;background:#f0f3fd;color:#1d3fbf;padding:4px 10px;border-radius:6px}
+
+/* week */
+.week{background:#141a33;color:#fff}
+.week .kicker{color:#9fb0ff}
+.week .head p{color:#aab3d6}
+.days{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.day{background:#1f2747;border-radius:18px;overflow:hidden}
+.day.today{outline:3px solid #ff5b3a}
+.day .top{display:flex;justify-content:space-between;align-items:center;padding:18px 22px}
+.day .top b{font-size:20px}
+.day .top span{font-family:Consolas,monospace;font-size:13px;color:#aab3d6}
+.day .today-tag{background:#ff5b3a;color:#fff;border-radius:6px;padding:3px 9px}
+.day .ph{height:220px}
+.day .ph img{width:100%;height:100%;object-fit:cover}
+.day ul{list-style:none;padding:18px 22px 8px}
+.day li{padding:8px 0;border-bottom:1px solid #2c3560;font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.day li i{font-style:normal;font-family:Consolas,monospace;font-size:13px;color:#9fb0ff;white-space:nowrap}
+.day .bnn{padding:6px 22px 20px;font-size:16px;color:#ffb199}
+.veg{display:inline-block;width:10px;height:10px;border-radius:2px;background:#3cc46b;margin-right:6px}
+
+/* plans */
+.toggle{display:inline-flex;background:#e6ebfb;border-radius:12px;padding:6px;margin-bottom:40px}
+.toggle span{padding:12px 26px;border-radius:9px;font-weight:600;font-size:16px;color:#4a5275}
+.toggle span.on{background:#1d3fbf;color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.plan{background:#fff;border:1px solid #d7ddf0;border-radius:22px;padding:40px;position:relative}
+.plan.pop{background:#1d3fbf;color:#fff;border-color:#1d3fbf;transform:translateY(-14px);box-shadow:0 30px 60px rgba(29,63,191,.3)}
+.plan .pt{font-family:Consolas,monospace;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:#ff5b3a}
+.plan.pop .pt{color:#ffb199}
+.plan h3{font-size:38px;margin:10px 0 6px}
+.plan .sub{color:#6b7395;font-size:16px}
+.plan.pop .sub{color:#c9d4ff}
+.plan .price{display:flex;align-items:baseline;gap:8px;margin:28px 0 6px}
+.plan .price b{font-family:"Segoe UI Semibold";font-size:68px;letter-spacing:-3px}
+.plan .price span{font-size:17px;color:#6b7395}
+.plan.pop .price span{color:#c9d4ff}
+.plan .per{font-family:Consolas,monospace;font-size:14px;color:#17752e;background:#e9fbe9;display:inline-block;padding:3px 10px;border-radius:6px}
+.plan ul{list-style:none;margin:26px 0 32px;font-size:17px}
+.plan li{padding:9px 0;border-top:1px solid #e6ebfb;padding-left:30px;position:relative}
+.plan.pop li{border-color:rgba(255,255,255,.15)}
+.plan li:before{content:"✓";position:absolute;left:0;color:#ff5b3a;font-weight:700}
+.plan .btn{width:100%;justify-content:center}
+.ribbon{position:absolute;top:-16px;right:30px;background:#ff5b3a;color:#fff;font-size:14px;font-weight:700;padding:7px 14px;border-radius:8px}
+
+/* a la carte */
+.alc{background:#fff;border-top:1px solid #e1e6f5;border-bottom:1px solid #e1e6f5}
+.alc-wrap{display:grid;grid-template-columns:360px 1fr;gap:60px}
+.cats{border:1px solid #d7ddf0;border-radius:18px;overflow:hidden;align-self:start}
+.cats div{padding:18px 24px;border-bottom:1px solid #e6ebfb;display:flex;justify-content:space-between;font-weight:600}
+.cats div:last-child{border-bottom:none}
+.cats div span{font-family:Consolas,monospace;font-weight:400;color:#6b7395;font-size:15px}
+.cats div.on{background:#1d3fbf;color:#fff}
+.cats div.on span{color:#c9d4ff}
+.items{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.item{border:1px solid #d7ddf0;border-radius:18px;overflow:hidden;background:#fff}
+.item .ph{height:220px;position:relative}
+.item .ph img{width:100%;height:100%;object-fit:cover}
+.item .kc{position:absolute;left:14px;top:14px;background:#fff;border-radius:6px;padding:3px 9px;font-family:Consolas,monospace;font-size:13px}
+.item .bd{padding:20px 22px}
+.item h4{font-size:22px;letter-spacing:-.5px}
+.item .bn{font-size:15px;color:#6b7395}
+.item p{font-size:15px;color:#4a5275;margin:6px 0 14px}
+.item .row{display:flex;justify-content:space-between;align-items:center}
+.item .pr{font-family:"Segoe UI Semibold";font-size:26px;color:#1d3fbf}
+.qty{display:flex;align-items:center;border:1.5px solid #1d3fbf;border-radius:8px;font-weight:700;color:#1d3fbf}
+.qty span{padding:5px 12px}
+.qty span.m{border-left:1.5px solid #1d3fbf;border-right:1.5px solid #1d3fbf}
+
+/* offers */
+.offers{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+.off{border-radius:22px;overflow:hidden;position:relative;min-height:400px;display:flex}
+.off .tx{padding:44px;position:relative;z-index:2;display:flex;flex-direction:column}
+.off h3{font-size:46px;margin:10px 0 12px}
+.off p{font-size:18px;max-width:440px}
+.off .code{margin-top:auto;display:inline-flex;align-self:flex-start;border:2px dashed currentColor;border-radius:10px;padding:10px 18px;font-family:Consolas,monospace;font-size:18px;font-weight:700}
+.o1{background:#ff5b3a;color:#fff}
+.o1 .kicker:before{background:#fff}
+.o1 .img{position:absolute;right:0;top:0;bottom:0;width:48%}
+.o1 .img img{width:100%;height:100%;object-fit:cover}
+.o2{background:#ffe7df;color:#141a33;flex-direction:column}
+.o2 .tx{padding-bottom:30px}
+.o2 .big{font-family:"Segoe UI Semibold";font-size:96px;letter-spacing:-4px;color:#ff5b3a;line-height:1}
+.off .kicker{color:inherit;margin-bottom:0}
+
+/* healthy */
+.fit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.fit-imgs{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:300px 300px;gap:18px}
+.fit-imgs div{border-radius:18px;overflow:hidden}
+.fit-imgs div:first-child{grid-row:span 2}
+.fit-imgs img{width:100%;height:100%;object-fit:cover}
+.macro{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+.macro div{background:#fff;border:1px solid #d7ddf0;border-radius:14px;padding:18px}
+.macro b{display:block;font-family:"Segoe UI Semibold";font-size:32px;color:#1d3fbf}
+.macro span{font-size:14px;color:#6b7395;font-family:Consolas,monospace}
+.fitlist div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #d7ddf0;font-size:17px}
+.fitlist i{font-style:normal;font-family:Consolas,monospace;color:#6b7395;font-size:15px;margin-left:10px}
+.fitlist b{color:#1d3fbf}
+
+/* corporate */
+.corp{background:#1d3fbf;color:#fff;border-radius:28px;margin:0 120px;padding:80px 0}
+.corp .wrap{width:1520px;display:grid;grid-template-columns:1fr 600px;gap:70px;align-items:center}
+.corp .kicker{color:#c9d4ff}
+.corp p{color:#c9d4ff;font-size:19px;margin:20px 0 30px}
+.corp-feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px}
+.corp-feats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:16px 18px;font-size:16px}
+.corp-feats b{display:block;font-size:18px}
+.calc{background:#fff;color:#141a33;border-radius:20px;padding:34px}
+.calc h4{font-size:26px;margin-bottom:18px}
+.field{border:1px solid #d7ddf0;border-radius:10px;padding:12px 16px;margin-bottom:12px}
+.field small{display:block;font-family:Consolas,monospace;font-size:12px;color:#6b7395;text-transform:uppercase}
+.field b{font-size:18px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calc .sum{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed #d7ddf0;margin-top:8px;padding-top:16px}
+.calc .sum b{font-family:"Segoe UI Semibold";font-size:42px;color:#1d3fbf;letter-spacing:-1px}
+.calc .btn{width:100%;justify-content:center;margin-top:16px}
+
+/* zones */
+.zones-wrap{display:grid;grid-template-columns:1fr 640px;gap:50px}
+.mapbox{background:#e6ebfb;border-radius:22px;height:560px;position:relative;overflow:hidden}
+.mapbox svg{position:absolute;inset:0}
+.zl{position:absolute;background:#fff;border-radius:10px;padding:8px 14px;font-weight:600;font-size:15px;box-shadow:0 6px 16px rgba(20,26,51,.12)}
+.zl i{font-style:normal;font-family:Consolas,monospace;font-size:12px;color:#17752e;display:block}
+.zl.k{background:#141a33;color:#fff}
+.zl.k i{color:#ffb199}
+.slots{background:#fff;border:1px solid #d7ddf0;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.slots table{width:100%;border-collapse:collapse;font-size:16px}
+.slots th{background:#141a33;color:#fff;text-align:left;padding:16px 22px;font-weight:600;font-size:15px}
+.slots td{padding:24px 22px;border-bottom:1px solid #e6ebfb}
+.slots td.m{font-family:Consolas,monospace;color:#1d3fbf;white-space:nowrap}
+.slots .note{flex:1;padding:24px 22px;font-size:15px;color:#4a5275;background:#f5f7fc}
+
+/* kitchen */
+.kitchen-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.kph{border-radius:20px;overflow:hidden;height:440px}
+.kph img{width:100%;height:100%;object-fit:cover}
+.checklist{background:#fff;border:1px solid #d7ddf0;border-radius:20px;padding:34px}
+.checklist h3{font-size:30px;margin-bottom:16px}
+.checklist div{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed #d7ddf0;font-size:17px}
+.checklist div:last-child{border:none}
+.checklist div b{color:#17752e}
+.checklist .bn{font-size:16px;color:#4a5275}
+.cooks{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:22px}
+.cook{background:#fff;border:1px solid #d7ddf0;border-radius:18px;padding:26px;display:flex;gap:18px}
+.av{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+.cook h4{font-size:21px;letter-spacing:-.3px}
+.cook .rl{font-family:Consolas,monospace;font-size:13px;color:#ff5b3a}
+.cook p{font-size:15px;color:#4a5275;margin-top:6px}
+
+/* sourcing */
+.source{background:#141a33;color:#fff}
+.source .wrap{display:grid;grid-template-columns:700px 1fr;gap:80px;align-items:center}
+.source .kicker{color:#9fb0ff}
+.src-img{height:560px;border-radius:22px;overflow:hidden;position:relative}
+.src-img img{width:100%;height:100%;object-fit:cover}
+.src-img .tm{position:absolute;left:20px;bottom:20px;background:#ff5b3a;color:#fff;border-radius:10px;padding:10px 16px;font-family:Consolas,monospace;font-size:15px}
+.source p{color:#aab3d6;font-size:19px;margin:20px 0}
+.srcrows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.srcrows div{border:1px solid #2c3560;border-radius:14px;padding:20px}
+.srcrows b{display:block;font-size:20px}
+.srcrows span{color:#aab3d6;font-size:15px}
+
+/* reviews */
+.rv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.rv{background:#fff;border:1px solid #d7ddf0;border-radius:20px;padding:30px;display:flex;flex-direction:column}
+.rv .st{color:#ff9f1c;letter-spacing:3px;font-size:20px}
+.rv .tg{font-family:Consolas,monospace;font-size:13px;color:#1d3fbf;background:#f0f3fd;border-radius:6px;padding:3px 9px;align-self:flex-start;margin:10px 0 14px}
+.rv p{font-size:17px;color:#2a3150;margin-bottom:22px}
+.rv .who{margin-top:auto;display:flex;align-items:center;gap:12px}
+.rv .who .av{width:48px;height:48px;font-size:16px}
+.rv .who span{display:block;font-size:14px;color:#6b7395}
+.rating{display:flex;align-items:center;gap:20px}
+.rating b{font-family:"Segoe UI Semibold";font-size:72px;color:#1d3fbf;letter-spacing:-3px;line-height:1}
+
+/* faq */
+.faq-wrap{display:grid;grid-template-columns:520px 1fr;gap:80px}
+.qa{border-top:1px solid #d7ddf0;padding:24px 0;display:grid;grid-template-columns:1fr 40px;gap:20px}
+.qa h4{font-size:23px;letter-spacing:-.5px}
+.qa p{color:#4a5275;font-size:17px;margin-top:8px}
+.qa .pl{width:36px;height:36px;border-radius:8px;background:#f0f3fd;color:#1d3fbf;display:grid;place-items:center;font-weight:700;font-size:20px}
+.qa.open .pl{background:#1d3fbf;color:#fff}
+.help{background:#fff;border:1px solid #d7ddf0;border-radius:20px;padding:30px;margin-top:30px}
+.help b{display:block;font-size:30px;color:#1d3fbf;font-family:"Segoe UI Semibold"}
+
+/* newsletter */
+.wa{background:#ff5b3a;color:#fff;padding:80px 0}
+.wa .wrap{display:grid;grid-template-columns:1fr 700px;gap:80px;align-items:center}
+.wa h2{font-size:60px}
+.wa p{font-size:19px;margin-top:14px;opacity:.92}
+.wa-form{background:#fff;border-radius:14px;padding:10px;display:flex;gap:10px}
+.wa-form div{flex:1;padding:16px 20px;color:#8a90ab;font-size:18px}
+.wa small{display:block;margin-top:14px;font-size:15px;opacity:.9}
+
+/* footer */
+footer{background:#0f1428;color:#c4cbe6;padding:80px 0 34px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:50px;padding-bottom:50px;border-bottom:1px solid #262e52}
+footer .logo{color:#fff}
+footer .logo b{color:#9fb0ff}
+footer h5{color:#fff;font-size:16px;margin-bottom:16px}
+footer a{display:block;padding:5px 0;font-size:16px}
+footer p{font-size:16px;margin-top:16px}
+.fb{display:flex;justify-content:space-between;padding-top:28px;font-size:15px}
+.pays{display:flex;gap:8px}
+.pays span{border:1px solid #39426b;border-radius:6px;padding:3px 10px;font-size:13px;font-family:Consolas,monospace}
+</style>
+</head>
+<body>
+
+<div class="promo">First week of any plan at 20% off — use code <b>DUPUR20</b> · Order by 10:30 AM for same-day lunch · <span class="bn">আজকের অর্ডারের শেষ সময় সকাল ১০:৩০</span></div>
+
+<header class="nav"><div class="wrap">
+  <div class="logo"><div class="box-ic"></div><span>dupur<b>box</b></span></div>
+  <div class="deliver"><span>Delivering to</span><b>Gulshan 2 ▾</b></div>
+  <nav class="navlinks"><span>This Week</span><span>Meal Plans</span><span>À la carte</span><span>For Offices</span><span>Delivery Zones</span><span>Kitchen</span></nav>
+  <div class="cut">Today's cut-off in <b>01:42:10</b></div>
+  <a class="btn b-tom" style="padding:13px 22px;font-size:16px">My Box (2)</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kicker">Cloud kitchen · Lunch delivery · Dhaka</div>
+    <h1>Ghorer ranna,<br>at your desk<br>by <span>1 PM.</span></h1>
+    <p class="bn-h bn">মায়ের হাতের স্বাদ, অফিসের টেবিলে।</p>
+    <p class="lead">Fresh home-style rice, curry, bhorta and dal, cooked every morning and delivered hot in sealed steel-lined boxes. Order one lunch, or subscribe for the week and never think about it again.</p>
+    <div class="check">
+      <div><small>Your area</small><b>Gulshan 2</b></div>
+      <div><small>Delivery time</small><b>12:30 – 1:00 PM</b></div>
+      <div style="border:none"><small>Meal</small><b>Today's Thali</b></div>
+      <a class="btn b-tom">Order lunch →</a>
+    </div>
+    <div class="hero-meta"><span><b>৳220</b> per meal on weekly plan</span><span><b>No</b> MSG, no reused oil</span><span><b>Free</b> delivery for 3+ boxes</span></div>
+  </div>
+  <div class="hero-vis">
+    <div class="tray"><img src="img/thali.jpg" alt=""></div>
+    <div class="lid">BOX #0412 · SEALED 11:52</div>
+    <div class="ticket"><h5>ORDER TICKET</h5>
+      <div class="r"><span>1× Shorshe Fish Thali</span><span>৳260</span></div>
+      <div class="r"><span>1× Chicken Bhuna Box</span><span>৳240</span></div>
+      <div class="r"><span>2× Borhani</span><span>৳120</span></div>
+      <div class="dash"></div>
+      <div class="r tot"><span>Total</span><span>৳620</span></div>
+      <div class="eta">Rider on the way · arrives 12:48 PM</div>
+    </div>
+    <div class="chip-float"><b>2,400+</b>lunches packed every weekday in our Tejgaon kitchen</div>
+  </div>
+</div></section>
+
+<section class="stats"><div class="wrap">
+  <div class="s"><b>640k+</b><span>lunches delivered since 2021</span></div>
+  <div class="s"><b>310</b><span>offices on monthly plans</span></div>
+  <div class="s"><b>96%</b><span>delivered before 1:15 PM</span></div>
+  <div class="s"><b>24</b><span>rotating dishes every month</span></div>
+  <div class="s"><b>4.8/5</b><span>average meal rating</span></div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">How it works</div><h2>From our stove to your desk in four steps</h2></div><p>Everything is cooked the same morning. Nothing is frozen, nothing is reheated from yesterday.</p></div>
+  <div class="how-grid">
+    <div class="how"><span class="t">by 10:30 AM</span><div class="n">01</div><h3>Pick your lunch</h3><p>Choose from today's menu or set up a weekly plan. Skip any day with one tap.</p></div>
+    <div class="how"><span class="t">7:00 AM</span><div class="n">02</div><h3>We cook fresh</h3><p>Our cooks start at 7. Rice, dal and curry are made in small batches for each delivery wave.</p></div>
+    <div class="how"><span class="t">11:45 AM</span><div class="n">03</div><h3>Packed & sealed</h3><p>Every box is heat-sealed and labelled with your name, office floor and time packed.</p></div>
+    <div class="how"><span class="t">12:30 PM</span><div class="n">04</div><h3>Delivered hot</h3><p>Riders deliver in insulated bags inside a 30-minute window. Track them live.</p></div>
+  </div>
+</div></section>
+
+<section class="week pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">This week's menu · 13 – 17 Dec</div><h2>What's in the box this week</h2></div><p>A new menu every week, planned so you never eat the same curry twice in a fortnight. Every box comes with rice, dal, a side and salad.</p></div>
+  <div class="days" id="days"></div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">Meal plans</div><h2>Subscribe and pay less per lunch</h2></div><p>Plans run Sunday to Thursday. Pause, skip or switch your address any time before 9 PM the day before.</p></div>
+  <div class="toggle"><span>Daily</span><span class="on">Weekly</span><span>Monthly</span><span>Office (10+)</span></div>
+  <div class="plans">
+    <div class="plan"><div class="pt">Light</div><h3>Shada Box</h3><div class="sub">Rice, dal, one curry, salad</div><div class="price"><b>৳1,000</b><span>/ week</span></div><span class="per">৳200 per meal</span><ul><li>5 lunches, Sunday–Thursday</li><li>Chicken, fish or veg curry</li><li>Skip up to 2 days</li><li>Free delivery in zone A</li></ul><a class="btn b-line">Choose Light</a></div>
+    <div class="plan pop"><span class="ribbon">Most popular</span><div class="pt">Regular</div><h3>Pet Bhora Box</h3><div class="sub">Rice, dal, curry, bhorta, side, dessert</div><div class="price"><b>৳1,250</b><span>/ week</span></div><span class="per">৳250 per meal</span><ul><li>5 full thali-style lunches</li><li>Fish twice a week</li><li>Friday surprise dessert</li><li>Free delivery in zones A & B</li></ul><a class="btn b-tom">Choose Regular</a></div>
+    <div class="plan"><div class="pt">Fit</div><h3>Halka Bowl</h3><div class="sub">Brown rice or salad base, grilled protein</div><div class="price"><b>৳1,400</b><span>/ week</span></div><span class="per">৳280 per meal</span><ul><li>Under 550 kcal per bowl</li><li>Macros printed on every lid</li><li>No fried items</li><li>Free delivery in all zones</li></ul><a class="btn b-line">Choose Fit</a></div>
+  </div>
+</div></section>
+
+<section class="alc pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">À la carte</div><h2>Just want one lunch today?</h2></div><p>Order single boxes and add-ons. Every box includes plain rice unless you choose khichuri or biryani.</p></div>
+  <div class="alc-wrap">
+    <div class="cats"><div class="on">All dishes <span>32</span></div><div>Rice & curry <span>10</span></div><div>Biryani & khichuri <span>5</span></div><div>Fish <span>6</span></div><div>Healthy bowls <span>5</span></div><div>Snacks & sides <span>4</span></div><div>Drinks & dessert <span>6</span></div><div class="bn" style="color:#6b7395;font-weight:400">সব দাম ভ্যাট সহ</div></div>
+    <div class="items" id="items"></div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">Offers</div><h2>Deals for this month</h2></div><p>Codes work on the website and when you order by phone. One code per order.</p></div>
+  <div class="offers">
+    <div class="off o1"><div class="tx" style="width:56%"><div class="kicker">Friday only</div><h3>Family Biryani Pot</h3><p>Kacchi-style chicken biryani for 4, with borhani, salad and firni. Delivered for Friday lunch or dinner.</p><p class="bn" style="margin-top:10px">শুক্রবারের দুপুর, পরিবারের সাথে।</p><div style="margin-top:auto;display:flex;align-items:center;gap:20px;padding-top:24px"><span style="font-family:'Segoe UI Semibold';font-size:52px;letter-spacing:-2px">৳1,490</span><span class="code">FRIDAY4</span></div></div><div class="img"><img src="img/biryani.jpg" alt=""></div></div>
+    <div class="off o2"><div class="tx"><div class="kicker" style="color:#ff5b3a">Team lunch</div><div class="big">15% off</div><h3 style="font-size:38px">10 or more boxes to one office</h3><p>Order for your whole team before 10 AM. One invoice, one delivery, everyone's name on their box.</p><span class="code" style="margin-top:22px">TEAM15</span></div></div>
+  </div>
+</div></section>
+
+<section class="fit pad" style="padding-top:0"><div class="wrap">
+  <div class="fit-imgs"><div><img src="img/saladbowl.jpg" alt=""></div><div><img src="img/salad3.jpg" alt=""></div><div><img src="img/soup.jpg" alt=""></div></div>
+  <div>
+    <div class="kicker">Halka Bowl · Fit line</div>
+    <h2>Eating light without eating boring.</h2>
+    <p style="color:#4a5275;font-size:19px;margin-top:18px">Planned with a registered dietitian. Every bowl is weighed, and the calories and macros are printed on the lid so you can track without guessing.</p>
+    <div class="macro"><div><b>520</b><span>kcal avg</span></div><div><b>38g</b><span>protein</span></div><div><b>45g</b><span>carbs</span></div><div><b>14g</b><span>fat</span></div></div>
+    <div class="fitlist">
+      <div><span>Grilled Chicken & Chickpea Bowl<i>480 kcal</i></span><b>৳290</b></div>
+      <div><span>Tuna, Egg & Greens Salad<i>430 kcal</i></span><b>৳320</b></div>
+      <div><span>Lemon Herb Fish, Brown Rice<i>540 kcal</i></span><b>৳310</b></div>
+      <div><span>Vegetable Soup & Multigrain Roti<i>390 kcal</i></span><b>৳220</b></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="corp"><div class="wrap">
+  <div>
+    <div class="kicker">For offices</div>
+    <h2>Lunch for the whole team, on one invoice.</h2>
+    <p>Over 300 offices in Gulshan, Banani, Tejgaon and Motijheel use Dupur Box as their daily lunch. Staff pick their own meal in the app; HR gets one monthly bill.</p>
+    <div class="corp-feats">
+      <div><b>Each person chooses</b>Staff order from their own phone</div>
+      <div><b>Monthly billing</b>VAT invoice, bank or cheque</div>
+      <div><b>Meeting platters</b>Snacks and tea for 10–200</div>
+      <div><b>Dedicated rider</b>Same face, same time daily</div>
+    </div>
+    <a class="btn b-white">Book a free tasting for your office</a>
+  </div>
+  <div class="calc"><h4>Estimate your monthly cost</h4>
+    <div class="f2"><div class="field"><small>Team size</small><b>40 people</b></div><div class="field"><small>Days / month</small><b>22 days</b></div></div>
+    <div class="field"><small>Plan</small><b>Pet Bhora Box · ৳250</b></div>
+    <div class="field"><small>Area</small><b>Banani, Road 11</b></div>
+    <div class="field"><small>Office discount</small><b>15% (TEAM15)</b></div>
+    <div class="sum"><span>Estimated / month</span><b>৳1,87,000</b></div>
+    <a class="btn b-tom">Get a written quote</a>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">Delivery zones & time slots</div><h2>Where we deliver, and when</h2></div><p>We cook from one central kitchen in Tejgaon, so we can reach most of north and central Dhaka before 1:30 PM.</p></div>
+  <div class="zones-wrap">
+    <div class="mapbox">
+      <svg width="100%" height="100%" viewBox="0 0 1000 620" preserveAspectRatio="none">
+        <circle cx="470" cy="330" r="150" fill="#c9d4ff" opacity=".8"/>
+        <circle cx="470" cy="330" r="290" fill="none" stroke="#9fb0ff" stroke-width="3" stroke-dasharray="12 10"/>
+        <circle cx="470" cy="330" r="420" fill="none" stroke="#c9d4ff" stroke-width="3" stroke-dasharray="12 10"/>
+        <path d="M0 420 C 250 380, 400 300, 1000 260" stroke="#fff" stroke-width="22" fill="none"/>
+        <path d="M380 0 C 420 200, 520 420, 600 620" stroke="#fff" stroke-width="16" fill="none"/>
+        <path d="M0 150 L 1000 120" stroke="#fff" stroke-width="10" fill="none"/>
+        <path d="M760 0 L 700 620" stroke="#fff" stroke-width="10" fill="none"/>
+        <path d="M120 0 L 220 620" stroke="#fff" stroke-width="8" fill="none"/>
+      </svg>
+      <div class="zl k" style="left:400px;top:300px">Dupur Box Kitchen<i>Tejgaon I/A</i></div>
+      <div class="zl" style="left:520px;top:170px">Gulshan<i>Zone A · 12:30</i></div>
+      <div class="zl" style="left:410px;top:120px">Banani<i>Zone A · 12:30</i></div>
+      <div class="zl" style="left:250px;top:250px">Farmgate<i>Zone A · 12:40</i></div>
+      <div class="zl" style="left:600px;top:420px">Motijheel<i>Zone B · 1:00</i></div>
+      <div class="zl" style="left:140px;top:420px">Dhanmondi<i>Zone B · 1:00</i></div>
+      <div class="zl" style="left:780px;top:220px">Badda<i>Zone B · 1:00</i></div>
+      <div class="zl" style="left:560px;top:30px">Bashundhara<i>Zone C · 1:20</i></div>
+      <div class="zl" style="left:240px;top:30px">Mirpur DOHS<i>Zone C · 1:20</i></div>
+      <div class="zl" style="left:780px;top:470px">Uttara (soon)<i style="color:#6b7395">Feb 2027</i></div>
+    </div>
+    <div class="slots"><table>
+      <tr><th>Zone</th><th>Areas</th><th>Slot</th><th>Fee</th></tr>
+      <tr><td><b>A</b></td><td>Gulshan, Banani, Tejgaon, Farmgate, Niketon</td><td class="m">12:30–1:00</td><td class="m">Free</td></tr>
+      <tr><td><b>B</b></td><td>Dhanmondi, Motijheel, Badda, Mohakhali</td><td class="m">1:00–1:30</td><td class="m">৳30</td></tr>
+      <tr><td><b>C</b></td><td>Bashundhara, Mirpur DOHS, Baridhara</td><td class="m">1:15–1:45</td><td class="m">৳50</td></tr>
+      <tr><td><b>Dinner</b></td><td>Zones A & B only</td><td class="m">7:30–8:30</td><td class="m">৳40</td></tr>
+    </table><div class="note"><b>Order cut-off:</b> 10:30 AM for lunch, 4:00 PM for dinner.<br>Late by more than 20 minutes? That meal is on us.<br><span class="bn">৩টি বা তার বেশি বক্সে ডেলিভারি ফ্রি।</span></div></div>
+  </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kicker">Our kitchen</div><h2>A clean kitchen you're welcome to visit</h2></div><p>We run open-kitchen Saturdays. Book a slot and see exactly where your lunch is cooked.</p></div>
+  <div class="kitchen-grid">
+    <div class="kph"><img src="img/trays.jpg" alt=""></div>
+    <div class="kph"><img src="img/griddle.jpg" alt=""></div>
+    <div class="checklist"><h3>Every single day</h3>
+      <div><b>✓</b><span>Fresh cooking oil for each day, never reused</span></div>
+      <div><b>✓</b><span>Filtered water for rice, dal and cleaning</span></div>
+      <div><b>✓</b><span>Gloves, hair nets and temperature checks for all staff</span></div>
+      <div><b>✓</b><span>Every batch sample kept for 48 hours</span></div>
+      <div><b>✓</b><span>Licensed by city food safety authority</span></div>
+      <div><b>✓</b><span class="bn">কোনো টেস্টিং সল্ট বা কৃত্রিম রং নেই</span></div>
+    </div>
+  </div>
+  <div class="cooks">
+    <div class="cook"><div class="av" style="background:#1d3fbf">RB</div><div><h4>Rokeya Begum</h4><div class="rl">HEAD COOK · 30 YRS</div><p>Her shorshe ilish recipe is the one we never change.</p></div></div>
+    <div class="cook"><div class="av" style="background:#ff5b3a">AK</div><div><h4>Abul Kalam</h4><div class="rl">CURRY STATION</div><p>Runs the bhuna and rezala pots from 7 AM.</p></div></div>
+    <div class="cook"><div class="av" style="background:#17752e">SN</div><div><h4>Shirin Nahar</h4><div class="rl">BHORTA & SIDES</div><p>Makes eight kinds of bhorta, all by hand.</p></div></div>
+    <div class="cook"><div class="av" style="background:#141a33">ZI</div><div><h4>Zahid Islam</h4><div class="rl">KITCHEN MANAGER</div><p>Checks every box before it is sealed.</p></div></div>
+  </div>
+</div></section>
+
+<section class="source pad"><div class="wrap">
+  <div class="src-img"><img src="img/harvest.jpg" alt="" style="object-position:50% 60%"><div class="tm">Kawran Bazar run · 5:30 AM</div></div>
+  <div>
+    <div class="kicker">Sourcing</div>
+    <h2>Bought at dawn, cooked by noon.</h2>
+    <p>Our buyer is at the wholesale market every morning at 5:30. Vegetables and fish arrive at the kitchen by 7, and everything bought is cooked the same day.</p>
+    <p class="bn" style="color:#ffb199">প্রতিদিন ভোরে বাজার, প্রতিদিন তাজা রান্না।</p>
+    <div class="srcrows">
+      <div><b>Rice</b><span>Miniket and chinigura from Dinajpur mills</span></div>
+      <div><b>Fish</b><span>River and pond fish, never frozen</span></div>
+      <div><b>Mustard oil</b><span>Cold-pressed, from a Sirajganj mill</span></div>
+      <div><b>Spices</b><span>Whole spices, ground in-house weekly</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad"><div class="wrap">
+  <div class="head"><div><div class="kicker">Reviews</div><h2>Lunch reviews from real desks</h2></div><div class="rating"><b>4.8</b><span style="color:#4a5275">from 18,400 meal ratings<br>in the last 6 months</span></div></div>
+  <div class="rv-grid">
+    <div class="rv"><div class="st">★★★★★</div><span class="tg">Weekly · Regular</span><p>“Tastes like home, not like a restaurant. The dal is properly thin, the way my mother makes it, and the box is still warm at 12:45.”</p><div class="who"><div class="av" style="background:#1d3fbf">SH</div><div><b>Sabrina H.</b><span>Banking, Gulshan 1</span></div></div></div>
+    <div class="rv"><div class="st">★★★★★</div><span class="tg">Office · 60 people</span><p>“We moved our whole floor to Dupur Box. One invoice, no more lunch money claims, and the team actually looks forward to Wednesdays.”</p><div class="who"><div class="av" style="background:#ff5b3a">MR</div><div><b>Mahmud R.</b><span>HR lead, Tejgaon</span></div></div></div>
+    <div class="rv"><div class="st">★★★★☆</div><span class="tg">Fit · Halka Bowl</span><p>“Lost 4 kg in two months without feeling hungry. Would love more fish options in the bowls, but the macros on the lid are really useful.”</p><div class="who"><div class="av" style="background:#17752e">TA</div><div><b>Tahsin A.</b><span>Software, Banani</span></div></div></div>
+    <div class="rv"><div class="st">★★★★★</div><span class="tg">Single box</span><p class="bn">“শুক্রবারের বিরিয়ানি পট পুরো পরিবারের খুব পছন্দ হয়েছে। পরিমাণও যথেষ্ট, দামও ঠিক আছে।”</p><div class="who"><div class="av" style="background:#141a33">NJ</div><div><b>Nusrat J.</b><span>Home, Dhanmondi</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="pad" style="padding-top:0"><div class="wrap faq-wrap">
+  <div><div class="kicker">FAQ</div><h2>Questions people ask before ordering</h2>
+    <div class="help"><span style="color:#4a5275">Lunch hotline, 8 AM – 8 PM</span><b>09XXX-XXXXXX</b><span class="bn" style="color:#4a5275">অথবা হোয়াটসঅ্যাপে মেসেজ করুন</span></div></div>
+  <div>
+    <div class="qa open"><div><h4>What if my lunch is late?</h4><p>If your box arrives more than 20 minutes after your slot ends, that meal is free. It's credited to your account automatically.</p></div><span class="pl">−</span></div>
+    <div class="qa"><div><h4>Can I skip days or pause my plan?</h4></div><span class="pl">+</span></div>
+    <div class="qa"><div><h4>Is the food very spicy?</h4></div><span class="pl">+</span></div>
+    <div class="qa"><div><h4>Do you have options for allergies or diabetes?</h4></div><span class="pl">+</span></div>
+    <div class="qa"><div><h4>Are the boxes reusable?</h4></div><span class="pl">+</span></div>
+    <div class="qa"><div><h4>How do I pay — bKash, card or cash?</h4></div><span class="pl">+</span></div>
+  </div>
+</div></section>
+
+<section class="wa"><div class="wrap">
+  <div><h2>Get tomorrow's menu at 6 PM.</h2><p>One message every evening with tomorrow's dishes and a one-tap order link. Plus member-only Friday deals.</p></div>
+  <div><div class="wa-form"><div>01XXX-XXXXXX or email</div><a class="btn b-blue">Send me the menu</a></div><small class="bn">প্রতিদিন সন্ধ্যা ৬টায় একটি মেসেজ। যেকোনো সময় বন্ধ করতে পারবেন।</small></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><div class="logo"><div class="box-ic"></div><span>dupur<b>box</b></span></div><p>Home-style lunch, cooked fresh each morning in Tejgaon and delivered across Dhaka.</p></div>
+    <div><h5>Order</h5><a>This week's menu</a><a>Meal plans</a><a>À la carte</a><a>Gift a week of lunch</a></div>
+    <div><h5>Business</h5><a>Office lunch</a><a>Meeting platters</a><a>Event catering</a><a>Partner with us</a></div>
+    <div><h5>Help</h5><a>Delivery zones</a><a>Refunds & credits</a><a>Allergens</a><a>Contact</a></div>
+    <div><h5>Kitchen</h5><a>Tejgaon Industrial Area, Dhaka</a><a>Hotline: 09XXX-XXXXXX</a><a>hello@dupurbox.com.bd</a><a class="bn">রবি–বৃহস্পতি, সকাল ৮টা – রাত ৮টা</a></div>
+  </div>
+  <div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><div class="pays"><span>bKash</span><span>Nagad</span><span>VISA</span><span>Mastercard</span><span>COD</span></div><span>Privacy · Terms</span></div>
+</div></footer>
+
+<script>
+const days=[
+ ["Sunday","15 Dec","chickencurry.jpg",[["Chicken bhuna","Main"],["Masoor dal","Dal"],["Aloo bhorta","Bhorta"],["Shak bhaji","Side"]],"মুরগির ভুনা দিন",false],
+ ["Monday","16 Dec","pomfret.jpg",[["Rupchanda fry","Main"],["Mug dal","Dal"],["Begun bhorta","Bhorta"],["Mixed veg","Side"]],"মাছ দিবস",false],
+ ["Tuesday","17 Dec","thali2.jpg",[["Veg thali","Main"],["Chana dal","Dal"],["Tomato chutney","Side"],["Papad","Side"]],"নিরামিষ দিন",true],
+ ["Wednesday","18 Dec","claypot.jpg",[["Beef tehari","Main"],["Borhani","Drink"],["Shosha salad","Side"],["Firni","Dessert"]],"তেহারি বুধবার",false],
+ ["Thursday","19 Dec","curry.jpg",[["Butter chicken","Main"],["Jeera rice","Rice"],["Dal tadka","Dal"],["Paratha ×2","Side"]],"বৃহস্পতিবারের ট্রিট",false]];
+document.getElementById('days').innerHTML=days.map((d,i)=>`<div class="day ${i==2?'today':''}"><div class="top"><b>${d[0]}</b><span>${i==2?'<span class="today-tag">TODAY</span>':d[1]}</span></div><div class="ph"><img src="img/${d[2]}"></div><ul>${d[3].map(x=>`<li><span>${d[5]?'<span class="veg"></span>':''}${x[0]}</span><i>${x[1]}</i></li>`).join('')}</ul><div class="bnn bn">${d[4]}</div></div>`).join('');
+const items=[
+ ["chickencurry.jpg","Chicken Bhuna Box","মুরগি ভুনা","Slow-cooked bhuna, rice, dal, salad","৳240","650 kcal"],
+ ["pomfret.jpg","Rupchanda Fry Thali","রূপচাঁদা ফ্রাই","Whole pomfret, rice, dal, bhorta","৳320","Fish"],
+ ["veggiecurry.jpg","Mixed Veg Korma","সবজি কোরমা","Seasonal veg in mild korma, jeera rice","৳190","Veg"],
+ ["friedrice.jpg","Prawn Fried Rice","চিংড়ি ফ্রাইড রাইস","Wok-tossed, egg, spring onion","৳280","Bestseller"],
+ ["noodles.jpg","Chicken Chow Mein","চাওমিন","With crispy noodle topping","৳230","New"],
+ ["pastry.jpg","Vegetable Shingara ×4","সিঙ্গারা","With tamarind & mint chutney","৳90","Snack"]];
+document.getElementById('items').innerHTML=items.map(x=>`<div class="item"><div class="ph"><img src="img/${x[0]}"><span class="kc">${x[5]}</span></div><div class="bd"><h4>${x[1]}</h4><span class="bn">${x[2]}</span><p>${x[3]}</p><div class="row"><span class="pr">${x[4]}</span><div class="qty"><span>−</span><span class="m">0</span><span>+</span></div></div></div></div>`).join('');
+</script>
+</body>
+</html>

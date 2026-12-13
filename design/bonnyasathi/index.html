@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bonna Sathi Relief Network — Flood & climate response</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#06262b;--deep:#0a3a40;--teal:#11707a;--sea:#5fc7c4;--sig:#ff5b1f;--vest:#ffb020;--paper:#eef3f0;--line:#cfdcd7}
+body{width:1920px;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.cd{font-family:Bahnschrift,"Segoe UI",sans-serif;font-stretch:75%;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.num{font-family:Bahnschrift,sans-serif;font-weight:600;font-stretch:87.5%}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:18px 32px;font-family:Bahnschrift;font-weight:700;font-size:19px;letter-spacing:1px;text-transform:uppercase}
+.b-sig{background:var(--sig);color:#fff}
+.b-ink{background:var(--ink);color:#fff}
+.b-out{border:2px solid currentColor}
+.kick{font-family:Bahnschrift;font-weight:600;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kick:before{content:"";width:34px;height:3px;background:var(--sig)}
+.sec{padding:100px 0}
+.head{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:end;margin-bottom:60px;padding-bottom:30px;border-bottom:2px solid var(--ink)}
+.head h2{font-size:84px;line-height:.92}
+.head p{color:#40585c}
+.dark{background:var(--ink);color:#e5efec}
+.dark .head{border-color:rgba(255,255,255,.25)}
+.dark .kick{color:var(--sea)}
+
+/* alert */
+.alert{background:var(--sig);color:#fff;font-family:Bahnschrift;font-size:16px;letter-spacing:1px}
+.alert .wrap{display:flex;gap:30px;align-items:center;padding:12px 0;white-space:nowrap;overflow:hidden}
+.alert b{background:#fff;color:var(--sig);padding:3px 12px;font-weight:700}
+.alert .bn{font-size:16px}
+/* nav */
+nav{background:var(--ink);color:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.logo{display:flex;align-items:center;gap:16px}
+.logo .m{width:54px;height:54px;border:3px solid var(--sea);border-radius:50%;position:relative;overflow:hidden}
+.logo .m:before{content:"";position:absolute;left:-10px;right:-10px;bottom:-6px;height:30px;background:var(--sea);border-radius:45% 55% 0 0}
+.logo .m:after{content:"";position:absolute;left:14px;top:12px;width:20px;height:10px;background:var(--vest);border-radius:0 0 12px 12px}
+.logo b{font-family:Bahnschrift;font-stretch:75%;font-size:32px;letter-spacing:1px;line-height:1;display:block}
+.logo small{font-size:13px;letter-spacing:3px;color:#8fb5b2}
+.menu{display:flex;gap:36px;font-size:16px;font-family:Bahnschrift;letter-spacing:1px;text-transform:uppercase;color:#c9dcd8}
+.menu a.on{color:#fff;border-bottom:3px solid var(--sig);padding-bottom:4px}
+/* hero */
+.hero{height:920px;position:relative;background:url(img/hero.jpg) center 40%/cover;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,38,43,.95) 0%,rgba(6,38,43,.75) 45%,rgba(6,38,43,.15) 100%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 520px;gap:80px;height:100%;align-items:center}
+.hero h1{font-size:140px;line-height:.86;margin:20px 0 30px}
+.hero h1 span{color:var(--vest)}
+.hero .lead{font-size:22px;max-width:720px;color:#d6e6e3}
+.hero .bnl{font-size:28px;margin-top:16px;color:var(--sea);font-weight:700}
+.hero .live{display:inline-flex;align-items:center;gap:10px;background:rgba(255,91,31,.18);border:1px solid var(--sig);padding:8px 16px;font-family:Bahnschrift;letter-spacing:2px;font-size:15px}
+.hero .live i{width:10px;height:10px;border-radius:50%;background:var(--sig);box-shadow:0 0 0 5px rgba(255,91,31,.3)}
+.qd{background:#fff;color:var(--ink);padding:40px}
+.qd h3{font-size:34px;line-height:1}
+.qd p{font-size:15px;color:#5a6f72;margin:10px 0 20px}
+.qd .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.qd .g span{border:2px solid var(--line);padding:16px;font-size:24px}
+.qd .g span small{display:block;font-family:"Segoe UI";font-size:13px;color:#5a6f72;font-weight:400}
+.qd .g span.on{border-color:var(--sig);background:#fff3ee}
+.qd .btn{width:100%;justify-content:center;margin-top:18px}
+.qd .pm{display:flex;justify-content:space-between;margin-top:16px;font-size:14px;color:#5a6f72}
+.qd .pm b{color:var(--ink)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:2px solid var(--ink);margin-top:-80px;position:relative}
+.stats div{padding:34px 36px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{font-size:66px;line-height:1;display:block;color:var(--ink)}
+.stats span{font-size:16px;color:#4f6669}
+.stats em{font-style:normal;color:var(--sig)}
+/* situation */
+.sit{display:grid;grid-template-columns:1fr 720px;gap:60px}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}
+.tbl th{font-family:Bahnschrift;text-transform:uppercase;letter-spacing:2px;font-size:14px;color:#557074;text-align:left;padding:14px 12px;border-bottom:2px solid var(--ink)}
+.tbl td{padding:18px 12px;border-bottom:1px solid var(--line)}
+.lvl{display:inline-block;padding:4px 12px;font-family:Bahnschrift;font-size:14px;letter-spacing:1px;font-weight:700}
+.l-r{background:#ffe2d6;color:#c63c0a}.l-a{background:#fff0cc;color:#9a6500}.l-g{background:#d8f1ec;color:#0d6b62}
+.sitimg{background:url(img/walk.jpg) center/cover;position:relative;min-height:640px}
+.sitimg .cap{position:absolute;left:0;bottom:0;right:0;background:var(--ink);color:#fff;padding:26px 30px;font-size:16px}
+.sitimg .cap b{font-family:Bahnschrift;color:var(--vest);letter-spacing:2px;display:block;font-size:14px}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(255,255,255,.25)}
+.ph{padding:40px 36px 46px;border-right:1px solid rgba(255,255,255,.15)}
+.ph:last-child{border:0}
+.ph .n{font-family:Bahnschrift;font-size:110px;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--sea)}
+.ph h3{font-size:40px;margin:24px 0 10px;color:#fff}
+.ph p{color:#a9c4c0;font-size:16px}
+.ph .im{height:240px;background-size:cover;background-position:center;margin-top:30px;filter:saturate(.85)}
+.ph .bn{color:var(--vest);font-size:18px;margin-top:6px}
+/* causes */
+.causes{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.ca{background:#fff;border:2px solid var(--ink);display:flex;flex-direction:column}
+.ca .im{height:250px;background-size:cover;background-position:center;position:relative}
+.ca .im span{position:absolute;left:0;top:20px;background:var(--ink);color:#fff;padding:6px 14px;font-family:Bahnschrift;letter-spacing:2px;font-size:13px}
+.ca .bd{padding:28px;flex:1;display:flex;flex-direction:column}
+.ca h3{font-size:32px;line-height:1}
+.ca p{font-size:15px;color:#4f6669;margin:12px 0 22px;flex:1}
+.meter{height:12px;background:#dfe8e5;position:relative}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:repeating-linear-gradient(135deg,var(--sig) 0 10px,#ff7a46 10px 20px)}
+.mrow{display:flex;justify-content:space-between;font-size:15px;margin-top:10px}
+.mrow b{font-family:Bahnschrift;font-size:20px}
+.ca .btn{margin-top:22px;justify-content:center;padding:14px}
+/* kit */
+.kit{display:grid;grid-template-columns:600px 1fr;gap:0;background:#fff;border:2px solid var(--ink)}
+.kit .l{background:var(--vest);padding:56px}
+.kit .l h2{font-size:76px;line-height:.9}
+.kit .l .price{font-size:120px;line-height:1;margin-top:30px}
+.kit .l p{margin-top:10px;font-size:17px}
+.items{display:grid;grid-template-columns:repeat(3,1fr)}
+.it{padding:34px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.it:nth-child(3n){border-right:0}
+.it b{font-family:Bahnschrift;font-size:28px;display:block}
+.it span{font-size:15px;color:#4f6669}
+.it .bn{display:block;color:var(--teal);font-size:16px;margin-top:6px;font-weight:700}
+/* donate */
+.don{display:grid;grid-template-columns:1fr 860px;gap:80px}
+.don h2{font-size:96px;line-height:.9;color:#fff}
+.don .bn{font-size:30px;color:var(--vest);margin:20px 0}
+.don .side p{color:#a9c4c0}
+.ck{margin-top:30px}
+.ck div{display:flex;gap:16px;padding:16px 0;border-top:1px solid rgba(255,255,255,.15);font-size:17px}
+.ck b{color:var(--sea);font-family:Bahnschrift}
+.dform{background:#fff;color:var(--ink);padding:50px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border:2px solid var(--ink)}
+.tabs span{text-align:center;padding:14px;font-family:Bahnschrift;letter-spacing:1px;text-transform:uppercase;font-size:16px}
+.tabs span.on{background:var(--ink);color:#fff}
+.lbl{font-family:Bahnschrift;letter-spacing:2px;font-size:13px;text-transform:uppercase;color:#557074;margin:24px 0 10px}
+.am{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.am span{border:2px solid var(--line);padding:18px 10px;text-align:center;font-size:26px}
+.am span.on{background:var(--sig);border-color:var(--sig);color:#fff}
+.am span small{display:block;font-family:"Segoe UI";font-weight:400;font-size:12px;opacity:.8}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ins div{border:2px solid var(--line);padding:15px 18px;color:#8aa0a3}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pay span{border:2px solid var(--line);padding:16px;text-align:center;font-weight:700}
+.pay span.on{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.dform .btn{width:100%;justify-content:center;margin-top:26px;font-size:22px;padding:22px}
+.dform .fine{font-size:13px;color:#6e8386;margin-top:14px;text-align:center}
+/* campaigns */
+.camps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.cp{position:relative}
+.cp .im{height:400px;background-size:cover;background-position:center}
+.cp .box{background:#fff;border:2px solid var(--ink);margin:-70px 24px 0;position:relative;padding:30px}
+.cp .st{position:absolute;top:-16px;right:20px;background:var(--sig);color:#fff;padding:4px 12px;font-family:Bahnschrift;font-size:14px;letter-spacing:1px}
+.cp h3{font-size:34px;line-height:1}
+.cp p{font-size:15px;color:#4f6669;margin:10px 0 18px}
+/* stories */
+.stories{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px}
+.sto{background:var(--deep);padding:44px;color:#d6e6e3;display:flex;flex-direction:column}
+.sto.big{background:var(--teal)}
+.sto .tg{font-family:Bahnschrift;letter-spacing:2px;font-size:13px;color:var(--vest)}
+.sto p{font-size:20px;margin:22px 0 30px;flex:1;color:#fff}
+.sto.big p{font-size:28px;line-height:1.45}
+.pp{display:flex;gap:14px;align-items:center}
+.av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-family:Bahnschrift;font-weight:700;font-size:20px;color:var(--ink);flex:none}
+.pp b{display:block;color:#fff}
+.pp span{font-size:14px;color:#a9c4c0}
+/* volunteer */
+.vol{display:grid;grid-template-columns:780px 1fr;background:#fff;border:2px solid var(--ink)}
+.vol .im{background:url(img/rescue.jpg) center/cover;position:relative}
+.vol .im span{position:absolute;left:30px;bottom:30px;background:var(--vest);padding:10px 18px;font-family:Bahnschrift;font-weight:700;letter-spacing:1px}
+.vol .bd{padding:64px}
+.vol h2{font-size:76px;line-height:.92}
+.vol p{color:#4f6669;margin:18px 0 26px}
+.teams{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:26px}
+.teams div{border:2px solid var(--line);padding:16px 18px}
+.teams b{display:block;font-family:Bahnschrift;font-size:20px}
+.teams span{font-size:14px;color:#557074}
+.teams .on{border-color:var(--sig);background:#fff3ee}
+.vf{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.vf div{border:2px solid var(--line);padding:15px 16px;color:#8aa0a3;font-size:16px}
+/* events */
+.evl{border-top:2px solid var(--ink)}
+.evr{display:grid;grid-template-columns:200px 1fr 320px 220px;gap:30px;align-items:center;padding:30px 0;border-bottom:1px solid var(--line)}
+.evr .d{font-family:Bahnschrift;font-size:46px;line-height:1;font-weight:700}
+.evr .d small{display:block;font-size:15px;letter-spacing:2px;color:var(--teal)}
+.evr h3{font-size:34px;line-height:1}
+.evr p{font-size:15px;color:#4f6669;margin-top:6px}
+.evr .loc{font-size:16px;color:#a9c4c0}
+.evr .btn{justify-content:center;padding:14px 20px;font-size:16px}
+/* partners */
+.pts{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid var(--ink)}
+.pts div{height:130px;display:grid;place-items:center;border-right:1px solid var(--line);font-size:24px;color:#2c4448}
+.pts div:last-child{border:0}
+/* transparency */
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.ledger{background:#fff;border:2px solid var(--ink)}
+.ledger .hd{display:flex;justify-content:space-between;padding:22px 28px;background:var(--ink);color:#fff;font-family:Bahnschrift;letter-spacing:2px;font-size:15px}
+.lg{display:grid;grid-template-columns:150px 1fr 170px;padding:18px 28px;border-bottom:1px solid var(--line);font-size:16px}
+.lg span:last-child{text-align:right;font-family:Bahnschrift;font-size:19px;font-weight:600}
+.lg span:first-child{color:#557074}
+.rl{display:grid;gap:14px}
+.rp{display:grid;grid-template-columns:110px 1fr auto;gap:24px;align-items:center;border:2px solid var(--ink);background:#fff;padding:20px 26px}
+.rp .y{font-family:Bahnschrift;font-size:42px;font-weight:700;color:var(--teal)}
+.rp b{font-size:19px;display:block}
+.rp span{font-size:14px;color:#557074}
+.rp a{font-family:Bahnschrift;letter-spacing:1px;color:var(--sig);font-weight:700}
+.alloc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:20px;border:2px solid var(--ink);background:#fff}
+.alloc div{padding:22px;border-right:1px solid var(--line)}
+.alloc div:last-child{border:0}
+.alloc b{font-family:Bahnschrift;font-size:44px;line-height:1;display:block}
+.alloc span{font-size:14px;color:#557074}
+/* news */
+.news{display:grid;grid-template-columns:1.4fr 1fr;gap:40px}
+.nb .im{height:470px;background-size:cover;background-position:center}
+.nb h3{font-size:50px;line-height:.95;margin:24px 0 12px}
+.nb p{color:#4f6669}
+.meta{font-family:Bahnschrift;letter-spacing:2px;font-size:14px;color:var(--sig);margin-top:22px}
+.ns{display:grid;gap:26px}
+.ni{display:grid;grid-template-columns:220px 1fr;gap:24px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.ni .im{height:160px;background-size:cover;background-position:center}
+.ni h3{font-size:28px;line-height:1;margin-top:6px}
+.ni .meta{margin-top:0}
+.ni p{font-size:15px;color:#4f6669;margin-top:8px}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.q{border-top:2px solid var(--ink);padding:26px 0 30px}
+.q h4{font-size:22px;display:flex;gap:16px}
+.q h4 em{font-style:normal;font-family:Bahnschrift;color:var(--sig)}
+.q p{color:#4f6669;margin-top:10px;font-size:16px;padding-left:44px}
+/* footer */
+.big-cta{background:var(--sig);color:#fff}
+.big-cta .wrap{display:flex;justify-content:space-between;align-items:center;padding:80px 0}
+.big-cta h2{font-size:100px;line-height:.88}
+.big-cta .hot{text-align:right}
+.big-cta .hot b{font-family:Bahnschrift;font-size:56px;display:block;line-height:1}
+footer{background:var(--ink);color:#a9c4c0;padding:90px 0 40px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:60px}
+footer h5{font-family:Bahnschrift;letter-spacing:2px;color:#fff;font-size:15px;margin-bottom:18px;text-transform:uppercase}
+footer li{list-style:none;margin-bottom:9px;font-size:16px}
+.fb{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);margin-top:70px;padding-top:28px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="alert"><div class="wrap"><b>LIVE</b><span>FLOOD WARNING: Sunamganj & Netrokona haor — water above danger level at 4 stations</span><span>·</span><span>Relief boats deployed: 26</span><span>·</span><span class="bn">জরুরি সহায়তা: ০৯XXX-XXXXXX</span><span>·</span><span>Updated 14 Dec 2026, 08:00</span></div></div>
+<nav><div class="wrap">
+ <div class="logo"><div class="m"></div><div><b>BONNA SATHI</b><small>RELIEF NETWORK · বন্যা সাথী</small></div></div>
+ <div class="menu"><a class="on">Home</a><a>Emergencies</a><a>Our work</a><a>Campaigns</a><a>Volunteer</a><a>Transparency</a><a>Field news</a></div>
+ <div style="display:flex;gap:12px"><a class="btn b-out" style="padding:13px 22px;font-size:16px;color:#fff">Report a need</a><a class="btn b-sig" style="padding:15px 26px;font-size:16px">Donate now</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="live"><i></i>EMERGENCY APPEAL · SYLHET DIVISION</span>
+  <h1 class="cd">When the<br>water rises,<br><span>we row in.</span></h1>
+  <p class="lead">Bonna Sathi is a volunteer-led network that rescues families, delivers food and clean water in the first 72 hours of a flood, and then helps villages rebuild stronger.</p>
+  <p class="bnl bn">পানি বাড়লে, আমরা পৌঁছে যাই।</p>
+ </div>
+ <div class="qd">
+  <h3 class="cd">Quick donate</h3>
+  <p>Funds go to the active Sylhet flood response.</p>
+  <div class="g">
+   <span class="num">৳800<small>Clean water, 1 family / week</small></span>
+   <span class="num on">৳2,500<small>One family relief kit</small></span>
+   <span class="num">৳5,000<small>Two kits + medicine</small></span>
+   <span class="num">৳15,000<small>Fuel for a rescue boat, 3 days</small></span>
+  </div>
+  <a class="btn b-sig">Donate ৳2,500 →</a>
+  <div class="pm"><span>Pay by <b>bKash</b> · <b>Nagad</b> · <b>Card</b></span><span>Receipt by SMS</span></div>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <div class="stats">
+  <div><b class="num">48,200</b><span>families reached in 2026 <em>▲</em></span></div>
+  <div><b class="num">26</b><span>rescue boats on standby</span></div>
+  <div><b class="num">72 hrs</b><span>average time to first relief</span></div>
+  <div><b class="num">1,900</b><span>trained volunteers in 14 districts</span></div>
+  <div><b class="num">৳ 91</b><span>of every ৳100 spent in the field</span></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="head"><div><div class="kick">Situation report</div><h2 class="cd">Sylhet floods · day 6</h2></div><p>We publish a district update every morning at 8 am. Levels are from our own volunteer gauges and the national flood forecasting centre.</p></div>
+ <div class="sit">
+  <table class="tbl">
+   <tr><th>District</th><th>Status</th><th>Families reached</th><th>Kits sent</th><th>Need now</th></tr>
+   <tr><td><b>Sunamganj</b></td><td><span class="lvl l-r">SEVERE</span></td><td class="num">9,840</td><td class="num">7,200</td><td>Boats, dry food</td></tr>
+   <tr><td><b>Netrokona</b></td><td><span class="lvl l-r">SEVERE</span></td><td class="num">5,310</td><td class="num">4,050</td><td>Water tablets</td></tr>
+   <tr><td><b>Sylhet Sadar</b></td><td><span class="lvl l-a">HIGH</span></td><td class="num">3,920</td><td class="num">3,600</td><td>Medicine, ORS</td></tr>
+   <tr><td><b>Moulvibazar</b></td><td><span class="lvl l-a">HIGH</span></td><td class="num">2,460</td><td class="num">2,100</td><td>Baby food</td></tr>
+   <tr><td><b>Habiganj</b></td><td><span class="lvl l-g">RECEDING</span></td><td class="num">1,780</td><td class="num">1,780</td><td>Cleanup kits</td></tr>
+   <tr><td><b>Kishoreganj haor</b></td><td><span class="lvl l-g">WATCH</span></td><td class="num">640</td><td class="num">400</td><td>Standby teams</td></tr>
+  </table>
+  <div class="sitimg"><div class="cap"><b>FIELD NOTE · 13 DEC</b>Volunteers walked families to the nearest cyclone shelter in Sylhet Sadar after road access was cut.</div></div>
+ </div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+ <div class="head"><div><div class="kick">How we work</div><h2 class="cd">Before, during<br>and after the flood</h2></div><p style="color:#a9c4c0">Disasters do not end when the water goes down. Our work follows four stages so that each flood does less damage than the last.</p></div>
+ <div class="phases">
+  <div class="ph"><div class="n">01</div><h3 class="cd">Prepare</h3><div class="bn">প্রস্তুতি</div><p>Early warning by SMS and mosque loudspeaker, raised plinths, and evacuation drills in 140 villages.</p><div class="im" style="background-image:url(img/storm.jpg)"></div></div>
+  <div class="ph"><div class="n">02</div><h3 class="cd">Rescue</h3><div class="bn">উদ্ধার</div><p>26 boats with trained crews move families, elderly people and livestock to safe shelters.</p><div class="im" style="background-image:url(img/boat.jpg)"></div></div>
+  <div class="ph"><div class="n">03</div><h3 class="cd">Relief</h3><div class="bn">ত্রাণ</div><p>Dry food, water tablets, ORS, sanitary pads and tarpaulins delivered within 72 hours.</p><div class="im" style="background-image:url(img/pack.jpg)"></div></div>
+  <div class="ph"><div class="n">04</div><h3 class="cd">Rebuild</h3><div class="bn">পুনর্গঠন</div><p>Raised tube-wells, flood-proof homes and seed packs so farmers can plant again quickly.</p><div class="im" style="background-image:url(img/aerial.jpg)"></div></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="head"><div><div class="kick">Causes</div><h2 class="cd">Fund a specific need</h2></div><p>Every cause has a fixed budget. When it is fully funded, we close it and move extra money to the next open need.</p></div>
+ <div class="causes" id="causes"></div>
+</div></section>
+
+<section style="padding-bottom:100px"><div class="wrap">
+ <div class="kit">
+  <div class="l"><div class="kick" style="color:var(--ink)">Inside one relief kit</div><h2 class="cd">One family.<br>Seven days.</h2><div class="price num">৳2,500</div><p>Packed by volunteers at our Sirajganj and Sylhet warehouses. Every kit is logged and photographed at delivery.</p></div>
+  <div class="items">
+   <div class="it"><b>10 kg rice</b><span>Plus 2 kg lentils and 1 L soybean oil</span><span class="bn">চাল, ডাল, তেল</span></div>
+   <div class="it"><b>Dry food</b><span>Chira, gur, biscuits for days without fire</span><span class="bn">চিড়া ও গুড়</span></div>
+   <div class="it"><b>Water tablets</b><span>Treats 300 litres of drinking water</span><span class="bn">পানি বিশুদ্ধকরণ</span></div>
+   <div class="it"><b>ORS & first aid</b><span>20 ORS sachets, bandages, antiseptic</span><span class="bn">খাবার স্যালাইন</span></div>
+   <div class="it"><b>Hygiene pack</b><span>Soap, sanitary pads, towels</span><span class="bn">স্বাস্থ্য সামগ্রী</span></div>
+   <div class="it"><b>Tarpaulin</b><span>4×5 m sheet and rope for shelter</span><span class="bn">ত্রিপল</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+ <div class="don">
+  <div class="side">
+   <div class="kick">Donate</div>
+   <h2 class="cd">Your taka reaches the water's edge.</h2>
+   <p class="bn">আপনার দান, বানভাসি মানুষের পাশে।</p>
+   <p>We buy food in bulk from local wholesalers near the flood zone, so your money supports the local market too.</p>
+   <div class="ck">
+    <div><b>01</b>SMS receipt within one minute</div>
+    <div><b>02</b>Photo proof of delivery for kit donors</div>
+    <div><b>03</b>Zakat fund kept in a separate account</div>
+    <div><b>04</b>Tax rebate certificate on request</div>
+   </div>
+  </div>
+  <div class="dform">
+   <div class="tabs"><span class="on">One-time</span><span>Monthly</span><span>Zakat</span></div>
+   <div class="lbl">Choose amount</div>
+   <div class="am"><span class="num">৳800<small>water / week</small></span><span class="num on">৳2,500<small>1 relief kit</small></span><span class="num">৳7,500<small>3 relief kits</small></span><span class="num">৳25,000<small>10 relief kits</small></span></div>
+   <div class="lbl">Direct my gift to</div>
+   <div class="ins"><div style="color:var(--ink)">Sylhet flood response ▾</div><div>Custom amount (৳)</div></div>
+   <div class="lbl">Your details</div>
+   <div class="ins"><div>Full name</div><div>Mobile: 01XXX-XXXXXX</div></div>
+   <div class="lbl">Payment method</div>
+   <div class="pay"><span class="on">bKash</span><span>Nagad</span><span>Card</span></div>
+   <a class="btn b-sig">Donate ৳2,500 now</a>
+   <div class="fine">Secure checkout · Donations are non-refundable once kits are dispatched</div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="head"><div><div class="kick">Active campaigns</div><h2 class="cd">Running this season</h2></div><p>Longer projects that help villages face the next monsoon.</p></div>
+ <div class="camps">
+  <div class="cp"><div class="im" style="background-image:url(img/rescue.jpg)"></div><div class="box"><span class="st">18 DAYS LEFT</span><div class="kick">Rescue</div><h3 class="cd">Six new rescue boats for the haor</h3><p>Fibreglass boats with engines, life jackets and first aid kits.</p><div class="meter"><i style="width:62%"></i></div><div class="mrow"><span><b>৳18,60,000</b> raised</span><span>of ৳30,00,000</span></div></div></div>
+  <div class="cp"><div class="im" style="background-image:url(img/pump.jpg)"></div><div class="box"><span class="st">34 DAYS LEFT</span><div class="kick">Water</div><h3 class="cd">Raise 200 tube-wells above flood level</h3><p>Raised platforms keep drinking water safe when the fields go under.</p><div class="meter"><i style="width:47%"></i></div><div class="mrow"><span><b>৳14,10,000</b> raised</span><span>of ৳30,00,000</span></div></div></div>
+  <div class="cp"><div class="im" style="background-image:url(img/field.jpg)"></div><div class="box"><span class="st">51 DAYS LEFT</span><div class="kick">Livelihood</div><h3 class="cd">Seeds for 5,000 farming families</h3><p>Short-season rice seed and vegetable packs after the water recedes.</p><div class="meter"><i style="width:29%"></i></div><div class="mrow"><span><b>৳5,80,000</b> raised</span><span>of ৳20,00,000</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><div class="kick">Stories from the field</div><h2 class="cd">What families tell us</h2></div><p>We share stories with permission and use initials only.</p></div>
+ <div class="stories">
+  <div class="sto big"><span class="tg">SUNAMGANJ · JUNE 2026</span><p>“The water came at night. By morning the Bonna Sathi boat was at our door. They took my mother first, then the goats. We were in the shelter with rice and clean water by noon.”</p><div class="pp"><div class="av" style="background:var(--vest)">SK</div><div><b>S. Khatun</b><span>Farmer, Tahirpur upazila</span></div></div></div>
+  <div class="sto"><span class="tg">SIRAJGANJ · 2025</span><p>“Our raised tube-well is the only one in the para that stayed clean. Thirty families drank from it all monsoon.”</p><div class="pp"><div class="av" style="background:var(--sea)">AR</div><div><b>A. Rahman</b><span>Village committee member</span></div></div></div>
+  <div class="sto"><span class="tg">VOLUNTEER · DHAKA</span><p>“I joined after the 2024 floods. Now I lead a packing team of 40 students every weekend in the season.”</p><div class="pp"><div class="av" style="background:#ffd6c6">NI</div><div><b>N. Islam</b><span>Warehouse team lead</span></div></div></div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:100px"><div class="wrap">
+ <div class="vol">
+  <div class="im"><span>RAPID RESPONSE TEAM</span></div>
+  <div class="bd">
+   <div class="kick">Volunteer</div>
+   <h2 class="cd">Be ready before the next flood</h2>
+   <p>Two-day free training in first aid, boat safety and relief distribution. Then we call you when your district needs help. <span class="bn">প্রশিক্ষণ বিনামূল্যে।</span></p>
+   <div class="teams">
+    <div class="on"><b>Boat & rescue</b><span>Swimmers, boat drivers</span></div>
+    <div><b>Warehouse & packing</b><span>Weekends, Dhaka & Sylhet</span></div>
+    <div><b>Medical camp</b><span>Doctors, nurses, med students</span></div>
+    <div><b>Data & hotline</b><span>Remote, from home</span></div>
+   </div>
+   <div class="vf"><div>Full name</div><div>Mobile number</div><div>District ▾</div></div>
+   <a class="btn b-ink" style="margin-top:16px">Join the response team →</a>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec dark"><div class="wrap">
+ <div class="head"><div><div class="kick">Events & training</div><h2 class="cd">Upcoming</h2></div><p style="color:#a9c4c0">All trainings are free. Seats are limited and confirmed by SMS.</p></div>
+ <div class="evl" style="border-color:rgba(255,255,255,.3)">
+  <div class="evr" style="border-color:rgba(255,255,255,.12)"><div class="d">20 DEC<small>SATURDAY</small></div><div><h3 class="cd" style="color:#fff">Flood first-aid training</h3><p style="color:#a9c4c0">CPR, wound care, and treating diarrhoea in shelters.</p></div><div class="loc">Mirpur DOHS community hall, Dhaka</div><a class="btn b-sig">Book a seat</a></div>
+  <div class="evr" style="border-color:rgba(255,255,255,.12)"><div class="d">10 JAN<small>SATURDAY</small></div><div><h3 class="cd" style="color:#fff">Boat safety drill</h3><p style="color:#a9c4c0">Life jackets, rope rescue and safe loading. Swimmers only.</p></div><div class="loc">Hatirjheel lake, Dhaka</div><a class="btn b-sig">Book a seat</a></div>
+  <div class="evr" style="border-color:rgba(255,255,255,.12)"><div class="d">24 JAN<small>SATURDAY</small></div><div><h3 class="cd" style="color:#fff">Climate & haor talk</h3><p style="color:#a9c4c0">Researchers and farmers on what changed in the 2026 monsoon.</p></div><div class="loc">Online · Facebook Live</div><a class="btn b-out" style="color:#fff">Get reminder</a></div>
+  <div class="evr" style="border-color:rgba(255,255,255,.12)"><div class="d">07 FEB<small>SATURDAY</small></div><div><h3 class="cd" style="color:#fff">Relief kit packing day</h3><p style="color:#a9c4c0">Pack 2,000 pre-season kits for the warehouse stockpile.</p></div><div class="loc">Tejgaon warehouse, Dhaka</div><a class="btn b-sig">Join</a></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-bottom:60px"><div class="wrap">
+ <div class="kick">Partners & suppliers</div>
+ <div class="pts">
+  <div style="font-family:Georgia;font-style:italic">Haor Traders</div>
+  <div style="font-family:Bahnschrift;font-weight:700;letter-spacing:3px">NODIBOAT</div>
+  <div style="font-family:'Arial Black'">aquapure.</div>
+  <div style="font-family:Cambria;font-weight:700">Surma Foods Ltd</div>
+  <div style="font-family:'Segoe UI';font-weight:300;letter-spacing:5px">MEGHDOOT</div>
+  <div style="font-family:Impact;letter-spacing:1px">DOSH TELECOM</div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:60px"><div class="wrap">
+ <div class="head"><div><div class="kick">Transparency</div><h2 class="cd">Every taka, logged</h2></div><p>Our ledger is public. Large purchases show the supplier and invoice number. Audited yearly by an independent chartered accountant firm.</p></div>
+ <div class="tr">
+  <div>
+   <div class="ledger">
+    <div class="hd"><span>LIVE SPENDING LEDGER · SYLHET RESPONSE</span><span>৳ 1,42,60,000 SPENT</span></div>
+    <div class="lg"><span>13 Dec 26</span><span>Rice 18 tonnes · Sunamganj wholesaler</span><span>৳11,70,000</span></div>
+    <div class="lg"><span>13 Dec 26</span><span>Boat fuel · 8 boats × 3 days</span><span>৳1,20,000</span></div>
+    <div class="lg"><span>12 Dec 26</span><span>Water tablets · 400,000 units</span><span>৳3,60,000</span></div>
+    <div class="lg"><span>12 Dec 26</span><span>ORS & first aid · 6,000 packs</span><span>৳4,20,000</span></div>
+    <div class="lg"><span>11 Dec 26</span><span>Tarpaulin sheets · 3,500 pcs</span><span>৳9,45,000</span></div>
+    <div class="lg"><span>11 Dec 26</span><span>Truck hire · Dhaka → Sylhet × 12</span><span>৳2,16,000</span></div>
+   </div>
+   <div class="alloc"><div><b class="num">71%</b><span>Relief goods</span></div><div><b class="num">13%</b><span>Transport & boats</span></div><div><b class="num">7%</b><span>Training</span></div><div><b class="num">9%</b><span>Admin</span></div></div>
+  </div>
+  <div class="rl">
+   <div class="rp"><div class="y">2025</div><div><b>Annual Report & Audited Accounts</b><span>PDF · 52 pages</span></div><a>DOWNLOAD</a></div>
+   <div class="rp"><div class="y">2024</div><div><b>Annual Report & Audited Accounts</b><span>PDF · 46 pages</span></div><a>DOWNLOAD</a></div>
+   <div class="rp"><div class="y">2024</div><div><b>Flood Response Review: what went wrong</b><span>PDF · 18 pages</span></div><a>DOWNLOAD</a></div>
+   <div class="rp"><div class="y">2026</div><div><b>Procurement & Anti-fraud Policy</b><span>PDF · 9 pages</span></div><a>DOWNLOAD</a></div>
+   <div class="rp"><div class="y">2026</div><div><b>Complaints & Feedback Report</b><span>Hotline logs, Q1–Q3</span></div><a>DOWNLOAD</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><div class="kick">Field news</div><h2 class="cd">Latest updates</h2></div><p>Daily notes from our district coordinators.</p></div>
+ <div class="news">
+  <div class="nb"><div class="im" style="background-image:url(img/hero.jpg);background-position:center 60%"></div><div class="meta">SYLHET · 13 DEC 2026</div><h3 class="cd">Day 6: Water starts to fall in Habiganj, cleanup teams move in</h3><p>We are switching from food kits to cleanup kits and medical camps in three unions as roads reopen.</p></div>
+  <div class="ns">
+   <div class="ni"><div class="im" style="background-image:url(img/net.jpg)"></div><div><div class="meta">CLIMATE · 2 DEC</div><h3 class="cd">Why the haor floods earlier every year</h3><p>Our field team's notes from 12 villages.</p></div></div>
+   <div class="ni"><div class="im" style="background-image:url(img/well.jpg)"></div><div><div class="meta">WATER · 24 NOV</div><h3 class="cd">100 raised tube-wells finished before winter</h3><p>Phase one of the clean water campaign is done.</p></div></div>
+   <div class="ni" style="border:0"><div class="im" style="background-image:url(img/river.jpg)"></div><div><div class="meta">LOGISTICS · 15 NOV</div><h3 class="cd">How a relief kit travels 300 km</h3><p>From the wholesaler to a family's doorstep.</p></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="head"><div><div class="kick">FAQ</div><h2 class="cd">Common questions</h2></div><p>Still unsure? Call our donor line on 09XXX-XXXXXX, 9 am to 9 pm.</p></div>
+ <div class="faq">
+  <div class="q"><h4><em>01</em>How fast does my donation reach the flood zone?</h4><p>Money for active emergencies is moved to the district team within 24 hours. Most kits are delivered within 72 hours of purchase.</p></div>
+  <div class="q"><h4><em>02</em>Can I donate food or clothes instead of money?</h4><p>Yes, at our Tejgaon warehouse. We only accept new or clean items and dry food with at least 3 months shelf life.</p></div>
+  <div class="q"><h4><em>03</em>Can I pay through bKash or Nagad?</h4><p>Yes. Choose bKash, Nagad or card in the donation form. You will get an SMS receipt right away.</p></div>
+  <div class="q"><h4><em>04</em>Is Zakat used separately?</h4><p>Yes. Zakat goes to a separate account and is spent only on eligible families' food, shelter and cash support.</p></div>
+  <div class="q"><h4><em>05</em>How can I report a family that needs help?</h4><p>Call the hotline or use the "Report a need" form. A district volunteer will call back within 6 hours.</p></div>
+  <div class="q"><h4><em>06</em>Who audits your accounts?</h4><p>An independent chartered accountant firm audits us every year. Reports are on this page.</p></div>
+ </div>
+</div></section>
+
+<section class="big-cta"><div class="wrap"><h2 class="cd">The next flood<br>is coming. Be ready.</h2><div class="hot"><span class="bn" style="font-size:24px">জরুরি হটলাইন</span><b>09XXX-XXXXXX</b><a class="btn b-ink" style="margin-top:20px">Donate now →</a></div></div></section>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><div class="logo"><div class="m"></div><div><b style="color:#fff">BONNA SATHI</b><small>RELIEF NETWORK</small></div></div><p style="margin-top:22px;font-size:16px">Plot 00, Tejgaon I/A, Dhaka 1208<br>Field office: Zindabazar, Sylhet<br>09XXX-XXXXXX · help@bonnasathi.org.bd</p></div>
+  <div><h5>Our work</h5><ul><li>Early warning</li><li>Rescue boats</li><li>Relief kits</li><li>Clean water</li><li>Rebuilding</li></ul></div>
+  <div><h5>Get involved</h5><ul><li>Donate</li><li>Give Zakat</li><li>Volunteer</li><li>Corporate partnership</li><li>Donate goods</li></ul></div>
+  <div><h5>Accountability</h5><ul><li>Spending ledger</li><li>Annual reports</li><li>Complaints</li><li>Safeguarding</li></ul></div>
+  <div><h5>Alerts by SMS</h5><p style="font-size:16px">Get flood warnings for your district. Free.</p><div style="display:flex;margin-top:14px;border:1px solid rgba(255,255,255,.3)"><span style="flex:1;padding:12px 16px;color:#6f8f8b">01XXX-XXXXXX</span><b style="background:var(--sig);color:#fff;padding:12px 18px;font-family:Bahnschrift">JOIN</b></div></div>
+ </div>
+ <div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Registered with NGO Affairs Bureau · Reg. DEMO-0917</span><span>Facebook · YouTube · X</span></div>
+</div></footer>
+<script>
+const C=[["boats","Rescue","Fuel & crews for 26 boats","Diesel, crew food and life jackets for every rescue boat this season.",78,"৳7,80,000","৳10,00,000"],
+["pack","Relief","10,000 family kits","Food, water tablets, ORS and tarpaulin for one family for seven days.",64,"৳1.6 crore","৳2.5 crore"],
+["well","Water","Clean water for shelters","Water tablets, filters and storage drums for 80 cyclone shelters.",52,"৳4,16,000","৳8,00,000"],
+["lake","Rebuild","Flood-proof homes","Raised plinths and bamboo frames for 120 homes in Sunamganj.",23,"৳9,20,000","৳40,00,000"]];
+document.getElementById('causes').innerHTML=C.map(c=>`<div class="ca"><div class="im" style="background-image:url(img/${c[0]}.jpg)"><span>${c[1].toUpperCase()}</span></div><div class="bd"><h3 class="cd">${c[2]}</h3><p>${c[3]}</p><div class="meter"><i style="width:${c[4]}%"></i></div><div class="mrow"><span><b>${c[5]}</b> raised</span><span>${c[4]}% of ${c[6]}</span></div><a class="btn b-ink">Fund this</a></div></div>`).join('');
+</script>
+</body>
+</html>

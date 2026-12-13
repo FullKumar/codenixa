@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Tejpata Kitchen &amp; Grill</title>
+<style>
+  :root {
+    --bg: #12100e;
+    --bg2: #1b1815;
+    --card: #221e1a;
+    --line: #332c26;
+    --txt: #efe6da;
+    --muted: #a3978a;
+    --saf: #e8a33d;
+    --ember: #c4422b;
+    --leaf: #6f8f4e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; background: var(--bg); color: var(--txt); font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; }
+  .bn { font-family: "Nirmala UI", "Segoe UI", sans-serif; }
+  .cd { font-family: Bahnschrift, "Arial Narrow", sans-serif; font-stretch: condensed; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .wrap { width: 1680px; margin: 0 auto; }
+  img { display: block; }
+  .ph { width: 100%; height: 100%; object-fit: cover; }
+
+  .top { background: #0b0a09; color: var(--muted); font-size: 14px; border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; justify-content: space-between; height: 40px; align-items: center; }
+  .top b { color: var(--saf); font-weight: 600; }
+
+  .hero { position: relative; height: 980px; background: linear-gradient(90deg, rgba(18,16,14,.97) 0%, rgba(18,16,14,.85) 38%, rgba(18,16,14,.15) 70%, rgba(18,16,14,.4) 100%), url(img/chef2.jpg) 70% center/cover; }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: linear-gradient(0deg, var(--bg), rgba(18,16,14,0)); }
+  .nav { display: flex; align-items: center; height: 110px; position: relative; z-index: 2; }
+  .logo { display: flex; align-items: center; gap: 14px; }
+  .logo .mk { width: 54px; height: 54px; border: 2px solid var(--saf); border-radius: 50%; display: grid; place-items: center; }
+  .logo b { font-family: Bahnschrift, sans-serif; font-stretch: condensed; font-size: 34px; letter-spacing: 3px; display: block; line-height: 1; }
+  .logo small { font-size: 11px; letter-spacing: 4px; color: var(--saf); }
+  .menu { display: flex; gap: 42px; margin-left: 90px; font-size: 16px; font-weight: 600; color: #d6cbbd; }
+  .menu .on { color: var(--saf); }
+  .nav .r { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+  .nav .call { font-size: 15px; color: #d6cbbd; text-align: right; line-height: 1.3; }
+  .nav .call b { color: #fff; display: block; font-size: 17px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--saf); color: #1a1208; font-weight: 800; font-size: 15px; padding: 16px 28px; border-radius: 40px; letter-spacing: .5px; }
+  .btn.ghost { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+  .btn.ember { background: var(--ember); color: #fff; }
+
+  .hcont { position: relative; z-index: 2; padding-top: 60px; }
+  .kick { display: inline-flex; align-items: center; gap: 12px; color: var(--saf); font-size: 15px; font-weight: 700; letter-spacing: 4px; }
+  .kick::before { content: ""; width: 46px; height: 2px; background: var(--saf); }
+  .hero h1 { font-size: 124px; line-height: .92; margin: 22px 0 24px; }
+  .hero h1 span { color: var(--saf); }
+  .hero h1 em { font-style: normal; color: var(--ember); }
+  .hero p { font-size: 22px; color: #cfc3b5; max-width: 600px; line-height: 1.55; }
+  .hero .btns { display: flex; gap: 16px; margin-top: 40px; }
+  .rating { display: flex; align-items: center; gap: 16px; margin-top: 36px; }
+  .rating .av { display: flex; }
+  .rating .av i { width: 46px; height: 46px; border-radius: 50%; border: 3px solid var(--bg); margin-left: -12px; background-size: cover; background-position: center; }
+  .rating .av i:first-child { margin-left: 0; }
+  .rating b { font-size: 22px; } .rating span { color: var(--muted); font-size: 14px; display: block; }
+
+  .book { position: absolute; right: 120px; bottom: 200px; z-index: 3; width: 430px; background: rgba(27,24,21,.94); border: 1px solid var(--line); border-radius: 22px; padding: 32px; backdrop-filter: blur(6px); }
+  .book h3 { font-size: 32px; } .book p { color: var(--muted); font-size: 14px; margin: 4px 0 20px; }
+  .book .f { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .book .f div { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 16px; font-weight: 600; }
+  .book .f div small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+  .book .f .full { grid-column: span 2; }
+  .book .btn { width: 100%; justify-content: center; margin-top: 16px; border-radius: 12px; }
+  .book .slots { display: flex; gap: 8px; margin-top: 14px; }
+  .book .slots span { flex: 1; text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 8px 0; font-size: 14px; color: #d6cbbd; }
+  .book .slots .on { border-color: var(--saf); color: var(--saf); }
+
+  .info { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 20px; background: var(--bg2); position: relative; z-index: 3; margin-top: -60px; }
+  .info div { padding: 28px 32px; display: flex; gap: 16px; align-items: center; border-left: 1px solid var(--line); }
+  .info div:first-child { border-left: 0; }
+  .info i { width: 54px; height: 54px; border-radius: 14px; background: rgba(232,163,61,.12); display: grid; place-items: center; flex: none; }
+  .info b { font-size: 17px; display: block; } .info span { color: var(--muted); font-size: 14px; }
+
+  section { margin-top: 120px; }
+  .st { margin-bottom: 50px; }
+  .st.c { text-align: center; }
+  .st h2 { font-size: 76px; line-height: .95; margin-top: 16px; }
+  .st h2 span { color: var(--saf); }
+  .st p { color: var(--muted); font-size: 18px; margin-top: 14px; }
+  .st.row { display: flex; align-items: flex-end; justify-content: space-between; }
+
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 90px; align-items: center; }
+  .about .pics { position: relative; height: 680px; }
+  .about .p1 { position: absolute; left: 0; top: 0; width: 70%; height: 580px; border-radius: 300px 300px 20px 20px; overflow: hidden; }
+  .about .p2 { position: absolute; right: 0; bottom: 0; width: 46%; height: 360px; border-radius: 20px; overflow: hidden; border: 10px solid var(--bg); }
+  .about .badge { position: absolute; right: 40px; top: 60px; width: 170px; height: 170px; border-radius: 50%; background: var(--ember); display: grid; place-items: center; text-align: center; transform: rotate(-8deg); }
+  .about .badge b { font-size: 54px; line-height: 1; display: block; } .about .badge span { font-size: 13px; letter-spacing: 2px; }
+  .about .t p { font-size: 19px; line-height: 1.75; color: #cfc3b5; }
+  .about .t p + p { margin-top: 16px; }
+  .sig { display: flex; gap: 40px; margin-top: 36px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .sig div b { font-size: 52px; color: var(--saf); display: block; line-height: 1; }
+  .sig div span { color: var(--muted); font-size: 14px; }
+
+  .signature { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .sd { background: var(--card); border-radius: 24px; overflow: hidden; border: 1px solid var(--line); }
+  .sd .im { height: 400px; position: relative; }
+  .sd .chip { position: absolute; top: 20px; left: 20px; background: var(--ember); color: #fff; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 20px; }
+  .sd .b { padding: 26px 30px 30px; }
+  .sd h3 { font-size: 34px; }
+  .sd p { color: var(--muted); font-size: 15px; margin: 8px 0 18px; line-height: 1.5; }
+  .sd .r { display: flex; align-items: center; justify-content: space-between; }
+  .sd .pr { font-size: 30px; color: var(--saf); }
+  .sd .add { width: 50px; height: 50px; border-radius: 50%; background: var(--saf); color: #1a1208; font-size: 28px; font-weight: 700; display: grid; place-items: center; }
+  .spice { color: var(--ember); font-size: 14px; letter-spacing: 2px; }
+
+  .menuwrap { background: var(--bg2); border: 1px solid var(--line); border-radius: 28px; padding: 60px 70px; }
+  .tabs { display: flex; gap: 12px; justify-content: center; margin-bottom: 50px; }
+  .tabs span { padding: 12px 26px; border-radius: 30px; border: 1px solid var(--line); font-weight: 700; color: #d6cbbd; font-size: 15px; }
+  .tabs .on { background: var(--saf); color: #1a1208; border-color: var(--saf); }
+  .mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 90px; }
+  .mi { display: flex; gap: 22px; align-items: center; }
+  .mi img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--line); flex: none; }
+  .mi .x { flex: 1; }
+  .mi .h { display: flex; align-items: baseline; gap: 10px; }
+  .mi .h b { font-size: 21px; white-space: nowrap; }
+  .mi .h i { flex: 1; border-bottom: 2px dotted #4a4038; transform: translateY(-5px); }
+  .mi .h span { font-family: Bahnschrift, sans-serif; font-size: 24px; color: var(--saf); font-weight: 700; }
+  .mi p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .mi em.tg { font-style: normal; font-family: "Segoe UI", sans-serif; display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 2px 8px; border-radius: 4px; margin-left: 6px; vertical-align: middle; }
+  .tg.hot { background: rgba(196,66,43,.18); color: #ef7a62; } .tg.new { background: rgba(111,143,78,.2); color: #a8c98a; } .tg.chef { background: rgba(232,163,61,.15); color: var(--saf); }
+  .menuwrap .more { text-align: center; margin-top: 50px; }
+
+  .fest { margin-top: 120px; height: 520px; position: relative; overflow: hidden; background: var(--saf); }
+  .fest .wrap { display: grid; grid-template-columns: 1fr 1fr; height: 100%; align-items: center; }
+  .fest .t { color: #1a1208; position: relative; z-index: 2; }
+  .fest .t small { font-weight: 800; letter-spacing: 4px; font-size: 15px; }
+  .fest h3 { font-size: 120px; line-height: .88; margin: 18px 0; }
+  .fest p { font-size: 21px; max-width: 520px; font-weight: 600; color: #3a2a10; }
+  .fest .btn { background: #1a1208; color: var(--saf); margin-top: 28px; }
+  .fest .img { position: absolute; right: 0; top: 0; bottom: 0; width: 52%; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+  .fest .stamp { position: absolute; left: 44%; top: 60px; z-index: 3; width: 180px; height: 180px; border-radius: 50%; background: var(--ember); color: #fff; display: grid; place-items: center; text-align: center; border: 6px solid var(--saf); }
+  .fest .stamp b { font-size: 62px; line-height: .9; display: block; } .fest .stamp span { font-size: 15px; letter-spacing: 1px; }
+
+  .grillrow { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 20px; height: 560px; }
+  .gr { position: relative; border-radius: 22px; overflow: hidden; }
+  .gr .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 90px 26px 24px; background: linear-gradient(0deg, rgba(10,8,6,.92), rgba(10,8,6,0)); }
+  .gr .cap b { font-size: 30px; display: block; } .gr .cap span { color: var(--saf); font-weight: 700; }
+  .gr:first-child .cap b { font-size: 44px; }
+
+  .deals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .deal { border-radius: 24px; padding: 40px; position: relative; overflow: hidden; min-height: 380px; border: 1px solid var(--line); background: var(--card); }
+  .deal.hl { background: var(--ember); border-color: var(--ember); }
+  .deal small { font-weight: 800; letter-spacing: 3px; font-size: 13px; color: var(--saf); }
+  .deal.hl small { color: #ffd9a0; }
+  .deal h3 { font-size: 46px; margin: 12px 0; }
+  .deal ul { list-style: none; color: #d6cbbd; font-size: 16px; line-height: 2; }
+  .deal.hl ul { color: #ffe6dc; }
+  .deal ul li::before { content: "✓  "; color: var(--saf); font-weight: 800; }
+  .deal.hl ul li::before { color: #ffd9a0; }
+  .deal .pr { position: absolute; right: 34px; bottom: 34px; text-align: right; }
+  .deal .pr b { font-family: Bahnschrift, sans-serif; font-size: 58px; display: block; line-height: 1; }
+  .deal .pr s { color: var(--muted); } .deal.hl .pr s { color: #ffc4b3; }
+  .deal .btn { position: absolute; left: 40px; bottom: 34px; padding: 13px 22px; }
+  .deal .pic { position: absolute; right: -50px; top: -50px; width: 200px; height: 200px; border-radius: 50%; overflow: hidden; border: 6px solid rgba(255,255,255,.1); }
+
+  .kitchen { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 28px; overflow: hidden; background: var(--bg2); border: 1px solid var(--line); height: 620px; }
+  .kitchen .t { padding: 80px 70px; }
+  .kitchen .t p { color: #cfc3b5; font-size: 19px; line-height: 1.75; margin-top: 22px; }
+  .quote { margin-top: 34px; padding: 26px 30px; border-left: 4px solid var(--saf); background: rgba(232,163,61,.07); font-size: 22px; font-style: italic; color: #f3dcb6; font-family: Georgia, serif; }
+  .steps { display: flex; gap: 30px; margin-top: 34px; }
+  .steps div { flex: 1; }
+  .steps b { font-family: Bahnschrift, sans-serif; color: var(--saf); font-size: 40px; display: block; }
+  .steps span { color: var(--muted); font-size: 14px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: 300px 300px; gap: 16px; }
+  .gallery div { border-radius: 18px; overflow: hidden; }
+  .gallery .t2 { grid-row: span 2; }
+  .gallery .w2 { grid-column: span 2; }
+
+  .sweet { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .sw { text-align: center; }
+  .sw .im { height: 300px; border-radius: 160px 160px 22px 22px; overflow: hidden; border: 1px solid var(--line); }
+  .sw b { font-size: 26px; display: block; margin-top: 18px; }
+  .sw span { color: var(--saf); font-weight: 700; font-size: 18px; }
+  .sw p { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+  .order { display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: center; }
+  .order .phone { height: 600px; border-radius: 28px; overflow: hidden; position: relative; }
+  .order .phone .card { position: absolute; left: 30px; bottom: 30px; background: rgba(18,16,14,.92); border: 1px solid var(--line); border-radius: 18px; padding: 20px 24px; display: flex; gap: 16px; align-items: center; width: 380px; }
+  .order .phone .card i { width: 50px; height: 50px; border-radius: 50%; background: var(--leaf); display: grid; place-items: center; font-style: normal; font-size: 22px; }
+  .order .phone .card b { display: block; font-size: 17px; } .order .phone .card span { color: var(--muted); font-size: 14px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 34px; }
+  .opts div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+  .opts b { display: block; font-size: 18px; margin: 12px 0 4px; } .opts span { color: var(--muted); font-size: 14px; }
+  .order .t p { color: #cfc3b5; font-size: 19px; line-height: 1.7; margin-top: 18px; }
+
+  .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .rv { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
+  .rv .s { color: var(--saf); font-size: 20px; letter-spacing: 3px; }
+  .rv p { font-size: 17px; line-height: 1.7; color: #ddd2c4; margin: 16px 0 24px; }
+  .rv .who { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .rv .who i { width: 50px; height: 50px; border-radius: 50%; background: rgba(232,163,61,.15); color: var(--saf); font-style: normal; font-weight: 800; font-size: 20px; display: grid; place-items: center; }
+  .rv .who b { display: block; } .rv .who span { color: var(--muted); font-size: 13px; }
+  .rv .src { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+  .events { margin-top: 120px; height: 560px; position: relative; background: linear-gradient(90deg, rgba(18,16,14,.2) 0%, rgba(18,16,14,.6) 45%, rgba(18,16,14,.96) 62%), url(img/stringlights.jpg) left center/cover; }
+  .events .wrap { height: 100%; display: flex; justify-content: flex-end; align-items: center; }
+  .events .t { width: 620px; }
+  .events p { color: #cfc3b5; font-size: 19px; line-height: 1.7; margin: 18px 0 26px; }
+  .events .list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 30px; margin-bottom: 32px; }
+  .events .list span { font-size: 16px; color: #e6dbcd; } .events .list span::before { content: "◆  "; color: var(--saf); font-size: 12px; }
+
+  .branches { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 26px; }
+  .br { background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .br .im { height: 230px; }
+  .br .b { padding: 26px 30px 30px; }
+  .br h4 { font-size: 30px; }
+  .br .ln { display: flex; gap: 12px; color: #cfc3b5; font-size: 15px; margin-top: 12px; }
+  .br .ln i { color: var(--saf); font-style: normal; width: 18px; }
+  .br .open { display: inline-block; margin-top: 18px; background: rgba(111,143,78,.2); color: #a8c98a; font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 20px; }
+
+  .cta { margin-top: 120px; text-align: center; padding: 100px 0; background: radial-gradient(ellipse at center, rgba(232,163,61,.18), rgba(18,16,14,0) 65%); border-top: 1px solid var(--line); }
+  .cta h3 { font-size: 110px; line-height: .9; }
+  .cta h3 span { color: var(--saf); }
+  .cta p { color: var(--muted); font-size: 20px; margin: 20px 0 36px; }
+  .cta .btns { display: flex; gap: 16px; justify-content: center; }
+
+  footer { background: #0b0a09; border-top: 1px solid var(--line); }
+  .fcols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 60px; padding: 80px 0 56px; color: var(--muted); }
+  .fcols p { font-size: 15px; line-height: 1.7; margin: 22px 0; max-width: 360px; }
+  footer h5 { color: #fff; font-size: 20px; margin-bottom: 20px; }
+  footer li { list-style: none; font-size: 15px; margin-bottom: 12px; }
+  .hrs div { display: flex; justify-content: space-between; font-size: 15px; padding: 9px 0; border-bottom: 1px dashed var(--line); }
+  .hrs b { color: var(--txt); font-weight: 600; }
+  .soc { display: flex; gap: 10px; }
+  .soc i { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 700; font-size: 13px; }
+  .copy { border-top: 1px solid var(--line); }
+  .copy .wrap { display: flex; justify-content: space-between; height: 66px; align-items: center; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <span>🕛 Open daily <b>12:00 PM – 11:30 PM</b></span>
+  <span class="bn">প্রতি শুক্রবার <b>কাচ্চি উৎসব</b> · অনলাইনে টেবিল বুক করলে ১০% ছাড়</span>
+  <span>Banani · Dhanmondi · Uttara</span>
+</div></div>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <div class="logo"><span class="mk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 19c0-8 5-14 15-14-.5 9-5.5 14-13 14z" fill="#e8a33d"/><path d="M5 19c3-4 6-7 10-9" stroke="#12100e" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b>TEJPATA</b><small>KITCHEN &amp; GRILL</small></div></div>
+      <div class="menu"><span class="on">Home</span><span>Menu</span><span>Grill House</span><span>Offers</span><span>Events</span><span>Gallery</span><span>Contact</span></div>
+      <div class="r"><div class="call">Call for reservation<b>09XXX-XXXXXX</b></div><span class="btn">Book a table →</span></div>
+    </div>
+    <div class="hcont">
+      <div class="kick cd">Since 2019 · Dhaka</div>
+      <h1 class="cd">Fire.<br><span>Spice.</span><br><em>Soul.</em></h1>
+      <p class="bn">কয়লার আগুনে ঝলসানো কাবাব, দমে রান্না কাচ্চি আর মায়ের হাতের স্বাদের তরকারি। এক টেবিলে পুরো বাংলার স্বাদ।</p>
+      <div class="btns"><span class="btn">Explore the menu</span><span class="btn ghost">▶ Watch our kitchen</span></div>
+      <div class="rating"><div class="av"><i style="background-image:url(img/biryani.jpg)"></i><i style="background-image:url(img/grill.jpg)"></i><i style="background-image:url(img/curry2.jpg)"></i><i style="background-image:url(img/jamun.jpg)"></i></div><div><b>4.8 ★</b><span>from 12,400+ guest reviews</span></div></div>
+    </div>
+  </div>
+  <div class="book">
+    <h3 class="cd">Reserve a table</h3><p>Instant confirmation by SMS</p>
+    <div class="f">
+      <div><small>Date</small>Fri, 18 Dec</div>
+      <div><small>Guests</small>4 people</div>
+      <div class="full"><small>Branch</small>Banani, Road 11</div>
+    </div>
+    <div class="slots"><span>7:00</span><span class="on">7:30</span><span>8:00</span><span>8:30</span><span>9:00</span></div>
+    <span class="btn">Find a table</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="info" id="info"></div>
+
+  <section class="about">
+    <div class="pics">
+      <div class="p1"><img class="ph" src="img/brick.jpg" alt=""></div>
+      <div class="p2"><img class="ph" src="img/blackplate.jpg" alt=""></div>
+      <div class="badge cd"><div><b>7</b><span>YEARS OF<br>FLAVOUR</span></div></div>
+    </div>
+    <div class="t">
+      <div class="kick cd">Our story</div>
+      <div class="st"><h2 class="cd">Old recipes,<br><span>new fire.</span></h2></div>
+      <p class="bn">তেজপাতার শুরু পুরান ঢাকার এক ছোট্ট রান্নাঘর থেকে। দাদির খাতায় লেখা রেসিপি, হাতে বাটা মশলা আর ধৈর্য নিয়ে ধীরে রান্না, এটাই আমাদের নিয়ম।</p>
+      <p>Every morning we grind our own spices, marinate overnight and cook over real charcoal. No shortcuts, no frozen meat, just food the way it was meant to taste.</p>
+      <div class="sig"><div><b class="cd">48</b><span>House-ground spices</span></div><div><b class="cd">3</b><span>Branches in Dhaka</span></div><div><b class="cd">120+</b><span>Dishes on the menu</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="st row"><div><div class="kick cd">Chef's signature</div><h2 class="cd">Dishes people <span>come back for</span></h2></div><span class="btn ghost">Full menu →</span></div>
+    <div class="signature" id="sig"></div>
+  </section>
+
+  <section>
+    <div class="st c"><div class="kick cd">The menu</div><h2 class="cd">Something for <span>every craving</span></h2><p class="bn">সব খাবার হালাল · ভ্যাট ও সার্ভিস চার্জ সহ দাম</p></div>
+    <div class="menuwrap">
+      <div class="tabs"><span>Starters</span><span class="on">From the Grill</span><span>Biryani &amp; Rice</span><span>Curries</span><span>Seafood</span><span>Desserts</span><span>Drinks</span></div>
+      <div class="mgrid" id="menu"></div>
+      <div class="more"><span class="btn">See the full menu (120+ dishes)</span></div>
+    </div>
+  </section>
+</div>
+
+<div class="fest">
+  <div class="wrap">
+    <div class="t">
+      <small class="cd">EVERY FRIDAY · 12 PM ONWARDS</small>
+      <h3 class="cd">Kacchi<br>Festival</h3>
+      <p class="bn">খাসির কাচ্চি, বোরহানি আর ফিরনি। পরিবারের জন্য ৪ জনের প্ল্যাটার মাত্র ৳২,৪৯০।</p>
+      <span class="btn">Pre-order your handi →</span>
+    </div>
+  </div>
+  <div class="img"><img class="ph" src="img/biryani.jpg" alt=""></div>
+  <div class="stamp cd"><div><b>25%</b><span>OFF ON<br>PLATTERS</span></div></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="st row"><div><div class="kick cd">The grill house</div><h2 class="cd">Straight off <span>the coals</span></h2></div><p class="bn" style="max-width:460px">প্রতিটা কাবাব অর্ডারের পর আগুনে দেওয়া হয়, তাই প্লেটে আসে গরম আর রসালো।</p></div>
+    <div class="grillrow" id="grill"></div>
+  </section>
+
+  <section>
+    <div class="st c"><div class="kick cd">Deals &amp; combos</div><h2 class="cd">More food, <span>less spend</span></h2></div>
+    <div class="deals" id="deals"></div>
+  </section>
+
+  <section class="kitchen">
+    <div><img class="ph" src="img/chef3.jpg" alt=""></div>
+    <div class="t">
+      <div class="kick cd">Inside our kitchen</div>
+      <div class="st" style="margin-bottom:0"><h2 class="cd">Cooked slow,<br><span>served hot.</span></h2></div>
+      <p class="bn">আমাদের ২৮ জনের রান্নাঘরের দল প্রতিদিন ভোর ৬টায় কাজ শুরু করে। বাজার থেকে তাজা মাংস, নিজেদের বাটা মশলা আর কাঠ-কয়লার আগুন।</p>
+      <div class="quote">"A good kacchi cannot be rushed. We give it the time it asks for."</div>
+      <div class="steps"><div><b>06:00</b><span>Fresh market run</span></div><div><b>12 hrs</b><span>Overnight marination</span></div><div><b>0</b><span>Frozen ingredients</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="st c"><div class="kick cd">Something sweet</div><h2 class="cd">Desserts <span>&amp;</span> drinks</h2></div>
+    <div class="sweet" id="sweet"></div>
+  </section>
+
+  <section class="order">
+    <div class="phone"><img class="ph" src="img/platter.jpg" alt=""><div class="card"><i>🛵</i><div><b>Your order is on the way</b><span>Arriving in 28 minutes · Banani</span></div></div></div>
+    <div class="t">
+      <div class="kick cd">Order online</div>
+      <div class="st" style="margin-bottom:0"><h2 class="cd">Tejpata, <span>at home</span></h2></div>
+      <p class="bn">সরাসরি আমাদের ওয়েবসাইট থেকে অর্ডার করুন। কোনো বাড়তি কমিশন নেই, তাই দাম রেস্টুরেন্টের মতোই। গরম অবস্থায় পৌঁছে দেওয়ার গ্যারান্টি।</p>
+      <div class="opts">
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="1.7"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><b>Home delivery</b><span>Within 5 km, 30–45 min</span></div>
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="1.7"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/></svg><b>Takeaway</b><span>Ready in 20 minutes</span></div>
+        <div><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Office catering</b><span>Lunch boxes for 20+</span></div>
+      </div>
+      <div style="display:flex;gap:16px;margin-top:34px"><span class="btn">Order now</span><span class="btn ghost">Download menu (PDF)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="st row"><div><div class="kick cd">Gallery</div><h2 class="cd">A night at <span>Tejpata</span></h2></div><span class="btn ghost">@tejpata.kitchen</span></div>
+    <div class="gallery">
+      <div class="t2"><img class="ph" src="img/cafe.jpg" alt=""></div>
+      <div class="w2"><img class="ph" src="img/indianfood.jpg" alt=""></div>
+      <div class="t2"><img class="ph" src="img/pendant.jpg" alt=""></div>
+      <div><img class="ph" src="img/fish.jpg" alt=""></div>
+      <div><img class="ph" src="img/chef.jpg" alt="" style="object-position:center 35%"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="st c"><div class="kick cd">Guest reviews</div><h2 class="cd">What our <span>guests say</span></h2></div>
+    <div class="revs bn" id="revs"></div>
+  </section>
+</div>
+
+<div class="events"><div class="wrap"><div class="t">
+  <div class="kick cd">Private dining &amp; events</div>
+  <div class="st" style="margin-bottom:0"><h2 class="cd">Your party,<br><span>our kitchen.</span></h2></div>
+  <p class="bn">জন্মদিন, অফিস পার্টি, আকিকা বা বিয়ের আগের আয়োজন। ৪০ জন পর্যন্ত অতিথির জন্য আলাদা হল, নিজের পছন্দের মেনু।</p>
+  <div class="list"><span>Private hall for 40 guests</span><span>Custom set menus</span><span>Decoration on request</span><span>Projector &amp; sound</span></div>
+  <span class="btn">Plan an event →</span>
+</div></div></div>
+
+<div class="wrap">
+  <section>
+    <div class="st c"><div class="kick cd">Visit us</div><h2 class="cd">Three kitchens, <span>one taste</span></h2></div>
+    <div class="branches" id="branches"></div>
+  </section>
+</div>
+
+<div class="cta">
+  <h3 class="cd">Hungry <span>yet?</span></h3>
+  <p class="bn">আজ রাতের টেবিল এখনই বুক করুন, অথবা বাসায় বসেই অর্ডার করুন।</p>
+  <div class="btns"><span class="btn">Book a table</span><span class="btn ember">Order online</span></div>
+</div>
+
+<footer>
+  <div class="wrap fcols">
+    <div><div class="logo"><span class="mk"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 19c0-8 5-14 15-14-.5 9-5.5 14-13 14z" fill="#e8a33d"/><path d="M5 19c3-4 6-7 10-9" stroke="#0b0a09" stroke-width="1.6" stroke-linecap="round"/></svg></span><div><b>TEJPATA</b><small>KITCHEN &amp; GRILL</small></div></div>
+      <p>Charcoal grills, slow-cooked kacchi and home-style Bengali curries, served in Dhaka since 2019.</p><div class="soc"><i>f</i><i>in</i><i>▶</i><i>◎</i></div></div>
+    <div><h5 class="cd">Explore</h5><ul><li>Menu</li><li>Grill House</li><li>Offers</li><li>Private events</li><li>Gift cards</li></ul></div>
+    <div><h5 class="cd">Help</h5><ul><li>Reservations</li><li>Order tracking</li><li>Catering</li><li>Careers</li><li>Contact us</li></ul></div>
+    <div><h5 class="cd">Opening hours</h5><div class="hrs"><div>Sat – Thu<b>12:00 PM – 11:30 PM</b></div><div>Friday<b>12:30 PM – 12:00 AM</b></div><div>Breakfast (Banani)<b>8:00 – 11:00 AM</b></div></div></div>
+  </div>
+  <div class="copy"><div class="wrap"><span>© 2026 CodeNixa. All rights reserved.</span><span>Terms · Privacy · Allergen info</span></div></div>
+</footer>
+
+<script>
+const pic = (k, pos) => `<img class="ph" src="img/${k}.jpg" alt=""${pos ? ` style="object-position:${pos}"` : ""}>`;
+const icons = ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>','<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>','<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>','<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 14.5c2.5 0 5 1.5 5.5 4.5"/>'];
+document.getElementById("info").innerHTML = [["Open every day","12 PM to 11:30 PM"],["Dine-in · Takeaway · Delivery","Free delivery over ৳1,500"],["100% halal","Fresh meat, never frozen"],["Private dining","Events for up to 40 guests"]]
+  .map(([b,s],i) => `<div><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></div>`).join("");
+
+document.getElementById("sig").innerHTML = [
+  ["indianfood","Tandoori Murgh","Half chicken in yoghurt, kashmiri chili and mustard oil, roasted in the clay oven. With naan.","৳420","Best seller","🌶🌶"],
+  ["tandoori","Chicken Tikka Handi","Charred tikka tossed with onion, lemon and green chili, finished in a hot handi.","৳390","Chef's pick","🌶🌶🌶"],
+  ["curry2","Shahi Butter Chicken","Smoky grilled chicken in a silky tomato, butter and cashew gravy. Served with naan.","৳380","New","🌶"],
+].map(([k,t,d,p,c,s]) => `<div class="sd"><div class="im">${pic(k)}<span class="chip">${c}</span></div><div class="b"><div class="spice">${s}</div><h3 class="cd">${t}</h3><p>${d}</p><div class="r"><span class="pr cd">${p}</span><span class="add">+</span></div></div></div>`).join("");
+
+document.getElementById("menu").innerHTML = [
+  ["grill","Beef Boti Kebab","Charcoal grilled, mint chutney","৳340","hot"],
+  ["skewer","Chicken Shashlik","Capsicum, onion, tomato skewers","৳320",""],
+  ["grillplate","Mixed Grill Platter","Boti, reshmi, tikka and sheekh for 2","৳890","chef"],
+  ["tandoori","Chicken Tikka","Boneless, 8 pieces","৳360",""],
+  ["grillcut","Lamb Chops","Marinated 12 hours, 4 pieces","৳780","new"],
+  ["fish","Grilled Rupchanda","Whole pomfret, lemon garlic butter","৳560",""],
+  ["dish","Tandoori Platter","Chicken, prawn, naan and salad","৳1,150","chef"],
+  ["blackplate","Kebab Roll Plate","Paratha, kebab, onions and raita","৳290","hot"],
+].map(([k,t,d,p,g]) => `<div class="mi"><img src="img/${k}.jpg" alt=""><div class="x"><div class="h"><b>${t}${g ? `<em class="tg ${g}">${{hot:"SPICY",new:"NEW",chef:"CHEF'S PICK"}[g]}</em>` : ""}</b><i></i><span>${p}</span></div><p>${d}</p></div></div>`).join("");
+
+document.getElementById("grill").innerHTML = [["grill","Sheekh Kebab","from ৳280"],["grillcut","Reshmi Kebab","৳320"],["grillplate","Chicken Tikka","৳360"],["skewer","Veg Shashlik","৳240"]]
+  .map(([k,t,p]) => `<div class="gr">${pic(k)}<div class="cap"><b class="cd">${t}</b><span>${p}</span></div></div>`).join("");
+
+document.getElementById("deals").innerHTML = [
+  ["","LUNCH · 12–4 PM","Lunch Box",["Kacchi or polao","1 kebab of choice","Salad + borhani"],"৳350","৳420","platter"],
+  ["hl","FAMILY · SERVES 4","Family Feast",["Mutton kacchi (4)","Mixed grill platter","Butter chicken + 4 naan","Firni + 4 drinks"],"৳2,490","৳3,320","grillplate"],
+  ["","FOR TWO","Date Night",["2 starters","2 mains of choice","1 dessert to share","2 mocktails"],"৳1,590","৳1,980","curry"],
+].map(([c,s,t,l,p,w,k]) => `<div class="deal ${c}"><div class="pic">${pic(k)}</div><small class="cd">${s}</small><h3 class="cd">${t}</h3><ul>${l.map(x => `<li>${x}</li>`).join("")}</ul><span class="btn">Order deal</span><div class="pr"><s>${w}</s><b class="cd">${p}</b></div></div>`).join("");
+
+document.getElementById("sweet").innerHTML = [["jamun","Hot Gulab Jamun","3 pieces, served warm","৳150"],["sweetplate","Malai Chom Chom","Fresh chhana, thick malai","৳180"],["smoothie","Mango Lassi","Himsagar mango, yoghurt","৳190"],["shakes","Signature Shakes","Chocolate, berry, caramel","৳260"]]
+  .map(([k,t,d,p]) => `<div class="sw"><div class="im">${pic(k)}</div><b class="cd">${t}</b><p>${d}</p><span>${p}</span></div>`).join("");
+
+document.getElementById("revs").innerHTML = [["র","রুবাইয়া হ.","Banani","কাচ্চির মাংস একদম নরম, আর চালের সুগন্ধ অসাধারণ। শুক্রবারের প্ল্যাটার পরিবারের সবার খুব পছন্দ হয়েছে।","Google"],["আ","আরিফ ম.","Gulshan","মিক্সড গ্রিল প্ল্যাটার সেরা। স্টাফরা খুব আন্তরিক, আর পরিবেশটাও দারুণ।","Facebook"],["স","সামিরা ক.","Dhanmondi","অফিস পার্টির জন্য প্রাইভেট হল নিয়েছিলাম। মেনু থেকে সাজসজ্জা, সব কিছু সময়মতো আর সুন্দর।","Google"]]
+  .map(([i,n,a,t,s]) => `<div class="rv"><div class="s">★★★★★</div><p>${t}</p><div class="who"><i>${i}</i><div><b>${n}</b><span>${a}</span></div><span class="src">via ${s}</span></div></div>`).join("");
+
+document.getElementById("branches").innerHTML = [["modern","Banani","House 24, Road 11, Banani","Open till 11:30 PM"],["brick","Dhanmondi","Road 27 (old), Dhanmondi","Open till 11:30 PM"],["cafe","Uttara","Sector 7, Uttara","Open till 11:00 PM"]]
+  .map(([k,n,a,o]) => `<div class="br"><div class="im">${pic(k)}</div><div class="b"><h4 class="cd">${n}</h4><div class="ln"><i>⌖</i>${a}, Dhaka</div><div class="ln"><i>☏</i>09XXX-XXXXXX</div><span class="open">● ${o}</span></div></div>`).join("");
+</script>
+</body>
+</html>

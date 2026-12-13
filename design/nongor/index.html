@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nongor Logistics | Freight Forwarding &amp; Supply Chain, Chattogram</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fff;color:#0b1020;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+img{display:block}
+.bn{font-family:"Nirmala UI",sans-serif}
+.nb{font-family:Bahnschrift,"Segoe UI",sans-serif}
+.H{font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;font-size:60px;line-height:1.02;letter-spacing:-.03em}
+.H .c{color:#1640d6}
+.lab{font-family:Bahnschrift;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:#1640d6;margin-bottom:18px;display:flex;gap:10px;align-items:center}
+.lab:before{content:"";width:10px;height:10px;background:#c6f432;border:2px solid #0b1020}
+.p{font-size:19px;color:#4d566b}
+.btn{display:inline-flex;align-items:center;gap:12px;height:60px;padding:0 30px;font-weight:700;font-size:17px;border-radius:6px}
+.bl{background:#c6f432;color:#0b1020}
+.bb{background:#1640d6;color:#fff}
+.bk{background:#0b1020;color:#fff}
+.bo{border:2px solid #0b1020;color:#0b1020}
+.s{padding:100px 0}
+/* header */
+.hdr{position:absolute;top:0;left:0;width:1920px;z-index:10;color:#fff}
+.hdr .top{border-bottom:1px solid rgba(255,255,255,.15);font-size:14px;color:#c9d2ea}
+.hdr .top .wrap{display:flex;justify-content:space-between;height:44px;align-items:center}
+.hdr .top b{color:#c6f432;font-weight:600}
+.hdr .main .wrap{display:flex;align-items:center;height:96px}
+.lg{display:flex;align-items:center;gap:12px}
+.lg .ic{width:50px;height:50px;background:#c6f432;border-radius:50%;display:grid;place-items:center;position:relative}
+.lg .ic:before{content:"";width:4px;height:26px;background:#0b1020;position:absolute;top:10px}
+.lg .ic:after{content:"";width:26px;height:13px;border:4px solid #0b1020;border-top:0;border-radius:0 0 16px 16px;position:absolute;bottom:10px}
+.lg b{font-family:"Segoe UI Black";font-size:28px;letter-spacing:-.02em;line-height:1;display:block}
+.lg small{font-family:Bahnschrift;font-size:12px;letter-spacing:.24em;color:#c9d2ea}
+.hdr nav{display:flex;gap:36px;margin-left:auto;margin-right:36px;font-weight:600;font-size:16px}
+/* hero */
+.hero{position:relative;height:1000px;background:#0b1020;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,40,.75) 0%,rgba(8,14,40,.35) 40%,rgba(8,14,40,.9) 100%)}
+.hero .in{position:relative;z-index:2;padding-top:230px}
+.hero h1{font-family:"Segoe UI Black";font-size:116px;line-height:.95;letter-spacing:-.045em;max-width:1200px}
+.hero h1 i{font-style:normal;color:#c6f432}
+.hero .sub{display:flex;gap:60px;align-items:flex-end;margin-top:40px}
+.hero .sub p{font-size:22px;color:#d5dcf0;max-width:620px}
+.hero .bnl{font-size:22px;color:#c6f432;margin-top:10px}
+.track{position:absolute;z-index:3;left:120px;right:120px;bottom:0;background:#fff;color:#0b1020;border-radius:14px 14px 0 0;display:grid;grid-template-columns:auto 1fr;}
+.track .tabs{display:flex;flex-direction:column;background:#eef1f8;border-radius:14px 0 0 0;padding:14px}
+.track .tabs span{padding:14px 24px;font-weight:700;font-size:16px;border-radius:8px;color:#4d566b}
+.track .tabs span.on{background:#1640d6;color:#fff}
+.track .f{display:grid;grid-template-columns:1.3fr 1fr 1fr auto;gap:18px;padding:34px 36px;align-items:end}
+.track label{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6a7389;margin-bottom:8px}
+.track .i{height:60px;border:1.5px solid #d6dbe8;border-radius:8px;display:flex;align-items:center;padding:0 18px;color:#8a92a6}
+/* kpi */
+.kpi{background:#1640d6;color:#fff}
+.kpi .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.kpi div.k{padding:50px 0 50px 34px;border-left:1px solid rgba(255,255,255,.2)}
+.kpi div.k:first-child{border:0;padding-left:0}
+.kpi b{font-family:Bahnschrift;font-weight:600;font-size:64px;line-height:1;display:block}
+.kpi b small{font-size:30px;color:#c6f432}
+.kpi span{color:#c9d4fb;font-size:16px}
+/* services */
+.sv-top{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:end;margin-bottom:56px}
+.svg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{border:1.5px solid #e2e6f0;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{width:100%;height:250px;object-fit:cover}
+.svc .b{padding:30px 32px 32px}
+.svc .n{font-family:Bahnschrift;font-size:14px;color:#1640d6;letter-spacing:.14em}
+.svc h3{font-family:"Segoe UI Black";font-size:30px;letter-spacing:-.02em;margin:6px 0 10px}
+.svc p{font-size:16px;color:#5a6378}
+.svc .m{display:flex;gap:26px;margin-top:20px;padding-top:18px;border-top:1px dashed #d6dbe8;font-size:14px;color:#6a7389}
+.svc .m b{display:block;font-family:Bahnschrift;font-size:22px;color:#0b1020;font-weight:600}
+.svc.dk{background:#0b1020;color:#fff;border-color:#0b1020}
+.svc.dk p,.svc.dk .m{color:#a9b2c8}.svc.dk .m b{color:#c6f432}.svc.dk .m{border-color:#2a3350}
+/* lanes */
+.ln{background:#f1f3f9}
+.ln .wrap{display:grid;grid-template-columns:520px 1fr;gap:80px}
+.lane-t{width:100%;border-collapse:separate;border-spacing:0 10px;font-size:17px}
+.lane-t th{text-align:left;font-family:Bahnschrift;font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#6a7389;font-weight:400;padding:0 22px}
+.lane-t td{background:#fff;padding:20px 22px}
+.lane-t td:first-child{border-radius:10px 0 0 10px;font-weight:700}
+.lane-t td:last-child{border-radius:0 10px 10px 0}
+.lane-t .d{font-family:Bahnschrift;font-size:22px;font-weight:600}
+.mode{display:inline-block;padding:4px 12px;border-radius:20px;font-size:13px;font-weight:700}
+.mode.sea{background:#e1e8ff;color:#1640d6}.mode.air{background:#effcc9;color:#3d5300}.mode.road{background:#ffe9dc;color:#a04400}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#1d8a3a}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:#26b14c}
+/* process */
+.pr-row{display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px}
+.chev{position:relative;background:#0b1020;color:#fff;padding:40px 40px 40px 70px;height:250px;clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%,12% 50%)}
+.chev:first-child{clip-path:polygon(0 0,88% 0,100% 50%,88% 100%,0 100%);padding-left:40px}
+.chev:nth-child(2){background:#16204a}.chev:nth-child(3){background:#1640d6}.chev:nth-child(4){background:#2e5af0}.chev:nth-child(5){background:#c6f432;color:#0b1020}
+.chev b{font-family:Bahnschrift;font-size:44px;line-height:1;opacity:.5}
+.chev h4{font-size:22px;margin:16px 0 6px}
+.chev p{font-size:15px;opacity:.8;max-width:230px}
+/* facilities */
+.fc{background:#0b1020;color:#fff}
+.fc .top{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}
+.fc .H{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.2fr 1fr 1fr;grid-template-rows:300px 300px;gap:18px}
+.fgrid figure{position:relative;border-radius:12px;overflow:hidden}
+.fgrid img{width:100%;height:100%;object-fit:cover}
+.fgrid .t{grid-row:span 2}
+.fgrid figcaption{position:absolute;left:18px;bottom:18px;background:rgba(11,16,32,.85);padding:10px 16px;border-radius:8px;font-size:15px}
+.fgrid figcaption b{color:#c6f432;font-family:Bahnschrift;margin-right:8px}
+.fstat{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+.fstat div{border:1px solid #273052;border-radius:12px;padding:24px 26px}
+.fstat b{font-family:Bahnschrift;font-size:38px;font-weight:600;color:#c6f432;display:block;line-height:1.1}
+.fstat span{color:#a9b2c8;font-size:15px}
+/* industries + certs */
+.ind .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.ilist{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.ilist>div{border:1.5px solid #e2e6f0;border-radius:12px;padding:22px 24px;display:flex;gap:18px;align-items:center}
+.ilist i{width:48px;height:48px;border-radius:10px;background:#e1e8ff;color:#1640d6;font-style:normal;font-family:Bahnschrift;font-weight:700;display:grid;place-items:center;flex:none}
+.ilist b{font-size:18px;display:block}
+.ilist span{font-size:14px;color:#6a7389}
+.cgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:36px}
+.cgrid div{background:#f1f3f9;border-radius:12px;padding:24px;text-align:center}
+.cgrid b{display:block;font-family:Bahnschrift;font-size:26px;color:#1640d6}
+.cgrid span{font-size:14px;color:#5a6378}
+/* green */
+.gr{position:relative;color:#fff;overflow:hidden}
+.gr>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gr:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,32,.95) 0,rgba(11,16,32,.88) 50%,rgba(11,16,32,.45) 100%)}
+.gr .wrap{position:relative;z-index:2;padding:100px 0}
+.gr .H{color:#fff;max-width:820px}
+.gr .p{color:#c9d2ea;max-width:700px;margin-top:20px}
+.gbars{margin-top:44px;display:grid;gap:22px;max-width:780px}
+.gbars div{display:grid;grid-template-columns:240px 1fr 80px;gap:20px;align-items:center;font-size:16px}
+.gbars .t{height:14px;background:rgba(255,255,255,.12);border-radius:8px}
+.gbars .t i{display:block;height:100%;background:#c6f432;border-radius:8px}
+.gbars b{font-family:Bahnschrift;font-size:24px;color:#c6f432;text-align:right}
+/* map */
+.mp-top{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:40px}
+.mapw{background:#0f1733;border-radius:18px;height:600px;position:relative;overflow:hidden}
+.mapw svg{width:100%;height:100%}
+.legend{position:absolute;left:30px;bottom:26px;display:flex;gap:24px;font-size:14px;color:#c9d2ea}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--c)}
+/* clients */
+.cl{background:#f1f3f9;padding:70px 0}
+.cl .wrap{display:grid;grid-template-columns:260px 1fr;gap:40px;align-items:center}
+.cl p{font-family:Bahnschrift;letter-spacing:.14em;text-transform:uppercase;font-size:15px;color:#6a7389}
+.cl .g{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cl .g div{background:#fff;height:96px;border-radius:10px;display:grid;place-items:center;font-size:23px;color:#2a3350}
+/* team + testi */
+.tm-g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px}
+.tmc{border:1.5px solid #e2e6f0;border-radius:14px;padding:30px;display:flex;gap:22px;align-items:center}
+.av{width:84px;height:84px;flex:none;border-radius:14px;background:#1640d6;color:#fff;font-family:Bahnschrift;font-size:30px;font-weight:700;display:grid;place-items:center;position:relative}
+.av:after{content:"";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;background:#c6f432;border:3px solid #fff;border-radius:50%}
+.tmc b{font-size:19px;display:block;line-height:1.3}
+.tmc span{font-size:14px;color:#1640d6;font-weight:700}
+.tmc p{font-size:14px;color:#6a7389;margin-top:4px}
+.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.tst>div{background:#0b1020;color:#fff;border-radius:14px;padding:36px}
+.tst>div:nth-child(2){background:#1640d6}
+.tst .st{color:#c6f432;font-size:20px;letter-spacing:4px}
+.tst p{font-size:19px;margin:14px 0 24px;color:#e4e9f7}
+.tst .w{display:flex;gap:14px;align-items:center;font-size:15px;color:#a9b2c8}
+.tst .w i{width:46px;height:46px;border-radius:50%;background:#c6f432;color:#0b1020;font-style:normal;font-weight:800;display:grid;place-items:center}
+.tst .w b{color:#fff;display:block}
+/* careers + news */
+.cn .wrap{display:grid;grid-template-columns:640px 1fr;gap:40px}
+.career{background:#c6f432;border-radius:18px;padding:50px;position:relative;overflow:hidden}
+.career .H{font-size:50px}
+.career .p{color:#2d3a10;margin:18px 0 26px}
+.career ul{list-style:none;margin-bottom:30px}
+.career li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1.5px solid rgba(11,16,32,.2);font-weight:600}
+.career li span{font-weight:400;font-size:15px}
+.news{display:grid;grid-template-rows:auto auto auto;gap:18px}
+.nw{display:grid;grid-template-columns:260px 1fr;gap:26px;border:1.5px solid #e2e6f0;border-radius:14px;overflow:hidden}
+.nw img{width:100%;height:170px;object-fit:cover}
+.nw .b{padding:24px 26px 24px 0}
+.nw .d{font-family:Bahnschrift;font-size:14px;letter-spacing:.1em;color:#1640d6}
+.nw h4{font-size:22px;line-height:1.3;margin:6px 0}
+.nw p{font-size:15px;color:#6a7389}
+/* contact */
+.ct{background:#0b1020;color:#fff}
+.ct .wrap{display:grid;grid-template-columns:1fr 900px;gap:80px}
+.ct .H{color:#fff}
+.ct .p{color:#a9b2c8;margin:20px 0 34px}
+.off{display:grid;gap:14px}
+.off div{border:1px solid #273052;border-radius:12px;padding:22px 26px;display:grid;grid-template-columns:150px 1fr;gap:20px;font-size:16px;color:#c9d2ea}
+.off b{color:#c6f432;font-family:Bahnschrift;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.qf{background:#fff;color:#0b1020;border-radius:18px;padding:46px}
+.qf h3{font-family:"Segoe UI Black";font-size:34px;letter-spacing:-.02em}
+.qf .sm{color:#6a7389;font-size:16px;margin:4px 0 26px}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.fl label{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#5a6378;margin-bottom:6px}
+.fl .i{height:54px;border:1.5px solid #d6dbe8;border-radius:8px;display:flex;align-items:center;padding:0 16px;color:#8a92a6;font-size:16px}
+.fl .i.ta{height:100px;align-items:flex-start;padding-top:14px}
+.mds{display:flex;gap:10px}
+.mds span{flex:1;border:1.5px solid #d6dbe8;border-radius:8px;text-align:center;padding:12px 0;font-weight:700;font-size:15px;color:#4d566b}
+.mds span.on{background:#0b1020;color:#c6f432;border-color:#0b1020}
+.qf .ft{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:14px;color:#6a7389}
+/* footer */
+.foot{background:#060a17;color:#8a93ab;font-size:16px;padding:70px 0 0}
+.foot .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:56px}
+.foot h6{font-family:Bahnschrift;font-size:14px;letter-spacing:.16em;text-transform:uppercase;color:#fff;margin-bottom:18px;font-weight:400}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot .bt{border-top:1px solid #1a2240;padding:26px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="top"><div class="wrap"><span>24/7 operations desk <b>09XXX-XXXXXX</b> &nbsp;&middot;&nbsp; Agrabad, Chattogram &nbsp;&middot;&nbsp; Tejgaon, Dhaka</span><span>Customer login &nbsp;&middot;&nbsp; Track &amp; trace &nbsp;&middot;&nbsp; <b>EN</b> / <span class="bn">বাংলা</span></span></div></div>
+  <div class="main"><div class="wrap">
+    <div class="lg"><div class="ic"></div><div><b>Nongor</b><small>LOGISTICS LTD.</small></div></div>
+    <nav><span>Services</span><span>Network</span><span>Industries</span><span>Facilities</span><span>Sustainability</span><span>Company</span><span>Newsroom</span></nav>
+    <span class="btn bl">Get a freight quote</span>
+  </div></div>
+</header>
+
+<section class="hero">
+  <img src="img/port-aerial.jpg" alt="">
+  <div class="wrap in">
+    <h1>Moving Bangladesh&rsquo;s exports <i>to the world.</i></h1>
+    <div class="sub">
+      <div><p>Sea, air and road freight, bonded warehousing and customs clearance from one desk in Chattogram, with real-time tracking on every shipment.</p><div class="bn bnl">নোঙর &mdash; আপনার পণ্যের নিরাপদ ঠিকানা।</div></div>
+    </div>
+  </div>
+  <div class="track">
+    <div class="tabs"><span class="on">Track shipment</span><span>Quick quote</span><span>Schedules</span></div>
+    <div class="f">
+      <div><label>B/L, AWB or container number</label><div class="i">e.g. NGR-CTG-2612-0471</div></div>
+      <div><label>Origin</label><div class="i">Chattogram (BDCGP)</div></div>
+      <div><label>Destination</label><div class="i">Rotterdam (NLRTM)</div></div>
+      <span class="btn bb">Track now &rarr;</span>
+    </div>
+  </div>
+</section>
+
+<section class="kpi"><div class="wrap">
+  <div class="k"><b>21<small>yrs</small></b><span>Moving cargo since 2005</span></div>
+  <div class="k"><b>64K<small>TEU</small></b><span>Ocean freight handled in 2025</span></div>
+  <div class="k"><b>18K<small>t</small></b><span>Air cargo from Dhaka airport</span></div>
+  <div class="k"><b>420</b><span>Own and partner trucks on the road</span></div>
+  <div class="k"><b>97.9<small>%</small></b><span>Shipments delivered on schedule</span></div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="sv-top"><div><div class="lab">What we do</div><h2 class="H">Every mode, <span class="c">one partner</span></h2></div><p class="p">From a single pallet of garments to full-vessel project cargo, our teams plan the route, book space, clear customs and deliver.</p></div>
+  <div class="svg">
+    <div class="svc"><img src="img/vessel.jpg" alt=""><div class="b"><div class="n">01 &middot; OCEAN</div><h3>Sea freight</h3><p>FCL and LCL from Chattogram and Mongla, with weekly consolidation to Europe and the US.</p><div class="m"><div><b>45+</b>Ports served</div><div><b>Weekly</b>LCL sailings</div></div></div></div>
+    <div class="svc dk"><img src="img/cranes.jpg" alt=""><div class="b"><div class="n">02 &middot; AIR</div><h3>Air freight</h3><p>Express and deferred air cargo from Dhaka, plus sea-air through Dubai and Colombo.</p><div class="m"><div><b>48h</b>Door to EU</div><div><b>Daily</b>Uplift</div></div></div></div>
+    <div class="svc"><img src="img/highway.jpg" alt=""><div class="b"><div class="n">03 &middot; ROAD</div><h3>Road transport</h3><p>Covered vans and container trailers between factories, ICDs and ports, tracked by GPS.</p><div class="m"><div><b>420</b>Trucks</div><div><b>24/7</b>Control room</div></div></div></div>
+    <div class="svc"><img src="img/forklift.jpg" alt=""><div class="b"><div class="n">04 &middot; WAREHOUSE</div><h3>Bonded warehousing</h3><p>Racked, bonded and open storage with pick, pack and cross-docking for exporters.</p><div class="m"><div><b>410K</b>sq ft</div><div><b>WMS</b>Barcode</div></div></div></div>
+    <div class="svc"><img src="img/terminal.jpg" alt=""><div class="b"><div class="n">05 &middot; CUSTOMS</div><h3>Customs &amp; documents</h3><p>Licensed C&amp;F agents for import and export clearance, LC documents and permits.</p><div class="m"><div><b>1.2K</b>Bills / month</div><div><b>Same day</b>Clearance</div></div></div></div>
+    <div class="svc"><img src="img/aisle.jpg" alt="" style="object-position:center 60%"><div class="b"><div class="n">06 &middot; CONTRACT</div><h3>Contract logistics</h3><p>Dedicated teams that run inbound and outbound logistics for large manufacturers.</p><div class="m"><div><b>14</b>Contracts</div><div><b>KPI</b>Reporting</div></div></div></div>
+  </div>
+</div></section>
+
+<section class="s ln"><div class="wrap">
+  <div>
+    <div class="lab">Main trade lanes</div>
+    <h2 class="H">Fixed weekly <span class="c">schedules</span></h2>
+    <p class="p" style="margin:22px 0 30px">Indicative transit times from Bangladesh. Live schedules and space are in the customer portal.</p>
+    <span class="live">Updated 14 Dec 2026, 09:00 BST</span>
+    <div style="margin-top:34px"><span class="btn bk">Download sailing schedule</span></div>
+  </div>
+  <table class="lane-t">
+    <tr><th>Lane</th><th>Mode</th><th>Transit</th><th>Frequency</th><th>Cut-off</th></tr>
+    <tr><td>Chattogram &rarr; Rotterdam</td><td><span class="mode sea">Sea FCL</span></td><td class="d">26&ndash;30 d</td><td>Weekly</td><td>Thu 17:00</td></tr>
+    <tr><td>Chattogram &rarr; Hamburg</td><td><span class="mode sea">Sea LCL</span></td><td class="d">29&ndash;33 d</td><td>Weekly</td><td>Wed 12:00</td></tr>
+    <tr><td>Chattogram &rarr; Los Angeles</td><td><span class="mode sea">Sea FCL</span></td><td class="d">32&ndash;36 d</td><td>Weekly</td><td>Sun 17:00</td></tr>
+    <tr><td>Dhaka &rarr; Frankfurt</td><td><span class="mode air">Air</span></td><td class="d">2&ndash;3 d</td><td>Daily</td><td>D-1 20:00</td></tr>
+    <tr><td>Dhaka &rarr; New York</td><td><span class="mode air">Sea-air</span></td><td class="d">14&ndash;16 d</td><td>2x week</td><td>Mon, Thu</td></tr>
+    <tr><td>Gazipur &rarr; Chattogram port</td><td><span class="mode road">Road</span></td><td class="d">10&ndash;14 h</td><td>Daily</td><td>On demand</td></tr>
+  </table>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="lab">How a shipment moves</div>
+  <h2 class="H">From factory floor <span class="c">to final port</span></h2>
+  <div class="pr-row">
+    <div class="chev"><b>01</b><h4>Booking</h4><p>Quote, space booking and pickup plan confirmed.</p></div>
+    <div class="chev"><b>02</b><h4>Pickup</h4><p>Trucks collect cartons from the factory gate.</p></div>
+    <div class="chev"><b>03</b><h4>Warehouse &amp; stuffing</h4><p>Checked, labelled and loaded at our CFS.</p></div>
+    <div class="chev"><b>04</b><h4>Customs &amp; port</h4><p>Export clearance and vessel or flight loading.</p></div>
+    <div class="chev"><b>05</b><h4>Delivery</h4><p>Arrival notice, import clearance and final mile.</p></div>
+  </div>
+</div></section>
+
+<section class="s fc"><div class="wrap">
+  <div class="top"><div><div class="lab" style="color:#c6f432">Facilities</div><h2 class="H">Our hubs in <span style="color:#c6f432">Chattogram &amp; Dhaka</span></h2></div><span class="btn bl">Book a site visit</span></div>
+  <div class="fgrid">
+    <figure class="t"><img src="img/forklift.jpg" alt=""><figcaption><b>CTG-1</b>Bonded warehouse, Patenga</figcaption></figure>
+    <figure><img src="img/port-night.jpg" alt=""><figcaption><b>CFS</b>Container freight station</figcaption></figure>
+    <figure><img src="img/truck.jpg" alt=""><figcaption><b>FLEET</b>Linehaul trucks</figcaption></figure>
+    <figure><img src="img/aisle.jpg" alt="" style="object-position:center 40%"><figcaption><b>DHK-2</b>Tejgaon fulfilment</figcaption></figure>
+    <figure><img src="img/truck-dusk.jpg" alt=""><figcaption><b>ROAD</b>Dhaka&ndash;Chattogram highway</figcaption></figure>
+  </div>
+  <div class="fstat">
+    <div><b>410,000</b><span>sq ft covered storage</span></div>
+    <div><b>38,000</b><span>pallet positions</span></div>
+    <div><b>6</b><span>container freight stations</span></div>
+    <div><b>24/7</b><span>CCTV and fire safety</span></div>
+  </div>
+</div></section>
+
+<section class="s ind"><div class="wrap">
+  <div>
+    <div class="lab">Industries</div>
+    <h2 class="H">Built around <span class="c">your cargo</span></h2>
+    <div class="ilist">
+      <div><i>RMG</i><div><b>Garments &amp; textiles</b><span>Hanger, carton and GOH shipping</span></div></div>
+      <div><i>PH</i><div><b>Pharmaceuticals</b><span>Temperature-controlled lanes</span></div></div>
+      <div><i>LT</i><div><b>Leather &amp; footwear</b><span>Export from Savar and CEPZ</span></div></div>
+      <div><i>AG</i><div><b>Agro &amp; food</b><span>Reefers for frozen and fresh cargo</span></div></div>
+      <div><i>EL</i><div><b>Electronics</b><span>Secure air and bonded storage</span></div></div>
+      <div><i>PJ</i><div><b>Project cargo</b><span>Power plant and heavy lift moves</span></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="lab">Licences &amp; standards</div>
+    <h2 class="H">Certified to <span class="c">move safely</span></h2>
+    <div class="cgrid">
+      <div><b>ISO 9001</b><span>Quality management</span></div>
+      <div><b>ISO 14001</b><span>Environment</span></div>
+      <div><b>ISO 45001</b><span>Health &amp; safety</span></div>
+      <div><b>AEO</b><span>Authorised operator</span></div>
+      <div><b>C&amp;F</b><span>Licensed customs agent</span></div>
+      <div><b>DGR</b><span>Dangerous goods trained</span></div>
+      <div><b>FIATA</b><span>Forwarder documents</span></div>
+      <div><b>GDP</b><span>Pharma handling</span></div>
+      <div><b>TAPA</b><span>Cargo security level</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="gr">
+  <img src="img/vessel.jpg" alt="">
+  <div class="wrap">
+    <div class="lab" style="color:#c6f432">Sustainability</div>
+    <h2 class="H">Cutting emissions on <span style="color:#c6f432">every lane</span></h2>
+    <p class="p">We publish our carbon numbers each year and give every customer a CO&#8322; report with their invoice.</p>
+    <div class="gbars">
+      <div><span>Rail and river share of inland moves</span><span class="t"><i style="width:34%"></i></span><b>34%</b></div>
+      <div><span>Euro-V or newer trucks in fleet</span><span class="t"><i style="width:71%"></i></span><b>71%</b></div>
+      <div><span>Warehouse power from solar</span><span class="t"><i style="width:46%"></i></span><b>46%</b></div>
+      <div><span>CO&#8322; per TEU vs 2019</span><span class="t"><i style="width:22%"></i></span><b>-22%</b></div>
+    </div>
+    <p class="p" style="margin-top:34px">CSR: driver rest stops on the Dhaka&ndash;Chattogram highway, road safety training for 1,100 drivers and free eye checks every year.</p>
+  </div>
+</section>
+
+<section class="s"><div class="wrap">
+  <div class="mp-top"><div><div class="lab">Global network</div><h2 class="H">Agents in <span class="c">62 countries</span></h2></div><p class="p">A trusted agent network handles your cargo at destination, with one invoice and one tracking link from us.</p></div>
+  <div class="mapw"><svg id="gm" viewBox="0 0 1680 600"></svg>
+    <div class="legend"><span style="--c:#c6f432">Nongor offices</span><span style="--c:#5d84ff">Partner agents</span><span style="--c:#fff">Main sea lanes</span></div>
+  </div>
+</div></section>
+
+<section class="cl"><div class="wrap">
+  <p>Trusted by exporters &amp; importers</p>
+  <div class="g">
+    <div style="font-family:Georgia;letter-spacing:.14em">TERRAVALE</div><div style="font-weight:900">ARKON</div><div style="font-style:italic;font-family:Georgia">Belmora</div><div style="letter-spacing:.3em;font-weight:300">QUILL</div><div style="font-family:Bahnschrift;font-weight:700">northbay</div><div style="font-family:Cambria;font-weight:700">Sarson Pharma</div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <div class="lab">Leadership</div>
+  <h2 class="H">People who <span class="c">run the network</span></h2>
+  <div class="tm-g">
+    <div class="tmc"><div class="av">KM</div><div><b>Kamrul Majumder</b><span>Managing Director</span><p>Former port operations manager.</p></div></div>
+    <div class="tmc"><div class="av">SR</div><div><b>Sabrina Rouf</b><span>Chief Operating Officer</span><p>Runs sea, air and road desks.</p></div></div>
+    <div class="tmc"><div class="av">AF</div><div><b>Arif Faisal Chy.</b><span>Director, Warehousing</span><p>Leads bonded and contract sites.</p></div></div>
+    <div class="tmc"><div class="av">NJ</div><div><b>Nusrat Jahan</b><span>Head of Customer Service</span><p>Owns the 24/7 operations desk.</p></div></div>
+  </div>
+  <div class="tst">
+    <div><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Peak season, short ship window, and they still found space on every sailing we needed.&rdquo;</p><div class="w"><i>RH</i><div><b>R. Haque</b>Shipping Manager, knitwear exporter (demo)</div></div></div>
+    <div><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;Customs clearance used to take three days. With Nongor it is usually done the same afternoon.&rdquo;</p><div class="w"><i>SA</i><div><b>S. Alam</b>Import Lead, Sarson Pharma (demo)</div></div></div>
+    <div><div class="st">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p>&ldquo;The tracking portal and weekly CO&#8322; report make our reporting simple.&rdquo;</p><div class="w"><i>MV</i><div><b>M. Visser</b>Logistics Buyer, Terravale (demo)</div></div></div>
+  </div>
+</div></section>
+
+<section class="s cn" style="padding-top:0"><div class="wrap">
+  <div class="career">
+    <div class="lab" style="color:#0b1020">Careers</div>
+    <h2 class="H">Join a team of 1,400 movers</h2>
+    <p class="p">Graduate trainee program every January. Drivers, operators and analysts welcome.</p>
+    <ul><li>Ocean Freight Executive <span>Agrabad</span></li><li>Warehouse Supervisor <span>Patenga</span></li><li>Air Export Coordinator <span>Dhaka</span></li><li>Data Analyst, Control Tower <span>Tejgaon</span></li></ul>
+    <span class="btn bk">All openings &rarr;</span>
+  </div>
+  <div class="news">
+    <div class="lab" style="margin:0">Newsroom</div>
+    <div class="nw"><img src="img/port-night.jpg" alt=""><div class="b"><div class="d">05 DEC 2026</div><h4>New weekly LCL service from Chattogram to Hamburg</h4><p>Cut-off every Wednesday, 29 to 33 days transit.</p></div></div>
+    <div class="nw"><img src="img/tower.jpg" alt="" style="object-position:center 30%"><div class="b"><div class="d">19 NOV 2026</div><h4>Tejgaon control tower now tracks all 420 trucks live</h4><p>Customers can see ETA updates every five minutes.</p></div></div>
+    <div class="nw"><img src="img/terminal.jpg" alt=""><div class="b"><div class="d">30 OCT 2026</div><h4>Nongor wins AEO status renewal for three more years</h4><p>Faster customs lanes for our clients&rsquo; cargo.</p></div></div>
+  </div>
+</div></section>
+
+<section class="s ct"><div class="wrap">
+  <div>
+    <div class="lab" style="color:#c6f432">Contact</div>
+    <h2 class="H">Talk to the <span style="color:#c6f432">operations desk</span></h2>
+    <p class="p">Quotes within 4 working hours. For urgent cargo, call the 24/7 line.</p>
+    <div class="off">
+      <div><b>Head office</b><span>Level 6, Agrabad C/A, Chattogram 4100<br>09XXX-XXXXXX &middot; ops@nongor.com.bd</span></div>
+      <div><b>Dhaka</b><span>Tejgaon I/A, Dhaka 1208<br>09XXX-XXXXXX</span></div>
+      <div><b>Warehouse</b><span>Patenga, Chattogram<br>09XXX-XXXXXX</span></div>
+      <div><b class="bn" style="letter-spacing:0;text-transform:none;font-family:'Nirmala UI';font-size:16px">বাংলায় সেবা</b><span class="bn">যেকোনো সময় কল করুন: 09XXX-XXXXXX</span></div>
+    </div>
+  </div>
+  <div class="qf">
+    <h3>Request a freight quote</h3>
+    <p class="sm">Tell us what is moving. We reply with rates and a routing plan.</p>
+    <div class="fl" style="margin-bottom:16px"><label>Mode</label><div class="mds"><span class="on">Sea FCL</span><span>Sea LCL</span><span>Air</span><span>Road</span><span>Warehouse</span></div></div>
+    <div class="r2"><div class="fl"><label>From</label><div class="i">Factory / city / port</div></div><div class="fl"><label>To</label><div class="i">Destination port or address</div></div></div>
+    <div class="r3"><div class="fl"><label>Cargo type</label><div class="i">Garments &#9662;</div></div><div class="fl"><label>Weight / volume</label><div class="i">kg or CBM</div></div><div class="fl"><label>Ready date</label><div class="i">DD / MM / YYYY</div></div></div>
+    <div class="r2"><div class="fl"><label>Company</label><div class="i">Company name</div></div><div class="fl"><label>Email</label><div class="i">you@company.com</div></div></div>
+    <div class="fl"><label>Notes</label><div class="i ta">Incoterms, container size, special handling...</div></div>
+    <div class="ft"><span>We never share your details with third parties.</span><span class="btn bb">Get my quote &rarr;</span></div>
+  </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><div class="lg" style="color:#fff"><div class="ic"></div><div><b>Nongor</b><small>LOGISTICS LTD.</small></div></div><p style="margin-top:22px;max-width:400px">Freight forwarding, warehousing and customs from Chattogram and Dhaka to 62 countries.</p></div>
+    <div><h6>Services</h6><ul><li>Sea freight</li><li>Air freight</li><li>Road transport</li><li>Warehousing</li></ul></div>
+    <div><h6>Company</h6><ul><li>About</li><li>Leadership</li><li>Careers</li><li>Newsroom</li></ul></div>
+    <div><h6>Tools</h6><ul><li>Track &amp; trace</li><li>Schedules</li><li>Incoterms guide</li><li>Customer portal</li></ul></div>
+    <div><h6>24/7 desk</h6><ul><li>09XXX-XXXXXX</li><li>ops@nongor.com.bd</li><li>Agrabad, Chattogram</li></ul></div>
+  </div>
+  <div class="bt"><span>&copy; 2026 CodeNixa. All rights reserved.</span><span>Privacy &middot; Terms &middot; Standard trading conditions</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',s=document.getElementById('gm');
+  function el(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
+  var blobs=[[360,170,200,100],[470,290,60,50],[520,410,90,120],[850,140,100,60],[870,330,120,130],[1170,180,270,110],[1270,320,90,60],[1430,450,100,60],[990,250,60,40]];
+  function inB(x,y){for(var i=0;i<blobs.length;i++){var b=blobs[i],dx=(x-b[0])/b[2],dy=(y-b[1])/b[3];if(dx*dx+dy*dy<1)return true}return false}
+  for(var y=20;y<590;y+=13)for(var x=20;x<1660;x+=13)if(inB(x,y))el('circle',{cx:x,cy:y,r:2.6,fill:'#2a3766'});
+  var home=[1215,250];
+  var ag=[[860,130],[820,160],[900,110],[880,330],[960,420],[420,160],[350,200],[300,140],[520,420],[1010,250],[1450,190],[1440,450],[1330,330],[1300,170],[780,190],[1100,140]];
+  ag.forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:6,fill:'#5d84ff'})});
+  var lanes=[[850,130,'Rotterdam'],[880,120,''],[410,190,'New York'],[230,245,'Los Angeles'],[1450,190,'Busan'],[1440,450,'Sydney'],[1010,250,'Dubai']];
+  lanes.forEach(function(p){var mx=(home[0]+p[0])/2,my=Math.min(home[1],p[1])-120;el('path',{d:'M'+home[0]+' '+home[1]+' Q'+mx+' '+my+' '+p[0]+' '+p[1],fill:'none',stroke:'#ffffff','stroke-width':1.5,opacity:.55});
+    if(p[2]){el('circle',{cx:p[0],cy:p[1],r:9,fill:'#c6f432'});el('text',{x:p[0]+14,y:p[1]-10,fill:'#fff','font-size':17,'font-family':'Bahnschrift'},p[2])}});
+  el('circle',{cx:home[0],cy:home[1],r:28,fill:'rgba(198,244,50,.2)'});el('circle',{cx:home[0],cy:home[1],r:12,fill:'#c6f432'});
+  el('text',{x:home[0]+20,y:home[1]+36,fill:'#c6f432','font-size':19,'font-family':'Bahnschrift','font-weight':700},'Chattogram · Dhaka');
+})();
+</script>
+</body>
+</html>

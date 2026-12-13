@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kuasha Stays — Resorts &amp; cottages across Bangladesh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--sage:#e7ece4;--sage2:#d7e0d3;--pine:#1f3d33;--pine2:#2f5646;--terra:#c46a43;--terra2:#f4dfd3;--ink:#18231f;--mut:#5d6a64;--line:#cfd9cb;--card:#f8faf6}
+body{width:1920px;background:var(--sage);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+.bn{font-family:"Nirmala UI",sans-serif}
+.wrap{width:1680px;margin:0 auto}
+h1,h2,h3{font-family:"Segoe UI Light","Segoe UI",sans-serif;font-weight:300;letter-spacing:-.03em;line-height:1.05}
+h1 em,h2 em,h3 em{font-family:Georgia,serif;font-style:italic;font-weight:400;color:var(--terra);letter-spacing:-.02em}
+h4{font-family:"Segoe UI Semibold";font-weight:600}
+section{padding:90px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px;gap:60px}
+.hd .k{font-size:14px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--pine2)}
+.hd h2{font-size:68px;margin-top:8px}
+.hd .bn{font-size:20px;color:var(--mut);margin-top:6px}
+.hd p{max-width:460px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 28px;border-radius:99px;font-weight:600;font-size:16px}
+.b-pine{background:var(--pine);color:#fff}
+.b-terra{background:var(--terra);color:#fff}
+.b-line{border:1.5px solid var(--pine);color:var(--pine)}
+
+.ann{background:var(--pine);color:#cfe0d6;text-align:center;font-size:14px;height:42px;display:flex;align-items:center;justify-content:center;gap:16px}
+.ann b{color:#fff}
+.nav .wrap{display:flex;align-items:center;height:96px;gap:50px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .m{width:46px;height:46px;border-radius:50%;background:var(--pine);position:relative;overflow:hidden}
+.logo .m:before{content:"";position:absolute;left:-6px;right:-6px;bottom:8px;height:18px;border-radius:50%;background:#8fb59c}
+.logo .m:after{content:"";position:absolute;left:14px;top:10px;width:16px;height:16px;border-radius:50%;background:var(--terra)}
+.logo b{font-family:Georgia;font-style:italic;font-weight:400;font-size:32px;letter-spacing:-.02em;line-height:1}
+.logo small{display:block;font-family:"Nirmala UI";font-size:13px;color:var(--mut)}
+.menu{display:flex;gap:34px;font-size:16px;font-weight:600;flex:1;color:#33433c;white-space:nowrap}
+.nr{white-space:nowrap}
+.nr{display:flex;gap:14px;align-items:center}
+.nr .hostlink{font-weight:600;color:var(--pine2)}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:760px 1fr;gap:56px;padding-top:30px}
+.hero h1{font-size:118px;margin-top:40px}
+.hero .bn{font-size:28px;color:var(--pine2);margin:18px 0 10px}
+.hero p{color:var(--mut);font-size:19px;max-width:620px}
+.book{background:#fff;border-radius:30px;padding:28px 30px 30px;margin-top:36px;box-shadow:0 20px 50px rgba(31,61,51,.1)}
+.bt{display:flex;gap:6px;background:var(--sage);border-radius:99px;padding:5px;margin-bottom:20px;width:max-content}
+.bt span{padding:9px 20px;border-radius:99px;font-weight:600;font-size:15px;color:var(--mut)}
+.bt span.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.bf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bf div{border:1.5px solid var(--line);border-radius:18px;padding:12px 20px}
+.bf .wide{grid-column:span 2}
+.bf label{font-size:13px;color:var(--mut);font-weight:600}
+.bf b{display:block;font-family:"Segoe UI Semibold";font-weight:600;font-size:20px}
+.bact{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.bact .chk{display:flex;gap:16px;font-size:15px;color:var(--mut)}
+.bact .chk span:before{content:"✓ ";color:var(--pine2);font-weight:800}
+.col{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:470px 330px;gap:16px;position:relative}
+.col img{width:100%;height:100%;object-fit:cover;border-radius:30px;min-height:0}
+.col .t{grid-row:span 2;border-radius:300px 300px 30px 30px}
+.col .rate{position:absolute;left:-40px;bottom:60px;background:#fff;border-radius:22px;padding:18px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px rgba(31,61,51,.15)}
+.col .rate b{font-family:"Segoe UI Light";font-size:44px;line-height:1}
+.col .rate span{font-size:14px;color:var(--mut)}
+.col .tag{position:absolute;right:20px;top:20px;background:rgba(255,255,255,.92);border-radius:99px;padding:8px 16px;font-size:14px;font-weight:600}
+
+/* chips */
+.cats{display:flex;gap:12px;margin-top:70px;flex-wrap:wrap}
+.cat{display:flex;align-items:center;gap:12px;background:#fff;border-radius:99px;padding:10px 22px 10px 10px;font-weight:600;font-size:16px}
+.cat i{width:42px;height:42px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-style:normal}
+.cat i svg{width:22px;height:22px}
+.cat small{color:var(--mut);font-weight:400;margin-left:2px}
+.cat.on{background:var(--pine);color:#fff}.cat.on i{background:var(--pine2)}.cat.on small{color:#b7cfc2}
+
+/* stays */
+.stays{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.sc{background:var(--card);border-radius:30px;overflow:hidden;padding:12px}
+.sc .im{height:300px;border-radius:22px;overflow:hidden;position:relative}
+.sc .im img{width:100%;height:100%;object-fit:cover}
+.sc .fav{position:absolute;right:16px;top:16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--terra);font-size:20px}
+.sc .lb{position:absolute;left:16px;top:16px;background:var(--terra);color:#fff;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:600}
+.sc .b{padding:20px 14px 10px}
+.sc .tp{display:flex;justify-content:space-between;align-items:center}
+.sc .loc{font-size:14px;color:var(--mut)}
+.sc .rt{font-weight:700;font-size:15px}
+.sc .rt span{color:var(--terra)}
+.sc h3{font-size:32px;margin:6px 0 4px;font-family:"Segoe UI";font-weight:400;letter-spacing:-.02em}
+.sc .bn{font-size:15px;color:var(--mut)}
+.sc .am{display:flex;gap:8px;margin:14px 0 16px;flex-wrap:wrap}
+.sc .am span{font-size:13px;border:1px solid var(--line);border-radius:99px;padding:3px 12px;color:#3d4c45}
+.sc .ft{display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--line);padding-top:14px}
+.sc .ft b{font-family:"Segoe UI Semibold";font-size:26px}
+.sc .ft small{color:var(--mut);font-size:14px}
+.sc .ft .fc{font-size:13px;color:var(--pine2);font-weight:600}
+
+/* day-long */
+.dl{background:var(--pine);color:#fff;border-radius:40px;width:1840px;margin:0 auto;padding:80px 80px;display:grid;grid-template-columns:520px 1fr;gap:60px}
+.dl h2{font-size:64px;margin:10px 0 14px}
+.dl h2 em{color:#f0b195}
+.dl .k{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#a9c7b6;font-weight:600}
+.dl .bn{color:#cfe0d6;font-size:22px}
+.dl p{color:#b7cfc2;margin-top:14px}
+.dll{display:grid;gap:14px}
+.dr{display:grid;grid-template-columns:120px 1fr 200px 160px;align-items:center;gap:24px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px 24px 14px 14px}
+.dr img{width:120px;height:90px;object-fit:cover;border-radius:14px}
+.dr h4{font-size:22px}
+.dr .s{color:#b7cfc2;font-size:14px}
+.dr .inc{font-size:14px;color:#cfe0d6}
+.dr .p{text-align:right}
+.dr .p b{font-family:"Segoe UI Semibold";font-size:26px;display:block}
+.dr .p small{color:#a9c7b6;font-size:13px}
+
+/* regions */
+.reg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rg{background:#fff;border-radius:24px;padding:26px 28px;display:flex;justify-content:space-between;align-items:center}
+.rg h4{font-size:22px}
+.rg .bn{font-size:15px;color:var(--mut)}
+.rg .n{width:58px;height:58px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-family:"Segoe UI Semibold";font-size:18px;color:var(--pine)}
+.rg.on{background:var(--terra);color:#fff}.rg.on .bn{color:#fbe3d8}.rg.on .n{background:rgba(255,255,255,.2);color:#fff}
+
+/* spotlight */
+.spot{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.spot .big{height:760px;border-radius:36px;overflow:hidden;position:relative}
+.spot .big img{width:100%;height:100%;object-fit:cover}
+.spot .big .cap{position:absolute;left:28px;bottom:28px;background:#fff;border-radius:20px;padding:16px 22px}
+.spot .big .cap b{font-family:"Segoe UI Semibold"}
+.spot h2{font-size:72px;margin:10px 0 10px}
+.spot .bn{font-size:22px;color:var(--pine2)}
+.spot p.d{color:var(--mut);margin:14px 0 26px}
+.amen{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:30px}
+.amen div{background:#fff;border-radius:18px;padding:16px;text-align:center;font-size:14px;font-weight:600}
+.amen svg{width:26px;height:26px;display:block;margin:0 auto 6px}
+.rooms{display:grid;gap:12px}
+.room{display:grid;grid-template-columns:150px 1fr auto;gap:22px;align-items:center;background:#fff;border-radius:22px;padding:12px 24px 12px 12px}
+.room img{width:150px;height:110px;object-fit:cover;border-radius:16px}
+.room h4{font-size:21px}
+.room .s{font-size:14px;color:var(--mut)}
+.room .p{text-align:right}
+.room .p b{font-family:"Segoe UI Semibold";font-size:24px;display:block}
+.room .p small{color:var(--mut);font-size:13px}
+.room .p s{color:#97a39d;font-size:14px;margin-right:6px}
+
+/* offers */
+.offers{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px}
+.of{border-radius:30px;padding:36px;min-height:300px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.of h3{font-size:46px;margin:8px 0}
+.of p{font-size:16px}
+.of .code{margin-top:auto;display:inline-flex;align-self:flex-start;border:1.5px dashed currentColor;border-radius:12px;padding:8px 16px;font-family:Consolas;font-size:18px;font-weight:700;letter-spacing:.06em}
+.of .k{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.of.a{background:var(--terra);color:#fff}
+.of.a .cd{display:flex;gap:10px;margin:18px 0 22px}
+.of.a .cd div{background:rgba(255,255,255,.18);border-radius:14px;padding:8px 14px;text-align:center}
+.of.a .cd b{font-family:"Segoe UI Semibold";font-size:28px;display:block;line-height:1.1}
+.of.a .cd small{font-size:12px}
+.of.b{background:#fff}
+.of.c{background:var(--pine2);color:#fff}
+
+/* abroad */
+.ab{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px}
+.ac{position:relative;height:560px;border-radius:30px;overflow:hidden;color:#fff}
+.ac img{width:100%;height:100%;object-fit:cover}
+.ac:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(15,35,28,.85))}
+.ac .t{position:absolute;left:30px;right:30px;bottom:28px;z-index:2}
+.ac h3{font-size:42px}
+.ac .t p{font-size:15px;color:#dbe7e0;margin:4px 0 12px}
+.ac .t b{background:#fff;color:var(--ink);border-radius:99px;padding:6px 16px;font-size:15px}
+
+/* experiences */
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ex{background:#fff;border-radius:26px;overflow:hidden}
+.ex .im{height:220px}
+.ex .im img{width:100%;height:100%;object-fit:cover}
+.ex .b{padding:20px 22px 24px}
+.ex h4{font-size:21px}
+.ex p{font-size:15px;color:var(--mut);margin:4px 0 10px}
+.ex b{color:var(--terra);font-family:"Segoe UI Semibold"}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr;grid-template-rows:280px 280px;gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;border-radius:24px;min-height:0}
+.gal .t{grid-row:span 2}
+
+/* reviews */
+.rvw{display:grid;grid-template-columns:420px 1fr;gap:40px}
+.sum{background:#fff;border-radius:30px;padding:40px}
+.sum .sc0{font-family:"Segoe UI Light";font-size:96px;line-height:1}
+.sum .st{color:var(--terra);font-size:22px;letter-spacing:3px}
+.sum .bar{display:grid;grid-template-columns:110px 1fr 40px;gap:12px;align-items:center;font-size:14px;margin-top:12px}
+.sum .bar i{height:8px;border-radius:99px;background:var(--sage);position:relative;overflow:hidden}
+.sum .bar i:after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--pine)}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.q{background:#fff;border-radius:26px;padding:30px}
+.q .top{display:flex;justify-content:space-between;align-items:center}
+.q .who{display:flex;gap:12px;align-items:center}
+.q .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700}
+.q .who b{display:block}
+.q .who span{font-size:13px;color:var(--mut)}
+.q .sc1{background:var(--sage);border-radius:12px;padding:4px 12px;font-weight:700}
+.q p{margin-top:16px;font-size:17px}
+.q .bn{color:var(--pine2);margin-top:8px}
+
+/* host */
+.host{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--terra2);border-radius:40px;width:1840px;margin:0 auto;overflow:hidden}
+.host .tx{padding:80px 90px}
+.host h2{font-size:66px;margin:10px 0}
+.host .bn{font-size:22px;color:#8a4a2e}
+.host p{color:#6c4a3b;margin:14px 0 26px}
+.host .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.host .nums div{background:rgba(255,255,255,.6);border-radius:18px;padding:18px}
+.host .nums b{font-family:"Segoe UI Light";font-size:44px;display:block;line-height:1}
+.host .nums span{font-size:14px;color:#6c4a3b}
+.host .im{position:relative}
+.host .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* pay + journal */
+.pay{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pb{background:#fff;border-radius:30px;padding:40px}
+.pb h3{font-size:44px}
+.pb .bn{color:var(--mut);margin:6px 0 20px}
+.emi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.emi div{border:1.5px solid var(--line);border-radius:18px;padding:16px;text-align:center}
+.emi div.on{background:var(--pine);border-color:var(--pine);color:#fff}
+.emi b{font-family:"Segoe UI Semibold";font-size:22px;display:block}
+.emi small{font-size:13px}
+.pm{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pm span{background:var(--sage);border-radius:99px;padding:8px 16px;font-weight:600;font-size:14px}
+.pol{display:grid;gap:12px}
+.pol>div{display:flex;gap:16px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:12px}
+.pol i{width:38px;height:38px;border-radius:50%;background:var(--sage);flex:none;display:grid;place-items:center;font-style:normal;color:var(--pine);font-weight:800}
+.pol b{display:block}
+.pol span{font-size:15px;color:var(--mut)}
+
+.jr{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.jp .im{height:300px;border-radius:28px;overflow:hidden}
+.jp .im img{width:100%;height:100%;object-fit:cover}
+.jp .c{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--terra);margin-top:18px}
+.jp h3{font-size:32px;margin:6px 0;font-weight:300}
+.jp p{color:var(--mut);font-size:15px}
+
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fi{background:#fff;border-radius:22px;padding:24px 28px}
+.fi .qq{display:flex;justify-content:space-between;font-weight:600;font-size:19px;gap:20px}
+.fi .qq i{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--sage);display:grid;place-items:center;flex:none}
+.fi .aa{color:var(--mut);margin-top:10px;font-size:16px}
+
+footer{background:var(--ink);color:#a7b5ae;padding:80px 0 34px;margin-top:90px}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:50px}
+footer .logo b{color:#fff}
+footer .logo small{color:#8d9c95}
+footer h5{color:#fff;font-size:17px;margin-bottom:16px;font-family:"Segoe UI Semibold"}
+footer .cl div{margin-bottom:10px;font-size:15px}
+footer p{margin-top:18px;max-width:400px;font-size:15px}
+.fb{border-top:1px solid rgba(255,255,255,.12);margin-top:56px;padding-top:26px;display:flex;justify-content:space-between;font-size:14px}
+</style>
+</head>
+<body>
+
+<div class="ann"><b>Winter weekends:</b> 20% off hill cottages in Sajek &amp; Bandarban until 31 Jan · <span class="bn">শীতের বিশেষ ছাড় চলছে</span></div>
+
+<div class="nav"><div class="wrap">
+  <div class="logo"><div class="m"></div><div><b>Kuasha</b><small>কুয়াশা স্টেজ</small></div></div>
+  <div class="menu"><a>Resorts</a><a>Cottages</a><a>Day-long</a><a>Couples</a><a>Abroad</a><a>Offers</a></div>
+  <div class="nr"><span class="hostlink">List your resort</span><span>09XXX-XXXXXX</span><a class="btn b-pine" style="height:48px">Sign in</a></div>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Slow mornings,<br><em>misty</em> hills.</h1>
+    <div class="bn">কুয়াশা ঢাকা পাহাড়ে, চা বাগানে বা সমুদ্রের ধারে — নিজের মতো ছুটি।</div>
+    <p>Hand-picked resorts, cottages and eco stays across Bangladesh. Real photos, honest reviews and free cancellation on most rooms.</p>
+    <div class="book">
+      <div class="bt"><span class="on">Resorts</span><span>Hotels</span><span>Cottages</span><span>Day-long</span></div>
+      <div class="bf">
+        <div class="wide"><label>Where</label><b>Sreemangal, Moulvibazar</b></div>
+        <div><label>Check-in → Check-out</label><b>Thu 25 Dec → Sat 27 Dec</b></div>
+        <div><label>Guests &amp; rooms</label><b>2 adults · 1 room</b></div>
+      </div>
+      <div class="bact"><div class="chk"><span>Free cancellation</span><span>Pay at resort</span></div><a class="btn b-terra">Search stays</a></div>
+    </div>
+  </div>
+  <div class="col">
+    <img class="t" src="img/sajek_sunset.jpg" alt="" style="object-position:30% center">
+    <img src="img/pool2.jpg" alt="">
+    <img src="img/breakfast.jpg" alt="" style="object-position:center 60%">
+    <div class="rate"><b>4.8</b><div><b style="font-size:16px;font-family:'Segoe UI Semibold'">Guest rating</b><br><span>from 18,300 verified stays</span></div></div>
+    <span class="tag">Sajek · Hill cottage</span>
+  </div>
+</div>
+<div class="wrap"><div class="cats">
+  <div class="cat on"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 20l7-11 4 6 3-4 6 9z"/></svg></i>Hill view <small>142</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><path d="M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 19c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><circle cx="12" cy="7" r="3"/></svg></i>Sea view <small>98</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><path d="M12 21V9M12 9c-4 0-6-3-6-6 4 0 6 3 6 6zM12 13c4 0 6-3 6-6-4 0-6 3-6 6z"/></svg></i>Tea garden <small>61</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><path d="M3 18h18M5 18l2-6h10l2 6M9 12V8h6v4"/></svg></i>Lake side <small>47</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><rect x="3" y="12" width="18" height="8" rx="2"/><path d="M7 12V6a2 2 0 014 0M13 12V6a2 2 0 014 0"/></svg></i>Pool villa <small>38</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></i>Day-long <small>76</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><path d="M12 21s-8-5-8-11a4.5 4.5 0 018-3 4.5 4.5 0 018 3c0 6-8 11-8 11z"/></svg></i>Couples <small>53</small></div>
+  <div class="cat"><i><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="2"><path d="M3 21V10l9-6 9 6v11"/><path d="M9 21v-5h6v5"/></svg></i>Eco cottage <small>44</small></div>
+</div></div>
+</div>
+
+<section><div class="wrap">
+  <div class="hd"><div><div class="k">Guest favourites</div><h2>Stays people <em>keep</em> coming back to</h2><div class="bn">অতিথিদের পছন্দের রিসোর্ট</div></div><a class="btn b-line">See all 540 stays →</a></div>
+  <div class="stays" id="stays"></div>
+</div></section>
+
+<div class="dl">
+  <div><div class="k">Day-long packages</div><h2>Out of Dhaka <em>by lunch</em>, home by night</h2><div class="bn">ঢাকার কাছেই ডে-লং প্যাকেজ</div><p>Perfect for office outings, family days and school reunions. Pool, lunch buffet, games and a room to rest, all in one price.</p><a class="btn b-terra" style="margin-top:28px">Get a group quote</a></div>
+  <div class="dll">
+    <div class="dr"><img src="img/resort_garden.jpg" alt=""><div><h4>Shalbon Garden Resort</h4><div class="s">Gazipur · 1h 20m from Dhaka</div></div><div class="inc">Pool, lunch buffet, boating</div><div class="p"><b>৳2,400</b><small>per person</small></div></div>
+    <div class="dr"><img src="img/lilies_house.jpg" alt=""><div><h4>Bilpar Lake Retreat</h4><div class="s">Narayanganj · 1h from Dhaka</div></div><div class="inc">Lake boat, lunch, evening tea</div><div class="p"><b>৳1,950</b><small>per person</small></div></div>
+    <div class="dr"><img src="img/palms_ocean.jpg" alt=""><div><h4>Gachhbari Eco Park</h4><div class="s">Savar · 50m from Dhaka</div></div><div class="inc">Pool, games field, BBQ</div><div class="p"><b>৳2,750</b><small>per person</small></div></div>
+    <div class="dr"><img src="img/cabin2.jpg" alt=""><div><h4>Sonali Math Cottages</h4><div class="s">Munshiganj · 1h 30m from Dhaka</div></div><div class="inc">Cottage rest, lunch, fishing</div><div class="p"><b>৳2,100</b><small>per person</small></div></div>
+  </div>
+</div>
+
+<section><div class="wrap">
+  <div class="hd"><div><div class="k">Browse by region</div><h2>Pick a <em>corner</em> of the country</h2></div><p>From tea estates in the north-east to the longest beach in the south.</p></div>
+  <div class="reg">
+    <div class="rg on"><div><h4>Sreemangal</h4><div class="bn">শ্রীমঙ্গল</div></div><div class="n">61</div></div>
+    <div class="rg"><div><h4>Cox's Bazar</h4><div class="bn">কক্সবাজার</div></div><div class="n">98</div></div>
+    <div class="rg"><div><h4>Sajek &amp; Rangamati</h4><div class="bn">সাজেক ও রাঙামাটি</div></div><div class="n">57</div></div>
+    <div class="rg"><div><h4>Bandarban</h4><div class="bn">বান্দরবান</div></div><div class="n">43</div></div>
+    <div class="rg"><div><h4>Sylhet</h4><div class="bn">সিলেট</div></div><div class="n">52</div></div>
+    <div class="rg"><div><h4>Gazipur</h4><div class="bn">গাজীপুর</div></div><div class="n">76</div></div>
+    <div class="rg"><div><h4>Kuakata</h4><div class="bn">কুয়াকাটা</div></div><div class="n">24</div></div>
+    <div class="rg"><div><h4>Sundarbans edge</h4><div class="bn">সুন্দরবন</div></div><div class="n">12</div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap spot">
+  <div class="big"><img src="img/cabin1.jpg" alt=""><div class="cap"><b>Chhayaban Forest Cabins</b> · Lawachara edge, Sreemangal</div></div>
+  <div>
+    <div class="hd" style="display:block;margin:0"><div class="k">Stay of the month</div></div>
+    <h2>A cabin <em>inside</em> the forest</h2>
+    <div class="bn">বনের ভেতরে কাঠের কটেজ</div>
+    <p class="d">Twelve wooden cabins on stilts, a ten-minute walk from Lawachara forest. Wake up to gibbons, drink fresh tea from the estate next door, and sleep with the windows open.</p>
+    <div class="amen">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="1.8"><path d="M5 12a10 10 0 0114 0M8 15a5 5 0 018 0"/><circle cx="12" cy="18" r="1"/></svg>Free Wi-Fi</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="1.8"><path d="M4 11h16M6 11V8a6 6 0 0112 0v3M5 11l1 9h12l1-9"/></svg>Breakfast</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="1.8"><path d="M12 21V9M12 9c-4 0-6-3-6-6 4 0 6 3 6 6zM12 13c4 0 6-3 6-6-4 0-6 3-6 6z"/></svg>Tea walk</div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="#1f3d33" stroke-width="1.8"><rect x="4" y="8" width="16" height="10" rx="2"/><circle cx="8" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>Parking</div>
+    </div>
+    <div class="rooms">
+      <div class="room"><img src="img/room3.jpg" alt=""><div><h4>Forest Cabin</h4><div class="s">Queen bed · balcony · 2 guests</div></div><div class="p"><s>৳6,500</s><b>৳5,200</b><small>per night</small></div></div>
+      <div class="room"><img src="img/room2.jpg" alt=""><div><h4>Garden Suite</h4><div class="s">King bed · sit-out · 3 guests</div></div><div class="p"><b>৳7,800</b><small>per night</small></div></div>
+      <div class="room"><img src="img/room4.jpg" alt=""><div><h4>Family Loft</h4><div class="s">2 beds · loft · 4 guests</div></div><div class="p"><b>৳9,400</b><small>per night</small></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">Offers</div><h2>Deals for <em>this</em> weekend</h2></div><p>Codes work at checkout. One code per booking.</p></div>
+  <div class="offers">
+    <div class="of a"><div class="k">Flash sale · ends in</div><div class="cd"><div><b>02</b><small>days</small></div><div><b>14</b><small>hrs</small></div><div><b>36</b><small>min</small></div></div><h3>25% off Cox's Bazar sea-view rooms</h3><span class="code">SEAVIEW25</span></div>
+    <div class="of b"><div class="k" style="color:#2f5646">Couples</div><h3>Third night <em>free</em></h3><p style="color:#5d6a64">Book any couple cottage for two nights and stay the third for free.</p><span class="code" style="color:#1f3d33">STAY3RD</span></div>
+    <div class="of c"><div class="k" style="color:#cfe0d6">bKash payment</div><h3>৳1,000 cashback</h3><p style="color:#cfe0d6" class="bn">বিকাশে পেমেন্ট করলেই ক্যাশব্যাক</p><span class="code">KUASHA1K</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">Beyond Bangladesh</div><h2>Short flights, <em>long</em> beaches</h2><div class="bn">বিদেশে রিসোর্ট বুকিং</div></div><p>Resort stays in the Maldives and Bali, with airport transfers. Flights can be added on request.</p></div>
+  <div class="ab">
+    <div class="ac"><img src="img/maldives1.jpg" alt=""><div class="t"><h3>Maldives</h3><p>Water villas · speedboat transfer</p><b>from ৳38,500 / night</b></div></div>
+    <div class="ac"><img src="img/bali_hut.jpg" alt=""><div class="t"><h3>Bali</h3><p>Rice-field villas in Ubud &amp; Sidemen</p><b>from ৳9,800 / night</b></div></div>
+    <div class="ac"><img src="img/palms_shore.jpg" alt=""><div class="t"><h3>Island escapes</h3><p>Overwater bungalows, all-inclusive</p><b>from ৳44,000 / night</b></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">Add to your stay</div><h2>Small things that make a <em>trip</em></h2></div></div>
+  <div class="exp">
+    <div class="ex"><div class="im"><img src="img/breakfast2.jpg" alt=""></div><div class="b"><h4>Breakfast in bed</h4><p>Paratha, eggs, fruit and tea brought to your room.</p><b>৳650 per person</b></div></div>
+    <div class="ex"><div class="im"><img src="img/bali3.jpg" alt=""></div><div class="b"><h4>Guided nature walk</h4><p>Two hours with a local guide through forest and tea.</p><b>৳800 per group</b></div></div>
+    <div class="ex"><div class="im"><img src="img/pool1.jpg" alt=""></div><div class="b"><h4>Private pool hour</h4><p>The pool to yourselves for an hour at sunset.</p><b>৳1,500 per room</b></div></div>
+    <div class="ex"><div class="im"><img src="img/resort_bar.jpg" alt=""></div><div class="b"><h4>Beach BBQ night</h4><p>Fresh fish and chicken grilled by the sea.</p><b>৳1,200 per person</b></div></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">Guest photos</div><h2>Shot on <em>real</em> stays</h2></div><p>Every photo here was taken by a guest. No filters on the rooms.</p></div>
+  <div class="gal">
+    <img class="t" src="img/maldives3.jpg" alt="">
+    <img src="img/room4.jpg" alt="">
+    <img src="img/room2.jpg" alt="">
+    <img class="t" src="img/pool1.jpg" alt="">
+    <img src="img/maldives2.jpg" alt="">
+    <img src="img/bali3.jpg" alt="">
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">Reviews</div><h2>Guests in their <em>own</em> words</h2></div></div>
+  <div class="rvw">
+    <div class="sum"><div class="sc0">4.8</div><div class="st">★★★★★</div><p style="color:#5d6a64;margin:6px 0 18px">18,300 reviews from verified stays</p>
+      <div class="bar">Cleanliness<i style="--w:96%"></i>4.9</div><div class="bar">Location<i style="--w:94%"></i>4.8</div><div class="bar">Staff<i style="--w:95%"></i>4.8</div><div class="bar">Value<i style="--w:88%"></i>4.5</div><div class="bar">Food<i style="--w:90%"></i>4.6</div></div>
+    <div class="qs">
+      <div class="q"><div class="top"><div class="who"><div class="av" style="background:#2f5646">IR</div><div><b>Ishrat R.</b><span>Forest Cabin · Dec 2026</span></div></div><span class="sc1">5.0</span></div><p>"Photos were exactly like the real cabin. The staff made us tea at 6am so we could watch the fog lift."</p></div>
+      <div class="q"><div class="top"><div class="who"><div class="av" style="background:#c46a43">KM</div><div><b>Kamrul M.</b><span>Day-long, Gazipur · Nov 2026</span></div></div><span class="sc1">4.7</span></div><p>"Took 60 colleagues for a day-long. Lunch was good, pool was clean and the invoice came the same day."</p></div>
+      <div class="q"><div class="top"><div class="who"><div class="av" style="background:#6b5b95">PD</div><div><b>Priya D.</b><span>Sea-view room, Cox's Bazar</span></div></div><span class="sc1">4.9</span></div><p>"Changed our dates twice because of the weather. No fee, no fuss."</p><div class="bn">"পরিবার নিয়ে আবার যাব।"</div></div>
+      <div class="q"><div class="top"><div class="who"><div class="av" style="background:#8a6d1d">SH</div><div><b>Sajid H.</b><span>Hill cottage, Sajek · Oct 2026</span></div></div><span class="sc1">4.8</span></div><p>"Paid half with bKash, the rest at the resort. The view from the balcony at sunrise was worth the long jeep ride."</p></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="host">
+  <div class="tx"><div class="hd" style="display:block;margin:0"><div class="k" style="color:#8a4a2e">For resort owners</div></div><h2>List your <em>property</em> with us</h2><div class="bn">আপনার রিসোর্ট যুক্ত করুন — কোনো সেটআপ ফি নেই</div><p>Get bookings from travellers across Bangladesh. We take the photos, write the listing and send guests. You pay only when a booking is completed.</p>
+    <div class="nums"><div><b>540</b><span>partner stays</span></div><div><b>12%</b><span>flat commission</span></div><div><b>7 days</b><span>to go live</span></div></div>
+    <a class="btn b-pine">Become a partner</a></div>
+  <div class="im"><img src="img/resort_garden.jpg" alt=""></div>
+</div>
+
+<section><div class="wrap pay">
+  <div class="pb"><h3>Pay <em>your</em> way</h3><div class="bn">কিস্তি, বিকাশ বা রিসোর্টে পেমেন্ট</div>
+    <div class="emi"><div><b>3</b><small>months EMI</small></div><div class="on"><b>6</b><small>months EMI</small></div><div><b>9</b><small>months EMI</small></div><div><b>12</b><small>months EMI</small></div></div>
+    <p style="color:#5d6a64;margin-top:16px;font-size:15px">0% EMI on bookings above ৳20,000 with major bank credit cards. Or pay 30% now and the rest when you check in.</p>
+    <div class="pm"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Visa / Master card</span><span>Bank transfer</span><span>Pay at resort</span></div></div>
+  <div class="pb"><h3>Booking <em>promises</em></h3><div class="bn">আমাদের প্রতিশ্রুতি</div>
+    <div class="pol"><div><i>1</i><div><b>Free cancellation up to 72 hours</b><span>On most rooms. Shown clearly before you pay.</span></div></div><div><i>2</i><div><b>Real photos, checked by us</b><span>Our team visits every property before it goes live.</span></div></div><div><i>3</i><div><b>Price match</b><span>Found the same room cheaper? We match it.</span></div></div><div><i>4</i><div><b>Help at any hour</b><span>Call 09XXX-XXXXXX, day or night.</span></div></div></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">Journal</div><h2>Notes from the <em>road</em></h2></div><a class="btn b-line">Read the journal →</a></div>
+  <div class="jr">
+    <div class="jp"><div class="im"><img src="img/sajek_sunset.jpg" alt=""></div><div class="c">Hills</div><h3>Sajek in winter: which side of the ridge to book</h3><p>East-facing cottages get the sunrise. Here is the full list.</p></div>
+    <div class="jp"><div class="im"><img src="img/palms_ocean.jpg" alt=""></div><div class="c">Beach</div><h3>Five quiet resorts along Marine Drive</h3><p class="bn">ভিড় এড়িয়ে কক্সবাজারে থাকার জায়গা।</p></div>
+    <div class="jp"><div class="im"><img src="img/cabin2.jpg" alt="" style="object-position:center 70%"></div><div class="c">Tea country</div><h3>A slow weekend in Sreemangal, hour by hour</h3><p>Tea, forest, seven-layer tea and an early night.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+  <div class="hd"><div><div class="k">FAQ</div><h2>Before you <em>book</em></h2></div><p class="bn" style="font-size:19px">আরও প্রশ্ন? কল করুন 09XXX-XXXXXX</p></div>
+  <div class="fq">
+    <div class="fi"><div class="qq">Do I pay now or at the resort?<i>−</i></div><div class="aa">Most stays let you pay 30% now and the rest at check-in. Some offers need full payment, and we show this before you pay.</div></div>
+    <div class="fi"><div class="qq">Can unmarried couples book a room?<i>−</i></div><div class="aa">Rules differ by property. Each listing shows the resort's own ID and guest policy clearly.</div></div>
+    <div class="fi"><div class="qq">How do I cancel or change dates?<i>+</i></div></div>
+    <div class="fi"><div class="qq">Are day-long packages available on Fridays?<i>+</i></div></div>
+    <div class="fi"><div class="qq">Is breakfast included?<i>+</i></div></div>
+    <div class="fi"><div class="qq">Can I book for an office group of 100+?<i>+</i></div></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div class="cl"><div class="logo"><div class="m"></div><div style="margin:0"><b>Kuasha</b><small>কুয়াশা স্টেজ</small></div></div><p>Resort, cottage and day-long bookings across Bangladesh, with a few favourites abroad.</p></div>
+    <div class="cl"><h5>Stays</h5><div>Hill resorts</div><div>Sea-view hotels</div><div>Tea garden cottages</div><div>Day-long</div><div>Abroad</div></div>
+    <div class="cl"><h5>Company</h5><div>About</div><div>Careers</div><div>Journal</div><div>List your resort</div></div>
+    <div class="cl"><h5>Help</h5><div>Cancellation policy</div><div>Payment &amp; EMI</div><div>Group bookings</div><div>Contact</div></div>
+    <div class="cl"><h5>Office</h5><div>Level 7, House 41, Road 27</div><div>Banani, Dhaka 1213</div><div>09XXX-XXXXXX</div><div>stay@kuasha.com.bd</div></div>
+  </div>
+  <div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Sitemap</span></div>
+</div></footer>
+
+<script>
+const S=[["pool2","Inani, Cox's Bazar","Nilkuthi Sea Resort","সমুদ্রের ধারে ইনফিনিটি পুল","4.9",["Sea view","Infinity pool","Breakfast"],"৳11,500","Top rated"],
+["sajek_sunset","Ruilui Para, Sajek","Meghbari Hill Cottages","মেঘের উপর কটেজ","4.8",["Sunrise view","Balcony","BBQ"],"৳4,200","20% off"],
+["cabin1","Lawachara, Sreemangal","Chhayaban Forest Cabins","বনের মাঝে কাঠের ঘর","4.9",["Forest","Tea walk","Breakfast"],"৳5,200",""],
+["palms_ocean","Kolatoli, Cox's Bazar","Jhinuk Bay Hotel","সৈকতের পাশে হোটেল","4.6",["Pool","Beach access","Gym"],"৳7,900",""],
+["resort_garden","Sreepur, Gazipur","Shalbon Garden Resort","শালবনের মাঝে রিসোর্ট","4.7",["Pool","Day-long","Lake"],"৳6,800","Popular"],
+["lilies_house","Kaptai, Rangamati","Jolchhobi Lake Lodge","লেকের পাড়ে কটেজ","4.7",["Lake view","Boat","Kayak"],"৳3,900",""]];
+document.getElementById('stays').innerHTML=S.map(s=>`<div class="sc"><div class="im"><img src="img/${s[0]}.jpg">${s[7]?`<span class="lb">${s[7]}</span>`:''}<span class="fav">♥</span></div><div class="b"><div class="tp"><span class="loc">${s[1]}</span><span class="rt"><span>★</span> ${s[4]}</span></div><h3>${s[2]}</h3><div class="bn">${s[3]}</div><div class="am">${s[5].map(a=>`<span>${a}</span>`).join('')}</div><div class="ft"><div><b>${s[6]}</b> <small>/ night</small></div><span class="fc">✓ Free cancellation</span></div></div></div>`).join('');
+</script>
+</body>
+</html>

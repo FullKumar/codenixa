@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Patakuthi Tea Estate Lodge, Sreemangal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f3efe4;color:#2b3220;font-family:"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.g{font-family:Georgia,serif}
+img{display:block;object-fit:cover}
+h2{font-family:Georgia,serif;font-weight:400;font-size:66px;line-height:1.05;letter-spacing:-1.5px;color:#2b3220}
+h2 i{color:#b5552b}
+.no{font-family:Georgia,serif;font-style:italic;color:#b5552b;font-size:19px;display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.no:after{content:"";flex:0 0 80px;height:1px;background:#b5552b}
+.btn{display:inline-block;background:#2b3220;color:#f3efe4;padding:17px 34px;font-size:15px;letter-spacing:1px}
+.btn.r{background:#b5552b}
+.btn.l{background:transparent;border:1px solid #2b3220;color:#2b3220}
+section{padding:110px 0;border-top:1px solid #cfc6af}
+.strip{background:#2b3220;color:#d9d2bb;font-size:14px;padding:10px 0}
+.strip .wrap{display:flex;justify-content:space-between}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:28px 0;border-bottom:2px solid #2b3220}
+.nav ul{list-style:none;display:flex;gap:30px;font-size:15px}
+.nav ul.r{justify-content:flex-end}
+.brand{text-align:center}
+.brand .n{font-family:Georgia,serif;font-size:40px;letter-spacing:6px;line-height:1}
+.brand .s{font-size:11.5px;letter-spacing:5px;color:#5b6b2f;margin-top:6px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1fr 760px;gap:70px;padding:70px 0 0}
+.hero h1{font-family:Georgia,serif;font-weight:400;font-size:128px;line-height:.95;letter-spacing:-4px}
+.hero h1 i{color:#5b6b2f}
+.hero .bn{font-size:30px;color:#b5552b;margin:30px 0 20px}
+.hero p{font-size:20px;color:#4a523c;width:720px}
+.hero .imgbox{position:relative}
+.hero .imgbox img{width:760px;height:860px}
+.stamp{position:absolute;left:-80px;bottom:80px;width:180px;height:180px;border-radius:50%;background:#d6a442;color:#2b3220;display:grid;place-items:center;text-align:center;font-family:Georgia,serif;font-size:16px;line-height:1.2;border:3px double #2b3220;transform:rotate(-12deg)}
+.stamp b{display:block;font-size:44px;font-weight:400}
+.cap{font-family:Georgia,serif;font-style:italic;font-size:15px;color:#6f765f;margin-top:10px}
+.ledger{margin-top:60px;border:2px solid #2b3220;display:grid;grid-template-columns:repeat(4,1fr) 190px;background:#faf7ef}
+.ledger .f{padding:20px 18px;border-right:1px solid #2b3220}
+.ledger label{font-family:Georgia,serif;font-style:italic;color:#b5552b;font-size:15px}
+.ledger .v{font-family:Georgia,serif;font-size:21px;white-space:nowrap;border-bottom:1px dotted #2b3220;padding-bottom:4px}
+.ledger .go{background:#5b6b2f;color:#f3efe4;display:grid;place-items:center;font-size:18px;letter-spacing:2px;text-transform:uppercase}
+.hero .under{display:flex;gap:40px;margin-top:22px;font-size:14.5px;color:#4a523c}
+.hero .under b{color:#2b3220}
+/* manifesto */
+.mani .wrap{display:grid;grid-template-columns:300px 1fr 420px;gap:70px}
+.mani .big{font-family:Georgia,serif;font-size:36px;line-height:1.35;color:#2b3220}
+.mani .big:first-letter{float:left;font-size:120px;line-height:.85;padding:6px 14px 0 0;color:#b5552b}
+.mani .side img{width:100%;height:460px}
+.mani dl{margin-top:30px}
+.mani dt{font-family:Georgia,serif;font-size:56px;line-height:1;color:#5b6b2f}
+.mani dd{font-size:14px;letter-spacing:1px;text-transform:uppercase;margin-bottom:24px;color:#4a523c}
+.mani .bn{font-size:22px;color:#5b6b2f;margin-top:30px;border-top:1px solid #cfc6af;padding-top:20px}
+/* cottages list */
+.cot{background:#e8e2d0}
+.cot .wrap>.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+.cot .hd p{width:500px;color:#4a523c}
+.row{display:grid;grid-template-columns:90px 380px 1fr 260px;gap:40px;align-items:center;padding:30px 0;border-top:1px solid #2b3220}
+.row:last-child{border-bottom:1px solid #2b3220}
+.row .i{font-family:Georgia,serif;font-size:58px;color:#b5552b;font-style:italic}
+.row img{width:380px;height:230px}
+.row h3{font-family:Georgia,serif;font-weight:400;font-size:38px}
+.row h3 small{font-family:"Nirmala UI";font-size:20px;color:#5b6b2f;margin-left:12px}
+.row p{color:#4a523c;font-size:16px;margin:6px 0 12px;width:620px}
+.row .am{font-size:14px;color:#5b6b2f;letter-spacing:.5px}
+.row .am span:not(:last-child):after{content:" · ";color:#b5552b}
+.row .pr{text-align:right}
+.row .pr b{font-family:Georgia,serif;font-weight:400;font-size:40px;display:block;line-height:1}
+.row .pr small{color:#6f765f;font-size:14px;display:block;margin:4px 0 14px}
+.row .pr a{font-size:14px;border-bottom:1px solid #b5552b;color:#b5552b;letter-spacing:1px}
+/* detail */
+.det .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.mosaic{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:330px 330px;gap:16px}
+.mosaic img{width:100%;height:100%}
+.mosaic img:first-child{grid-row:1/3}
+.det h3{font-family:Georgia,serif;font-weight:400;font-size:52px;line-height:1.05;letter-spacing:-1px}
+.det .lead{font-size:18px;color:#4a523c;margin:20px 0 26px}
+.tbl{width:100%;border-collapse:collapse;font-size:16px;margin-bottom:28px}
+.tbl td{padding:13px 0;border-bottom:1px dotted #8f9479}
+.tbl td:first-child{font-family:Georgia,serif;font-style:italic;color:#b5552b;width:180px}
+.det .pb{display:flex;justify-content:space-between;align-items:center;background:#2b3220;color:#f3efe4;padding:26px 30px}
+.det .pb b{font-family:Georgia,serif;font-weight:400;font-size:42px;color:#d6a442}
+/* experiences */
+.exp .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:50px}
+.xc img{width:100%;height:420px}
+.xc .t{display:flex;justify-content:space-between;font-family:Georgia,serif;font-style:italic;color:#b5552b;font-size:15px;margin:18px 0 4px;border-bottom:1px solid #2b3220;padding-bottom:8px}
+.xc h4{font-family:Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;margin-top:8px}
+.xc p{font-size:15.5px;color:#4a523c;margin-top:6px}
+/* packages */
+.pk{background:#5b6b2f;color:#f3efe4}
+.pk h2{color:#f3efe4}.pk h2 i{color:#f0c76a}
+.pk .no{color:#f0c76a}.pk .no:after{background:#f0c76a}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:50px;border:1px solid #93a06a}
+.pc{padding:44px 40px;border-right:1px solid #93a06a}
+.pc:last-child{border:none}
+.pc .lb{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:#f0c76a}
+.pc h4{font-family:Georgia,serif;font-weight:400;font-size:40px;line-height:1.1;margin:12px 0 16px}
+.pc ul{list-style:none;font-size:16px;color:#e3e7cf}
+.pc li{padding:7px 0;border-bottom:1px dotted #93a06a}
+.pc .p{font-family:Georgia,serif;font-size:46px;margin-top:22px;color:#fff}
+.pc .p small{font-size:16px;color:#d4dbb5;font-family:"Segoe UI"}
+/* dining */
+.din .wrap{display:grid;grid-template-columns:600px 1fr 520px;gap:60px;align-items:start}
+.din .tall img{width:100%;height:760px}
+.din .mid img{width:100%;height:330px;margin-top:34px}
+.din .mid p{font-size:18px;color:#4a523c;margin-top:20px}
+.menucard{background:#faf7ef;border:1px solid #2b3220;outline:1px solid #2b3220;outline-offset:6px;padding:46px 44px;margin:6px}
+.menucard h4{text-align:center;font-family:Georgia,serif;font-weight:400;font-size:34px}
+.menucard .bn{text-align:center;color:#b5552b;font-size:20px}
+.menucard .sec{font-family:Georgia,serif;font-style:italic;color:#5b6b2f;text-align:center;margin:22px 0 8px;font-size:18px}
+.mrow{display:flex;align-items:baseline;gap:8px;font-size:16px;padding:6px 0}
+.mrow span:nth-child(2){flex:1;border-bottom:1px dotted #8f9479}
+.mrow b{font-weight:600}
+/* wellness */
+.well .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:30px}
+.wc{position:relative}
+.wc img{width:100%;height:520px}
+.wc .lbl{background:#f3efe4;position:absolute;left:24px;right:24px;bottom:24px;padding:24px 26px}
+.wc h4{font-family:Georgia,serif;font-weight:400;font-size:30px}
+.wc p{font-size:15px;color:#4a523c}
+.wc .pr{font-family:Georgia,serif;font-style:italic;color:#b5552b;margin-top:6px}
+.well .intro{grid-column:1/4;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}
+/* barn */
+.barn{background:#2b3220;color:#f3efe4}
+.barn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.barn h2{color:#f3efe4}.barn h2 i{color:#d6a442}
+.barn .no{color:#d6a442}.barn .no:after{background:#d6a442}
+.barn img{width:100%;height:600px}
+.barn p{color:#c7c6b1;font-size:18px;margin:22px 0}
+.cap3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #5a6347;margin:30px 0}
+.cap3 div{padding:22px 0}
+.cap3 b{font-family:Georgia,serif;font-weight:400;font-size:44px;color:#d6a442;display:block;line-height:1}
+.cap3 span{font-size:14px;color:#c7c6b1}
+.barn ul{list-style:none;columns:2;color:#e3e2cf;font-size:16px;margin-bottom:34px}
+.barn li{padding:5px 0}
+.barn li:before{content:"—  ";color:#d6a442}
+/* location */
+.loc .wrap{display:grid;grid-template-columns:1fr 1fr;gap:70px}
+.mapbox{border:2px solid #2b3220;height:660px;position:relative;background:#e8e2d0;overflow:hidden}
+.mapbox svg{position:absolute;inset:0}
+.mk{position:absolute;font-family:Georgia,serif;font-size:16px;display:flex;align-items:center;gap:8px}
+.mk:before{content:"";width:14px;height:14px;border-radius:50%;background:#2b3220;border:3px solid #f3efe4;box-shadow:0 0 0 1px #2b3220}
+.mk.me{font-size:20px;color:#b5552b}
+.mk.me:before{background:#b5552b;width:20px;height:20px}
+.compass{position:absolute;right:26px;top:22px;font-family:Georgia,serif;font-size:18px;text-align:center}
+.dist{width:100%;border-collapse:collapse;margin-top:30px}
+.dist td{padding:18px 0;border-bottom:1px solid #cfc6af;font-size:16px;vertical-align:top}
+.dist td:first-child{font-family:Georgia,serif;font-size:24px;width:52%}
+.dist td small{display:block;font-family:"Segoe UI";font-size:14px;color:#6f765f}
+.dist td:nth-child(2){color:#b5552b;font-family:Georgia,serif;font-style:italic;font-size:19px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.how div{border:1px solid #2b3220;padding:18px 20px;font-size:14.5px}
+.how b{display:block;font-family:Georgia,serif;font-weight:400;font-size:20px}
+/* reviews */
+.rev{background:#faf7ef}
+.rev .hd{display:grid;grid-template-columns:1fr 1fr;align-items:end;margin-bottom:50px}
+.rev .sc{text-align:right;font-family:Georgia,serif}
+.rev .sc b{font-size:110px;font-weight:400;line-height:1;color:#5b6b2f}
+.rev .sc span{display:block;font-size:17px;font-style:italic;color:#4a523c}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.cl{padding:0 44px;border-left:1px solid #cfc6af}
+.cl:first-child{padding-left:0;border:none}
+.cl .s{color:#d6a442;letter-spacing:4px;font-size:20px}
+.cl blockquote{font-family:Georgia,serif;font-size:24px;line-height:1.45;margin:14px 0 24px}
+.cl blockquote:before{content:"\201C";font-size:70px;color:#b5552b;line-height:0;vertical-align:-28px;margin-right:4px}
+.au{display:flex;gap:14px;align-items:center}
+.av{width:54px;height:54px;border-radius:50%;border:1.5px solid #2b3220;display:grid;place-items:center;font-family:Georgia,serif;font-size:19px;background:#e8e2d0}
+.au b{display:block}
+.au small{color:#6f765f}
+/* loyalty */
+.loy .wrap{display:grid;grid-template-columns:1fr 820px;gap:80px;align-items:center}
+.pass{background:#e8e2d0;border:2px solid #2b3220;padding:40px;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;position:relative}
+.pass .h{grid-column:1/6;display:flex;justify-content:space-between;font-family:Georgia,serif;font-size:22px;border-bottom:1px solid #2b3220;padding-bottom:14px}
+.sl{aspect-ratio:1;border:2px dashed #8f9479;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:14px;color:#8f9479;text-align:center;line-height:1.2}
+.sl.on{border:3px double #b5552b;color:#b5552b;transform:rotate(-8deg);background:#f3d9c6}
+.sl.on:nth-child(odd){transform:rotate(9deg)}
+.sl.gift{background:#5b6b2f;border:none;color:#f3efe4}
+.loy p{font-size:18px;color:#4a523c;margin:22px 0}
+.loy ul{list-style:none;margin-bottom:30px}
+.loy li{padding:9px 0;border-bottom:1px dotted #8f9479}
+.loy li b{font-family:Georgia,serif;font-weight:400;color:#b5552b;margin-right:10px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:480px 1fr;gap:90px}
+.qa{display:grid;grid-template-columns:60px 1fr;padding:24px 0;border-bottom:1px solid #cfc6af}
+.qa .q{font-family:Georgia,serif;font-style:italic;color:#b5552b;font-size:24px}
+.qa h5{font-family:Georgia,serif;font-weight:400;font-size:24px}
+.qa p{font-size:16px;color:#4a523c;margin-top:6px}
+/* news */
+.news{background:#d6a442;border:none;padding:80px 0}
+.news .wrap{display:grid;grid-template-columns:1fr 760px;gap:60px;align-items:center}
+.news h3{font-family:Georgia,serif;font-weight:400;font-size:50px;line-height:1.05}
+.news .f{display:flex;border-bottom:2px solid #2b3220}
+.news .f span{flex:1;font-family:Georgia,serif;font-style:italic;font-size:22px;padding:14px 0;color:#5c4a1e}
+.news .f b{font-size:15px;letter-spacing:2px;text-transform:uppercase;padding:18px 0}
+footer{background:#1f2417;color:#b9b8a2;padding:90px 0 36px;font-size:15px}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:50px}
+footer h6{font-family:Georgia,serif;font-weight:400;font-style:italic;font-size:19px;color:#d6a442;margin-bottom:14px}
+footer ul{list-style:none}
+footer li{padding:4px 0}
+.fb{display:flex;justify-content:space-between;border-top:1px solid #3b4230;margin-top:60px;padding-top:26px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="strip"><div class="wrap"><span>Radhanagar, Sreemangal, Moulvibazar · 3.5 hours from Dhaka by train</span><span>Today: 19°C, morning mist · Sunrise 6:32 AM</span><span>09XXX-XXXXXX · stay@patakuthi.com.bd</span></div></div>
+<div class="nav"><div class="wrap">
+<ul><li>Cottages</li><li>Experiences</li><li>Packages</li><li>Dining</li></ul>
+<div class="brand"><div class="n">PATAKUTHI</div><div class="s">TEA ESTATE LODGE · EST. 1938</div></div>
+<ul class="r"><li>Retreats</li><li>Getting here</li><li>Journal</li><li><b style="border-bottom:1px solid #b5552b">Book a cottage</b></li></ul>
+</div></div>
+
+<div class="hero"><div class="wrap">
+<div><div class="no">Vol. 12 · Winter 2026</div><h1>Sleep among<br>the <i>tea leaves.</i></h1><div class="bn">চায়ের দেশে, পাতার কুটিরে</div><p>Fourteen cottages on a working tea estate, a cha-ghor that brews its own leaf, and trails into Lawachara forest. Built on the old manager's bungalow grounds, kept small on purpose.</p>
+<div class="ledger">
+<div class="f"><label>Arriving</label><div class="v">Fri 8 Jan</div></div>
+<div class="f"><label>Leaving</label><div class="v">Mon 11 Jan</div></div>
+<div class="f"><label>Guests</label><div class="v">2 adults</div></div>
+<div class="f"><label>Cottage</label><div class="v">Any</div></div>
+<div class="go">Check dates</div>
+</div>
+<div class="under"><span><b>Free</b> station pickup from Sreemangal</span><span><b>Breakfast</b> &amp; estate walk included</span><span><b>Pay</b> 30% now, rest on arrival</span></div>
+</div>
+<div class="imgbox"><img src="img/tea2.jpg" alt=""><div class="stamp"><div><b>14</b>cottages<br>on 120 acres</div></div><div class="cap">Section 7 of the estate, photographed at 7 a.m.</div></div>
+</div></div>
+
+<section class="mani" style="margin-top:90px"><div class="wrap">
+<div><div class="no">No. 01</div><h2 style="font-size:52px">The <i>lodge</i></h2><dl style="margin-top:40px"><dt>1938</dt><dd>Year the bungalow was built</dd><dt>120</dt><dd>Acres of tea around you</dd><dt>210</dt><dd>Bird species on our trails</dd></dl></div>
+<div><p class="big">We are a family-run lodge inside a working tea garden. You wake to pluckers singing on the slopes, drink tea grown fifty steps from your door, and walk into the forest without needing a car. There is no TV in the cottages. There is a veranda, a hammock and a lot of green.</p>
+<p style="font-size:18px;color:#4a523c;margin-top:30px">Our staff are from the estate lines and the Khasia village next door. A part of every booking goes to the estate school and the health clinic, and all our cottages run on solar water heating.</p>
+<div class="bn">অতিথি আসেন বন্ধু হয়ে, ফেরেন পরিবার হয়ে।</div>
+<div style="margin-top:30px"><a class="btn">Read our story</a> &nbsp; <a class="btn l">Sustainability report</a></div></div>
+<div class="side"><img src="img/tea3.jpg" alt=""><div class="cap">The lone shade tree above Cottage 6</div></div>
+</div></section>
+
+<section class="cot"><div class="wrap">
+<div class="hd"><div><div class="no">No. 02</div><h2>Cottages &amp; <i>rooms</i></h2></div><p>Rates per night for two, including breakfast, afternoon tea, the morning estate walk and VAT. Children under 8 stay free on an extra mattress.</p></div>
+<div id="rows"></div>
+</div></section>
+
+<section class="det"><div class="wrap">
+<div class="mosaic"><img src="img/cabin4.jpg" alt=""><img src="img/chai2.jpg" alt=""><img src="img/chai1.jpg" alt=""></div>
+<div><div class="no">No. 03 · Cottage in focus</div><h3>The Planter's Stilt House</h3><p class="lead">Raised on teak stilts above a stream, with a wrap-around veranda facing the tea slopes. The bedroom opens to the trees on three sides; mosquito nets and wooden shutters do the rest. Our most asked-for cottage, booked months ahead for winter weekends.</p>
+<table class="tbl"><tr><td>Size</td><td>64 m² plus 30 m² veranda</td></tr><tr><td>Beds</td><td>One king, one day-bed</td></tr><tr><td>Bath</td><td>Stone tub, solar hot water, outdoor shower</td></tr><tr><td>View</td><td>Tea slopes and the Lawachara tree line</td></tr><tr><td>Included</td><td>Breakfast, afternoon tea, estate walk, bicycles</td></tr><tr><td>Good for</td><td>Couples, writers, birdwatchers</td></tr></table>
+<div class="pb"><div><small>Per night from</small><br><b>৳ 16,500</b></div><a class="btn r">Reserve this cottage</a></div>
+</div></div></section>
+
+<section class="exp"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="no">No. 04</div><h2>Things to do, <i>slowly</i></h2></div><p style="width:520px;color:#4a523c">Book at the front porch the evening before. Guides are from the estate and nearby Khasia and Manipuri villages.</p></div>
+<div class="grid">
+<div class="xc"><img src="img/tea1.jpg" alt=""><div class="t"><span>Daily · 7 AM</span><span>Free</span></div><h4>Pluck &amp; brew with the estate team</h4><p>Pick two leaves and a bud, then see them withered, rolled and dried in our small factory.</p></div>
+<div class="xc"><img src="img/fall2.jpg" alt=""><div class="t"><span>3 hours</span><span>৳ 1,200</span></div><h4>Lawachara forest walk</h4><p>Look for hoolock gibbons and hornbills with a naturalist guide.</p></div>
+<div class="xc"><img src="img/lotus1.jpg" alt=""><div class="t"><span>Half day</span><span>৳ 2,800</span></div><h4>Baikka beel by boat</h4><p>Wetland reserve with winter migratory birds, best December to February.</p></div>
+<div class="xc"><img src="img/fall3.jpg" alt=""><div class="t"><span>Full day</span><span>৳ 6,500 / car</span></div><h4>Madhabkunda waterfall</h4><p>A day trip by jeep with packed lunch and a stop at a Manipuri weaving village.</p></div>
+</div></div></section>
+
+<section class="pk"><div class="wrap">
+<div class="no">No. 05</div><h2>Packages &amp; <i>offers</i></h2>
+<div class="pgrid">
+<div class="pc"><div class="lb">Two nights</div><h4>Tea Taster's Weekend</h4><ul><li>2 nights, Bungalow Room</li><li>All meals at the Cha-ghor</li><li>Seven-layer tea tasting</li><li>Factory tour &amp; 500 g estate tea to take home</li></ul><div class="p">৳ 23,900 <small>for two</small></div></div>
+<div class="pc"><div class="lb">Three nights</div><h4>Forest &amp; Birds</h4><ul><li>3 nights, Stilt House</li><li>Lawachara and Baikka beel guided trips</li><li>Binoculars and field guide</li><li>Packed breakfasts for dawn walks</li></ul><div class="p">৳ 52,500 <small>for two</small></div></div>
+<div class="pc"><div class="lb">Weekdays only</div><h4>Work from the Garden</h4><ul><li>5 nights, any cottage, 30% off</li><li>Fibre internet &amp; backup power</li><li>Desk on the veranda</li><li>Laundry once</li></ul><div class="p">৳ 8,400 <small>per night</small></div></div>
+</div></div></section>
+
+<section class="din"><div class="wrap">
+<div class="tall"><img src="img/dine5.jpg" alt=""></div>
+<div class="mid"><div class="no">No. 06</div><h2>The <i>Cha-ghor</i> &amp; kitchen</h2><p>One long table, one set menu each night, and food from the estate garden. Breakfast and lunch are à la carte. Our own tea is served all day on the veranda, seven layers or plain liquor.</p><img src="img/chai3.jpg" alt=""><p style="font-size:15px"><b>Hours:</b> Breakfast 7–10 · Lunch 1–3 · Afternoon tea 4–6 · Dinner 8–10</p></div>
+<div class="menucard"><h4>Tonight's Table</h4><div class="bn">আজ রাতের খাবার</div>
+<div class="sec">To start</div><div class="mrow"><span>Shatkora chicken soup</span><span></span><b>৳ 380</b></div><div class="mrow"><span>Bamboo shoot fritters</span><span></span><b>৳ 320</b></div>
+<div class="sec">Mains</div><div class="mrow"><span>Hill duck with ash gourd</span><span></span><b>৳ 1,150</b></div><div class="mrow"><span>Haor fish in mustard</span><span></span><b>৳ 980</b></div><div class="mrow"><span>Khasia pork with leaves</span><span></span><b>৳ 1,050</b></div><div class="mrow"><span>Garden vegetable thali</span><span></span><b>৳ 750</b></div>
+<div class="sec">Sweet &amp; tea</div><div class="mrow"><span>Pineapple jaggery tart</span><span></span><b>৳ 420</b></div><div class="mrow"><span>Seven-layer tea</span><span></span><b>৳ 180</b></div><div class="mrow"><span>Estate first-flush pot</span><span></span><b>৳ 350</b></div>
+<p style="text-align:center;font-family:Georgia;font-style:italic;color:#6f765f;margin-top:20px;font-size:15px">Set dinner for hotel guests ৳ 2,400 per person</p></div>
+</div></section>
+
+<section class="well"><div class="wrap">
+<div class="intro"><div><div class="no">No. 07</div><h2>Rest, <i>rain</i> &amp; water</h2></div><p class="bn" style="font-size:22px;color:#5b6b2f;width:560px;text-align:right">বৃষ্টির শব্দে ঘুম, ঝর্ণার জলে স্নান</p></div>
+<div class="wc"><img src="img/fall4.jpg" alt=""><div class="lbl"><h4>Stream-fed rock pool</h4><p>A natural pool on the estate stream, cleaned and lined with stone. Swim from November to May.</p><div class="pr">Open 8 AM – 6 PM</div></div></div>
+<div class="wc"><img src="img/lotus2.jpg" alt=""><div class="lbl"><h4>Pond-side treatment hut</h4><p>Mustard oil and green tea massage, herbal steam, foot soak with lemongrass.</p><div class="pr">60 min from ৳ 3,500</div></div></div>
+<div class="wc"><img src="img/chai4.jpg" alt=""><div class="lbl"><h4>Yoga &amp; reading room</h4><p>Morning yoga at 6:30 on the old drying floor, and a library of 2,000 books.</p><div class="pr">Free for guests</div></div></div>
+</div></section>
+
+<section class="barn"><div class="wrap">
+<img src="img/cabin1.jpg" alt="">
+<div><div class="no">No. 08 · Meetings &amp; retreats</div><h2>The old <i>Withering Shed</i></h2><p>The estate's 1950s tea-withering shed is now a bright hall for retreats, workshops and small weddings. Take over the whole lodge for your team, or book the hall by the day.</p>
+<div class="cap3"><div><b>80</b><span>Seated, theatre style</span></div><div><b>50</b><span>Seated dinner</span></div><div><b>28</b><span>Guests sleeping on site</span></div></div>
+<ul><li>Projector &amp; sound</li><li>Fibre internet</li><li>Breakout veranda</li><li>Tea-tasting team session</li><li>Bonfire lawn</li><li>Day rate ৳ 2,900 per person</li></ul>
+<a class="btn r">Ask about a retreat</a></div>
+</div></section>
+
+<section class="loc"><div class="wrap">
+<div><div class="no">No. 09</div><h2>Finding <i>us</i></h2>
+<table class="dist">
+<tr><td>Sreemangal railway station<small>Free pickup for guests</small></td><td>9 km</td><td>20 min</td></tr>
+<tr><td>Lawachara National Park<small>Gibbons, trails, the rail line through the forest</small></td><td>6 km</td><td>15 min</td></tr>
+<tr><td>Baikka beel wetland<small>Migratory birds in winter</small></td><td>18 km</td><td>40 min</td></tr>
+<tr><td>Madhabpur lake<small>Lotus lake inside a tea garden</small></td><td>24 km</td><td>50 min</td></tr>
+<tr><td>Tea Research Institute<small>Museum and seven-layer tea stalls</small></td><td>11 km</td><td>25 min</td></tr>
+</table>
+<div class="how"><div><b>By train</b>Upaban or Parabat Express from Dhaka, about 4 hours</div><div><b>By car</b>Dhaka–Sylhet highway, 190 km, about 4.5 hours</div><div><b>By air</b>Fly to Sylhet, then 2 hours by our car (৳ 5,500)</div></div>
+</div>
+<div class="mapbox"><svg width="100%" height="100%" viewBox="0 0 800 660" preserveAspectRatio="none">
+<g fill="none" stroke="#a9b083" stroke-width="1.5"><path d="M0 120 C200 80 300 200 500 150 S750 60 800 100"/><path d="M0 200 C200 160 300 280 500 230 S750 140 800 180"/><path d="M0 280 C200 240 300 360 500 310 S750 220 800 260"/><path d="M0 460 C220 420 320 520 520 480 S760 400 800 430"/><path d="M0 540 C220 500 320 600 520 560 S760 480 800 510"/></g>
+<path d="M0 380 C160 360 300 420 420 380 S640 330 800 360" stroke="#2b3220" stroke-width="3" stroke-dasharray="14 8" fill="none"/>
+<path d="M120 0 C180 160 260 300 380 360 S560 520 600 660" stroke="#b5552b" stroke-width="4" fill="none"/>
+<ellipse cx="660" cy="560" rx="80" ry="40" fill="#b9cfc7"/><rect x="520" y="40" width="220" height="200" fill="#9aa577" opacity=".4"/></svg>
+<div class="compass">N<br>↑</div>
+<div class="mk me" style="left:350px;top:300px">Patakuthi Lodge</div>
+<div class="mk" style="left:80px;top:100px">Sreemangal town</div>
+<div class="mk" style="left:560px;top:120px">Lawachara forest</div>
+<div class="mk" style="left:600px;top:520px">Madhabpur lake</div>
+<div class="mk" style="left:60px;top:400px">Railway line</div>
+<div class="mk" style="left:200px;top:580px">Tea Research Institute</div>
+</div>
+</div></section>
+
+<section class="rev"><div class="wrap">
+<div class="hd"><div><div class="no">No. 10</div><h2>Letters from <i>guests</i></h2></div><div class="sc"><b>9.6</b><span>average from 840 stays · 4.9 ★ on Google</span></div></div>
+<div class="cols">
+<div class="cl"><div class="s">★★★★★</div><blockquote>We stayed in the Stilt House for three nights and heard gibbons every morning. The seven-layer tea is better here than in town.</blockquote><div class="au"><div class="av">SC</div><div><b>Sabrina Chowdhury</b><small>Dhaka · December 2025</small></div></div></div>
+<div class="cl"><div class="s">★★★★★</div><blockquote>Our team of twenty ran a strategy retreat in the old shed. Good internet, great food, and nobody wanted to go home.</blockquote><div class="au"><div class="av">RM</div><div><b>Raihan M.</b><small>Team retreat · March 2026</small></div></div></div>
+<div class="cl"><div class="s">★★★★☆</div><blockquote>The rooms are simple, not fancy, and that is the point. Bring a torch for the walk back after dinner. Staff were very kind with our kids.</blockquote><div class="au"><div class="av">LP</div><div><b>Lena P.</b><small>Berlin · October 2026</small></div></div></div>
+</div></div></section>
+
+<section class="loy"><div class="wrap">
+<div><div class="no">No. 11 · Loyalty</div><h2>The <i>Leaf Ledger</i></h2><p>Our guest book has a stamp card. Every night you stay earns a stamp; the card never expires.</p>
+<ul><li><b>3 stamps</b>Free afternoon tea for two and 250 g estate tea</li><li><b>6 stamps</b>Free cottage upgrade on your next stay</li><li><b>10 stamps</b>One free night in any cottage</li><li><b>Always</b>10% off for returning guests booking direct</li></ul>
+<a class="btn">Start your ledger</a></div>
+<div class="pass"><div class="h"><span>Leaf Ledger · No. 0412</span><span class="bn" style="font-size:20px">পাতার খাতা</span></div>
+<div class="sl on">Jan<br>2026</div><div class="sl on">Jan<br>2026</div><div class="sl on">Apr<br>2026</div><div class="sl on">Oct<br>2026</div><div class="sl on">Oct<br>2026</div>
+<div class="sl on">Dec<br>2026</div><div class="sl">7</div><div class="sl">8</div><div class="sl">9</div><div class="sl gift">Free<br>night</div></div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+<div><div class="no">No. 12</div><h2>Questions, <i>answered</i></h2><p style="color:#4a523c;font-size:18px;margin-top:20px">Still unsure? Call the front porch on 09XXX-XXXXXX, 7 AM to 10 PM.</p></div>
+<div>
+<div class="qa"><span class="q">Q.</span><div><h5>Is there electricity and hot water all day?</h5><p>Yes. We have grid power with a generator and battery backup, and solar hot water in every cottage.</p></div></div>
+<div class="qa"><span class="q">Q.</span><div><h5>Are there insects and leeches?</h5><p>In the monsoon, yes. We give every guest leech socks and repellent, and every bed has a net.</p></div></div>
+<div class="qa"><span class="q">Q.</span><div><h5>Can we visit without staying?</h5><p>Day visitors can book lunch and the estate walk for ৳ 1,800 per person.</p></div></div>
+<div class="qa"><span class="q">Q.</span><div><h5>Do you take bKash and cards?</h5></div></div>
+<div class="qa"><span class="q">Q.</span><div><h5>Which is the best season to visit?</h5></div></div>
+</div></div></section>
+
+<section class="news"><div class="wrap"><div><h3>Letters from the garden</h3><p style="margin-top:8px">A short seasonal letter: first flush, bird counts, new recipes. Four a year. <span class="bn">বছরে মাত্র চারটি চিঠি।</span></p></div><div class="f"><span>Your email address</span><b>Subscribe →</b></div></div></section>
+
+<footer><div class="wrap">
+<div class="fg">
+<div><div class="brand" style="text-align:left"><div class="n" style="color:#f3efe4;font-size:34px">PATAKUTHI</div><div class="s" style="color:#d6a442">TEA ESTATE LODGE · EST. 1938</div></div><p style="margin-top:18px;width:320px">Radhanagar Road, Sreemangal, Moulvibazar 3210, Bangladesh.</p></div>
+<div><h6>Stay</h6><ul><li>Cottages</li><li>Packages</li><li>Leaf Ledger</li><li>Gift a stay</li></ul></div>
+<div><h6>Do</h6><ul><li>Experiences</li><li>Cha-ghor</li><li>Retreats</li><li>Weddings</li></ul></div>
+<div><h6>Lodge</h6><ul><li>Our story</li><li>Estate school</li><li>Journal</li><li>Policies</li></ul></div>
+<div><h6>Contact</h6><ul><li>09XXX-XXXXXX</li><li>stay@patakuthi.com.bd</li><li>Front porch 7 AM – 10 PM</li></ul></div>
+</div>
+<div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Instagram · Facebook · YouTube</span><span>Privacy · Terms</span></div>
+</div></footer>
+<script>
+const c=[["cabin4.jpg","Planter's Stilt House","টিলাঘর","Raised on stilts above the stream, with a wrap-around veranda and an outdoor shower.",["64 m²","King bed","Stream view","Sleeps 3"],"৳ 16,500"],
+["cabin3.jpg","A-frame Garden Hut","কুঁড়েঘর","A small timber hut in the shade trees. Loft bed for kids, hammock out front.",["38 m²","Queen + loft","Garden","Sleeps 4"],"৳ 9,900"],
+["cabin2.jpg","Forest Edge Cottage","বনকুটির","The last cottage on the path, where tea meets Lawachara forest. Best for birders.",["52 m²","King bed","Forest view","Sleeps 2"],"৳ 13,200"],
+["mist1.jpg","Bungalow Room","বাংলো","High-ceilinged rooms in the 1938 manager's bungalow, with wooden floors and a shared veranda.",["32 m²","Twin or double","Heritage","Sleeps 2"],"৳ 7,800"]];
+document.getElementById('rows').innerHTML=c.map((r,i)=>`<div class="row"><div class="i">0${i+1}</div><img src="img/${r[0]}"><div><h3>${r[1]}<small>${r[2]}</small></h3><p>${r[3]}</p><div class="am">${r[4].map(a=>`<span>${a}</span>`).join('')}</div></div><div class="pr"><b>${r[5]}</b><small>per night, for two</small><a>View &amp; book</a></div></div>`).join('');
+</script>
+</body>
+</html>

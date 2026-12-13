@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chhayalok Studio | Wedding & Portrait Photography, Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f6f2ec;color:#1d1a17;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.serif{font-family:Cambria,Georgia,serif}
+.bn{font-family:"Nirmala UI",sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit;text-decoration:none}
+.eyebrow{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#b8636e;font-weight:600}
+h2.sec{font-family:Cambria,Georgia,serif;font-weight:400;font-size:64px;line-height:1.08;letter-spacing:-.01em;margin-top:14px}
+h2.sec em{color:#b8636e}
+.btn{display:inline-block;padding:18px 34px;border-radius:40px;font-weight:600;font-size:16px;letter-spacing:.04em}
+.btn.dark{background:#1d1a17;color:#f6f2ec}
+.btn.line{border:1.5px solid #1d1a17}
+section{padding:100px 0}
+/* top */
+.topbar{background:#1d1a17;color:#d9cfc2;font-size:14px;padding:10px 0}
+.topbar .wrap{display:flex;justify-content:space-between}
+nav.main{padding:30px 0;border-bottom:1px solid #ddd3c6}
+nav.main .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Cambria,Georgia,serif;font-size:34px;font-style:italic;letter-spacing:.01em}
+.logo span{font-style:normal;font-size:13px;letter-spacing:.35em;text-transform:uppercase;display:block;margin-top:-6px;color:#8a7f73;font-family:"Segoe UI"}
+nav.main ul{display:flex;gap:46px;list-style:none;font-size:16px}
+/* hero */
+.hero{padding:80px 0 110px}
+.hero .wrap{display:grid;grid-template-columns:720px 1fr;gap:70px;align-items:center}
+.hero h1{font-family:Cambria,Georgia,serif;font-weight:400;font-size:118px;line-height:.98;letter-spacing:-.02em;margin:22px 0 26px}
+.hero h1 em{color:#b8636e}
+.hero .who{font-size:22px;color:#5a5149;max-width:600px}
+.hero .who b{color:#1d1a17}
+.hero .bn{font-size:26px;color:#a88b5a;margin:26px 0 40px}
+.hero .ctas{display:flex;gap:16px}
+.collage{display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:380px 380px;gap:18px;position:relative}
+.collage .c1{grid-row:span 2;border-radius:300px 300px 12px 12px;overflow:hidden}
+.collage .c2,.collage .c3{border-radius:12px;overflow:hidden}
+.collage .stamp{position:absolute;left:-60px;bottom:60px;width:170px;height:170px;border-radius:50%;background:#b8636e;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:Cambria,Georgia,serif;font-size:22px;line-height:1.15;font-style:italic;border:8px solid #f6f2ec}
+/* stats */
+.stats{background:#ece4d8;padding:54px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stats div{border-left:1px solid #cdbfae;padding-left:34px}
+.stats b{display:block;font-family:Cambria,Georgia,serif;font-size:58px;font-weight:400;line-height:1}
+.stats span{color:#6c6157;font-size:16px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:600px 1fr;gap:110px;align-items:center}
+.about .ph{height:760px;border-radius:12px;overflow:hidden;position:relative}
+.about .ph .cap{position:absolute;left:24px;bottom:24px;background:rgba(246,242,236,.92);padding:12px 20px;border-radius:30px;font-size:14px}
+.about p{font-size:20px;color:#4a423b;margin-top:26px}
+.about .sig{font-family:Cambria,Georgia,serif;font-style:italic;font-size:40px;margin-top:34px;color:#1d1a17}
+.about .bn{font-size:22px;color:#a88b5a;margin-top:10px}
+.about .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.about .facts div{background:#fff;border-radius:10px;padding:22px}
+.about .facts b{display:block;font-size:15px;color:#8a7f73;font-weight:500}
+/* gear */
+.gear{background:#1d1a17;color:#efe7dc}
+.gear .wrap{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.gear h2.sec em{color:#e2a3aa}
+.gear p.lead{color:#b3a898;margin-top:24px;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.chips span{border:1px solid #4a423b;border-radius:30px;padding:10px 20px;font-size:15px;color:#d9cfc2}
+.bars div{margin-bottom:34px}
+.bars .lab{display:flex;justify-content:space-between;font-size:18px;margin-bottom:12px}
+.bars .lab span{color:#e2a3aa;font-family:Cambria,Georgia,serif;font-style:italic}
+.bars .tr{height:4px;background:#3a332d}
+.bars .tr i{display:block;height:100%;background:linear-gradient(90deg,#a88b5a,#e2a3aa)}
+/* works */
+.works .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+.tabs{display:flex;gap:10px}
+.tabs span{padding:11px 22px;border-radius:30px;border:1px solid #cdbfae;font-size:15px}
+.tabs span.on{background:#1d1a17;color:#fff;border-color:#1d1a17}
+.grid-w{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:18px}
+.grid-w figure{position:relative;border-radius:8px;overflow:hidden}
+.grid-w figure.t{grid-row:span 2}
+.grid-w figure.w{grid-column:span 2}
+.grid-w figcaption{position:absolute;left:0;right:0;bottom:0;padding:50px 22px 18px;background:linear-gradient(transparent,rgba(20,16,14,.72));color:#fff;font-size:15px}
+.grid-w figcaption b{display:block;font-family:Cambria,Georgia,serif;font-size:22px;font-weight:400}
+/* case */
+.case{background:#ece4d8}
+.case .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.case .pics{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;height:720px}
+.case .pics div{border-radius:10px;overflow:hidden}
+.case .pics .r{display:grid;grid-template-rows:1fr 1fr;gap:18px}
+.case p{font-size:19px;color:#4a423b;margin-top:22px}
+.case .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:40px 0}
+.case .kpi div{background:#f6f2ec;border-radius:10px;padding:24px}
+.case .kpi b{font-family:Cambria,Georgia,serif;font-size:44px;font-weight:400;display:block;line-height:1;color:#b8636e}
+.case .kpi span{font-size:15px;color:#6c6157}
+.case blockquote{border-left:3px solid #b8636e;padding-left:24px;font-family:Cambria,Georgia,serif;font-style:italic;font-size:24px;line-height:1.4}
+/* pricing */
+.pricing .center{text-align:center;max-width:900px;margin:0 auto 64px}
+.pricing .center p{color:#6c6157;margin-top:18px;font-size:19px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.plan{background:#fff;border-radius:16px;padding:46px 44px;border:1px solid #e6dccf;position:relative}
+.plan.hot{background:#1d1a17;color:#efe7dc;border-color:#1d1a17}
+.plan .tag{position:absolute;top:-16px;right:40px;background:#b8636e;color:#fff;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:20px}
+.plan h3{font-family:Cambria,Georgia,serif;font-weight:400;font-size:34px}
+.plan .bn{font-size:18px;color:#a88b5a}
+.plan .price{font-family:Cambria,Georgia,serif;font-size:62px;margin:24px 0 4px;line-height:1}
+.plan .price small{font-size:18px;font-family:"Segoe UI";color:#8a7f73}
+.plan ul{list-style:none;margin:28px 0 34px;border-top:1px solid #e6dccf}
+.plan.hot ul{border-color:#3a332d}
+.plan li{padding:13px 0;border-bottom:1px solid #e6dccf;font-size:16px}
+.plan.hot li{border-color:#3a332d}
+.plan li:before{content:"✦";color:#b8636e;margin-right:12px}
+.plan .btn{display:block;text-align:center}
+.plan.hot .btn{background:#b8636e;color:#fff}
+.addons{margin-top:30px;display:flex;gap:16px;justify-content:center;font-size:16px;color:#5a5149}
+.addons span{background:#ece4d8;padding:10px 20px;border-radius:30px}
+/* process */
+.process{background:#fff}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:64px;border-top:1px solid #1d1a17}
+.steps div{padding:36px 30px 0 0}
+.steps b{font-family:Cambria,Georgia,serif;font-size:76px;font-weight:400;color:#e2c9c3;line-height:1;display:block}
+.steps h4{font-size:22px;margin:16px 0 10px;font-weight:600}
+.steps p{font-size:16px;color:#6c6157}
+.steps .bn{font-size:16px;color:#a88b5a;margin-top:8px}
+/* timeline */
+.tl .wrap{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.tl ol{list-style:none;border-left:1px solid #cdbfae}
+.tl li{position:relative;padding:0 0 46px 50px}
+.tl li:before{content:"";position:absolute;left:-8px;top:8px;width:15px;height:15px;border-radius:50%;background:#f6f2ec;border:2px solid #b8636e}
+.tl li .yr{font-size:15px;color:#b8636e;letter-spacing:.16em;font-weight:600}
+.tl li h4{font-family:Cambria,Georgia,serif;font-size:30px;font-weight:400;margin:6px 0}
+.tl li p{color:#6c6157;font-size:17px}
+.awards{margin-top:40px;display:grid;gap:14px}
+.awards div{background:#fff;border-radius:10px;padding:20px 24px;display:flex;justify-content:space-between;font-size:16px}
+.awards div span{color:#8a7f73}
+/* clients */
+.clients{padding:80px 0;border-top:1px solid #ddd3c6;border-bottom:1px solid #ddd3c6}
+.clients p{text-align:center;color:#8a7f73;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.logos{display:flex;justify-content:space-between;align-items:center;margin-top:40px;color:#6c6157}
+.logos span{font-size:30px}
+.l1{font-family:Cambria,Georgia,serif;font-style:italic}
+.l2{font-family:Bahnschrift;letter-spacing:.3em;font-size:24px!important}
+.l3{font-family:"Arial Black";font-size:24px!important}
+.l4{font-family:Georgia;letter-spacing:.06em}
+.l5{font-family:"Segoe UI";font-weight:300;letter-spacing:.2em;font-size:24px!important}
+.l6{font-family:"Nirmala UI";font-weight:700}
+/* testimonials */
+.tst .head{text-align:center;margin-bottom:60px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.q{background:#fff;border-radius:16px;padding:44px}
+.q .stars{color:#b8636e;letter-spacing:4px}
+.q p{font-family:Cambria,Georgia,serif;font-size:23px;line-height:1.45;margin:20px 0 30px}
+.q .who{display:flex;align-items:center;gap:16px}
+.q .av{width:56px;height:56px;border-radius:50%;background:#ece4d8;color:#b8636e;display:flex;align-items:center;justify-content:center;font-family:Cambria,Georgia,serif;font-size:22px;font-weight:700}
+.q .who b{display:block;font-size:17px}
+.q .who span{font-size:14px;color:#8a7f73}
+/* strip */
+.strip{display:grid;grid-template-columns:repeat(6,1fr);height:300px}
+.strip div{overflow:hidden}
+/* journal */
+.journal .head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.post .im{height:340px;border-radius:12px;overflow:hidden}
+.post .meta{font-size:14px;color:#b8636e;letter-spacing:.14em;text-transform:uppercase;margin:22px 0 8px;font-weight:600}
+.post h4{font-family:Cambria,Georgia,serif;font-weight:400;font-size:30px;line-height:1.2}
+.post p{color:#6c6157;font-size:16px;margin-top:10px}
+/* faq */
+.faq{background:#ece4d8}
+.faq .wrap{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.faq details{border-bottom:1px solid #cdbfae;padding:26px 0}
+.faq summary{list-style:none;font-size:22px;display:flex;justify-content:space-between;font-family:Cambria,Georgia,serif}
+.faq summary:after{content:"+";color:#b8636e;font-size:28px;line-height:1}
+.faq details p{color:#5a5149;margin-top:12px;font-size:17px}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 820px;gap:100px}
+.contact .info p{color:#5a5149;font-size:19px;margin-top:22px}
+.contact .info ul{list-style:none;margin-top:40px}
+.contact .info li{padding:18px 0;border-bottom:1px solid #ddd3c6;display:flex;justify-content:space-between;font-size:17px}
+.contact .info li span{color:#8a7f73}
+form.book{background:#fff;border-radius:18px;padding:54px;display:grid;grid-template-columns:1fr 1fr;gap:22px 24px}
+form.book label{font-size:14px;color:#8a7f73;letter-spacing:.06em;display:block;margin-bottom:8px}
+form.book .f{border:1px solid #ddd3c6;border-radius:10px;padding:16px 18px;font-size:17px;color:#1d1a17;background:#faf8f4}
+form.book .f.ph{color:#a69b8f}
+form.book .full{grid-column:span 2}
+form.book .f.area{height:150px}
+form.book .pills{display:flex;gap:10px;flex-wrap:wrap}
+form.book .pills span{padding:10px 18px;border-radius:30px;border:1px solid #ddd3c6;font-size:15px}
+form.book .pills span.on{background:#b8636e;color:#fff;border-color:#b8636e}
+/* footer */
+footer{background:#1d1a17;color:#b3a898;padding:100px 0 40px}
+footer .big{font-family:Cambria,Georgia,serif;font-size:120px;font-style:italic;color:#efe7dc;line-height:1;border-bottom:1px solid #3a332d;padding-bottom:60px}
+footer .big em{color:#e2a3aa}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;padding:60px 0}
+footer h5{color:#efe7dc;font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:18px}
+footer li{list-style:none;padding:5px 0;font-size:16px}
+footer .copy{border-top:1px solid #3a332d;padding-top:30px;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Now booking weddings for Feb – Dec 2027 · Dhaka, Sylhet, Chattogram & destination</span><span class="bn">বিয়ের তারিখ বুক করতে কল করুন: 09XXX-XXXXXX</span></div></div>
+<nav class="main"><div class="wrap">
+  <div class="logo">Chhayalok<span>studio · est. 2016</span></div>
+  <ul><li>Portfolio</li><li>About</li><li>Packages</li><li>Process</li><li>Journal</li><li>Contact</li></ul>
+  <a class="btn dark">Check your date</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Wedding · Holud · Portrait · Dhaka</div>
+    <h1>Light, kept<br>for a <em>lifetime.</em></h1>
+    <p class="who">I'm <b>Shoumik Haque</b>, a wedding and portrait photographer behind Chhayalok Studio. I photograph quiet moments: hands, glances, marigolds and the last light of the evening.</p>
+    <p class="bn">আলো আর ছায়ায় আপনার গল্প, চিরকালের জন্য।</p>
+    <div class="ctas"><a class="btn dark">View the portfolio</a><a class="btn line">See packages from ৳35,000</a></div>
+  </div>
+  <div class="collage">
+    <div class="c1"><img src="img/land4.jpg" alt=""></div>
+    <div class="c2"><img src="img/rings3.jpg" alt=""></div>
+    <div class="c3"><img src="img/hands1.jpg" alt=""></div>
+    <div class="stamp">320+<br>weddings<br>told</div>
+  </div>
+</div></header>
+
+<div class="stats"><div class="wrap">
+  <div><b>320+</b><span>weddings & holuds photographed</span></div>
+  <div><b>9 yrs</b><span>behind the camera, full time</span></div>
+  <div><b>18</b><span>districts travelled for clients</span></div>
+  <div><b>4–6 wks</b><span>average gallery delivery time</span></div>
+</div></div>
+
+<section class="about"><div class="wrap">
+  <div class="ph"><img src="img/cam4.jpg" alt="" style="object-position:center 40%"><div class="cap">Shooting at golden hour, Cox's Bazar</div></div>
+  <div>
+    <div class="eyebrow">About the studio</div>
+    <h2 class="sec">I don't direct your day.<br>I <em>notice</em> it.</h2>
+    <p>Chhayalok started in 2016 with one borrowed camera and a cousin's gaye holud in Mirpur. Nine years later it is a small studio of three: me, a second shooter and an editor, working out of a sunny room in Dhanmondi.</p>
+    <p>My style is calm and documentary. I give light direction for family portraits, then step back so the real day can happen. Every gallery is edited by hand, colour by colour, so your skin tones and your mother's saree look the way you remember them.</p>
+    <div class="sig">Shoumik</div>
+    <div class="bn">ছবি তোলা আমার কাছে গল্প বলা।</div>
+    <div class="facts">
+      <div><b>Based in</b>Dhanmondi, Dhaka</div>
+      <div><b>Languages</b>বাংলা, English</div>
+      <div><b>Team</b>3 people, 1 drone</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="gear"><div class="wrap">
+  <div>
+    <div class="eyebrow" style="color:#e2a3aa">Skills & tools</div>
+    <h2 class="sec">The kit is simple.<br>The <em>eye</em> does the work.</h2>
+    <p class="lead">Two full-frame bodies on every shoot, backup cards in two bags, and a colour workflow tuned for South Asian skin tones under mixed stage lighting.</p>
+    <div class="chips"><span>Full-frame mirrorless × 2</span><span>35mm f/1.4</span><span>85mm f/1.8</span><span>70–200mm f/2.8</span><span>Compact drone</span><span>Lightroom Classic</span><span>Capture One</span><span>Photoshop</span><span>Premiere Pro</span><span>Fine-art printing</span></div>
+  </div>
+  <div class="bars">
+    <div><div class="lab">Candid documentary <span>98%</span></div><div class="tr"><i style="width:98%"></i></div></div>
+    <div><div class="lab">Family & group portraits <span>92%</span></div><div class="tr"><i style="width:92%"></i></div></div>
+    <div><div class="lab">Low-light & stage lighting <span>90%</span></div><div class="tr"><i style="width:90%"></i></div></div>
+    <div><div class="lab">Colour grading & retouch <span>95%</span></div><div class="tr"><i style="width:95%"></i></div></div>
+    <div><div class="lab">Cinematic highlight films <span>80%</span></div><div class="tr"><i style="width:80%"></i></div></div>
+    <div><div class="lab">Aerial & landscape <span>85%</span></div><div class="tr"><i style="width:85%"></i></div></div>
+  </div>
+</div></section>
+
+<section class="works"><div class="wrap">
+  <div class="head">
+    <div><div class="eyebrow">Selected works</div><h2 class="sec">Moments from <em>recent</em> seasons</h2></div>
+    <div class="tabs"><span class="on">All</span><span>Weddings</span><span>Holud</span><span>Details</span><span>Landscapes</span></div>
+  </div>
+  <div class="grid-w">
+    <figure class="w"><img src="img/dec1.jpg" alt=""><figcaption><b>Reception stage, Gulshan</b>Wedding · Dec 2025</figcaption></figure>
+    <figure class="t"><img src="img/dec2.jpg" alt=""><figcaption><b>Candle aisle</b>Akdh night · Banani</figcaption></figure>
+    <figure><img src="img/rings2.jpg" alt=""><figcaption><b>The rings</b>Details</figcaption></figure>
+    <figure><img src="img/hands2.jpg" alt=""><figcaption><b>Mehndi evening</b>Holud · Uttara</figcaption></figure>
+    <figure class="t"><img src="img/land4.jpg" alt=""><figcaption><b>Riverbank at dusk</b>Pre-wedding · Sylhet</figcaption></figure>
+    <figure><img src="img/rings1.jpg" alt=""><figcaption><b>Box & roses</b>Details</figcaption></figure>
+    <figure><img src="img/land6.jpg" alt=""><figcaption><b>Tea hills in fog</b>Srimangal</figcaption></figure>
+    <figure class="w"><img src="img/land1.jpg" alt=""><figcaption><b>Morning on the Surma</b>Travel series</figcaption></figure>
+    <figure class="w"><img src="img/dec4.jpg" alt=""><figcaption><b>Long table dinner</b>Reception · Purbachal</figcaption></figure>
+    <figure><img src="img/rings4.jpg" alt=""><figcaption><b>Ring cushion</b>Engagement</figcaption></figure>
+    <figure><img src="img/land2.jpg" alt=""><figcaption><b>Shapla lake boat</b>Couple's outdoor shoot</figcaption></figure>
+  </div>
+  <div style="text-align:center;margin-top:50px"><a class="btn line">Open the full archive · 1,200+ frames</a></div>
+</div></section>
+
+<section class="case"><div class="wrap">
+  <div class="pics">
+    <div><img src="img/land5.jpg" alt=""></div>
+    <div class="r"><div><img src="img/hands1.jpg" alt=""></div><div><img src="img/land3.jpg" alt=""></div></div>
+  </div>
+  <div>
+    <div class="eyebrow">Case study</div>
+    <h2 class="sec">A three-day <em>tea-garden</em> wedding in Srimangal</h2>
+    <p>Nabila and Fahim wanted their holud, wedding and a small boat ride all in one weekend, 200 km from Dhaka, with rain on the forecast. We scouted the estate a month early, mapped sunset times for each venue, and planned a covered backup for every outdoor moment.</p>
+    <div class="kpi">
+      <div><b>2,140</b><span>edited photos delivered</span></div>
+      <div><b>6 min</b><span>highlight film, 4K</span></div>
+      <div><b>21 days</b><span>to final gallery</span></div>
+    </div>
+    <blockquote>"It rained on the holud and the photos are even better for it. Every relative is in the album."</blockquote>
+  </div>
+</div></section>
+
+<section class="pricing"><div class="wrap">
+  <div class="center"><div class="eyebrow">Services & pricing</div><h2 class="sec">Clear packages, <em>no</em> surprises</h2><p>All prices in Bangladeshi Taka. Travel inside Dhaka is included. A 30% advance secures your date. <span class="bn">সব প্যাকেজে অনলাইন গ্যালারি থাকছে।</span></p></div>
+  <div class="plans">
+    <div class="plan">
+      <h3>Portrait Session</h3><div class="bn">পোর্ট্রেট সেশন</div>
+      <div class="price">৳35,000 <small>/ session</small></div>
+      <p style="color:#6c6157;font-size:16px">Couples, maternity or family, outdoors or at home.</p>
+      <ul><li>3 hours, 2 locations</li><li>80 hand-edited photos</li><li>Private online gallery</li><li>10 fine-art prints (8×12)</li><li>Delivery in 10 days</li></ul>
+      <a class="btn line">Book a session</a>
+    </div>
+    <div class="plan hot"><div class="tag">Most booked</div>
+      <h3>Wedding Day</h3><div class="bn" style="color:#e2a3aa">বিয়ের দিন</div>
+      <div class="price">৳75,000 <small style="color:#b3a898">/ event</small></div>
+      <p style="color:#b3a898;font-size:16px">One full event with two photographers.</p>
+      <ul><li>Up to 8 hours coverage</li><li>2 photographers</li><li>500+ edited photos</li><li>30-page lay-flat album</li><li>Online gallery + USB box</li></ul>
+      <a class="btn">Check your date</a>
+    </div>
+    <div class="plan">
+      <h3>The Full Story</h3><div class="bn">গায়ে হলুদ থেকে বৌভাত</div>
+      <div class="price">৳1,40,000 <small>/ 3 events</small></div>
+      <p style="color:#6c6157;font-size:16px">Holud, wedding and reception, plus film.</p>
+      <ul><li>3 events, 2–3 photographers</li><li>1,500+ edited photos</li><li>5–7 min cinematic film</li><li>Drone coverage (outdoor)</li><li>Two 40-page albums</li></ul>
+      <a class="btn line">Plan the full story</a>
+    </div>
+  </div>
+  <div class="addons"><span>Extra hour · ৳6,000</span><span>Pre-wedding shoot · ৳18,000</span><span>Same-day teaser · ৳8,000</span><span>Outside Dhaka travel · at cost</span></div>
+</div></section>
+
+<section class="process"><div class="wrap">
+  <div class="eyebrow">How we work together</div>
+  <h2 class="sec">Five calm steps from <em>hello</em> to album</h2>
+  <div class="steps">
+    <div><b>01</b><h4>Discovery call</h4><p>We talk about your families, venues, and the feel you want. Free, 30 minutes.</p><p class="bn">পরিচয় ও আলাপ</p></div>
+    <div><b>02</b><h4>Date & advance</h4><p>A simple contract and 30% advance lock your date on our calendar.</p><p class="bn">তারিখ নিশ্চিত</p></div>
+    <div><b>03</b><h4>Shot list & scouting</h4><p>We map sunset times, family lists and backup spaces for rain.</p><p class="bn">পরিকল্পনা</p></div>
+    <div><b>04</b><h4>The day itself</h4><p>Two cameras, quiet guidance, and lots of real moments.</p><p class="bn">অনুষ্ঠানের দিন</p></div>
+    <div><b>05</b><h4>Gallery & album</h4><p>Sneak peek in 72 hours, full gallery in 4–6 weeks, album after.</p><p class="bn">ছবি ও অ্যালবাম</p></div>
+  </div>
+</div></section>
+
+<section class="tl"><div class="wrap">
+  <div>
+    <div class="eyebrow">Experience</div>
+    <h2 class="sec">Nine years,<br><em>one</em> camera bag</h2>
+    <div class="awards">
+      <div>Best Wedding Story, Dhaka Photo Circle <span>2025</span></div>
+      <div>Finalist, South Asia Wedding Frames <span>2024</span></div>
+      <div>Group show "Ghater Alo", Shilpakala gallery <span>2022</span></div>
+    </div>
+  </div>
+  <ol>
+    <li><div class="yr">2016</div><h4>First holud, borrowed camera</h4><p>Started shooting family events in Mirpur on weekends while studying.</p></li>
+    <li><div class="yr">2018</div><h4>Second shooter, Dhaka studios</h4><p>Assisted senior photographers on 90+ weddings; learned flash and stage light.</p></li>
+    <li><div class="yr">2020</div><h4>Chhayalok Studio opens</h4><p>Went full-time with small, socially distanced home weddings and portraits.</p></li>
+    <li><div class="yr">2023</div><h4>Team of three + film</h4><p>Added an editor and a cinematographer; launched highlight films.</p></li>
+    <li><div class="yr">2026</div><h4>Destination weddings</h4><p>Now shooting in Sylhet, Cox's Bazar, Sajek and Kathmandu.</p></li>
+  </ol>
+</div></section>
+
+<div class="clients"><div class="wrap">
+  <p>Trusted by planners & venues</p>
+  <div class="logos">
+    <span class="l1">Kalojam Events</span><span class="l2">BOKUL HALL</span><span class="l3">SHAPLA&amp;CO</span><span class="l4">The Haldi Room</span><span class="l5">MOHONA DECOR</span><span class="l6">আয়োজন</span>
+  </div>
+</div></div>
+
+<section class="tst"><div class="wrap">
+  <div class="head"><div class="eyebrow">Kind words</div><h2 class="sec">From couples we've <em>photographed</em></h2></div>
+  <div class="cards3">
+    <div class="q"><div class="stars">★★★★★</div><p>"He was invisible all day, and somehow caught my father wiping his eyes during the akdh. That one photo is worth everything."</p><div class="who"><div class="av">NR</div><div><b>N. Rahman</b><span>Wedding · Banani, 2025</span></div></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>"Clear pricing, clear timeline, and the album arrived a week early. Our families keep asking who the photographer was."</p><div class="who"><div class="av">TA</div><div><b>T. Ahmed</b><span>Full Story · Chattogram, 2025</span></div></div></div>
+    <div class="q"><div class="stars">★★★★★</div><p>"আমাদের হলুদের ছবিগুলো দেখে মনে হয় সেই দিনটা আবার ফিরে এসেছে। The colours are exactly right."</p><div class="who"><div class="av">SK</div><div><b>S. Karim</b><span>Holud · Uttara, 2026</span></div></div></div>
+  </div>
+</div></section>
+
+<div class="strip"><div><img src="img/rings3.jpg" alt=""></div><div><img src="img/land6.jpg" alt=""></div><div><img src="img/dec2.jpg" alt=""></div><div><img src="img/hands2.jpg" alt=""></div><div><img src="img/land1.jpg" alt=""></div><div><img src="img/dec1.jpg" alt=""></div></div>
+
+<section class="journal"><div class="wrap">
+  <div class="head"><div><div class="eyebrow">Journal</div><h2 class="sec">Notes for <em>couples</em></h2></div><a class="btn line">All 42 articles</a></div>
+  <div class="posts">
+    <div class="post"><div class="im"><img src="img/land4.jpg" alt=""></div><div class="meta">Planning · 6 min read</div><h4>Golden hour in Dhaka: when to schedule your couple portraits</h4><p>Sunset times by month and why the 40 minutes before maghrib matter.</p></div>
+    <div class="post"><div class="im"><img src="img/dec4.jpg" alt=""></div><div class="meta">Venues · 8 min read</div><h4>Seven reception halls that photograph beautifully</h4><p>Ceiling height, stage light and where we hide the second camera.</p></div>
+    <div class="post"><div class="im"><img src="img/rings1.jpg" alt=""></div><div class="meta">Albums · 4 min read</div><h4>Lay-flat or classic? Choosing an album that lasts</h4><p>Paper types, page counts and what our couples order most.</p></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <div><div class="eyebrow">FAQ</div><h2 class="sec">Good questions,<br><em>honest</em> answers</h2></div>
+  <div>
+    <details open><summary>How far ahead should we book?</summary><p>Winter dates (Nov–Feb) fill 6–9 months ahead. Other months usually 2–3 months is fine.</p></details>
+    <details><summary>Do you travel outside Dhaka?</summary><p>Yes. We add travel and stay at cost, with no extra day fee for Sylhet, Chattogram or Cox's Bazar.</p></details>
+    <details><summary>Can we get the raw files?</summary><p>We deliver hand-edited photos only, but every usable frame is edited, not just a few.</p></details>
+    <details><summary>Do you photograph female-only events?</summary><p>Yes. A female photographer from our team can cover mehndi and bridal prep on request.</p></details>
+  </div>
+</div></section>
+
+<section class="contact"><div class="wrap">
+  <div class="info">
+    <div class="eyebrow">Contact</div>
+    <h2 class="sec">Tell me about<br>your <em>day</em></h2>
+    <p>Share your date and venue, and I will reply within one working day with availability and a short call slot.</p>
+    <p class="bn" style="color:#a88b5a;font-size:22px">আপনার বিয়ের তারিখ জানিয়ে আমাদের লিখুন।</p>
+    <ul>
+      <li><span>Phone</span>09XXX-XXXXXX</li>
+      <li><span>Email</span>hello@chhayalok.com.bd</li>
+      <li><span>Studio</span>Road 7, Dhanmondi, Dhaka</li>
+      <li><span>Hours</span>Sat – Thu, 11am – 7pm</li>
+    </ul>
+  </div>
+  <form class="book">
+    <div><label>Your name</label><div class="f ph">Full name</div></div>
+    <div><label>Phone</label><div class="f ph">01X-XXXX-XXXX</div></div>
+    <div><label>Event date</label><div class="f">14 February 2027</div></div>
+    <div><label>Venue / city</label><div class="f ph">e.g. Gulshan, Dhaka</div></div>
+    <div class="full"><label>What are we photographing?</label><div class="pills"><span>Holud</span><span class="on">Wedding</span><span>Reception</span><span>Portrait</span><span class="on">Film</span></div></div>
+    <div class="full"><label>Your story</label><div class="f area ph">Tell me a little about you two and your families…</div></div>
+    <div class="full" style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:15px;color:#8a7f73">Reply within 24 hours · No spam, ever</span><a class="btn dark">Send enquiry</a></div>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Chhayalok <em>Studio</em></div>
+  <div class="cols">
+    <div><p style="max-width:440px">Wedding, holud and portrait photography from Dhaka, for couples who want calm, honest pictures.</p><p class="bn" style="margin-top:14px;color:#e2a3aa">আলো আর ছায়ায় আপনার গল্প।</p></div>
+    <div><h5>Studio</h5><ul><li>Portfolio</li><li>About</li><li>Journal</li></ul></div>
+    <div><h5>Services</h5><ul><li>Weddings</li><li>Portraits</li><li>Films</li></ul></div>
+    <div><h5>Follow</h5><ul><li>Instagram</li><li>Facebook</li><li>YouTube</li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Demo website · Dhanmondi, Dhaka</span></div>
+</div></footer>
+</body>
+</html>

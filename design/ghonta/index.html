@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ghonta — School Management Software</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fffaf3;color:#13293d;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.bn{font-family:"Nirmala UI",sans-serif}
+.w{width:1680px;margin:0 auto}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.015em;line-height:1.08}
+h2{font-size:64px}
+h2 i,h1 i{color:#0b7285}
+.eyb{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#d9602b;display:flex;align-items:center;gap:10px}
+.eyb:before{content:"";width:26px;height:3px;background:#d9602b;border-radius:3px}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:18px;padding:18px 34px;border-radius:99px}
+.bt{background:#0b7285;color:#fff}.bp{background:#ffb38a;color:#13293d}.bo{border:2px solid #13293d}
+section{padding:85px 0}
+.ctr{text-align:center}
+.ctr .eyb{justify-content:center}
+.sub{font-size:21px;color:#51606e;max-width:780px;margin:22px auto 0}
+
+.ann{background:#0b7285;color:#e0f4f6;font-size:15px;text-align:center;padding:10px}
+.ann b{color:#ffb38a}
+nav .w{display:flex;align-items:center;height:100px}
+.logo{display:flex;align-items:center;gap:12px;font-family:Georgia;font-size:34px}
+.bell{width:46px;height:46px;border-radius:50% 50% 14px 14px;background:#ffb38a;position:relative}
+.bell:after{content:"";position:absolute;width:12px;height:12px;background:#0b7285;border-radius:50%;bottom:-5px;left:17px}
+nav ul{list-style:none;display:flex;gap:40px;margin-left:80px;font-weight:600;color:#3c4d5c}
+nav .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+nav .btn{padding:14px 26px;font-size:16px}
+
+.hero{padding:40px 0 70px}
+.hero .w{display:grid;grid-template-columns:700px 1fr;gap:60px;align-items:center}
+.hero h1{font-size:100px;margin:24px 0}
+.hero .lead{font-size:22px;color:#51606e;margin-bottom:12px}
+.hero .bl{font-size:24px;color:#0b7285;margin-bottom:38px}
+.hero .ctas{display:flex;gap:16px;margin-bottom:40px}
+.ppl{display:flex;align-items:center;gap:16px;font-size:16px;color:#51606e}
+.ppl .stk{display:flex}
+.ppl .stk span{width:46px;height:46px;border-radius:50%;border:3px solid #fffaf3;margin-left:-12px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff}
+.ppl .stk span:first-child{margin:0}
+.coll{position:relative;height:780px}
+.blob{position:absolute;right:0;top:0;width:620px;height:720px;border-radius:300px 300px 40px 40px;background:url(img/teacher.jpg) 42% center/cover}
+.dash{position:absolute;left:0;top:150px;width:720px;background:#fff;border-radius:26px;box-shadow:0 30px 80px rgba(19,41,61,.18);padding:26px;font-size:14px}
+.dash .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.dash .hd b{font-family:Georgia;font-size:24px;font-weight:400}
+.tabs{display:flex;gap:8px}
+.tabs span{padding:6px 14px;border-radius:99px;background:#f3efe7;font-size:13px;font-weight:600}
+.tabs span.on{background:#13293d;color:#fff}
+.k4{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.k4 div{border-radius:16px;padding:14px 16px}
+.k4 small{display:block;font-size:12px;font-weight:600;opacity:.75}
+.k4 b{font-size:26px;font-family:Georgia;font-weight:400}
+.c1{background:#e0f4f6}.c2{background:#ffe9dc}.c3{background:#f3efe7}
+.cls{width:100%;border-collapse:collapse}
+.cls th{font-size:12px;text-align:left;color:#8a96a1;font-weight:600;padding:8px 6px;border-bottom:1px solid #eee7da}
+.cls td{padding:10px 6px;border-bottom:1px solid #f5f0e6}
+.bar{height:8px;border-radius:9px;background:#f3efe7;width:120px;display:inline-block;vertical-align:middle;overflow:hidden;margin-right:8px}
+.bar i{display:block;height:100%;background:#0b7285;border-radius:9px}
+.tg{display:inline-block;font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px}
+.tg.g{background:#dcf3e3;color:#1c7a3e}.tg.o{background:#ffe9dc;color:#b14a14}.tg.b{background:#e0f4f6;color:#0b7285}
+.stick{position:absolute;background:#13293d;color:#fff;border-radius:20px;padding:18px 22px;font-size:15px;box-shadow:0 20px 40px rgba(19,41,61,.25)}
+.stick b{color:#ffb38a}
+
+.schools{background:#f3efe7;padding:60px 0}
+.schools .w{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.schools p{font-size:16px;color:#51606e;width:200px;font-weight:600}
+.schools span{font-size:24px;color:#6d7a86;display:flex;align-items:center;gap:10px}
+.crest{width:34px;height:38px;border-radius:6px 6px 17px 17px;border:2.5px solid #6d7a86;display:inline-grid;place-items:center;font-size:13px;font-family:Georgia;font-weight:700}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px}
+.role{border-radius:30px;padding:40px 34px;background:#fff;border:1px solid #efe7d9}
+.role .em{width:70px;height:70px;border-radius:22px;display:grid;place-items:center;font-size:32px;margin-bottom:24px}
+.role h3{font-size:32px;margin-bottom:10px}
+.role p{color:#51606e;margin-bottom:18px;font-size:17px}
+.role ul{list-style:none;font-size:16px}
+.role li{padding:6px 0;border-top:1px dashed #e8dfcf}
+.role li:before{content:"✓ ";color:#0b7285;font-weight:700}
+.fgr{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;background:#fff;border-radius:30px;border:1px solid #efe7d9;overflow:hidden}
+.fgr div{padding:30px 32px;border-right:1px solid #efe7d9;border-bottom:1px solid #efe7d9}
+.fgr div:nth-child(4n){border-right:0}
+.fgr div:nth-child(n+5){border-bottom:0}
+.fgr b{display:block;font-size:19px;margin-bottom:4px}
+.fgr span{color:#6d7a86;font-size:15px}
+
+/* deep */
+.zz{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center;padding:55px 0}
+.zz h2{font-size:56px;margin:18px 0 22px}
+.zz p.l{font-size:20px;color:#51606e;margin-bottom:26px}
+.zz .pts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.zz .pts div{background:#fff;border-radius:18px;padding:18px 20px;font-size:16px;border:1px solid #efe7d9}
+.zz .pts b{display:block;color:#0b7285}
+.pan{background:#fff;border-radius:30px;padding:32px;box-shadow:0 26px 70px rgba(19,41,61,.12);font-size:15px;position:relative}
+.pan h5{font-family:Georgia;font-weight:400;font-size:24px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.wrapT{background:#e0f4f6;border-radius:40px;padding:50px}
+.wrapP{background:#ffe9dc;border-radius:40px;padding:50px}
+.roll{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.roll div{border-radius:14px;padding:10px;text-align:center;font-size:12px;background:#f3efe7}
+.roll div .a{width:40px;height:40px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px}
+.roll div.p{background:#dcf3e3}.roll div.x{background:#ffe2e2}.roll div.l{background:#fff3c9}
+.sms{margin-top:20px;background:#13293d;color:#fff;border-radius:18px;padding:18px 20px;font-size:15px}
+.sms p{margin-top:8px;color:#cfe3ea}
+.ms{width:100%;border-collapse:collapse;font-size:15px}
+.ms th{background:#13293d;color:#fff;padding:10px;text-align:left;font-weight:600}
+.ms th:first-child{border-radius:12px 0 0 12px}.ms th:last-child{border-radius:0 12px 12px 0}
+.ms td{padding:11px 10px;border-bottom:1px solid #f0e9dc}
+.gpa{display:flex;gap:16px;margin-top:20px}
+.gpa div{flex:1;border-radius:18px;padding:16px 18px}
+.gpa b{font-family:Georgia;font-size:34px;font-weight:400;display:block}
+.fee{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fee .card{border-radius:18px;padding:18px;background:#f8f4ec}
+.ring{width:150px;height:150px;border-radius:50%;background:conic-gradient(#0b7285 0 78%,#ffb38a 78% 92%,#f3efe7 92%);margin:6px auto;position:relative}
+.ring:after{content:"78%";position:absolute;inset:22px;background:#f8f4ec;border-radius:50%;display:grid;place-items:center;font-family:Georgia;font-size:30px}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #e8dfcf;font-size:14px}
+.tt{display:grid;grid-template-columns:70px repeat(6,1fr);gap:6px;font-size:13px}
+.tt div{border-radius:10px;padding:9px 6px;text-align:center}
+.tt .h{font-weight:700;color:#8a96a1;background:none}
+
+/* photo band */
+.pband{padding:0 0 100px}
+.pband .w{position:relative;height:620px;border-radius:44px;overflow:hidden;background:url(img/kids.jpg) center 40%/cover}
+.pband .card{position:absolute;left:60px;bottom:60px;width:640px;background:#fffaf3;border-radius:30px;padding:44px}
+.pband h2{font-size:48px;margin:14px 0}
+.pband p{color:#51606e}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:60px;position:relative}
+.steps:before{content:"";position:absolute;left:12%;right:12%;top:46px;border-top:3px dashed #ffb38a}
+.sp{text-align:center;position:relative}
+.sp .n{width:92px;height:92px;border-radius:50%;background:#13293d;color:#fff;font-family:Georgia;font-size:38px;display:grid;place-items:center;margin:0 auto 26px;border:8px solid #fffaf3}
+.sp:nth-child(even) .n{background:#0b7285}
+.sp h3{font-size:28px;margin-bottom:10px}
+.sp p{color:#51606e;padding:0 20px}
+
+/* integ */
+.ints{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:50px}
+.ints span{background:#fff;border:1px solid #efe7d9;border-radius:99px;padding:16px 28px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:12px}
+.ints span i{width:14px;height:14px;border-radius:50%;background:#0b7285;display:block}
+.ints span:nth-child(3n+2) i{background:#ffb38a}.ints span:nth-child(3n) i{background:#13293d}
+
+/* app */
+.app{background:#13293d;color:#fff;border-radius:60px;margin:0 120px;padding:100px 0;overflow:hidden}
+.app .in{width:1520px;margin:0 auto;display:grid;grid-template-columns:600px 1fr;gap:60px;align-items:center}
+.app h2{font-size:66px;margin:20px 0}
+.app h2 i{color:#ffb38a}
+.app p{color:#b8c6d3;font-size:20px;margin-bottom:28px}
+.app .ft{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:34px}
+.app .ft div{background:#1d3a54;border-radius:16px;padding:16px 18px;font-size:16px}
+.stores{display:flex;gap:14px}
+.stores span{background:#fff;color:#13293d;border-radius:14px;padding:10px 22px;font-size:13px;line-height:1.25}
+.stores b{display:block;font-size:18px}
+.phs{display:flex;gap:30px;justify-content:center;align-items:flex-start}
+.ph{width:280px;height:580px;border-radius:44px;background:#0a1826;padding:11px;flex:none}
+.ph:nth-child(2){margin-top:50px}
+.ph .s{background:#fffaf3;color:#13293d;border-radius:34px;height:100%;overflow:hidden;font-size:13px}
+.ph .t{background:#0b7285;color:#fff;padding:34px 20px 20px}
+.ph .t small{opacity:.8}
+.ph .t b{display:block;font-family:Georgia;font-size:24px;font-weight:400}
+.ph .b{padding:14px 18px}
+.ph .it{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;border:1px solid #efe7d9}
+.ph .it b{display:block;font-size:14px}
+.ph .it span{color:#8a96a1;font-size:12px}
+
+/* stats */
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.st4 div{text-align:center;padding:40px 20px;border-radius:30px}
+.st4 b{font-family:Georgia;font-size:76px;font-weight:400;display:block;line-height:1;color:#0b7285}
+.st4 span{color:#51606e;font-size:18px;margin-top:10px;display:block}
+
+/* pricing */
+.sw{display:inline-flex;background:#f3efe7;border-radius:99px;padding:6px;margin-top:34px;font-weight:700}
+.sw span{padding:12px 30px;border-radius:99px}
+.sw .on{background:#0b7285;color:#fff}
+.sw em{font-style:normal;color:#d9602b;font-size:14px;margin-left:6px}
+.sw .on em{color:#ffb38a}
+.prc{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px;text-align:left}
+.pc{background:#fff;border-radius:34px;padding:46px;border:1px solid #efe7d9}
+.pc .ic{font-size:15px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#d9602b}
+.pc h3{font-size:38px;margin:8px 0 6px}
+.pc .d{color:#6d7a86;font-size:16px;margin-bottom:26px}
+.pc .pr{font-family:Georgia;font-size:64px;line-height:1}
+.pc .pr small{font-family:"Segoe UI";font-size:17px;color:#6d7a86}
+.pc .yr{color:#6d7a86;font-size:15px;margin:10px 0 28px}
+.pc .btn{width:100%;justify-content:center;margin-bottom:28px}
+.pc ul{list-style:none}
+.pc li{padding:9px 0;border-top:1px dashed #e8dfcf;font-size:16px}
+.pc li:before{content:"●";color:#ffb38a;margin-right:10px;font-size:12px}
+.pc.hot{background:#0b7285;color:#fff;border:0}
+.pc.hot .d,.pc.hot .yr,.pc.hot .pr small{color:#cfe9ec}
+.pc.hot .ic{color:#ffb38a}
+.pc.hot li{border-color:#2d8b9b}
+
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:50px;font-size:18px}
+.cmp th{padding:16px 24px;text-align:center;font-family:Georgia;font-weight:400;font-size:22px}
+.cmp th:first-child{text-align:left}
+.cmp td{background:#fff;padding:18px 24px;text-align:center}
+.cmp td:first-child{text-align:left;border-radius:16px 0 0 16px;font-weight:600}
+.cmp td:last-child{border-radius:0 16px 16px 0}
+.cmp td.u{background:#e0f4f6;color:#0b7285;font-weight:700}
+.cmp .n{color:#c0b8a8}
+
+/* security */
+.secw{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.sg div{background:#fff;border-radius:22px;padding:26px;border:1px solid #efe7d9}
+.sg b{display:block;font-size:19px;margin-bottom:4px}
+.sg span{color:#6d7a86;font-size:15px}
+.perm{background:#fff;border-radius:30px;padding:34px;box-shadow:0 26px 70px rgba(19,41,61,.1)}
+.perm table{width:100%;border-collapse:collapse;font-size:16px}
+.perm th{text-align:center;padding:12px;color:#8a96a1;font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.perm th:first-child,.perm td:first-child{text-align:left}
+.perm td{padding:14px 12px;border-top:1px solid #f0e9dc;text-align:center}
+.y{color:#1c7a3e;font-weight:700}.o{color:#c0b8a8}
+
+/* stories */
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px;text-align:left}
+.qc{border-radius:32px;padding:42px;display:flex;flex-direction:column}
+.qc:nth-child(1){background:#e0f4f6}.qc:nth-child(2){background:#ffe9dc}.qc:nth-child(3){background:#f3efe7}
+.qc .mk{font-family:Georgia;font-size:90px;line-height:.6;color:#0b7285;margin-bottom:10px}
+.qc p{font-family:Georgia;font-size:24px;line-height:1.4;flex:1;margin-bottom:28px}
+.qc p.bn{font-family:"Nirmala UI";font-size:22px}
+.qc .who{display:flex;gap:14px;align-items:center}
+.qc .av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px}
+.qc .who small{display:block;color:#51606e;font-size:15px}
+
+/* faq */
+.faqw{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.fa{border-bottom:2px solid #efe7d9;padding:24px 0}
+.fa b{font-size:22px;display:flex;justify-content:space-between;align-items:center;font-family:Georgia;font-weight:400}
+.fa b:after{content:"+";width:38px;height:38px;border-radius:50%;background:#f3efe7;display:grid;place-items:center;font-family:"Segoe UI";font-size:22px;flex:none}
+.fa.op b:after{content:"–";background:#0b7285;color:#fff}
+.fa p{color:#51606e;margin-top:10px;max-width:900px}
+
+/* cta */
+.cta .w{display:grid;grid-template-columns:1fr 1fr;background:#ffb38a;border-radius:50px;overflow:hidden}
+.cta .tx{padding:90px}
+.cta h2{font-size:72px;margin:18px 0}
+.cta p{font-size:21px;margin-bottom:30px;color:#40342b}
+.cta .im{background:url(img/exam.jpg) center/cover}
+.cta .eyb{color:#13293d}.cta .eyb:before{background:#13293d}
+
+footer{padding:90px 0 40px;font-size:16px;color:#51606e;border-top:1px solid #efe7d9}
+footer .g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:50px;margin-bottom:60px}
+footer h4{color:#13293d;font-size:17px;margin-bottom:14px}
+footer li{list-style:none;padding:5px 0}
+footer .fbt{display:flex;justify-content:space-between;border-top:1px solid #efe7d9;padding-top:28px}
+</style>
+</head>
+<body>
+<div class="ann">🎓 Admission season 2027: <b>bulk admission forms & online fee collection</b> are now live for all schools</div>
+<nav><div class="w">
+  <div class="logo"><span class="bell"></span>Ghonta</div>
+  <ul><li>For schools</li><li>For teachers</li><li>For parents</li><li>Pricing</li><li>Stories</li></ul>
+  <div class="r"><span style="font-weight:600">Log in</span><a class="btn bt">Book a free demo</a></div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <span class="eyb">School management, made gentle</span>
+    <h1>Every school day, <i>beautifully</i> organised.</h1>
+    <p class="lead">Ghonta brings attendance, fees, exams, routines and parent messages into one calm place — for kindergartens, high schools, madrasas and colleges across Bangladesh.</p>
+    <p class="bl bn">স্কুলের সব কাজ, এক ঘণ্টায় নয় — এক ক্লিকে।</p>
+    <div class="ctas"><a class="btn bt">Start 30 days free</a><a class="btn bo">Watch a school day ▸</a></div>
+    <div class="ppl"><div class="stk"><span style="background:#0b7285">NS</span><span style="background:#d9602b">AR</span><span style="background:#13293d">FK</span><span style="background:#7a9e3b">MJ</span></div><span><b style="color:#13293d">920 schools</b> and 4.6 lakh students already use Ghonta</span></div>
+  </div>
+  <div class="coll">
+    <div class="blob"></div>
+    <div class="dash">
+      <div class="hd"><b>Good morning, Principal</b><div class="tabs"><span class="on">Today</span><span>Week</span><span>Term</span></div></div>
+      <div class="k4"><div class="c1"><small>Present today</small><b>1,184 / 1,240</b></div><div class="c2"><small>Fees collected (Dec)</small><b>৳18.6 lakh</b></div><div class="c3"><small>Teachers in</small><b>62 / 64</b></div></div>
+      <table class="cls"><tr><th>Class</th><th>Teacher</th><th>Attendance</th><th>Status</th></tr>
+        <tr><td><b>Class 6 · Shapla</b></td><td>Ms. Nahar</td><td><span class="bar"><i style="width:96%"></i></span>96%</td><td><span class="tg g">Taken</span></td></tr>
+        <tr><td><b>Class 8 · Doel</b></td><td>Mr. Alam</td><td><span class="bar"><i style="width:91%"></i></span>91%</td><td><span class="tg g">Taken</span></td></tr>
+        <tr><td><b>Class 9 · Science</b></td><td>Ms. Rahman</td><td><span class="bar"><i style="width:88%"></i></span>88%</td><td><span class="tg g">Taken</span></td></tr>
+        <tr><td><b>Class 10 · Commerce</b></td><td>Mr. Kabir</td><td><span class="bar"><i style="width:0%"></i></span>—</td><td><span class="tg o">Pending</span></td></tr>
+      </table>
+    </div>
+    <div class="stick" style="right:40px;bottom:60px"><b>✉ 56 SMS sent</b><br>Absence alerts reached parents · 8:42 am</div>
+  </div>
+</div></header>
+
+<div class="schools"><div class="w">
+  <p>Trusted by schools in 48 districts</p>
+  <span><i class="crest">S</i><b style="font-family:Georgia">Sonargaon Model School</b></span>
+  <span><i class="crest">K</i><b style="font-family:Bahnschrift;letter-spacing:.06em">KRISHNOCHURA ACADEMY</b></span>
+  <span class="bn"><i class="crest">অ</i><b>অরুণোদয় বিদ্যানিকেতন</b></span>
+  <span><i class="crest">M</i><b style="font-family:Cambria;font-style:italic">Meghdut International</b></span>
+  <span><i class="crest">B</i><b style="font-family:'Arial Black';font-size:20px">BAKULTOLA HIGH</b></span>
+</div></div>
+
+<section><div class="w">
+  <div class="ctr"><span class="eyb">One app, four happy people</span><h2 style="margin-top:18px">Built for everyone who<br>hears the <i>school bell</i>.</h2><p class="sub">Each person gets their own view — simple enough for a first-time smartphone user, powerful enough for a principal running three campuses.</p></div>
+  <div class="roles">
+    <div class="role"><div class="em" style="background:#e0f4f6">🏫</div><h3>Principals</h3><p>See the whole school on one page, every morning.</p><ul><li>Live attendance & fees</li><li>Teacher performance</li><li>Notices to all in one tap</li></ul></div>
+    <div class="role"><div class="em" style="background:#ffe9dc">📚</div><h3>Teachers</h3><p>Less paperwork, more teaching.</p><ul><li>Roll call in 30 seconds</li><li>Marks entry by phone</li><li>Homework & class diary</li></ul></div>
+    <div class="role"><div class="em" style="background:#f3efe7">👪</div><h3>Parents</h3><p>Know how their child is doing — today.</p><ul><li>Absence alerts by SMS</li><li>Pay fees by bKash / Nagad</li><li>Results & report cards</li></ul></div>
+    <div class="role"><div class="em" style="background:#dcf3e3">🎒</div><h3>Students</h3><p>Their routine, homework and results.</p><ul><li>Class routine</li><li>Online assignments</li><li>Admit card download</li></ul></div>
+  </div>
+  <div class="fgr">
+    <div><b>Admissions</b><span>Online forms, lottery & merit lists</span></div>
+    <div><b>Attendance</b><span>Teacher app, ID card or face scan</span></div>
+    <div><b>Fees & dues</b><span>Invoices, waivers, online payment</span></div>
+    <div><b>Exams & results</b><span>Marks, GPA, merit position</span></div>
+    <div><b>Routine</b><span>Auto timetable without clashes</span></div>
+    <div><b>Library & transport</b><span>Books, buses and routes</span></div>
+    <div><b>HR & salary</b><span>Teacher leave and payroll</span></div>
+    <div><b>Accounts</b><span>Income, expense, cash book</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w">
+  <div class="zz">
+    <div class="wrapT"><div class="pan">
+      <h5>Roll call · Class 6 Shapla <span class="tg b">Period 1 · 8:05 am</span></h5>
+      <div class="roll" id="roll"></div>
+      <div class="sms"><b>Auto SMS to parent · 8:20 am</b><p class="bn">আসসালামু আলাইকুম। আজ আপনার সন্তান তাসনিম (রোল ১৪) স্কুলে অনুপস্থিত। — সোনারগাঁও মডেল স্কুল</p></div>
+    </div></div>
+    <div>
+      <span class="eyb">01 · Attendance</span>
+      <h2>Roll call in thirty <i>seconds</i>.</h2>
+      <p class="l">Teachers tap through the class on their phone. Absent students' parents get an SMS in Bangla before the first period ends — no register, no phone calls.</p>
+      <div class="pts"><div><b>ID card tap-in</b>RFID gates at the school door</div><div><b>Late arrivals</b>Marked with exact time</div><div><b>Monthly register</b>Printable for the board</div><div><b>Teacher attendance</b>Face check-in from the staff room</div></div>
+    </div>
+  </div>
+
+  <div class="zz">
+    <div>
+      <span class="eyb">02 · Exams & results</span>
+      <h2>Report cards that <i>write themselves</i>.</h2>
+      <p class="l">Teachers enter marks on their phone. Ghonta calculates grades, GPA and merit position using the national grading system and prints neat report cards — in Bangla or English medium formats.</p>
+      <div class="pts"><div><b>Custom exam setup</b>CQ, MCQ, practical, class test</div><div><b>Grade rules</b>Board GPA or your own scale</div><div><b>Tabulation sheet</b>Whole class in one view</div><div><b>Results by SMS</b>Sent the moment you publish</div></div>
+    </div>
+    <div class="wrapP"><div class="pan">
+      <h5>Half-yearly result · Class 9 Science <span class="tg g">Published</span></h5>
+      <table class="ms"><tr><th>Student</th><th>Bangla</th><th>English</th><th>Math</th><th>Physics</th><th>GPA</th><th>Pos.</th></tr>
+        <tr><td><b>Ayesha Siddika</b></td><td>88</td><td>91</td><td>97</td><td>92</td><td><span class="tg g">5.00</span></td><td>1</td></tr>
+        <tr><td><b>Tanvir Hasan</b></td><td>82</td><td>85</td><td>95</td><td>90</td><td><span class="tg g">5.00</span></td><td>2</td></tr>
+        <tr><td><b>Nusrat Jahan</b></td><td>84</td><td>78</td><td>89</td><td>86</td><td><span class="tg g">5.00</span></td><td>3</td></tr>
+        <tr><td><b>Rafsan Ahmed</b></td><td>71</td><td>74</td><td>68</td><td>77</td><td><span class="tg b">4.25</span></td><td>4</td></tr>
+        <tr><td><b>Mithila Das</b></td><td>66</td><td>70</td><td>58</td><td>63</td><td><span class="tg o">3.75</span></td><td>5</td></tr>
+      </table>
+      <div class="gpa"><div class="c1"><small>Class average</small><b>4.42</b></div><div class="c2"><small>GPA 5.00</small><b>21</b></div><div class="c3"><small>Need support</small><b>4</b></div></div>
+    </div></div>
+  </div>
+
+  <div class="zz">
+    <div class="wrapT" style="background:#13293d"><div class="pan">
+      <h5>Fees · December <span class="tg o">৳3.9 lakh due</span></h5>
+      <div class="fee">
+        <div class="card"><div class="ring"></div><p style="text-align:center;font-size:14px;color:#51606e">of December tuition collected</p></div>
+        <div class="card">
+          <div class="row"><span>bKash</span><b>৳8.2 lakh</b></div>
+          <div class="row"><span>Nagad</span><b>৳3.1 lakh</b></div>
+          <div class="row"><span>Bank / card</span><b>৳2.4 lakh</b></div>
+          <div class="row"><span>Cash at office</span><b>৳4.9 lakh</b></div>
+          <div class="row" style="border:0"><span>Waivers</span><b>৳62,000</b></div>
+        </div>
+      </div>
+      <div style="margin-top:16px;background:#f8f4ec;border-radius:18px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center"><span><b>Remind 214 parents</b><br><span style="font-size:13px;color:#6d7a86">SMS with a one-tap payment link</span></span><a class="btn bt" style="padding:12px 22px;font-size:15px">Send reminder</a></div>
+    </div></div>
+    <div>
+      <span class="eyb">03 · Fees & accounts</span>
+      <h2>Fees collected, <i>without</i> the queue.</h2>
+      <p class="l">Parents pay tuition, exam and transport fees from home by bKash, Nagad or card. Every payment lands in the student's ledger and the school cash book automatically.</p>
+      <div class="pts"><div><b>Sibling discounts</b>And scholarship waivers</div><div><b>Late fines</b>Applied on your rules</div><div><b>Money receipts</b>Printed or sent by SMS</div><div><b>Daily cash book</b>For the accounts office</div></div>
+    </div>
+  </div>
+
+  <div class="zz">
+    <div>
+      <span class="eyb">04 · Class routine</span>
+      <h2>A timetable with <i>no clashes</i>.</h2>
+      <p class="l">Tell Ghonta your teachers, rooms and subject hours. It builds a full routine for every class in minutes, and finds a substitute when a teacher is on leave.</p>
+      <div class="pts"><div><b>Substitute finder</b>Free teachers, ranked</div><div><b>Room booking</b>Labs and the auditorium</div></div>
+    </div>
+    <div class="wrapP" style="background:#e0f4f6"><div class="pan">
+      <h5>Routine · Class 8 Doel <span class="tg b">Sunday–Thursday</span></h5>
+      <div class="tt">
+        <div class="h"></div><div class="h">8:00</div><div class="h">8:45</div><div class="h">9:30</div><div class="h">10:30</div><div class="h">11:15</div><div class="h">12:00</div>
+        <div class="h">Sun</div><div class="c1">Bangla</div><div class="c2">Math</div><div class="c3">English</div><div class="c1">Science</div><div class="c2">BGS</div><div class="c3">ICT</div>
+        <div class="h">Mon</div><div class="c2">Math</div><div class="c1">Bangla</div><div class="c1">Science</div><div class="c3">English</div><div class="c3">Religion</div><div class="c2">Art</div>
+        <div class="h">Tue</div><div class="c3">English</div><div class="c2">Math</div><div class="c1">Bangla</div><div class="c2">Agri.</div><div class="c1">Science</div><div class="c3">PE</div>
+        <div class="h">Wed</div><div class="c1">Science</div><div class="c3">English</div><div class="c2">Math</div><div class="c1">Bangla</div><div style="background:#13293d;color:#fff">Sub: Mr. Alam</div><div class="c2">BGS</div>
+        <div class="h">Thu</div><div class="c2">Math</div><div class="c1">Bangla</div><div class="c3">ICT</div><div class="c3">English</div><div class="c1">Science</div><div class="c2">Club</div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<div class="pband"><div class="w">
+  <div class="card"><span class="eyb">Why Ghonta</span><h2>Teachers should <i>teach</i>, not fill registers.</h2><p>Our founders were teachers in Rajshahi and Sylhet. We built the tool we wished we had — one that saves each teacher about five hours a week.</p></div>
+</div></div>
+
+<section style="background:#f3efe7"><div class="w">
+  <div class="ctr"><span class="eyb">How it works</span><h2 style="margin-top:18px">From signup to the <i>first bell</i>.</h2></div>
+  <div class="steps">
+    <div class="sp"><div class="n">1</div><h3>Book a demo</h3><p>A 30-minute video call with our school success team, in Bangla.</p></div>
+    <div class="sp"><div class="n">2</div><h3>Send your lists</h3><p>Students, teachers and fee structure in any Excel format — we import it.</p></div>
+    <div class="sp"><div class="n">3</div><h3>Train your staff</h3><p>One afternoon session at your school, plus short Bangla video guides.</p></div>
+    <div class="sp"><div class="n">4</div><h3>Ring the bell</h3><p>Teachers take attendance, parents get the app. You're live.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w ctr">
+  <span class="eyb">Integrations</span><h2 style="margin-top:18px">Connected to the tools<br>schools <i>already</i> rely on.</h2>
+  <div class="ints"><span><i></i>bKash payments</span><span><i></i>Nagad payments</span><span><i></i>Rocket</span><span><i></i>Bank & card gateway</span><span><i></i>Bulk SMS (Bangla)</span><span><i></i>RFID ID cards</span><span><i></i>Face attendance devices</span><span><i></i>LMS connector</span><span><i></i>Live class links</span><span><i></i>Board result formats</span><span><i></i>Excel import / export</span><span><i></i>Facebook page notices</span><span><i></i>Thermal receipt printers</span><span><i></i>Open API</span></div>
+</div></section>
+
+<div class="app"><div class="in">
+  <div>
+    <span class="eyb" style="color:#ffb38a">Parent & teacher app</span>
+    <h2>The school, in every <i>parent's</i> pocket.</h2>
+    <p>One free app for parents, students and teachers. Works on any Android phone and even sends a plain SMS when there's no data.</p>
+    <div class="ft"><div>🔔 Absence & late alerts</div><div>💳 Pay fees in 2 taps</div><div>📝 Homework & diary</div><div>📊 Results & report card</div><div>🚌 School bus tracking</div><div class="bn">🗣 পুরোটাই বাংলায়</div></div>
+    <div class="stores"><span>Get it on<b>Play Store</b></span><span>Download on<b>App Store</b></span></div>
+  </div>
+  <div class="phs">
+    <div class="ph"><div class="s"><div class="t"><small>Tasnim's day · Class 6</small><b>Present ✓ 7:48 am</b></div><div class="b">
+      <div class="it"><b>Homework · Math</b><span>Exercise 4.2, Q1–8 · due Tue</span></div>
+      <div class="it"><b>Notice</b><span>Victory Day programme, Dec 16, 9 am</span></div>
+      <div class="it"><b>Class test · Science</b><span>18 / 20 · Well done!</span></div>
+      <div class="it"><b>Teacher's note</b><span>Very active in group work today.</span></div>
+    </div></div></div>
+    <div class="ph"><div class="s"><div class="t" style="background:#d9602b"><small>Fees due</small><b>৳3,850</b></div><div class="b">
+      <div class="it"><b>December tuition</b><span>৳3,200</span></div>
+      <div class="it"><b>Transport</b><span>৳650</span></div>
+      <div class="it" style="background:#13293d;color:#fff;text-align:center"><b>Pay with bKash</b></div>
+      <div class="it" style="text-align:center"><b>Pay with Nagad</b></div>
+      <div class="it"><b>Last paid</b><span>Nov 6 · Receipt #G-20419</span></div>
+    </div></div></div>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <div class="st4">
+    <div style="background:#e0f4f6"><b>920</b><span>schools & madrasas</span></div>
+    <div style="background:#ffe9dc"><b>4.6L</b><span>students managed</span></div>
+    <div style="background:#f3efe7"><b>1.2 cr</b><span>SMS sent to parents in 2026</span></div>
+    <div style="background:#dcf3e3"><b>5 hrs</b><span>saved per teacher, every week</span></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w ctr">
+  <span class="eyb">Pricing</span><h2 style="margin-top:18px">Fair pricing, <i>per student</i>.</h2>
+  <p class="sub">Pay only for enrolled students. All plans include the parent app, training and Bangla phone support.</p>
+  <div class="sw"><span>Monthly</span><span class="on">Yearly <em>save 2 months</em></span></div>
+  <div class="prc">
+    <div class="pc"><div class="ic">Kindergarten</div><h3>Kuri</h3><p class="d">Up to 300 students</p><div class="pr">৳12<small> /student/month</small></div><p class="yr">Min. ৳1,500/month · ৳15 monthly</p><a class="btn bo">Start free</a><ul><li>Attendance & SMS</li><li>Fees & receipts</li><li>Notices</li><li>Parent app</li></ul></div>
+    <div class="pc hot"><div class="ic">Most schools</div><h3>Shikha</h3><p class="d">Up to 2,000 students</p><div class="pr">৳20<small> /student/month</small></div><p class="yr">Min. ৳4,000/month · ৳25 monthly</p><a class="btn bp">Start free</a><ul><li>Everything in Kuri</li><li>Exams, results & report cards</li><li>Class routine</li><li>Online fee payment</li><li>Teacher HR & salary</li></ul></div>
+    <div class="pc"><div class="ic">Groups & colleges</div><h3>Prodip</h3><p class="d">Multi-campus, 2,000+ students</p><div class="pr">Custom</div><p class="yr">Volume pricing for groups</p><a class="btn bt">Talk to us</a><ul><li>Everything in Shikha</li><li>Multiple campuses</li><li>Transport & hostel</li><li>Custom report formats</li><li>Dedicated manager</li></ul></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w">
+  <div class="ctr"><span class="eyb">Compare</span><h2 style="margin-top:18px">Ghonta vs. the <i>register book</i>.</h2></div>
+  <table class="cmp">
+    <tr><th></th><th>Ghonta</th><th>Paper registers</th><th>Generic school software</th></tr>
+    <tr><td>Attendance time per class</td><td class="u">30 sec</td><td>5–8 min</td><td>2 min</td></tr>
+    <tr><td>Parent SMS in Bangla</td><td class="u">Automatic</td><td class="n">✕</td><td>Extra cost</td></tr>
+    <tr><td>Online fee payment</td><td class="u">bKash, Nagad, card</td><td class="n">✕</td><td>Card only</td></tr>
+    <tr><td>Board GPA calculation</td><td class="u">Built in</td><td>By hand</td><td>Partly</td></tr>
+    <tr><td>Parent mobile app</td><td class="u">Free</td><td class="n">✕</td><td class="n">✕</td></tr>
+    <tr><td>Training at your school</td><td class="u">Included</td><td>—</td><td>Paid</td></tr>
+  </table>
+</div></section>
+
+<section style="padding-top:40px"><div class="w secw">
+  <div>
+    <span class="eyb">Safety & privacy</span>
+    <h2 style="margin-top:18px">Children's data, <i>protected</i> like it should be.</h2>
+    <div class="sg">
+      <div><b>Encrypted always</b><span>In transit and at rest, with daily backups.</span></div>
+      <div><b>Role-based access</b><span>Teachers see only their own classes.</span></div>
+      <div><b>No ads, ever</b><span>We never sell or share student data.</span></div>
+      <div><b>Parent consent</b><span>Photos and records shared only with permission.</span></div>
+    </div>
+  </div>
+  <div class="perm"><h3 style="font-size:28px;margin-bottom:14px">Who can see what</h3>
+    <table><tr><th>Data</th><th>Principal</th><th>Class teacher</th><th>Parent</th></tr>
+      <tr><td>Attendance</td><td class="y">All</td><td class="y">Own class</td><td class="y">Own child</td></tr>
+      <tr><td>Exam marks</td><td class="y">All</td><td class="y">Own subject</td><td class="y">Own child</td></tr>
+      <tr><td>Fee ledger</td><td class="y">All</td><td class="o">—</td><td class="y">Own child</td></tr>
+      <tr><td>Teacher salary</td><td class="y">All</td><td class="o">—</td><td class="o">—</td></tr>
+      <tr><td>Medical notes</td><td class="y">All</td><td class="y">Own class</td><td class="y">Own child</td></tr>
+    </table></div>
+</div></section>
+
+<section style="background:#fff"><div class="w ctr">
+  <span class="eyb">Stories from schools</span><h2 style="margin-top:18px">Heard in the <i>staff room</i>.</h2>
+  <div class="qs">
+    <div class="qc"><div class="mk">“</div><p>Fee collection used to mean a two-week queue at the office. This term 70% of parents paid from home, in the first five days.</p><div class="who"><span class="av" style="background:#0b7285">NS</span><div><b>N. Sultana</b><small>Principal, girls' high school, Narayanganj</small></div></div></div>
+    <div class="qc"><div class="mk">“</div><p>Result day was three sleepless nights of tabulation. Now we publish the morning after the last exam.</p><div class="who"><span class="av" style="background:#d9602b">AR</span><div><b>A. Rahim</b><small>Exam controller, school & college, Rajshahi</small></div></div></div>
+    <div class="qc"><div class="mk">“</div><p class="bn">"মেয়ে স্কুলে পৌঁছালেই মেসেজ পাই। অফিসে বসেও নিশ্চিন্ত থাকি।"</p><div class="who"><span class="av" style="background:#13293d">FK</span><div><b>F. Khatun</b><small>Parent, Class 4, Sylhet</small></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="w faqw">
+  <div><span class="eyb">FAQ</span><h2 style="margin:18px 0 20px">Questions from <i>principals</i>.</h2><p style="color:#51606e;font-size:20px">Need more help? Call 09XXX-XXXXXX, Saturday to Thursday, 9am–6pm.</p></div>
+  <div>
+    <div class="fa op"><b>Is Ghonta suitable for madrasas and English-medium schools?</b><p>Yes. You can set up Alia, Qawmi, Bangla and English medium curricula, each with its own subjects, grading and report card design.</p></div>
+    <div class="fa"><b>What if parents don't have smartphones?</b></div>
+    <div class="fa"><b>Can we import our existing student data?</b></div>
+    <div class="fa"><b>How are online fee payments settled?</b></div>
+    <div class="fa"><b>Do teachers need training?</b></div>
+    <div class="fa"><b>Can we use it for a coaching centre?</b></div>
+  </div>
+</div></section>
+
+<section class="cta" style="padding-top:0"><div class="w">
+  <div class="tx"><span class="eyb">Free for 30 days</span><h2>Ring in the new term with Ghonta.</h2><p>Free setup, free training and 30 days to try every feature with your real students.</p><p class="bn" style="font-size:26px;font-weight:700;color:#13293d">নতুন বছর, নতুন ঘণ্টা।</p><div style="display:flex;gap:14px;margin-top:10px"><a class="btn bt">Book a free demo</a><a class="btn bo">09XXX-XXXXXX</a></div></div>
+  <div class="im"></div>
+</div></section>
+
+<footer><div class="w">
+  <div class="g">
+    <div><div class="logo" style="margin-bottom:18px;color:#13293d"><span class="bell"></span>Ghonta</div><p>School management software made in Bangladesh, for Bangladeshi schools.</p><p style="margin-top:12px">Holding 9, Upashahar, Rajshahi</p></div>
+    <div><h4>Product</h4><li>Attendance</li><li>Fees</li><li>Exams</li><li>Routine</li><li>Parent app</li></div>
+    <div><h4>Schools</h4><li>Kindergarten</li><li>High school</li><li>Madrasa</li><li>College</li></div>
+    <div><h4>Company</h4><li>About</li><li>Careers</li><li>Blog</li><li>Partners</li></div>
+    <div><h4>Contact</h4><li>09XXX-XXXXXX</li><li>hello@ghonta.com.bd</li><li>Help centre</li></div>
+  </div>
+  <div class="fbt"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Child data policy</span></div>
+</div></footer>
+<script>
+var r=document.getElementById('roll'),n=['Afia','Bijoy','Chaity','Dipu','Eshita','Farhan','Gazi','Habiba','Ishraq','Jarin','Kabbo','Lamia','Mahin','Tasnim','Oishi','Priom','Rafa','Sami'],col=['#0b7285','#d9602b','#13293d','#7a9e3b'];
+n.forEach(function(x,i){var c=(i==13||i==6)?'x':(i==9?'l':'p');r.innerHTML+='<div class="'+c+'"><div class="a" style="background:'+col[i%4]+'">'+x[0]+'</div>'+x+'<br><b style="font-size:11px">'+(c=='x'?'Absent':c=='l'?'Late':'Present')+'</b></div>';});
+</script>
+</body>
+</html>

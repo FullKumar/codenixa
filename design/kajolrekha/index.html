@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kajolrekha Beauty Lounge</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fdf1ee;color:#3a1830;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.w{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI"}
+.blk{font-family:"Segoe UI Black","Arial Black",sans-serif;font-weight:900}
+.it{font-family:Georgia,serif;font-style:italic;font-weight:400}
+h2{font-family:"Segoe UI Black","Arial Black";font-size:76px;line-height:1;letter-spacing:-2px;color:#3a1830}
+h2 .it{color:#d0216f;letter-spacing:0}
+.lab{display:inline-block;background:#3a1830;color:#fdf1ee;font-size:13px;letter-spacing:3px;text-transform:uppercase;padding:7px 16px;border-radius:30px;margin-bottom:22px;font-weight:600}
+.btn{display:inline-block;padding:20px 40px;border-radius:50px;background:#d0216f;color:#fff;font-weight:700;font-size:17px;box-shadow:0 10px 24px rgba(208,33,111,.25)}
+.btn.d{background:#3a1830;box-shadow:none}
+.btn.o{background:transparent;color:#3a1830;border:2px solid #3a1830;box-shadow:none}
+section{padding:90px 0}
+.promo{background:#d0216f;color:#fff;text-align:center;padding:12px;font-size:15px;font-weight:600;letter-spacing:.5px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
+.logo{font-family:Georgia;font-style:italic;font-size:40px;color:#3a1830;line-height:1}
+.logo b{font-family:"Segoe UI Black";font-style:normal;color:#d0216f}
+.logo small{display:block;font-family:"Segoe UI";font-style:normal;font-size:11px;letter-spacing:5px;color:#9a6a85;margin-top:6px}
+nav ul{display:flex;gap:34px;list-style:none;font-weight:600;font-size:16px}
+nav ul li.on{color:#d0216f}
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 820px;gap:40px;align-items:center;padding:30px 0 70px}
+.hero h1{font-family:"Segoe UI Black";font-size:124px;line-height:.95;letter-spacing:-4px}
+.hero h1 .it{color:#d0216f;letter-spacing:-1px;font-size:132px}
+.hero .bn{font-size:32px;color:#9a3a6a;margin:22px 0 10px}
+.hero p{font-size:21px;max-width:620px;color:#6b4560;margin-bottom:38px}
+.hv{position:relative;height:820px}
+.hv .c1{position:absolute;right:20px;top:0;width:600px;height:600px;border-radius:50%;overflow:hidden;border:14px solid #fff;box-shadow:0 30px 60px rgba(58,24,48,.15)}
+.hv .c2{position:absolute;left:0;bottom:20px;width:330px;height:420px;border-radius:200px;overflow:hidden;border:12px solid #fff}
+.hv .c3{position:absolute;right:0;bottom:0;width:240px;height:240px;border-radius:50%;overflow:hidden;border:10px solid #fff}
+.hv img{width:100%;height:100%;object-fit:cover}
+.hv .blob{position:absolute;left:90px;top:40px;width:240px;height:240px;border-radius:50%;background:#f7c7d6}
+.hv .rate{position:absolute;left:330px;bottom:120px;background:#fff;border-radius:24px;padding:20px 26px;box-shadow:0 20px 40px rgba(58,24,48,.12);z-index:3}
+.hv .rate b{font-family:"Segoe UI Black";font-size:40px;color:#d0216f;line-height:1}
+.hv .rate span{font-size:14px;color:#6b4560;display:block}
+.hv .stk{position:absolute;right:540px;top:40px;width:150px;height:150px;border-radius:50%;background:#3a1830;color:#fdf1ee;display:grid;place-items:center;text-align:center;font-size:14px;line-height:1.2;transform:rotate(-12deg);z-index:3}
+.hv .stk b{font-family:"Segoe UI Black";font-size:34px;display:block;color:#ffb3cf}
+.cats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.cats span{background:#fff;border-radius:50px;padding:16px 30px;font-weight:700;font-size:18px;display:flex;align-items:center;gap:10px}
+.cats span i{width:30px;height:30px;border-radius:50%;background:#f7c7d6;display:inline-block;font-style:normal;text-align:center;line-height:30px;font-size:15px;color:#d0216f}
+.cats span.on{background:#3a1830;color:#fff}
+/* menu */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:50px}
+.mb{background:#fff;border-radius:34px;padding:44px 48px}
+.mb h3{font-family:"Segoe UI Black";font-size:34px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.mb h3 span{font-family:"Nirmala UI";font-weight:400;font-size:22px;color:#9a3a6a}
+.it2{display:grid;grid-template-columns:1fr 110px 120px;align-items:baseline;padding:16px 0;border-bottom:1px dashed #efd3dc;gap:10px}
+.it2 b{font-size:19px;font-weight:600}
+.it2 small{display:block;font-size:14px;color:#9a7a8c;font-weight:400}
+.it2 .du{font-size:15px;color:#9a7a8c;text-align:right}
+.it2 .p{font-family:"Segoe UI Black";font-size:22px;text-align:right;color:#d0216f}
+.it2 .new{background:#ffe066;color:#3a1830;font-size:11px;padding:2px 8px;border-radius:10px;margin-left:8px;vertical-align:3px;font-weight:700}
+/* picker */
+.pk{display:grid;grid-template-columns:1fr 560px;gap:40px;background:#3a1830;border-radius:40px;padding:70px;color:#fdf1ee}
+.pk h2{color:#fff}
+.pk h2 .it{color:#ffb3cf}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.op{border:2px solid #5a3050;border-radius:22px;padding:22px;position:relative}
+.op.on{border-color:#ffb3cf;background:#4b2040}
+.op b{display:block;font-size:18px}
+.op span{font-size:14px;color:#c9a3b9}
+.op em{font-style:normal;font-family:"Segoe UI Black";color:#ffb3cf;font-size:20px;display:block;margin-top:8px}
+.op.on:after{content:"✓";position:absolute;right:16px;top:16px;width:28px;height:28px;border-radius:50%;background:#ffb3cf;color:#3a1830;text-align:center;line-height:28px;font-weight:900}
+.sum{background:#fdf1ee;color:#3a1830;border-radius:30px;padding:40px}
+.sum h3{font-family:"Segoe UI Black";font-size:28px}
+.sum .ln{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0d6df;font-size:17px}
+.sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 6px}
+.sum .tot b{font-family:"Segoe UI Black";font-size:54px;color:#d0216f}
+.sum .sv{background:#ffe066;border-radius:14px;padding:12px 16px;font-size:15px;margin:14px 0 24px;font-weight:600}
+/* bridal */
+.br{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:28px;margin-top:50px}
+.bc{border-radius:34px;padding:44px;background:#fff;position:relative;overflow:hidden}
+.bc.ph{padding:0;min-height:640px}
+.bc.ph img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.bc.ph .ov{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(253,241,238,.95);border-radius:24px;padding:28px}
+.bc.ph .ov b{font-family:"Segoe UI Black";font-size:30px;display:block}
+.bc .nm{font-size:14px;letter-spacing:3px;text-transform:uppercase;font-weight:700;color:#9a3a6a}
+.bc h3{font-family:Georgia;font-style:italic;font-size:44px;font-weight:400;margin:6px 0}
+.bc .p{font-family:"Segoe UI Black";font-size:58px;color:#d0216f;line-height:1.1}
+.bc ul{list-style:none;margin:22px 0 28px}
+.bc li{padding:9px 0;border-bottom:1px solid #f5e0e7;font-size:16px}
+.bc li:before{content:"✦ ";color:#d0216f}
+.bc.hot{background:#d0216f;color:#fff}
+.bc.hot .nm{color:#ffd6e5}.bc.hot .p{color:#fff}.bc.hot li{border-color:rgba(255,255,255,.25)}.bc.hot li:before{color:#ffe066}
+.bc.hot .btn{background:#fff;color:#d0216f}
+/* stylists */
+.sty{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:50px}
+.sy{background:#fff;border-radius:30px;padding:34px 26px;text-align:center}
+.sy .av{width:150px;height:150px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-family:Georgia;font-style:italic;font-size:56px;color:#fff;border:6px solid #fdf1ee;box-shadow:0 0 0 2px #f7c7d6}
+.sy b{font-size:21px;display:block}
+.sy .r{color:#d0216f;font-size:14px;font-weight:700}
+.sy p{font-size:14px;color:#9a7a8c;margin-top:8px}
+.sy .st{margin-top:12px;font-size:14px;color:#3a1830}
+/* transformations */
+.trf{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.tf{background:#fff;border-radius:34px;padding:36px}
+.sw{display:flex;align-items:center;gap:16px;height:200px}
+.sw .s{flex:1;height:100%;border-radius:24px;position:relative}
+.sw .s span{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.9);font-size:12px;font-weight:700;padding:3px 10px;border-radius:10px;letter-spacing:1px}
+.sw .ar{font-family:"Segoe UI Black";font-size:30px;color:#d0216f}
+.tf h3{font-family:"Segoe UI Black";font-size:26px;margin-top:24px}
+.tf p{font-size:16px;color:#6b4560;margin-top:6px}
+.tf .meta{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tf .meta span{font-size:13px;background:#fdf1ee;padding:5px 12px;border-radius:20px;font-weight:600}
+.meter{height:200px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.meter div{font-size:14px;font-weight:700}
+.meter .bar{height:18px;border-radius:10px;background:#f5e0e7;margin-top:6px;overflow:hidden}
+.meter .bar i{display:block;height:100%;border-radius:10px}
+/* gallery */
+.gl{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:300px 300px;gap:18px;margin-top:50px}
+.gl img{width:100%;height:100%;object-fit:cover;border-radius:28px}
+.gl .t{grid-row:span 2;border-radius:200px}
+.gl .x{grid-column:span 2}
+/* offers */
+.ofs{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:50px}
+.of{border-radius:34px;padding:44px;position:relative;overflow:hidden;min-height:330px}
+.of .big{font-family:"Segoe UI Black";font-size:100px;line-height:.9;letter-spacing:-3px}
+.of h3{font-size:26px;font-family:"Segoe UI Black";margin:16px 0 8px}
+.of p{font-size:16px}
+.of .ex{position:absolute;right:30px;top:30px;font-size:13px;font-weight:700;border:2px solid currentColor;border-radius:20px;padding:4px 12px}
+/* club */
+.club{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.gc{width:640px;height:400px;border-radius:34px;background:radial-gradient(circle at 85% 15%,#ffb3cf 0 90px,transparent 91px),linear-gradient(135deg,#d0216f,#7a1550);color:#fff;padding:44px;position:relative;box-shadow:0 30px 60px rgba(122,21,80,.35)}
+.gc .lg{font-family:Georgia;font-style:italic;font-size:38px}
+.gc .tier{display:inline-block;background:#ffe066;color:#3a1830;font-weight:800;font-size:13px;padding:5px 14px;border-radius:20px;letter-spacing:2px;margin-top:10px}
+.gc .pts{position:absolute;left:44px;bottom:44px}
+.gc .pts b{font-family:"Segoe UI Black";font-size:64px;line-height:1;display:block}
+.gc .pts span{font-size:14px;letter-spacing:2px}
+.gc .nm{position:absolute;right:44px;bottom:44px;text-align:right;font-size:14px;letter-spacing:2px}
+.gc .nm b{display:block;font-size:24px;letter-spacing:0}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.tiers div{background:#fff;border-radius:22px;padding:22px}
+.tiers b{font-family:"Segoe UI Black";font-size:20px;display:block}
+.tiers span{font-size:14px;color:#6b4560}
+/* booking */
+.bk{background:#fff;border-radius:40px;padding:70px;display:grid;grid-template-columns:480px 1fr;gap:70px}
+.steps{list-style:none;margin-top:30px}
+.steps li{display:flex;gap:18px;align-items:center;padding:16px 0;font-size:18px;font-weight:600}
+.steps li i{width:44px;height:44px;border-radius:50%;background:#fdf1ee;display:grid;place-items:center;font-style:normal;font-family:"Segoe UI Black";color:#d0216f}
+.steps li.on i{background:#d0216f;color:#fff}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.fm label{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.fm .in{background:#fdf1ee;border-radius:18px;padding:18px 22px;color:#9a7a8c}
+.fm .s2{grid-column:span 2}
+.who{display:flex;gap:14px}
+.who div{flex:1;border:2px solid #f0d6df;border-radius:20px;padding:14px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:600}
+.who div.on{border-color:#d0216f;background:#fff5f8}
+.mini{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:Georgia;font-style:italic;font-size:18px;flex-shrink:0}
+.slt{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.slt span{text-align:center;padding:14px 0;border-radius:16px;border:2px solid #f0d6df;font-weight:600;font-size:15px}
+.slt span.on{background:#3a1830;color:#fff;border-color:#3a1830}
+.slt span.x{color:#ccb;text-decoration:line-through}
+/* testimonials */
+.tst{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:50px}
+.tq{background:#fff;border-radius:30px;padding:36px}
+.tq .s{color:#d0216f;letter-spacing:3px}
+.tq p{font-size:17px;margin:14px 0 22px;color:#4b2a40}
+.tq .u{display:flex;gap:12px;align-items:center;font-size:14px;color:#9a7a8c}
+.tq .u b{display:block;color:#3a1830;font-size:16px}
+/* hygiene */
+.hy{background:#f7c7d6;border-radius:40px;padding:50px 60px;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.hy b{font-family:"Segoe UI Black";font-size:22px;display:block;margin:10px 0 4px}
+.hy span{font-size:15px;color:#5a2a48}
+.hy i{font-style:normal;font-size:30px}
+/* faq */
+.fq{display:grid;grid-template-columns:480px 1fr;gap:80px}
+.qa div{background:#fff;border-radius:24px;padding:26px 32px;margin-bottom:14px}
+.qa b{font-size:19px;display:flex;justify-content:space-between}
+.qa b:after{content:"+";color:#d0216f;font-family:"Segoe UI Black";font-size:24px;line-height:1}
+.qa .op2 b:after{content:"−"}
+.qa p{font-size:16px;color:#6b4560;margin-top:10px}
+/* branches */
+.brn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.bx{background:#fff;border-radius:34px;padding:40px}
+.bx h3{font-family:"Segoe UI Black";font-size:30px}
+.bx p{color:#6b4560;font-size:16px;margin-top:10px}
+.bx .tag{display:inline-block;font-size:13px;font-weight:700;background:#fdf1ee;padding:4px 12px;border-radius:20px;margin-top:14px;color:#d0216f}
+footer{background:#3a1830;color:#e9cfdc;padding:80px 0 40px;margin-top:60px;border-radius:60px 60px 0 0}
+.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:50px}
+footer h4{font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#ffb3cf;margin-bottom:16px}
+footer li{list-style:none;font-size:16px;padding:4px 0;color:#d9b9ca}
+.copy{margin-top:60px;padding-top:26px;border-top:1px solid #5a3050;display:flex;justify-content:space-between;font-size:15px;color:#b893a8}
+</style></head><body>
+<div class="promo">Winter Glow Week: 25% off all facials till 31 December &nbsp;✦&nbsp; <span class="bn">শীতের ত্বকে নতুন উজ্জ্বলতা</span> &nbsp;✦&nbsp; Home service now in Banani &amp; Gulshan</div>
+<div class="w">
+<nav><div class="logo"><b>Kajol</b>rekha<small>BEAUTY LOUNGE · WOMEN ONLY</small></div>
+<ul><li class="on">Services</li><li>Bridal</li><li>Stylists</li><li>Offers</li><li>Glow Club</li><li>Contact</li></ul>
+<div style="display:flex;gap:18px;align-items:center"><span style="font-weight:600">09XXX-XXXXXX</span><span class="btn" style="padding:15px 30px;font-size:15px">Book now</span></div></nav>
+
+<div class="hero"><div><span class="lab">Banani · Uttara · Home service</span>
+<h1>Your glow,<br><span class="it">our craft.</span></h1>
+<div class="bn">কাজলরেখায় আপনার সাজ, আপনার মতো করে</div>
+<p>Hair, skin, makeup, nails and bridal styling by a team of 22 women experts. Private cabins, sealed tools and products you can trust.</p>
+<span class="btn">Book an appointment</span>&nbsp;&nbsp;&nbsp;<span class="btn o">See price list</span>
+<div style="display:flex;gap:44px;margin-top:46px"><div><b class="blk" style="font-size:40px">12k+</b><div style="font-size:15px;color:#6b4560">happy clients</div></div><div><b class="blk" style="font-size:40px">850+</b><div style="font-size:15px;color:#6b4560">brides styled</div></div><div><b class="blk" style="font-size:40px">9 yrs</b><div style="font-size:15px;color:#6b4560">in Banani</div></div></div>
+</div>
+<div class="hv"><div class="blob"></div><div class="c1"><img src="img/b2.jpg" alt="" style="object-position:50% 35%"></div><div class="c2"><img src="img/b11.jpg" alt="" style="object-position:50% 30%"></div><div class="c3"><img src="img/b10.jpg" alt=""></div>
+<div class="stk"><div><b>-25%</b>all facials<br>this week</div></div>
+<div class="rate"><b>4.9 ★</b><span>2,300+ Google &amp; Facebook reviews</span></div></div>
+</div>
+
+<div class="cats"><span class="on"><i>✂</i>Hair</span><span><i>❀</i>Skin &amp; Facial</span><span><i>✦</i>Makeup</span><span><i>♛</i>Bridal</span><span><i>◍</i>Nails</span><span><i>✿</i>Mehedi</span><span><i>◌</i>Spa &amp; Massage</span><span><i>⌂</i>Home service</span></div>
+</div>
+
+<section><div class="w"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><span class="lab">Service menu</span><h2>Prices, plain <span class="it">&amp; simple</span></h2></div><p style="max-width:520px;color:#6b4560">Prices include VAT. Final hair prices depend on length — your stylist will confirm before starting.</p></div>
+<div class="menu">
+<div class="mb"><h3>Hair <span>চুল</span></h3>
+<div class="it2"><div><b>Haircut &amp; blow-dry</b><small>Consultation, wash, cut, style</small></div><div class="du">60 min</div><div class="p">৳1,200</div></div>
+<div class="it2"><div><b>Keratin smoothing</b><small>Shoulder length · lasts 3–4 months</small></div><div class="du">3 hrs</div><div class="p">৳8,500</div></div>
+<div class="it2"><div><b>Global hair colour</b><small>Ammonia-free colour, any shade</small></div><div class="du">2 hrs</div><div class="p">৳4,500</div></div>
+<div class="it2"><div><b>Balayage highlights<span class="new">NEW</span></b><small>Hand-painted, toner included</small></div><div class="du">3.5 hrs</div><div class="p">৳9,000</div></div>
+<div class="it2"><div><b>Hair spa &amp; oil massage</b><small>Deep conditioning for dry winter hair</small></div><div class="du">45 min</div><div class="p">৳1,500</div></div>
+</div>
+<div class="mb"><h3>Skin &amp; Facial <span>ত্বক</span></h3>
+<div class="it2"><div><b>Signature glow facial</b><small>Cleanse, exfoliate, mask, massage</small></div><div class="du">75 min</div><div class="p">৳2,800</div></div>
+<div class="it2"><div><b>Hydra facial</b><small>Deep cleanse with serum infusion</small></div><div class="du">60 min</div><div class="p">৳4,200</div></div>
+<div class="it2"><div><b>Gold radiance facial</b><small>Popular before weddings &amp; events</small></div><div class="du">90 min</div><div class="p">৳3,500</div></div>
+<div class="it2"><div><b>Full-face threading</b><small>Brows, upper lip, chin</small></div><div class="du">20 min</div><div class="p">৳350</div></div>
+<div class="it2"><div><b>Full-body waxing</b><small>Rica wax, private cabin</small></div><div class="du">90 min</div><div class="p">৳3,200</div></div>
+</div>
+<div class="mb"><h3>Makeup &amp; Mehedi <span>সাজ</span></h3>
+<div class="it2"><div><b>Party makeup</b><small>HD base, lashes, hairdo</small></div><div class="du">90 min</div><div class="p">৳3,500</div></div>
+<div class="it2"><div><b>Engagement look</b><small>Airbrush base, saree draping</small></div><div class="du">2 hrs</div><div class="p">৳7,500</div></div>
+<div class="it2"><div><b>Mehedi — both hands</b><small>Front &amp; back, up to the wrist</small></div><div class="du">60 min</div><div class="p">৳1,800</div></div>
+<div class="it2"><div><b>Bridal mehedi</b><small>Hands to elbow + feet</small></div><div class="du">4 hrs</div><div class="p">৳6,000</div></div>
+</div>
+<div class="mb"><h3>Nails &amp; Spa <span>নখ ও স্পা</span></h3>
+<div class="it2"><div><b>Classic manicure</b><small>Shape, cuticle care, polish</small></div><div class="du">40 min</div><div class="p">৳900</div></div>
+<div class="it2"><div><b>Gel extensions</b><small>Full set with simple art</small></div><div class="du">2 hrs</div><div class="p">৳3,800</div></div>
+<div class="it2"><div><b>Spa pedicure</b><small>Soak, scrub, mask, massage</small></div><div class="du">60 min</div><div class="p">৳1,600</div></div>
+<div class="it2"><div><b>Aroma body massage</b><small>Full body, private room</small></div><div class="du">60 min</div><div class="p">৳3,000</div></div>
+</div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div class="pk">
+<div><span class="lab" style="background:#ffb3cf;color:#3a1830">Build your visit</span><h2>Pick services,<br>see your <span class="it">total</span></h2><p style="color:#c9a3b9;margin-top:16px;font-size:19px">Combine two or more services in one visit and save up to 15%.</p>
+<div class="opts">
+<div class="op on"><b>Haircut &amp; blow-dry</b><span>60 min</span><em>৳1,200</em></div>
+<div class="op"><b>Keratin smoothing</b><span>3 hrs</span><em>৳8,500</em></div>
+<div class="op on"><b>Signature glow facial</b><span>75 min</span><em>৳2,800</em></div>
+<div class="op"><b>Party makeup</b><span>90 min</span><em>৳3,500</em></div>
+<div class="op on"><b>Spa pedicure</b><span>60 min</span><em>৳1,600</em></div>
+<div class="op"><b>Gel extensions</b><span>2 hrs</span><em>৳3,800</em></div>
+</div></div>
+<div class="sum"><h3>Your visit</h3><p style="font-size:15px;color:#9a7a8c;margin-bottom:12px">Saturday · 3 services · about 3 hrs 15 min</p>
+<div class="ln"><span>Haircut &amp; blow-dry</span><b>৳1,200</b></div>
+<div class="ln"><span>Signature glow facial</span><b>৳2,800</b></div>
+<div class="ln"><span>Spa pedicure</span><b>৳1,600</b></div>
+<div class="ln"><span>Combo discount (10%)</span><b style="color:#2a8a5a">−৳560</b></div>
+<div class="tot"><span style="font-weight:700">Total</span><b>৳5,040</b></div>
+<div class="sv">✦ You earn 504 Glow Club points on this visit</div>
+<span class="btn" style="width:100%;text-align:center">Choose date &amp; stylist →</span></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><span class="lab">Bridal packages</span><h2>For your <span class="it">big days</span></h2></div><p class="bn" style="font-size:26px;color:#9a3a6a">গায়ে হলুদ থেকে বৌভাত — পুরো সাজ এক জায়গায়</p></div>
+<div class="br">
+<div class="bc ph"><img src="img/b17.jpg" alt="" style="object-position:60% 30%"><div class="ov"><b>Trial session free</b><span style="color:#6b4560">Book any bridal package and get a full makeup trial two weeks before your wedding.</span></div></div>
+<div class="bc"><div class="nm">Gaye Holud</div><h3>Haldi Glow</h3><div class="p">৳12,000</div><ul><li>Natural makeup &amp; hairdo</li><li>Fresh flower jewellery setting</li><li>Mehedi for both hands</li><li>Pre-event glow facial</li><li>Saree draping</li></ul><span class="btn o">Enquire</span></div>
+<div class="bc hot"><div class="nm">Biye + Bou-bhat</div><h3>Full Bridal</h3><div class="p">৳38,000</div><ul><li>Two full bridal looks (HD/airbrush)</li><li>Lashes, hair extensions, dupatta setting</li><li>Bridal mehedi hands &amp; feet</li><li>3 pre-bridal facials + body polish</li><li>Makeup for 2 family members</li><li>Artist travels to your venue</li></ul><span class="btn">Book a consultation</span></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><span class="lab">Our team</span><h2>Meet your <span class="it">stylists</span></h2>
+<div class="sty">
+<div class="sy"><div class="av" style="background:#d0216f">Rn</div><b>Rumana N.</b><div class="r">Creative director</div><p>Bridal &amp; airbrush makeup · 15 yrs</p><div class="st">★ 4.98 · 1,200 clients</div></div>
+<div class="sy"><div class="av" style="background:#7a1550">Tj</div><b>Tania J.</b><div class="r">Senior hair stylist</div><p>Colour, balayage, keratin · 10 yrs</p><div class="st">★ 4.95 · 980 clients</div></div>
+<div class="sy"><div class="av" style="background:#e07a9b">Mk</div><b>Moumita K.</b><div class="r">Skin therapist</div><p>Facials, acne care, peels · 8 yrs</p><div class="st">★ 4.96 · 760 clients</div></div>
+<div class="sy"><div class="av" style="background:#b5527d">Pa</div><b>Popy A.</b><div class="r">Mehedi artist</div><p>Bridal &amp; Arabic designs · 12 yrs</p><div class="st">★ 4.99 · 1,500 clients</div></div>
+<div class="sy"><div class="av" style="background:#c98a6b">Sr</div><b>Sumi R.</b><div class="r">Nail technician</div><p>Gel, acrylic, nail art · 6 yrs</p><div class="st">★ 4.93 · 640 clients</div></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div style="display:flex;justify-content:space-between;align-items:flex-end"><div><span class="lab">Before → after</span><h2>Transformations, <span class="it">shown kindly</span></h2></div><p style="max-width:520px;color:#6b4560">We never post client faces without consent. These cards show the shade, texture and skin changes our clients asked for.</p></div>
+<div class="trf">
+<div class="tf"><div class="sw"><div class="s" style="background:linear-gradient(160deg,#2a1a14,#3b261d)"><span>BEFORE · 1N</span></div><div class="ar">→</div><div class="s" style="background:linear-gradient(160deg,#3b261d 0%,#6b3f26 45%,#c48a52 100%)"><span>AFTER · CARAMEL</span></div></div>
+<h3>Caramel balayage</h3><p>Natural black hair lifted to soft caramel at the ends, without bleaching the roots.</p><div class="meta"><span>Tania J.</span><span>3.5 hrs</span><span>৳9,000</span></div></div>
+<div class="tf"><div class="meter"><div>Dryness (before) <div class="bar"><i style="width:82%;background:#c98a6b"></i></div></div><div>Dryness (after 4 sessions) <div class="bar"><i style="width:24%;background:#d0216f"></i></div></div><div>Clients who rebooked <div class="bar"><i style="width:91%;background:#7a1550"></i></div></div></div>
+<h3>Winter skin rescue</h3><p>A course of four hydra facials for dull, flaky winter skin, two weeks apart.</p><div class="meta"><span>Moumita K.</span><span>4 × 60 min</span><span>৳14,000</span></div></div>
+<div class="tf"><div class="sw"><div class="s" style="background:repeating-linear-gradient(90deg,#4a2b20 0 6px,#3b2219 6px 9px,#5a3626 9px 14px)"><span>FRIZZY</span></div><div class="ar">→</div><div class="s" style="background:linear-gradient(90deg,#3b2219,#4a2b20 30%,#3b2219 60%,#4a2b20)"><span>SMOOTH</span></div></div>
+<h3>Keratin for humid Dhaka</h3><p>Frizz control that survives monsoon months. Results last 3 to 4 months.</p><div class="meta"><span>Tania J.</span><span>3 hrs</span><span>৳8,500</span></div></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><span class="lab">Gallery</span><h2>Inside <span class="it">Kajolrekha</span></h2>
+<div class="gl"><img class="t" src="img/b6.jpg" alt=""><img class="x" src="img/b1.jpg" alt=""><img src="img/b9.jpg" alt=""><img src="img/b14.jpg" alt=""><img src="img/b12.jpg" alt=""><img class="x" src="img/b5.jpg" alt="" style="object-position:70% 50%"><img src="img/b15.jpg" alt=""></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><span class="lab">Offers &amp; packages</span><h2>This month's <span class="it">treats</span></h2>
+<div class="ofs">
+<div class="of" style="background:#d0216f;color:#fff"><span class="ex">till 31 Dec</span><div class="big">25%</div><h3>Winter Glow Week</h3><p>25% off every facial, including Hydra and Gold radiance.</p></div>
+<div class="of" style="background:#ffe066"><span class="ex">Wednesdays</span><div class="big">৳1,999</div><h3>Midweek Me-Time</h3><p>Hair spa + manicure + threading. Save ৳750 every Wednesday.</p></div>
+<div class="of" style="background:#3a1830;color:#fff"><span class="ex">with ID</span><div class="big">15%</div><h3>Students &amp; first-timers</h3><p class="bn" style="font-size:18px">ছাত্রী ও প্রথমবারের অতিথিদের জন্য ১৫% ছাড়</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w club">
+<div><div class="gc"><div class="lg">Kajolrekha</div><span class="tier">GOLD MEMBER</span><div class="pts"><b>2,450</b><span>GLOW POINTS</span></div><div class="nm">MEMBER<b>Nabila H.</b></div></div></div>
+<div><span class="lab">Glow Club</span><h2>Beauty that <span class="it">pays back</span></h2><p style="color:#6b4560;margin-top:16px;font-size:19px">Earn 1 point for every ৳10. Book, pay and track points in the Kajolrekha app.</p>
+<div class="tiers"><div><b>Rose</b><span>Free to join · birthday gift</span></div><div><b>Gold</b><span>৳25k/yr · 10% off all services</span></div><div><b>Diamond</b><span>৳60k/yr · free monthly blow-dry</span></div></div>
+<span class="btn d">Get the app</span>&nbsp;&nbsp;<span class="btn o">Join Glow Club</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="bk">
+<div><span class="lab">Book appointment</span><h2 style="font-size:64px">Your chair<br>is <span class="it">waiting</span></h2>
+<ul class="steps"><li class="on"><i>1</i>Choose services</li><li class="on"><i>2</i>Pick a stylist</li><li><i>3</i>Date &amp; time</li><li><i>4</i>Confirm by SMS</li></ul>
+<p class="bn" style="font-size:20px;color:#9a3a6a;margin-top:20px">হোম সার্ভিসের জন্য ঠিকানা লিখে দিন</p></div>
+<div class="fm">
+<div><label>Your name</label><div class="in">Full name</div></div>
+<div><label>Mobile</label><div class="in">01X-XXXX-XXXX</div></div>
+<div><label>Service</label><div class="in">Signature glow facial · 75 min ▾</div></div>
+<div><label>Branch</label><div class="in">Banani, Road 11 ▾</div></div>
+<div class="s2"><label>Stylist</label><div class="who"><div><span class="mini" style="background:#999">✦</span>Any available</div><div class="on"><span class="mini" style="background:#e07a9b">Mk</span>Moumita K.</div><div><span class="mini" style="background:#d0216f">Rn</span>Rumana N.</div><div><span class="mini" style="background:#7a1550">Tj</span>Tania J.</div></div></div>
+<div class="s2"><label>Saturday, 19 December</label><div class="slt"><span class="x">10:00</span><span>11:30</span><span class="on">1:00 PM</span><span>2:30 PM</span><span class="x">4:00 PM</span><span>5:30 PM</span></div></div>
+<div class="s2"><label>Notes for your stylist</label><div class="in" style="height:96px">Skin type, allergies, reference photo link…</div></div>
+<div class="s2" style="display:flex;align-items:center;gap:22px"><span class="btn">Confirm appointment</span><span style="font-size:15px;color:#9a7a8c">Pay at the salon or by bKash. Free reschedule up to 3 hours before.</span></div>
+</div></div></div></section>
+
+<section style="padding-top:0"><div class="w"><span class="lab">Reviews</span><h2>Loved by <span class="it">Dhaka</span></h2>
+<div class="tst">
+<div class="tq"><div class="s">★★★★★</div><p>"Rumana apu did my wedding makeup and it stayed perfect through a 10-hour day. Not cakey at all in photos."</p><div class="u"><div class="mini" style="background:#d0216f">SI</div><div><b>Sadia I.</b>Bride, Nov 2026</div></div></div>
+<div class="tq"><div class="s">★★★★★</div><p>"First salon where they actually told me which keratin they use and showed me the sealed pack."</p><div class="u"><div class="mini" style="background:#7a1550">FR</div><div><b>Farzana R.</b>Keratin client</div></div></div>
+<div class="tq"><div class="s">★★★★★</div><p class="bn">"মেহেদির ডিজাইন অসাধারণ, রঙও খুব গাঢ় হয়েছে।"</p><div class="u"><div class="mini" style="background:#b5527d">TA</div><div><b>Tasnim A.</b>Mehedi client</div></div></div>
+<div class="tq"><div class="s">★★★★☆</div><p>"Home service was on time and they brought everything. Weekend slots fill fast, so book early."</p><div class="u"><div class="mini" style="background:#c98a6b">NH</div><div><b>Nabila H.</b>Gold member</div></div></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w"><div class="hy">
+<div><i>◈</i><b>Sealed products</b><span>Opened in front of you, batch number on request.</span></div>
+<div><i>✂</i><b>Sterilised tools</b><span>Autoclave cleaning after every client.</span></div>
+<div><i>◫</i><b>Private cabins</b><span>Women-only staff and fully private rooms.</span></div>
+<div><i>✚</i><b>Patch tests</b><span>Free 48-hour patch test before any colour.</span></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w fq"><div><span class="lab">FAQ</span><h2>Quick <span class="it">answers</span></h2><p style="color:#6b4560;margin-top:16px">Can't find yours? WhatsApp us on 09XXX-XXXXXX, 10 AM–9 PM.</p></div>
+<div class="qa">
+<div class="op2"><b>Is the salon only for women?</b><p>Yes. Kajolrekha is a women-only space with all-female staff. Boys under 8 may come with their mothers.</p></div>
+<div><b>How early should I book bridal makeup?</b></div>
+<div><b>Do you offer home service?</b></div>
+<div><b>Which brands do you use?</b></div>
+<div><b>Can I cancel or reschedule?</b></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w brn">
+<div class="bx"><h3>Banani</h3><p>House 18, Road 11, Banani, Dhaka 1213<br>Sat–Thu 10 AM–9 PM · Fri 3–9 PM</p><span class="tag">Flagship · Bridal suite</span></div>
+<div class="bx"><h3>Uttara</h3><p>House 7, Road 4, Sector 6, Uttara, Dhaka 1230<br>Sat–Thu 10 AM–8 PM · Fri closed</p><span class="tag">Hair &amp; nails studio</span></div>
+<div class="bx" style="background:#d0216f;color:#fff"><h3>Home service</h3><p style="color:#ffe1ec">Banani, Gulshan, Baridhara and Niketan. Minimum order ৳3,000. Call 09XXX-XXXXXX.</p><span class="tag" style="background:#fff">Book 24 hrs ahead</span></div>
+</div></section>
+</div>
+
+<footer><div class="w"><div class="fg">
+<div><div class="logo" style="color:#fff"><b style="color:#ffb3cf">Kajol</b>rekha<small style="color:#b893a8">BEAUTY LOUNGE</small></div><p style="margin-top:18px;font-size:16px;max-width:380px">A women-only beauty lounge for hair, skin, makeup, nails and bridal styling in Dhaka.</p></div>
+<div><h4>Services</h4><li>Hair</li><li>Skin &amp; facial</li><li>Makeup &amp; mehedi</li><li>Nails &amp; spa</li><li>Bridal</li></div>
+<div><h4>Salon</h4><li>Stylists</li><li>Offers</li><li>Glow Club</li><li>Gift cards</li><li>Careers</li></div>
+<div><h4>Contact</h4><li>09XXX-XXXXXX</li><li>hello@kajolrekha.com.bd</li><li>Facebook · Instagram</li><li>TikTok</li></div>
+</div><div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refund policy</span></div></div></footer>
+</body></html>

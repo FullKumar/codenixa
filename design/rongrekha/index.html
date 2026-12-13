@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rongrekha | UI/UX Design Studio of Tahsin Ara</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fff0e5;color:#121212;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.hd{font-family:Bahnschrift,"Segoe UI",sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+section{padding:110px 0}
+.kick{display:inline-flex;align-items:center;gap:10px;font-family:Bahnschrift;font-size:15px;letter-spacing:.12em;text-transform:uppercase;border:1.5px solid #121212;border-radius:30px;padding:7px 16px;background:#fff}
+.kick i{width:9px;height:9px;border-radius:50%;background:#2340ff;display:block}
+h2.t{font-family:Bahnschrift;font-weight:700;font-size:76px;line-height:1;letter-spacing:-.02em;margin-top:22px}
+h2.t span{color:#2340ff}
+.btn{display:inline-block;padding:18px 32px;border-radius:14px;font-weight:700;font-size:17px;border:2px solid #121212}
+.btn.b{background:#2340ff;color:#fff;border-color:#2340ff;box-shadow:5px 5px 0 #121212}
+.btn.w{background:#fff}
+/* nav */
+nav.top{padding:28px 0}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;background:#fff;border:2px solid #121212;border-radius:18px;padding:14px 18px 14px 26px}
+.lg{display:flex;align-items:center;gap:12px;font-family:Bahnschrift;font-weight:700;font-size:28px}
+.lg b{width:42px;height:42px;border-radius:12px;background:#2340ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;transform:rotate(-8deg)}
+nav.top ul{display:flex;gap:40px;list-style:none;font-weight:600;font-size:16px}
+.avail{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600}
+.avail i{width:10px;height:10px;border-radius:50%;background:#18b26b;box-shadow:0 0 0 5px #c9f1dc}
+/* hero */
+.hero{padding:70px 0 100px;position:relative}
+.hero .wrap{display:grid;grid-template-columns:1fr 720px;gap:60px;align-items:center}
+.hero h1{font-family:Bahnschrift;font-weight:700;font-size:124px;line-height:.95;letter-spacing:-.035em;margin:28px 0}
+.hero h1 span{color:#2340ff}
+.hero h1 u{text-decoration:none;background:#b8f2d0;padding:0 14px;border-radius:18px;display:inline-block;transform:rotate(-2deg)}
+.hero p.lead{font-size:22px;max-width:760px;color:#3b3b3b}
+.hero p.bn{font-size:24px;margin:18px 0 38px;color:#2340ff}
+.hero .ctas{display:flex;gap:18px;align-items:center}
+.idcard{display:flex;align-items:center;gap:16px;margin-top:46px}
+.idcard .av{width:64px;height:64px;border-radius:50%;background:#121212;color:#fff0e5;display:flex;align-items:center;justify-content:center;font-family:Bahnschrift;font-weight:700;font-size:24px;border:3px solid #2340ff}
+.idcard b{display:block;font-size:19px}
+.idcard span{color:#666;font-size:15px}
+.stage{position:relative;height:760px}
+.stage .ph{position:absolute;left:40px;top:20px;width:330px;height:680px;background:#121212;border-radius:46px;padding:14px;transform:rotate(-5deg);box-shadow:16px 20px 0 #2340ff}
+.scr{background:#fff;border-radius:34px;height:100%;overflow:hidden;position:relative}
+.scr .notch{width:110px;height:26px;background:#121212;border-radius:0 0 16px 16px;margin:0 auto}
+.app-h{padding:18px 22px 10px}
+.app-h small{color:#888;font-size:13px}
+.app-h b{display:block;font-family:Bahnschrift;font-size:24px}
+.bal{margin:6px 18px;border-radius:20px;background:#2340ff;color:#fff;padding:20px}
+.bal small{opacity:.75;font-size:13px}
+.bal b{display:block;font-family:Bahnschrift;font-size:34px}
+.bal .row{display:flex;gap:8px;margin-top:12px}
+.bal .row span{flex:1;background:rgba(255,255,255,.18);border-radius:10px;font-size:12px;text-align:center;padding:7px 0}
+.lst{padding:10px 18px}
+.lst div{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid #eee;font-size:14px}
+.lst i{width:36px;height:36px;border-radius:11px;display:block;flex:none}
+.lst p{flex:1;line-height:1.2}
+.lst p small{color:#999;display:block;font-size:12px}
+.lst b{font-size:14px}
+.tabbar{position:absolute;bottom:0;left:0;right:0;height:64px;border-top:1px solid #eee;display:flex;justify-content:space-around;align-items:center}
+.tabbar i{width:24px;height:24px;border-radius:7px;background:#ddd;display:block}
+.tabbar i.on{background:#2340ff}
+.stage .dash{position:absolute;right:0;top:110px;width:400px;background:#fff;border:2px solid #121212;border-radius:22px;padding:22px;transform:rotate(3deg)}
+.dash h6{font-family:Bahnschrift;font-size:16px;display:flex;justify-content:space-between}
+.dash h6 span{color:#18b26b}
+.bars2{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:16px;border-bottom:1px solid #eee}
+.bars2 i{flex:1;background:#d7dcff;border-radius:6px 6px 0 0;display:block}
+.bars2 i.on{background:#2340ff}
+.stage .sticker{position:absolute;right:60px;bottom:70px;background:#ffd84d;border:2px solid #121212;border-radius:18px;padding:18px 22px;font-family:Bahnschrift;font-weight:700;font-size:22px;transform:rotate(-6deg);line-height:1.15}
+.stage .sticker small{display:block;font-weight:400;font-size:14px}
+.stage .cursor{position:absolute;left:350px;top:440px;background:#ff5c8a;color:#fff;font-size:14px;font-weight:700;padding:6px 12px;border-radius:0 12px 12px 12px}
+.stage .cmt{position:absolute;right:30px;top:470px;width:250px;background:#121212;color:#fff;border-radius:16px;padding:16px;font-size:14px;transform:rotate(2deg)}
+.stage .cmt b{color:#b8f2d0}
+/* marquee */
+.mq{background:#121212;color:#fff0e5;padding:26px 0;overflow:hidden;white-space:nowrap;font-family:Bahnschrift;font-size:36px;font-weight:700}
+.mq span{margin:0 26px}
+.mq em{font-style:normal;color:#2340ff;background:#fff0e5;border-radius:50%;padding:0 10px;font-size:26px;vertical-align:middle}
+/* about */
+.about .wrap{display:grid;grid-template-columns:640px 1fr;gap:100px;align-items:center}
+.about .pic{position:relative;height:640px}
+.about .pic .im{position:absolute;inset:0 40px 40px 0;border-radius:28px;overflow:hidden;border:2px solid #121212}
+.about .pic .bg{position:absolute;inset:40px 0 0 40px;border-radius:28px;background:#2340ff}
+.about .pic .note{position:absolute;left:-30px;bottom:80px;background:#fff;border:2px solid #121212;border-radius:16px;padding:14px 20px;font-weight:600;font-size:16px;transform:rotate(-4deg)}
+.about p{font-size:20px;color:#3b3b3b;margin-top:24px}
+.about .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.about .nums div{background:#fff;border:2px solid #121212;border-radius:18px;padding:22px 24px}
+.about .nums b{font-family:Bahnschrift;font-size:52px;line-height:1;display:block;color:#2340ff}
+.about .nums span{font-size:15px;color:#555}
+/* tools */
+.tools{background:#fff}
+.tools .top2{display:flex;justify-content:space-between;align-items:flex-end}
+.tools .top2 p{max-width:520px;color:#555}
+.tgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.tcard{border:2px solid #121212;border-radius:22px;padding:28px;background:#fff0e5;min-height:220px;position:relative}
+.tcard .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:Bahnschrift;font-weight:700;font-size:22px;color:#fff;border:2px solid #121212}
+.tcard h4{font-family:Bahnschrift;font-size:24px;margin:18px 0 6px}
+.tcard p{font-size:15px;color:#555}
+.tcard .lv{position:absolute;top:28px;right:28px;display:flex;gap:4px}
+.tcard .lv i{width:8px;height:22px;border-radius:3px;background:#2340ff;display:block}
+.tcard .lv i.o{background:#d7dcff}
+/* works */
+.wk-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.wgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.wc{border:2px solid #121212;border-radius:26px;overflow:hidden;background:#fff}
+.wc .vis{height:420px;position:relative;overflow:hidden;border-bottom:2px solid #121212}
+.wc .meta{padding:24px 28px;display:flex;justify-content:space-between;align-items:center}
+.wc .meta b{font-family:Bahnschrift;font-size:26px;display:block}
+.wc .meta span{color:#666;font-size:15px}
+.wc .meta em{font-style:normal;font-size:14px;font-weight:700;border:1.5px solid #121212;border-radius:20px;padding:6px 14px}
+.wc.big{grid-column:span 2}
+/* mini mock pieces */
+.mphone{position:absolute;width:210px;height:430px;background:#121212;border-radius:32px;padding:9px;top:40px}
+.mphone .s{background:#fff;height:100%;border-radius:24px;padding:16px 14px;overflow:hidden}
+.mline{height:10px;border-radius:5px;background:#e6e6e6;margin:8px 0}
+.mbox{border-radius:14px;margin:10px 0}
+.mbrow{position:absolute;left:50px;right:50px;top:50px;bottom:-20px;background:#fff;border-radius:16px 16px 0 0;border:2px solid #121212;overflow:hidden}
+.mbrow .bar{height:34px;border-bottom:2px solid #121212;display:flex;gap:7px;align-items:center;padding-left:14px}
+.mbrow .bar i{width:11px;height:11px;border-radius:50%;border:1.5px solid #121212;display:block}
+/* case */
+.case{background:#2340ff;color:#fff}
+.case .kick{background:#2340ff;color:#fff;border-color:#fff}
+.case .kick i{background:#ffd84d}
+.case h2.t span{color:#ffd84d}
+.case .grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:20px;align-items:center}
+.case p{font-size:20px;opacity:.9;margin-top:22px}
+.case .prob{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.case .prob div{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.4);border-radius:18px;padding:22px}
+.case .prob h5{font-family:Bahnschrift;font-size:18px;color:#ffd84d;margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
+.case .prob p{font-size:16px;margin:0}
+.case .res{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:30px}
+.case .res div{background:#fff;color:#121212;border-radius:18px;padding:22px;border:2px solid #121212}
+.case .res b{font-family:Bahnschrift;font-size:48px;line-height:1;display:block;color:#2340ff}
+.case .res span{font-size:14px;color:#555}
+.ba{display:flex;gap:40px;justify-content:center;position:relative}
+.ba .col{text-align:center}
+.ba .lbl{font-family:Bahnschrift;font-weight:700;letter-spacing:.14em;margin-bottom:16px;font-size:15px}
+.ba .ph2{width:300px;height:620px;background:#121212;border-radius:42px;padding:12px;border:2px solid #fff}
+.ba .ph2 .s{background:#fff;height:100%;border-radius:32px;overflow:hidden;padding:24px 20px;color:#121212;text-align:left}
+.ba .old .s{background:#eee}
+.field{border:1.5px solid #ccc;border-radius:10px;height:44px;margin:10px 0;font-size:13px;color:#999;padding:12px}
+.step-dots{display:flex;gap:6px;margin:6px 0 18px}
+.step-dots i{flex:1;height:6px;border-radius:3px;background:#d7dcff;display:block}
+.step-dots i.on{background:#2340ff}
+/* pricing */
+.pr-head{text-align:center}
+.pr-head p{color:#555;margin-top:16px;font-size:19px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.pc{background:#fff;border:2px solid #121212;border-radius:24px;padding:34px 30px;display:flex;flex-direction:column}
+.pc.feat{background:#121212;color:#fff;box-shadow:8px 8px 0 #2340ff}
+.pc .nm{font-family:Bahnschrift;font-size:26px;font-weight:700}
+.pc .bn{font-size:16px;color:#2340ff}
+.pc.feat .bn{color:#b8f2d0}
+.pc .pp{font-family:Bahnschrift;font-weight:700;font-size:50px;margin:20px 0 2px;line-height:1}
+.pc .pp small{font-size:16px;font-weight:400;color:#888}
+.pc .d{font-size:15px;color:#666}
+.pc.feat .d{color:#bbb}
+.pc ul{list-style:none;margin:24px 0 30px;flex:1}
+.pc li{font-size:15px;padding:8px 0 8px 30px;position:relative}
+.pc li:before{content:"";position:absolute;left:0;top:12px;width:18px;height:18px;border-radius:6px;background:#b8f2d0;border:1.5px solid #121212}
+.pc .btn{text-align:center;padding:15px}
+.pc.feat .btn{background:#2340ff;border-color:#2340ff;color:#fff}
+/* process */
+.process{background:#fff}
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:60px;position:relative}
+.proc:before{content:"";position:absolute;left:40px;right:40px;top:40px;border-top:2.5px dashed #121212}
+.ps{position:relative}
+.ps .n{width:80px;height:80px;border-radius:24px;border:2px solid #121212;background:#fff0e5;display:flex;align-items:center;justify-content:center;font-family:Bahnschrift;font-weight:700;font-size:30px}
+.ps:nth-child(odd) .n{background:#2340ff;color:#fff}
+.ps h4{font-family:Bahnschrift;font-size:26px;margin:24px 0 8px}
+.ps p{font-size:16px;color:#555}
+.ps .dur{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;background:#ffd84d;border:1.5px solid #121212;border-radius:20px;padding:4px 12px}
+/* exp */
+.exp .wrap{display:grid;grid-template-columns:560px 1fr;gap:90px}
+.xrow{display:grid;grid-template-columns:200px 1fr 160px;gap:30px;padding:30px 0;border-top:2px solid #121212;align-items:start}
+.xrow:last-child{border-bottom:2px solid #121212}
+.xrow .yr{font-family:Bahnschrift;font-size:22px;font-weight:700;color:#2340ff}
+.xrow h4{font-family:Bahnschrift;font-size:28px;line-height:1.15}
+.xrow p{color:#555;font-size:16px;margin-top:6px}
+.xrow .tg{justify-self:end;font-size:13px;font-weight:700;border:1.5px solid #121212;border-radius:20px;padding:5px 14px;background:#fff}
+.exp .edu{margin-top:36px;background:#fff;border:2px solid #121212;border-radius:20px;padding:26px}
+.exp .edu h5{font-family:Bahnschrift;font-size:18px;text-transform:uppercase;letter-spacing:.1em;color:#2340ff}
+.exp .edu p{margin-top:8px;font-size:16px}
+/* clients */
+.cl{background:#121212;color:#fff0e5;padding:80px 0}
+.cl .wrap{display:grid;grid-template-columns:300px 1fr;align-items:center;gap:60px}
+.cl h3{font-family:Bahnschrift;font-size:30px;line-height:1.15}
+.cl .lg6{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.cl .lg6 div{height:100px;border:1.5px solid #444;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:24px}
+/* testimonials */
+.tgrid2{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px;margin-top:56px}
+.tc{border:2px solid #121212;border-radius:24px;padding:36px;background:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.tc.y{background:#ffd84d}
+.tc.m{background:#b8f2d0}
+.tc p{font-size:21px;line-height:1.45;font-weight:500}
+.tc.y p{font-family:Bahnschrift;font-size:30px;font-weight:700;line-height:1.2}
+.tc .who{display:flex;align-items:center;gap:14px;margin-top:30px}
+.tc .who i{width:54px;height:54px;border-radius:50%;background:#121212;color:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Bahnschrift;font-weight:700;font-size:19px}
+.tc .who b{display:block}
+.tc .who span{font-size:14px;color:#555}
+/* notes */
+.notes{background:#fff}
+.ngrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.nc{border:2px solid #121212;border-radius:24px;overflow:hidden;background:#fff0e5}
+.nc .cv{height:260px;border-bottom:2px solid #121212;position:relative;overflow:hidden}
+.nc .bd{padding:26px}
+.nc .tg{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#2340ff}
+.nc h4{font-family:Bahnschrift;font-size:28px;line-height:1.15;margin:10px 0}
+.nc p{font-size:15px;color:#555}
+/* contact */
+.contact .box{background:#fff;border:2px solid #121212;border-radius:32px;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:80px;box-shadow:12px 12px 0 #2340ff}
+.contact p.l{font-size:20px;color:#444;margin-top:20px}
+.contact .ways{margin-top:36px;display:grid;gap:14px}
+.contact .ways div{display:flex;justify-content:space-between;border:1.5px solid #121212;border-radius:14px;padding:16px 20px;font-weight:600}
+.contact .ways span{color:#777;font-weight:400}
+.frm label{display:block;font-weight:700;font-size:15px;margin:0 0 8px}
+.frm .in{border:2px solid #121212;border-radius:12px;padding:16px;color:#999;margin-bottom:20px;background:#fff0e5}
+.frm .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.chipz{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.chipz span{border:1.5px solid #121212;border-radius:20px;padding:8px 16px;font-size:15px;font-weight:600}
+.chipz span.on{background:#2340ff;color:#fff;border-color:#2340ff}
+/* footer */
+footer{padding:90px 0 40px}
+footer .mega{font-family:Bahnschrift;font-weight:700;font-size:250px;line-height:.85;letter-spacing:-.05em;color:#2340ff}
+footer .row3{display:flex;justify-content:space-between;align-items:flex-end;margin-top:50px;border-top:2px solid #121212;padding-top:30px;font-size:16px}
+footer ul{display:flex;gap:30px;list-style:none;font-weight:600}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <div class="lg"><b>র</b>Rongrekha</div>
+  <ul><li>Work</li><li>About</li><li>Services</li><li>Process</li><li>Notes</li><li>Contact</li></ul>
+  <div class="avail"><i></i>Taking 2 projects for Feb 2027</div>
+  <a class="btn b" style="padding:12px 22px;box-shadow:3px 3px 0 #121212">Book a call</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="kick"><i></i>UI/UX designer · Dhaka · Remote</span>
+    <h1>I design apps people <u>actually</u> <span>finish.</span></h1>
+    <p class="lead">Rongrekha is the one-woman design studio of Tahsin Ara. For 8 years I have turned messy flows into clear screens for fintech, health and edtech teams in Bangladesh and abroad.</p>
+    <p class="bn">সহজ ডিজাইন, যা মানুষ সত্যিই ব্যবহার করে।</p>
+    <div class="ctas"><a class="btn b">See selected work</a><a class="btn w">Download CV (PDF)</a></div>
+    <div class="idcard"><div class="av">TA</div><div><b>Tahsin Ara</b><span>Founder & product designer, Rongrekha</span></div></div>
+  </div>
+  <div class="stage">
+    <div class="ph"><div class="scr"><div class="notch"></div>
+      <div class="app-h"><small>Good morning,</small><b>Nusrat 👋</b></div>
+      <div class="bal"><small>Wallet balance</small><b>৳24,580</b><div class="row"><span>Send</span><span>Pay bill</span><span>Top up</span></div></div>
+      <div class="lst">
+        <div><i style="background:#ffd84d"></i><p>Electricity bill<small>DESCO · Today</small></p><b>-৳1,240</b></div>
+        <div><i style="background:#b8f2d0"></i><p>Salary<small>Bank transfer</small></p><b style="color:#18b26b">+৳45,000</b></div>
+        <div><i style="background:#ffc2d3"></i><p>Grocery<small>Mohammadpur</small></p><b>-৳860</b></div>
+        <div><i style="background:#d7dcff"></i><p>Mobile recharge<small>Yesterday</small></p><b>-৳300</b></div>
+      </div>
+      <div class="tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+    </div></div>
+    <div class="dash"><h6>Checkout completion <span>▲ 38%</span></h6>
+      <div class="bars2"><i style="height:35%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:62%"></i><i class="on" style="height:80%"></i><i class="on" style="height:94%"></i></div>
+    </div>
+    <div class="cursor">Tahsin</div>
+    <div class="cmt"><b>Client:</b> "This flow finally makes sense. Ship it!"</div>
+    <div class="sticker">40+ products<small>shipped since 2018</small></div>
+  </div>
+</div></header>
+
+<div class="mq"><span>Product design</span><em>✦</em><span>UX research</span><em>✦</em><span>Design systems</span><em>✦</em><span>Mobile apps</span><em>✦</em><span>Dashboards</span><em>✦</em><span class="bn">ইউএক্স ডিজাইন</span><em>✦</em><span>Prototyping</span><em>✦</em><span>Usability testing</span></div>
+
+<section class="about"><div class="wrap">
+  <div class="pic"><div class="bg"></div><div class="im"><img src="img/w1.jpg" alt=""></div><div class="note">✏️ Every project starts on paper</div></div>
+  <div>
+    <span class="kick"><i></i>About me</span>
+    <h2 class="t">Half researcher,<br>half <span>pixel pusher.</span></h2>
+    <p>I studied fine arts in Chattogram, fell into web design by accident, and stayed for the problem-solving. Today I help founders and product teams understand their users, map the journey, and design interfaces that feel calm even when the task is complex.</p>
+    <p>I work best as an embedded partner for 6 to 12 weeks: talking to users, testing prototypes, and handing developers a tidy, documented Figma file they enjoy building from.</p>
+    <div class="nums"><div><b>8 yrs</b><span>designing digital products</span></div><div><b>40+</b><span>apps & sites shipped</span></div><div><b>120</b><span>user interviews in 2026</span></div></div>
+  </div>
+</div></section>
+
+<section class="tools"><div class="wrap">
+  <div class="top2"><div><span class="kick"><i></i>Skills & tools</span><h2 class="t">What's in my <span>toolkit</span></h2></div><p>Tools change, habits stay: clear naming, reusable components, and testing with real users before a single line of code.</p></div>
+  <div class="tgrid">
+    <div class="tcard"><div class="ic" style="background:#2340ff">Fi</div><div class="lv"><i></i><i></i><i></i><i></i><i></i></div><h4>Figma</h4><p>Auto-layout, variables, component libraries and dev mode handoff.</p></div>
+    <div class="tcard"><div class="ic" style="background:#ff5c8a">Pr</div><div class="lv"><i></i><i></i><i></i><i></i><i class="o"></i></div><h4>Prototyping</h4><p>Interactive flows with real data to test before development.</p></div>
+    <div class="tcard"><div class="ic" style="background:#18b26b">Ux</div><div class="lv"><i></i><i></i><i></i><i></i><i></i></div><h4>User research</h4><p>Interviews, card sorting, usability tests in Bangla and English.</p></div>
+    <div class="tcard"><div class="ic" style="background:#121212">Ds</div><div class="lv"><i></i><i></i><i></i><i></i><i></i></div><h4>Design systems</h4><p>Tokens, components and docs that scale across web and app.</p></div>
+    <div class="tcard"><div class="ic" style="background:#ffd84d;color:#121212">Wf</div><div class="lv"><i></i><i></i><i></i><i></i><i class="o"></i></div><h4>Wireframing</h4><p>Paper sketches and low-fi flows to agree on structure fast.</p></div>
+    <div class="tcard"><div class="ic" style="background:#8a5cff">Mo</div><div class="lv"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div><h4>Motion</h4><p>Micro-interactions and transitions that guide, not distract.</p></div>
+    <div class="tcard"><div class="ic" style="background:#ff8a3d">A11</div><div class="lv"><i></i><i></i><i></i><i></i><i class="o"></i></div><h4>Accessibility</h4><p>Contrast, type scale and Bangla script readability checks.</p></div>
+    <div class="tcard"><div class="ic" style="background:#00a3c4">&lt;/&gt;</div><div class="lv"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div><h4>HTML & CSS</h4><p>Enough code to talk with developers and build quick prototypes.</p></div>
+  </div>
+</div></section>
+
+<section class="works"><div class="wrap">
+  <div class="wk-top"><div><span class="kick"><i></i>Selected work</span><h2 class="t">Projects I'm <span>proud</span> of</h2></div><a class="btn w">All 24 case studies →</a></div>
+  <div class="wgrid">
+    <!-- 1 big: dashboard -->
+    <div class="wc big"><div class="vis" style="background:#d7dcff">
+      <div class="mbrow"><div class="bar"><i></i><i></i><i></i></div>
+        <div style="display:grid;grid-template-columns:180px 1fr;height:100%">
+          <div style="background:#121212;padding:20px"><div class="mline" style="background:#2340ff;width:70%"></div><div class="mline" style="background:#444"></div><div class="mline" style="background:#444;width:80%"></div><div class="mline" style="background:#444;width:60%"></div><div class="mline" style="background:#444"></div></div>
+          <div style="padding:24px">
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+              <div class="mbox" style="background:#fff0e5;height:80px;border:1.5px solid #121212;padding:12px"><div class="mline" style="width:50%"></div><b class="hd" style="font-size:24px">৳8.2L</b></div>
+              <div class="mbox" style="background:#b8f2d0;height:80px;border:1.5px solid #121212;padding:12px"><div class="mline" style="width:50%;background:#fff"></div><b class="hd" style="font-size:24px">1,284</b></div>
+              <div class="mbox" style="background:#ffd84d;height:80px;border:1.5px solid #121212;padding:12px"><div class="mline" style="width:50%;background:#fff"></div><b class="hd" style="font-size:24px">92%</b></div>
+              <div class="mbox" style="background:#2340ff;height:80px;border:1.5px solid #121212;padding:12px;color:#fff"><div class="mline" style="width:50%;background:#5b70ff"></div><b class="hd" style="font-size:24px">4.8★</b></div>
+            </div>
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px">
+              <div class="mbox" style="border:1.5px solid #121212;height:200px;padding:16px;display:flex;align-items:flex-end;gap:10px"><i style="flex:1;height:40%;background:#d7dcff;border-radius:5px"></i><i style="flex:1;height:55%;background:#d7dcff;border-radius:5px"></i><i style="flex:1;height:48%;background:#d7dcff;border-radius:5px"></i><i style="flex:1;height:70%;background:#2340ff;border-radius:5px"></i><i style="flex:1;height:62%;background:#d7dcff;border-radius:5px"></i><i style="flex:1;height:85%;background:#2340ff;border-radius:5px"></i><i style="flex:1;height:75%;background:#d7dcff;border-radius:5px"></i><i style="flex:1;height:92%;background:#2340ff;border-radius:5px"></i></div>
+              <div class="mbox" style="border:1.5px solid #121212;height:200px;display:flex;align-items:center;justify-content:center"><div style="width:120px;height:120px;border-radius:50%;background:conic-gradient(#2340ff 0 62%,#ffd84d 62% 85%,#b8f2d0 85%)"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><div class="meta"><div><b>Krishighor — farm supply dashboard</b><span>B2B SaaS · Research, UX, design system · 2026</span></div><em>Web app</em></div></div>
+    <!-- 2 phone -->
+    <div class="wc"><div class="vis" style="background:#ffd84d">
+      <div class="mphone" style="left:50%;margin-left:-105px;transform:rotate(-4deg)"><div class="s">
+        <div class="mline" style="width:40%"></div><b class="hd" style="font-size:20px">Book a doctor</b>
+        <div class="mbox" style="background:#d7dcff;height:110px;padding:12px"><div class="mline" style="background:#fff;width:60%"></div><div class="mline" style="background:#fff;width:40%"></div></div>
+        <div style="display:flex;gap:6px"><div class="mbox" style="flex:1;background:#2340ff;height:40px"></div><div class="mbox" style="flex:1;background:#eee;height:40px"></div><div class="mbox" style="flex:1;background:#eee;height:40px"></div></div>
+        <div class="mline"></div><div class="mline" style="width:70%"></div><div class="mbox" style="background:#b8f2d0;height:70px"></div><div class="mbox" style="background:#121212;height:38px;border-radius:12px"></div>
+      </div></div>
+    </div><div class="meta"><div><b>Shusthota health app</b><span>Booking flow · 2025</span></div><em>iOS/Android</em></div></div>
+    <!-- 3 phone pink -->
+    <div class="wc"><div class="vis" style="background:#ffc2d3">
+      <div class="mphone" style="left:40px;transform:rotate(5deg)"><div class="s">
+        <b class="hd" style="font-size:20px">আজকের ক্লাস</b>
+        <div class="mbox" style="background:#121212;height:120px;padding:14px"><div class="mline" style="background:#ff5c8a;width:50%"></div><div class="mline" style="background:#444"></div></div>
+        <div class="mline"></div><div class="mline" style="width:60%"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="mbox" style="background:#ffd84d;height:80px;margin:0"></div><div class="mbox" style="background:#d7dcff;height:80px;margin:0"></div><div class="mbox" style="background:#b8f2d0;height:80px;margin:0"></div><div class="mbox" style="background:#eee;height:80px;margin:0"></div></div>
+      </div></div>
+      <div class="mphone" style="right:30px;top:80px;transform:rotate(-6deg);background:#2340ff"><div class="s">
+        <div class="mline" style="width:50%"></div><div style="height:120px;border-radius:50%;width:120px;margin:16px auto;background:conic-gradient(#ff5c8a 0 70%,#eee 70%)"></div><b class="hd" style="font-size:18px;display:block;text-align:center">70% done</b><div class="mline"></div><div class="mline" style="width:80%"></div><div class="mbox" style="background:#ff5c8a;height:38px"></div>
+      </div></div>
+    </div><div class="meta"><div><b>Pathshala Plus</b><span>Edtech for SSC students · 2025</span></div><em>Mobile</em></div></div>
+    <!-- 4 web landing -->
+    <div class="wc"><div class="vis" style="background:#b8f2d0">
+      <div class="mbrow" style="left:40px;right:40px"><div class="bar"><i></i><i></i><i></i></div>
+        <div style="padding:22px"><div style="display:flex;justify-content:space-between"><div class="mline" style="width:80px;background:#121212"></div><div class="mline" style="width:160px"></div></div>
+        <b class="hd" style="font-size:34px;line-height:1;display:block;margin-top:24px">Fresh fish,<br>straight from<br>the ghat.</b>
+        <div class="mbox" style="width:130px;height:38px;background:#121212;margin-top:16px"></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px"><div class="mbox" style="background:#ffd84d;height:80px;margin:0"></div><div class="mbox" style="background:#d7dcff;height:80px;margin:0"></div><div class="mbox" style="background:#ffc2d3;height:80px;margin:0"></div></div></div>
+      </div>
+    </div><div class="meta"><div><b>Machhghat online</b><span>E-commerce redesign · 2024</span></div><em>Website</em></div></div>
+    <!-- 5 design system -->
+    <div class="wc"><div class="vis" style="background:#121212;padding:40px">
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+        <div style="height:70px;border-radius:12px;background:#2340ff"></div><div style="height:70px;border-radius:12px;background:#5b70ff"></div><div style="height:70px;border-radius:12px;background:#d7dcff"></div><div style="height:70px;border-radius:12px;background:#ffd84d"></div><div style="height:70px;border-radius:12px;background:#b8f2d0"></div>
+      </div>
+      <div style="color:#fff;font-family:Bahnschrift;margin-top:24px;font-size:56px;line-height:1">Aa <span style="font-size:36px;color:#888">Aa</span> <span style="font-size:22px;color:#666">Aa</span> <span class="bn" style="font-size:40px;color:#ffd84d">অআ</span></div>
+      <div style="display:flex;gap:10px;margin-top:24px"><span class="btn b" style="padding:10px 18px;font-size:14px;box-shadow:none">Primary</span><span class="btn" style="padding:10px 18px;font-size:14px;background:#fff">Secondary</span><span class="btn" style="padding:10px 18px;font-size:14px;color:#fff;border-color:#555">Ghost</span></div>
+      <div style="display:flex;gap:10px;margin-top:20px"><div style="width:52px;height:30px;border-radius:15px;background:#2340ff;position:relative"><i style="position:absolute;right:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff"></i></div><div style="flex:1;height:30px;border-radius:8px;border:1.5px solid #555"></div></div>
+    </div><div class="meta"><div><b>Nokkhotro design system</b><span>140 components · 2024</span></div><em>System</em></div></div>
+  </div>
+</div></section>
+
+<section class="case"><div class="wrap">
+  <span class="kick"><i></i>Case study · Fintech</span>
+  <div class="grid">
+    <div>
+      <h2 class="t">Taka Tori: cutting wallet sign-up from <span>11 screens to 4</span></h2>
+      <p>Taka Tori, a young mobile wallet, was losing two out of three new users during sign-up. I ran 18 interviews in Dhaka and Rajshahi, found that NID photo capture and a long form were the main blockers, and redesigned the flow around one task per screen.</p>
+      <div class="prob">
+        <div><h5>Problem</h5><p>11 steps, 68% drop-off, users stuck on NID upload and a 14-field form.</p></div>
+        <div><h5>Approach</h5><p>Interviews, journey map, 3 prototype rounds, Bangla-first microcopy.</p></div>
+      </div>
+      <div class="res"><div><b>+41%</b><span>completed sign-ups</span></div><div><b>2:10</b><span>avg time, down from 6:40</span></div><div><b>-55%</b><span>support calls in month 1</span></div></div>
+    </div>
+    <div class="ba">
+      <div class="col old"><div class="lbl">BEFORE</div><div class="ph2"><div class="s">
+        <div style="font-size:13px;color:#999">Step 3 of 11</div><b class="hd" style="font-size:20px">Personal information</b>
+        <div class="field">Full name (as NID)</div><div class="field">Father's name</div><div class="field">Mother's name</div><div class="field">Date of birth</div><div class="field">Present address</div><div class="field">Permanent address</div><div class="field">Occupation</div><div class="field">Monthly income</div>
+        <div style="background:#aaa;height:44px;border-radius:8px;margin-top:10px"></div>
+      </div></div></div>
+      <div class="col"><div class="lbl" style="color:#ffd84d">AFTER</div><div class="ph2" style="border-color:#ffd84d"><div class="s">
+        <div class="step-dots"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+        <b class="hd" style="font-size:26px;line-height:1.1;display:block">Scan your NID</b>
+        <div class="bn" style="font-size:15px;color:#666;margin:6px 0 14px">আপনার জাতীয় পরিচয়পত্রের ছবি তুলুন</div>
+        <div style="height:200px;border-radius:18px;border:2.5px dashed #2340ff;background:#eef0ff;display:flex;align-items:center;justify-content:center"><div style="width:180px;height:110px;border-radius:10px;background:#fff;border:1.5px solid #2340ff;padding:12px"><div class="mline" style="width:50%;background:#d7dcff"></div><div class="mline" style="background:#d7dcff"></div><div class="mline" style="width:70%;background:#d7dcff"></div></div></div>
+        <div style="font-size:13px;color:#18b26b;margin-top:14px;font-weight:600">✓ Name and date of birth filled for you</div>
+        <div style="background:#2340ff;color:#fff;height:50px;border-radius:14px;margin-top:70px;display:flex;align-items:center;justify-content:center;font-weight:700">Continue</div>
+      </div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pricing"><div class="wrap">
+  <div class="pr-head"><span class="kick"><i></i>Services & pricing</span><h2 class="t">Simple pricing in <span>Taka</span></h2><p>Fixed-price packages. 50% to start, 50% on handoff. <span class="bn">বাংলাদেশি স্টার্টআপদের জন্য বিশেষ ছাড়।</span></p></div>
+  <div class="pgrid">
+    <div class="pc"><div class="nm">UX Audit</div><div class="bn">ইউএক্স অডিট</div><div class="pp">৳40,000</div><div class="d">1 week · fixed</div><ul><li>Heuristic review of key flows</li><li>Recorded walkthrough video</li><li>Prioritised fix list</li><li>1 follow-up call</li></ul><a class="btn w">Request audit</a></div>
+    <div class="pc"><div class="nm">Landing Page</div><div class="bn">ল্যান্ডিং পেজ</div><div class="pp">৳65,000</div><div class="d">2 weeks · fixed</div><ul><li>Copy structure & wireframe</li><li>Desktop + mobile design</li><li>2 revision rounds</li><li>Dev-ready Figma file</li></ul><a class="btn w">Start a page</a></div>
+    <div class="pc feat"><div class="nm">App Design Sprint</div><div class="bn">অ্যাপ ডিজাইন</div><div class="pp">৳2,20,000</div><div class="d">6 weeks · most chosen</div><ul><li>User interviews (8–10)</li><li>Flows, wireframes, UI</li><li>Clickable prototype</li><li>Usability test round</li><li>Component library</li></ul><a class="btn">Book a sprint</a></div>
+    <div class="pc"><div class="nm">Design Partner</div><div class="bn">মাসিক চুক্তি</div><div class="pp">৳1,10,000<small> /mo</small></div><div class="d">Monthly retainer</div><ul><li>~60 hours per month</li><li>Weekly design reviews</li><li>Slack / call access</li><li>Pause anytime</li></ul><a class="btn w">Talk retainer</a></div>
+  </div>
+</div></section>
+
+<section class="process"><div class="wrap">
+  <span class="kick"><i></i>Process</span><h2 class="t">How a project <span>moves</span></h2>
+  <div class="proc">
+    <div class="ps"><div class="n">01</div><h4>Listen</h4><p>Kick-off workshop, goals, constraints and what success looks like.</p><span class="dur">Week 1</span></div>
+    <div class="ps"><div class="n">02</div><h4>Research</h4><p>User interviews, analytics review and competitor teardown.</p><span class="dur">Week 1–2</span></div>
+    <div class="ps"><div class="n">03</div><h4>Sketch</h4><p>Paper sketches, flows and low-fi wireframes we agree on.</p><span class="dur">Week 2–3</span></div>
+    <div class="ps"><div class="n">04</div><h4>Design & test</h4><p>High-fi UI, prototype and a test with 5 real users.</p><span class="dur">Week 3–5</span></div>
+    <div class="ps"><div class="n">05</div><h4>Handoff</h4><p>Documented Figma, specs and two weeks of dev support.</p><span class="dur">Week 6</span></div>
+  </div>
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <div>
+    <span class="kick"><i></i>Experience</span><h2 class="t">Where I've <span>worked</span></h2>
+    <p style="color:#555;margin-top:22px;font-size:19px">In-house roles taught me how teams really ship. Freelance taught me to explain design to anyone.</p>
+    <div class="edu"><h5>Education</h5><p>BFA, Graphic Design — Chattogram (2017)<br>Google UX certificate (2019)</p></div>
+    <div class="edu"><h5>Speaking</h5><p>"Designing for Bangla-first users" — Dhaka UX Meetup, 2025</p></div>
+  </div>
+  <div>
+    <div class="xrow"><div class="yr">2023 — now</div><div><h4>Founder, Rongrekha</h4><p>Independent studio. 18 clients across fintech, health, edtech and retail.</p></div><span class="tg">Freelance</span></div>
+    <div class="xrow"><div class="yr">2021 — 2023</div><div><h4>Senior Product Designer, Paikari Hub</h4><p>Led design for a B2B ordering app used by 30,000 shopkeepers.</p></div><span class="tg">Full-time</span></div>
+    <div class="xrow"><div class="yr">2019 — 2021</div><div><h4>UI/UX Designer, Nodi Labs</h4><p>Agency work: 20+ websites and 6 mobile apps for local brands.</p></div><span class="tg">Full-time</span></div>
+    <div class="xrow"><div class="yr">2018 — 2019</div><div><h4>Junior Web Designer, Pixelghar</h4><p>Landing pages, banners and my first design system.</p></div><span class="tg">Full-time</span></div>
+  </div>
+</div></section>
+
+<div class="cl"><div class="wrap">
+  <h3>Teams I've designed with</h3>
+  <div class="lg6">
+    <div style="font-family:Bahnschrift;font-weight:700">taka<span style="color:#2340ff">tori</span></div>
+    <div style="font-family:Georgia;font-style:italic">Krishighor</div>
+    <div style="font-family:'Arial Black';font-size:20px">PAIKARI</div>
+    <div class="bn" style="font-weight:700">শুস্থতা</div>
+    <div style="font-family:'Segoe UI';font-weight:300;letter-spacing:.2em;font-size:20px">NODI</div>
+    <div style="font-family:Bahnschrift;letter-spacing:.06em">path<b style="color:#ffd84d">+</b></div>
+  </div>
+</div></div>
+
+<section class="tst"><div class="wrap">
+  <span class="kick"><i></i>Testimonials</span><h2 class="t">Kind words from <span>clients</span></h2>
+  <div class="tgrid2">
+    <div class="tc y"><p>"Tahsin found in two weeks what our team missed for a year. Sign-ups went up 41% after launch."</p><div class="who"><i>MH</i><div><b>M. Hossain</b><span>Co-founder, Taka Tori</span></div></div></div>
+    <div class="tc"><p>"The Figma file was so clean our developers asked if we could hire her again just for the next feature."</p><div class="who"><i>RA</i><div><b>R. Alam</b><span>CTO, Krishighor</span></div></div></div>
+    <div class="tc m"><p>"ও আমাদের ব্যবহারকারীদের কথা সত্যিই শোনে। Calm, organised and always on time."</p><div class="who"><i>FS</i><div><b>F. Sultana</b><span>Product lead, Pathshala Plus</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="notes"><div class="wrap">
+  <span class="kick"><i></i>Notes</span><h2 class="t">Writing about <span>design</span></h2>
+  <div class="ngrid">
+    <div class="nc"><div class="cv"><img src="img/w3.jpg" alt=""></div><div class="bd"><div class="tg">Process · 5 min</div><h4>Why I still sketch every flow on paper first</h4><p>Paper is cheap, fast and nobody gets attached to it.</p></div></div>
+    <div class="nc"><div class="cv" style="background:#2340ff;display:flex;align-items:center;justify-content:center"><div class="bn" style="color:#fff;font-size:90px;font-weight:700">অআক</div></div><div class="bd"><div class="tg">Typography · 7 min</div><h4>Designing UI for Bangla script: line height, fonts, numbers</h4><p>Practical rules from five Bangla-first apps.</p></div></div>
+    <div class="nc"><div class="cv"><img src="img/w5.jpg" alt=""></div><div class="bd"><div class="tg">Research · 6 min</div><h4>Running usability tests on a ৳5,000 budget</h4><p>Tea, a quiet room and five honest users.</p></div></div>
+  </div>
+</div></section>
+
+<section class="contact"><div class="wrap">
+  <div class="box">
+    <div>
+      <span class="kick"><i></i>Contact</span>
+      <h2 class="t">Got a product that <span>needs clarity?</span></h2>
+      <p class="l">Tell me what you're building. I reply within one working day with next steps and a calendar link.</p>
+      <p class="bn" style="font-size:22px;color:#2340ff;margin-top:14px">চলুন আপনার প্রজেক্ট নিয়ে কথা বলি।</p>
+      <div class="ways"><div><span>Email</span>hello@rongrekha.com.bd</div><div><span>Phone / WhatsApp</span>09XXX-XXXXXX</div><div><span>Studio</span>Mohammadpur, Dhaka · remote friendly</div></div>
+    </div>
+    <div class="frm">
+      <div class="row"><div><label>Name</label><div class="in">Your name</div></div><div><label>Company</label><div class="in">Startup or team</div></div></div>
+      <label>Email</label><div class="in">you@company.com</div>
+      <label>What do you need?</label>
+      <div class="chipz"><span class="on">App design</span><span>Website</span><span class="on">UX research</span><span>Design system</span><span>Audit</span></div>
+      <label>Budget</label>
+      <div class="chipz"><span>Under ৳50k</span><span class="on">৳50k – 2.5L</span><span>৳2.5L+</span></div>
+      <label>Project details</label><div class="in" style="height:120px">A few lines about the product, users and timeline…</div>
+      <a class="btn b">Send message →</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="mega">rongrekha.</div>
+  <div class="row3"><div><b>Rongrekha</b> — UI/UX design by Tahsin Ara, Dhaka. <span class="bn">রং আর রেখায় ভাবনা।</span></div><ul><li>Dribbble</li><li>Behance</li><li>LinkedIn</li><li>Instagram</li></ul></div>
+  <div class="row3" style="border-top:none;padding-top:10px;color:#666"><span>© 2026 CodeNixa. All rights reserved.</span><span>Demo website</span></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Medhapath Admission Care — Medical, Engineering &amp; Varsity Prep</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#0a1631;color:#e6ebf5;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.5}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+h1,h2,h3,.ab{font-family:"Arial Black",Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:1}
+h2{font-size:64px;color:#fff}
+.lime{color:#c6f432}
+.lab{font-family:Consolas,"Segoe UI",monospace;font-size:15px;letter-spacing:3px;text-transform:uppercase;color:#c6f432;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.lab:before{content:"";width:40px;height:3px;background:#c6f432}
+.light{background:#f2f4f9;color:#1a2440}
+.light h2{color:#0a1631}
+.light .lab{color:#4d6a00}
+.light .lab:before{background:#0a1631}
+section{padding:110px 0}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px;gap:60px}
+.shead p{max-width:600px;font-size:19px;color:#9aa7c4}
+.light .shead p{color:#56617d}
+.btn{display:inline-block;padding:20px 36px;font-family:"Arial Black";font-size:16px;text-transform:uppercase;letter-spacing:.5px;text-decoration:none;clip-path:polygon(0 0,100% 0,100% 70%,92% 100%,0 100%)}
+.btn.l{background:#c6f432;color:#0a1631}
+.btn.o{background:transparent;color:#fff;outline:2px solid #fff;outline-offset:-2px;clip-path:none}
+.btn.d{background:#0a1631;color:#c6f432}
+/* strip */
+.strip{background:#c6f432;color:#0a1631}
+.strip .wrap{display:flex;justify-content:space-between;align-items:center;height:52px;font-weight:700;font-size:16px}
+.cd{display:flex;gap:8px;align-items:center}
+.cd b{background:#0a1631;color:#c6f432;font-family:"Arial Black";padding:2px 10px;font-size:15px}
+/* nav */
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:100px;border-bottom:1px solid #1d2b4f}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .m{width:54px;height:54px;background:#c6f432;color:#0a1631;font-family:"Arial Black";font-size:30px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
+.logo b{font-family:"Arial Black";font-size:26px;color:#fff;letter-spacing:-1px;display:block;line-height:1}
+.logo small{font-size:13px;letter-spacing:3px;color:#8090b5}
+nav ul{display:flex;gap:40px;list-style:none;font-weight:600;font-size:17px;color:#c3cce0}
+nav ul li.on{color:#c6f432}
+nav .r{display:flex;gap:16px;align-items:center}
+nav .r span{font-weight:700;color:#fff}
+/* hero */
+.hero{padding:80px 0 0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:920px 1fr;gap:50px}
+.hero h1{font-size:112px;color:#fff;letter-spacing:-4px;margin:10px 0 30px}
+.hero h1 .out{color:transparent;-webkit-text-stroke:2px #c6f432}
+.hero .bnl{font-size:28px;color:#c6f432;margin-bottom:20px}
+.hero p.d{font-size:20px;color:#9aa7c4;max-width:720px}
+.hero .ctas{display:flex;gap:20px;margin-top:40px}
+.tracks{display:flex;gap:12px;margin-top:46px}
+.tracks span{border:1px solid #2a3b66;padding:10px 18px;font-size:15px;font-weight:600;color:#c3cce0}
+.hv{position:relative;height:760px}
+.hv .ph{position:absolute;inset:0 0 80px 60px;overflow:hidden;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%,0 14%)}
+.hv .ph img{width:100%;height:100%;object-fit:cover}
+.hv .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(10,22,49,.7))}
+.live{position:absolute;left:0;bottom:0;width:460px;background:#13224a;border:1px solid #2a3b66;padding:26px 28px}
+.live .t{display:flex;justify-content:space-between;font-size:14px;color:#9aa7c4;margin-bottom:14px}
+.live .t b{color:#ff5c5c}
+.live .t b:before{content:"● "}
+.live h4{font-family:"Arial Black";font-size:22px;color:#fff;text-transform:uppercase}
+.lb{margin-top:14px}
+.lb div{display:grid;grid-template-columns:36px 1fr 70px;padding:9px 0;border-top:1px solid #23345e;font-size:15px}
+.lb div b{color:#c6f432;font-family:"Arial Black"}
+.lb div span:last-child{text-align:right;color:#fff;font-weight:700}
+.tag2{position:absolute;right:30px;top:40px;background:#c6f432;color:#0a1631;padding:18px 22px;font-family:"Arial Black";font-size:20px;text-transform:uppercase;line-height:1.1}
+.tag2 small{display:block;font-family:"Segoe UI";font-weight:700;font-size:14px;text-transform:none}
+/* stats */
+.stats{background:#c6f432;color:#0a1631;padding:0;margin-top:90px}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stats div.s{padding:46px 30px;border-right:2px solid #0a1631}
+.stats div.s:last-child{border-right:0}
+.stats b{font-family:"Arial Black";font-size:64px;letter-spacing:-3px;line-height:1;display:block}
+.stats span{font-weight:700;font-size:16px}
+/* programs */
+.tabs{display:flex;gap:0;margin-bottom:34px;border-bottom:2px solid #1d2b4f}
+.tabs span{padding:18px 30px;font-family:"Arial Black";text-transform:uppercase;font-size:16px;color:#8090b5}
+.tabs span.on{color:#0a1631;background:#c6f432}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pc{background:#11204a;border:1px solid #23345e;padding:32px 28px;position:relative}
+.pc.hot{border-color:#c6f432}
+.pc .badge{position:absolute;right:-1px;top:-1px;background:#c6f432;color:#0a1631;font-family:"Arial Black";font-size:12px;padding:6px 12px;text-transform:uppercase}
+.pc .k{font-family:Consolas,monospace;font-size:14px;color:#c6f432;letter-spacing:2px}
+.pc h3{font-size:28px;color:#fff;margin:12px 0 6px;letter-spacing:-.5px}
+.pc .bn{color:#9aa7c4;font-size:16px}
+.pc dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0;padding:18px 0;border-top:1px solid #23345e;border-bottom:1px solid #23345e}
+.pc dt{font-size:13px;color:#8090b5;text-transform:uppercase;letter-spacing:1px}
+.pc dd{font-weight:700;color:#fff;font-size:16px}
+.pc .price{font-family:"Arial Black";font-size:40px;color:#fff;letter-spacing:-2px}
+.pc .price s{font-family:"Segoe UI";font-size:18px;color:#8090b5;letter-spacing:0;margin-left:8px;font-weight:400}
+.seat{margin-top:18px;font-size:14px;color:#9aa7c4}
+.bar{height:8px;background:#23345e;margin-top:8px}
+.bar i{display:block;height:100%;background:#c6f432}
+/* how */
+.how .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid #0a1631}
+.how .st{padding:40px 36px 10px 0;border-right:1px solid #cdd3e3;margin-right:36px}
+.how .st:last-child{border:0}
+.how .st .n{font-family:"Arial Black";font-size:110px;line-height:.9;color:transparent;-webkit-text-stroke:2px #0a1631;letter-spacing:-4px}
+.how .st h3{font-size:26px;color:#0a1631;margin:20px 0 10px;letter-spacing:-.5px}
+.how .st p{font-size:17px;color:#56617d}
+/* schedule */
+.sched{width:100%;border-collapse:collapse;background:#fff}
+.sched th{background:#0a1631;color:#c6f432;font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-align:left;padding:20px 24px}
+.sched td{padding:20px 24px;border-bottom:1px solid #e2e6f0;font-size:17px;color:#1a2440}
+.sched td.t{font-family:"Arial Black";color:#0a1631}
+.pill{display:inline-block;padding:5px 12px;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.p-l{background:#c6f432;color:#0a1631}.p-o{background:#e3e8f5;color:#3a4a77}.p-r{background:#ffe0e0;color:#b52b2b}
+/* merit */
+.merit .wrap{display:grid;grid-template-columns:560px 1fr;gap:60px}
+.big{font-family:"Arial Black";font-size:180px;line-height:.85;letter-spacing:-8px;color:#c6f432}
+.mtable div.r{display:grid;grid-template-columns:110px 70px 1fr 260px 140px;align-items:center;padding:16px 0;border-bottom:1px solid #1d2b4f}
+.mtable div.h{font-family:Consolas,monospace;font-size:13px;letter-spacing:2px;color:#8090b5;text-transform:uppercase}
+.mtable .rk{font-family:"Arial Black";font-size:30px;color:#fff}
+.mtable .av{width:52px;height:52px;border-radius:50%;background:#c6f432;color:#0a1631;font-family:"Arial Black";display:grid;place-items:center;font-size:17px}
+.mtable b{color:#fff;font-size:19px}
+.mtable .u{color:#9aa7c4}
+.mtable .sc{font-family:"Arial Black";color:#c6f432;text-align:right;font-size:20px}
+/* mentors */
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.mc{background:#fff;padding:30px 26px;border-top:6px solid #0a1631}
+.mc .av{width:76px;height:76px;background:#0a1631;color:#c6f432;font-family:"Arial Black";font-size:26px;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 75%,75% 100%,0 100%)}
+.mc b{display:block;font-size:20px;color:#0a1631;margin-top:18px}
+.mc span{font-size:15px;color:#4d6a00;font-weight:700}
+.mc p{font-size:14px;color:#56617d;margin-top:8px}
+/* class photos */
+.inside .grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px;height:520px}
+.inside figure{position:relative;overflow:hidden}
+.inside img{width:100%;height:100%;object-fit:cover}
+.inside figcaption{position:absolute;left:0;bottom:0;background:#c6f432;color:#0a1631;font-family:"Arial Black";font-size:15px;text-transform:uppercase;padding:12px 18px}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.feat div{border:1px solid #23345e;padding:26px}
+.feat b{display:block;font-family:"Arial Black";color:#fff;text-transform:uppercase;font-size:18px;margin-bottom:6px}
+.feat p{font-size:15px;color:#9aa7c4}
+/* materials */
+.mat .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.mat img{width:100%;height:640px;object-fit:cover}
+.mat ul{list-style:none;margin-top:30px}
+.mat li{display:grid;grid-template-columns:60px 1fr;padding:20px 0;border-top:1px solid #cdd3e3}
+.mat li b{font-family:"Arial Black";color:#0a1631;font-size:20px;text-transform:uppercase}
+.mat li span{display:block;font-size:16px;color:#56617d}
+.mat li i{font-style:normal;font-family:"Arial Black";font-size:20px;color:#7d9a10}
+/* mock form */
+.mock{background:#c6f432;color:#0a1631}
+.mock .wrap{display:grid;grid-template-columns:1fr 760px;gap:80px;align-items:center}
+.mock h2{color:#0a1631;font-size:76px}
+.mock p{font-size:20px;margin-top:20px;font-weight:600}
+.mock .bn{font-size:24px;margin-top:16px}
+.frm{background:#0a1631;padding:44px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.frm .f{grid-column:span 1}
+.frm .f.w{grid-column:span 2}
+.frm label{display:block;font-family:Consolas,monospace;font-size:13px;letter-spacing:2px;color:#8090b5;text-transform:uppercase;margin-bottom:8px}
+.frm .in{height:58px;border:1px solid #2a3b66;background:#11204a;color:#8090b5;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:16px}
+.frm .btn{grid-column:span 2;text-align:center;margin-top:8px}
+/* fees */
+.ftab{width:100%;border-collapse:collapse}
+.ftab th{font-family:Consolas,monospace;font-size:14px;letter-spacing:2px;color:#8090b5;text-transform:uppercase;text-align:left;padding:16px 20px;border-bottom:2px solid #c6f432}
+.ftab td{padding:22px 20px;border-bottom:1px solid #1d2b4f;font-size:18px}
+.ftab td:first-child{font-family:"Arial Black";color:#fff;text-transform:uppercase;font-size:18px}
+.ftab td.p{font-family:"Arial Black";color:#c6f432;font-size:22px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.offers div{background:#11204a;padding:28px;border-left:6px solid #c6f432}
+.offers b{font-family:"Arial Black";font-size:34px;color:#c6f432;display:block}
+.offers span{font-size:16px;color:#c3cce0}
+/* talent hunt */
+.hunt .box{background:#0a1631;color:#fff;display:grid;grid-template-columns:1.2fr 1fr;overflow:hidden}
+.hunt .hl{padding:70px}
+.hunt h2{color:#fff}
+.hunt .hl p{font-size:19px;color:#9aa7c4;margin:20px 0 30px}
+.hunt .r{background:#13224a;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-content:center}
+.hunt .r div{border:1px solid #2a3b66;padding:26px}
+.hunt .r b{font-family:"Arial Black";font-size:44px;color:#c6f432;display:block;letter-spacing:-2px}
+.hunt .r span{font-size:15px;color:#c3cce0}
+/* notice + branches */
+.nbx .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.nt{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #1d2b4f}
+.nt .d{font-family:Consolas,monospace;color:#c6f432;font-size:15px;letter-spacing:1px}
+.nt b{color:#fff;font-size:18px;display:block}
+.nt span{font-size:15px;color:#8090b5}
+.br{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.br div{border:1px solid #23345e;padding:22px 24px}
+.br b{font-family:"Arial Black";text-transform:uppercase;color:#fff;font-size:18px;display:block}
+.br span{font-size:15px;color:#9aa7c4;display:block;margin-top:4px}
+.br em{font-style:normal;font-size:14px;color:#c6f432;font-weight:700;display:block;margin-top:8px}
+/* testimonials */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tq{background:#fff;padding:40px;position:relative}
+.tq .score{position:absolute;right:0;top:0;background:#0a1631;color:#c6f432;font-family:"Arial Black";padding:10px 16px;font-size:15px}
+.tq p{font-size:19px;color:#1a2440;margin-top:20px}
+.tq .who{display:flex;gap:16px;align-items:center;margin-top:28px}
+.tq .av{width:56px;height:56px;border-radius:50%;background:#c6f432;color:#0a1631;font-family:"Arial Black";display:grid;place-items:center}
+.tq .who b{display:block;color:#0a1631}
+.tq .who span{font-size:14px;color:#56617d}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:520px 1fr;gap:80px}
+.qa{border-bottom:1px solid #cdd3e3;padding:26px 0}
+.qa h4{font-size:21px;color:#0a1631;display:flex;justify-content:space-between}
+.qa h4 span{font-family:"Arial Black";color:#7d9a10}
+.qa p{color:#56617d;font-size:17px;margin-top:10px;max-width:900px}
+/* footer */
+footer{padding:100px 0 0;border-top:6px solid #c6f432}
+footer .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:60px;padding-bottom:70px}
+footer h5{font-family:Consolas,monospace;font-size:14px;letter-spacing:3px;color:#c6f432;margin-bottom:18px}
+footer li{list-style:none;padding:6px 0;color:#c3cce0;font-size:16px}
+footer p{color:#9aa7c4;font-size:16px;margin-top:20px}
+footer .huge{font-family:"Arial Black";font-size:220px;letter-spacing:-12px;line-height:1;color:#13224a;margin-bottom:-20px;text-transform:uppercase;white-space:nowrap;overflow:hidden}
+footer .copy{display:flex;justify-content:space-between;padding:26px 0;border-top:1px solid #1d2b4f;font-size:15px;color:#8090b5}
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span>Medical Admission Model Test 15 starts Friday, 10:00 am — <span class="bn">সবার জন্য উন্মুক্ত</span></span>
+  <div class="cd">Medical exam in <b>48</b> days <b>06</b> hrs <b>22</b> min</div>
+</div></div>
+
+<nav><div class="wrap">
+  <div class="logo"><div class="m">M</div><div><b>Medhapath</b><small>ADMISSION CARE</small></div></div>
+  <ul><li class="on">Programs</li><li>Model Tests</li><li>Results</li><li>Mentors</li><li>Branches</li><li>Notice</li><li>Student Login</li></ul>
+  <div class="r"><span>09XXX-XXXXXX</span><a class="btn l" style="padding:14px 26px">Enroll now</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="lab">Session 2026–27 · Admission open</div>
+    <h1>Your seat is <span class="lime">earned</span> <span class="out">here.</span></h1>
+    <p class="bn bnl">মেডিকেল, ইঞ্জিনিয়ারিং ও ভার্সিটি ভর্তি প্রস্তুতি — এক জায়গায়।</p>
+    <p class="d">Focused admission coaching after HSC. Daily classes, weekly model tests with national ranking, and mentors who cleared the same exams you are sitting.</p>
+    <div class="ctas"><a class="btn l">See all batches</a><a class="btn o">Take a free mock test</a></div>
+    <div class="tracks"><span>Medical &amp; Dental</span><span>Engineering</span><span>Varsity A Unit</span><span>Varsity B &amp; C Unit</span><span>Cluster (GST)</span></div>
+  </div>
+  <div class="hv">
+    <div class="ph"><img src="img/fourwomen.jpg" alt=""></div>
+    <div class="tag2">Batch 07<small>Starts 5 January · 38 seats left</small></div>
+    <div class="live">
+      <div class="t"><span>MODEL TEST 14 · MEDICAL</span><b>LIVE RANK</b></div>
+      <h4>3,240 students sat this test</h4>
+      <div class="lb">
+        <div><b>01</b><span>Sadia Rahman · Mirpur</span><span>94.25</span></div>
+        <div><b>02</b><span>Arnob Das · Farmgate</span><span>93.50</span></div>
+        <div><b>03</b><span>Tasnim Akter · Rajshahi</span><span>93.25</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="stats"><div class="wrap">
+  <div class="s"><b>12,400+</b><span>Students this session</span></div>
+  <div class="s"><b>1,862</b><span>Chances in 2026 merit lists</span></div>
+  <div class="s"><b>214</b><span>Model tests per year</span></div>
+  <div class="s"><b>14</b><span>Branches nationwide</span></div>
+  <div class="s"><b>4.8/5</b><span>Average student rating</span></div>
+</div></div>
+</header>
+
+<section class="prog"><div class="wrap">
+  <div class="shead"><div><div class="lab">Programs &amp; batches</div><h2>Pick your <span class="lime">track</span></h2></div><p>Every batch runs in person at our branches and live online. Fees include lecture sheets, model tests and the solve-class archive.</p></div>
+  <div class="tabs"><span class="on">Medical</span><span>Engineering</span><span>Varsity</span><span>Cluster / GST</span><span>Online only</span></div>
+  <div class="pgrid" id="pgrid"></div>
+</div></section>
+
+<section class="light how"><div class="wrap">
+  <div class="shead"><div><div class="lab">How it works</div><h2>Four months. One plan.</h2></div><p>Our routine is built backwards from exam day, so you finish the syllabus twice and still have time for full-length tests.</p></div>
+  <div class="grid">
+    <div class="st"><div class="n">01</div><h3>Diagnostic test</h3><p>Day one: a 100-mark test shows your weak chapters. Your mentor builds a plan around it.</p></div>
+    <div class="st"><div class="n">02</div><h3>Concept classes</h3><p>Six days a week: Physics, Chemistry, Biology or Higher Math, and English and GK.</p></div>
+    <div class="st"><div class="n">03</div><h3>Weekly model tests</h3><p>OMR-sheet tests every Friday with a national rank and a solve class on Saturday.</p></div>
+    <div class="st"><div class="n">04</div><h3>Final revision</h3><p>The last 30 days: rapid revision, past papers and exam-hall time practice.</p></div>
+  </div>
+</div></section>
+
+<section class="light" style="padding-top:0"><div class="wrap">
+  <div class="shead"><div><div class="lab">Model test schedule</div><h2>This month's tests</h2></div><p class="bn" style="font-size:20px">প্রতিটি পরীক্ষার পর বিস্তারিত সমাধান ক্লাস।</p></div>
+  <table class="sched">
+    <tr><th>Date</th><th>Test</th><th>Track</th><th>Syllabus</th><th>Marks / Time</th><th>Mode</th></tr>
+    <tr><td class="t">Fri 18 Dec</td><td><b>Model Test 15</b></td><td>Medical</td><td>Biology 1st paper, Chemistry ch. 1–4</td><td>100 / 60 min</td><td><span class="pill p-l">Branch + Online</span></td></tr>
+    <tr><td class="t">Sat 19 Dec</td><td><b>Written Test 06</b></td><td>Engineering</td><td>Higher Math: Calculus</td><td>200 / 120 min</td><td><span class="pill p-o">Branch</span></td></tr>
+    <tr><td class="t">Fri 25 Dec</td><td><b>Model Test 16</b></td><td>Varsity A</td><td>Physics 2nd paper, English</td><td>100 / 60 min</td><td><span class="pill p-l">Branch + Online</span></td></tr>
+    <tr><td class="t">Fri 01 Jan</td><td><b>Mega Mock 02</b></td><td>All tracks</td><td>Full syllabus, exam format</td><td>100 / 60 min</td><td><span class="pill p-r">Registration needed</span></td></tr>
+    <tr><td class="t">Fri 08 Jan</td><td><b>Model Test 17</b></td><td>Varsity B &amp; C</td><td>Bangla, English, GK</td><td>120 / 80 min</td><td><span class="pill p-o">Online</span></td></tr>
+  </table>
+</div></section>
+
+<section class="merit"><div class="wrap">
+  <div>
+    <div class="lab">Results 2026</div>
+    <div class="big">1,862</div>
+    <h2 style="font-size:44px;margin-top:20px">chances in final merit lists</h2>
+    <p style="color:#9aa7c4;margin-top:20px;font-size:19px">Across medical, engineering and public university admission tests in the 2025–26 session. 311 of them placed in the top 500.</p>
+    <p class="bn" style="color:#c6f432;font-size:22px;margin-top:20px">তোমার নামও থাকতে পারে পরের তালিকায়।</p>
+  </div>
+  <div class="mtable" id="mtable"></div>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <div class="shead"><div><div class="lab">Mentors</div><h2>Taught by people who cleared it</h2></div><p>Our full-time mentors studied at top medical colleges and engineering universities, and every one of them sat these same exams.</p></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section class="inside"><div class="wrap">
+  <div class="shead"><div><div class="lab">Inside our branches</div><h2>Built for long study days</h2></div><p>Air-conditioned classrooms, a quiet self-study zone open until 10 pm, and a help desk for doubts after every class.</p></div>
+  <div class="grid">
+    <figure><img src="img/lecthands.jpg" alt=""><figcaption>Concept class · Farmgate</figcaption></figure>
+    <figure><img src="img/testroom.jpg" alt=""><figcaption>Friday model test</figcaption></figure>
+    <figure><img src="img/headdesk.jpg" alt=""><figcaption>Self-study zone</figcaption></figure>
+  </div>
+  <div class="feat">
+    <div><b>Doubt desk</b><p>Ask any question after class. Mentors on duty until 9 pm.</p></div>
+    <div><b>OMR practice</b><p>Real OMR sheets and machine checking on every test.</p></div>
+    <div><b>Class archive</b><p>Missed a class? Watch the recording in the app within 2 hours.</p></div>
+    <div><b>Parent SMS</b><p>Attendance and test scores sent to guardians every week.</p></div>
+  </div>
+</div></section>
+
+<section class="light mat"><div class="wrap">
+  <img src="img/writing.jpg" alt="">
+  <div>
+    <div class="lab">Study materials</div>
+    <h2>Everything in one bag</h2>
+    <p style="font-size:19px;color:#56617d;margin-top:20px">Written by our mentors and updated every year after the exams.</p>
+    <ul>
+      <li><i>01</i><div><b>Lecture sheets</b><span>Chapter-wise notes for every subject, around 1,400 pages in total.</span></div></li>
+      <li><i>02</i><div><b>Question bank</b><span>Ten years of past papers with full solutions and short tricks.</span></div></li>
+      <li><i>03</i><div><b>Medhapath app</b><span>Daily quizzes, live class links, test results and rank tracking.</span></div></li>
+      <li><i>04</i><div><b>Formula cards</b><span class="bn">পকেট সাইজ সূত্র ও তথ্য কার্ড — শেষ মুহূর্তের রিভিশনের জন্য।</span></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="mock"><div class="wrap">
+  <div>
+    <h2>Free mock test. Know where you stand.</h2>
+    <p>Sit a full 100-mark mock in exam conditions. Get your rank, subject breakdown and a free session with a mentor.</p>
+    <p class="bn">রেজিস্ট্রেশন ফ্রি — শুধু মোবাইল নম্বর দিলেই হবে।</p>
+  </div>
+  <div class="frm">
+    <div class="f"><label>Full name</label><div class="in">Your name</div></div>
+    <div class="f"><label>Mobile</label><div class="in">01XXX-XXXXXX</div></div>
+    <div class="f"><label>HSC group</label><div class="in">Science <span>▾</span></div></div>
+    <div class="f"><label>HSC year</label><div class="in">2026 <span>▾</span></div></div>
+    <div class="f"><label>Target track</label><div class="in">Medical <span>▾</span></div></div>
+    <div class="f"><label>Preferred branch</label><div class="in">Farmgate, Dhaka <span>▾</span></div></div>
+    <a class="btn l">Book my free seat</a>
+  </div>
+</div></section>
+
+<section class="fees"><div class="wrap">
+  <div class="shead"><div><div class="lab">Course fees</div><h2>Straight pricing</h2></div><p>Pay in full or in three instalments. bKash, Nagad, card and bank deposit accepted.</p></div>
+  <table class="ftab">
+    <tr><th>Course</th><th>Duration</th><th>Classes</th><th>Model tests</th><th>Full payment</th><th>3 instalments</th></tr>
+    <tr><td>Medical full course</td><td>4 months</td><td>110+</td><td>48</td><td class="p">৳18,500</td><td>৳6,500 × 3</td></tr>
+    <tr><td>Engineering full course</td><td>4 months</td><td>120+</td><td>36</td><td class="p">৳19,500</td><td>৳6,800 × 3</td></tr>
+    <tr><td>Varsity A unit</td><td>3.5 months</td><td>96+</td><td>40</td><td class="p">৳15,000</td><td>৳5,300 × 3</td></tr>
+    <tr><td>Varsity B &amp; C unit</td><td>3.5 months</td><td>90+</td><td>40</td><td class="p">৳13,500</td><td>৳4,800 × 3</td></tr>
+    <tr><td>Model test only (online)</td><td>Till exam</td><td>Solve classes</td><td>60</td><td class="p">৳3,500</td><td>—</td></tr>
+  </table>
+  <div class="offers">
+    <div><b>20% off</b><span>for GPA 5.00 in both SSC and HSC</span></div>
+    <div><b>15% off</b><span>when two friends enroll together</span></div>
+    <div><b>৳2,000 off</b><span>for students from outside Dhaka staying in our partner hostels</span></div>
+  </div>
+</div></section>
+
+<section class="light hunt" style="padding-top:110px"><div class="wrap"><div class="box">
+  <div class="hl">
+    <div class="lab" style="color:#c6f432">Medha Talent Hunt 2027</div>
+    <h2>Score high. <span class="lime">Study free.</span></h2>
+    <p>A nationwide scholarship test on 9 January. The top 100 students get full or half course fees waived, plus free hostel support for students from outside Dhaka.</p>
+    <a class="btn l">Register for ৳200</a>
+  </div>
+  <div class="r">
+    <div><b>100%</b><span>waiver for top 25</span></div>
+    <div><b>50%</b><span>waiver for rank 26–100</span></div>
+    <div><b>৳5,000</b><span>book voucher for rank 101–300</span></div>
+    <div><b>9 JAN</b><span>test day, at all 14 branches</span></div>
+  </div>
+</div></div></section>
+
+<section class="nbx"><div class="wrap">
+  <div>
+    <div class="lab">Notice board</div>
+    <h2 style="margin-bottom:30px">Latest notices</h2>
+    <div class="nt"><span class="d">14 DEC</span><div><b>Batch 07 class routine published</b><span>Download from the app or collect from your branch.</span></div></div>
+    <div class="nt"><span class="d">12 DEC</span><div><b>Model Test 14 results are live</b><span>Check your rank and answer sheet in the student portal.</span></div></div>
+    <div class="nt"><span class="d">10 DEC</span><div><b class="bn">১৬ ডিসেম্বর সকল শাখা বন্ধ থাকবে</b><span>Victory Day holiday. Online tests will run as usual.</span></div></div>
+    <div class="nt"><span class="d">06 DEC</span><div><b>Talent Hunt registration open</b><span>Last date to register: 5 January 2027.</span></div></div>
+  </div>
+  <div>
+    <div class="lab">Branches</div>
+    <h2 style="margin-bottom:30px">14 branches, 8 cities</h2>
+    <div class="br">
+      <div><b>Farmgate</b><span>Green Road, Dhaka</span><em>09XXX-XXXXXX</em></div>
+      <div><b>Mirpur</b><span>Mirpur 10 roundabout</span><em>09XXX-XXXXXX</em></div>
+      <div><b>Uttara</b><span>Sector 7, Dhaka</span><em>09XXX-XXXXXX</em></div>
+      <div><b>Chattogram</b><span>GEC area</span><em>09XXX-XXXXXX</em></div>
+      <div><b>Rajshahi</b><span>Shaheb Bazar</span><em>09XXX-XXXXXX</em></div>
+      <div><b>Sylhet</b><span>Zindabazar</span><em>09XXX-XXXXXX</em></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="light"><div class="wrap">
+  <div class="shead"><div><div class="lab">Student stories</div><h2>From our last batch</h2></div></div>
+  <div class="tgrid">
+    <div class="tq"><span class="score">Merit rank 212 · Medical</span><p>The Friday tests changed everything. By the tenth test I had stopped panicking about time, and my rank moved up every week.</p><div class="who"><div class="av">NI</div><div><b>Nafisa I.</b><span>Batch 05 · Mirpur</span></div></div></div>
+    <div class="tq"><span class="score">Engineering · Chance</span><p class="bn">হায়ার ম্যাথে খুব দুর্বল ছিলাম। মেন্টর ভাইয়া প্রতিদিন আলাদা করে সময় দিয়েছেন।</p><div class="who"><div class="av">RH</div><div><b>Rafiul H.</b><span>Batch 05 · Farmgate</span></div></div></div>
+    <div class="tq"><span class="score">Varsity A · Rank 88</span><p>I studied from Sylhet using the live classes and the app. The solve-class videos were my best teacher.</p><div class="who"><div class="av">JT</div><div><b>Jannat T.</b><span>Online batch</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="light faq" style="padding-top:0"><div class="wrap">
+  <div><div class="lab">FAQ</div><h2>Before you enroll</h2><p style="font-size:19px;color:#56617d;margin-top:20px">Still unsure? Visit any branch for a free counselling session, Saturday to Thursday.</p></div>
+  <div>
+    <div class="qa"><h4>Can I join after the batch has started? <span>−</span></h4><p>Yes, within the first three weeks. You get recordings of all missed classes and a catch-up plan from your mentor.</p></div>
+    <div class="qa"><h4>Is there a hostel for students from outside Dhaka? <span>+</span></h4></div>
+    <div class="qa"><h4>Can I switch from online to branch classes? <span>+</span></h4></div>
+    <div class="qa"><h4>Do you refund fees if I stop midway? <span>+</span></h4></div>
+    <div class="qa"><h4>How are model test ranks calculated? <span>+</span></h4></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><div class="logo"><div class="m">M</div><div><b>Medhapath</b><small>ADMISSION CARE</small></div></div><p>Head office: 5th floor, 42 Green Road, Farmgate, Dhaka 1215<br>Helpline: 09XXX-XXXXXX (9 am – 10 pm)<br>hello@medhapath.com.bd</p></div>
+    <div><h5>PROGRAMS</h5><ul><li>Medical &amp; Dental</li><li>Engineering</li><li>Varsity A / B / C</li><li>Cluster (GST)</li></ul></div>
+    <div><h5>STUDENTS</h5><ul><li>Student login</li><li>Model test results</li><li>Class routine</li><li>Pay fees</li></ul></div>
+    <div><h5>COMPANY</h5><ul><li>About us</li><li>Become a mentor</li><li>Branches</li><li class="bn">যোগাযোগ</li></ul></div>
+  </div>
+  <div class="huge">Medhapath</div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Facebook · YouTube · Telegram</span></div>
+</div></footer>
+
+<script>
+const P=[["MED-07","Medical Full Course","মেডিকেল ভর্তি প্রস্তুতি","5 Jan","4 months","Sat–Thu","4:00 pm","18,500","22,000",72,1],
+["MED-08","Medical Evening","সন্ধ্যার ব্যাচ","12 Jan","4 months","Sat–Thu","7:00 pm","18,500","22,000",41,0],
+["MED-ON","Medical Live Online","অনলাইন লাইভ ক্লাস","5 Jan","4 months","Daily","8:30 pm","9,500","12,000",55,0],
+["MED-CR","Medical Crash Course","শেষ ৪৫ দিনের প্রস্তুতি","1 Mar","45 days","Daily","10:00 am","7,500","9,000",20,0]];
+pgrid.innerHTML=P.map(p=>`<div class="pc ${p[10]?'hot':''}">${p[10]?'<span class="badge">Most popular</span>':''}<div class="k">${p[0]}</div><h3>${p[1]}</h3><div class="bn">${p[2]}</div><dl><div><dt>Starts</dt><dd>${p[3]}</dd></div><div><dt>Duration</dt><dd>${p[4]}</dd></div><div><dt>Days</dt><dd>${p[5]}</dd></div><div><dt>Time</dt><dd>${p[6]}</dd></div></dl><div class="price">৳${p[7]}<s>৳${p[8]}</s></div><div class="seat">${p[9]}% seats filled<div class="bar"><i style="width:${p[9]}%"></i></div></div></div>`).join('');
+const M=[["#04","SM","Sadia M.","Medical (Govt.)","Mirpur","81.75"],["#17","AR","Arif R.","Medical (Govt.)","Farmgate","80.50"],["#09","TK","Tanzim K.","Engineering","Uttara","Merit 9"],["#23","NB","Nusrat B.","Varsity A Unit","Rajshahi","Merit 23"],["#31","IH","Imran H.","Medical (Govt.)","Chattogram","79.25"],["#41","FJ","Fahmida J.","Varsity B Unit","Online","Merit 41"]];
+mtable.innerHTML=`<div class="r h"><span>Rank</span><span></span><span>Student</span><span>Placed in</span><span style="text-align:right">Score</span></div>`+M.map(m=>`<div class="r"><span class="rk">${m[0]}</span><span class="av">${m[1]}</span><span><b>${m[2]}</b><br><span class="u">${m[4]} branch</span></span><span class="u">${m[3]}</span><span class="sc">${m[5]}</span></div>`).join('');
+const T=[["HR","Hasibur Rahman","Biology","MBBS · 9 yrs mentoring"],["SA","Shirin Akhter","Chemistry","MBBS · Organic chem lead"],["KD","Kaushik Dey","Physics","B.Sc Eng (EEE) · 8 yrs"],["MZ","Mahfuz Zaman","Higher Math","B.Sc Eng (CSE) · 7 yrs"],["RP","Rumana Parvin","English &amp; GK","MA English · 10 yrs"]];
+mgrid.innerHTML=T.map(t=>`<div class="mc"><div class="av">${t[0]}</div><b>${t[1]}</b><span>${t[2]}</span><p>${t[3]}</p></div>`).join('');
+</script>
+</body>
+</html>

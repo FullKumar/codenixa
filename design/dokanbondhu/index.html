@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dokanbondhu — POS & Inventory for Bangladeshi Shops</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;font-family:"Segoe UI",Arial,sans-serif;color:#0e1440;background:#f5f7ff;font-size:18px;line-height:1.55}
+.bn{font-family:"Nirmala UI",sans-serif}
+.w{width:1680px;margin:0 auto}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:60px}
+.kick{display:inline-block;background:#ffd23f;color:#0e1440;font-weight:700;font-size:15px;padding:7px 16px;border-radius:99px;letter-spacing:.04em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:19px;padding:18px 32px;border-radius:16px}
+.b1{background:#2340ff;color:#fff;box-shadow:0 10px 30px rgba(35,64,255,.35)}
+.b2{background:#fff;color:#0e1440;border:2px solid #d6dcff}
+.by{background:#ffd23f;color:#0e1440}
+section{padding:100px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.sec-head p{max-width:560px;color:#4b5280;font-size:20px}
+
+/* nav */
+.top{background:#0e1440;color:#c9cef5;font-size:15px;padding:10px 0}
+.top .w{display:flex;justify-content:space-between}
+nav{background:#fff;border-bottom:1px solid #e3e7ff}
+nav .w{display:flex;align-items:center;height:92px;gap:56px}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Segoe UI Black";font-size:28px;font-weight:900}
+.logo i{width:44px;height:44px;border-radius:14px;background:#2340ff;display:grid;place-items:center;color:#ffd23f;font-style:normal;font-size:24px}
+nav ul{display:flex;gap:38px;list-style:none;font-weight:600;font-size:17px;color:#3a4170}
+nav .r{margin-left:auto;display:flex;gap:16px;align-items:center}
+nav .r .btn{padding:13px 24px;font-size:17px}
+
+/* hero */
+.hero{background:#fff;padding:90px 0 0;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;right:-200px;top:-200px;width:1100px;height:1100px;border-radius:50%;background:radial-gradient(circle,#e4e9ff 0,#fff 70%)}
+.hero .w{position:relative;display:grid;grid-template-columns:640px 1fr;gap:60px;align-items:start}
+.hero h1{font-size:92px;margin:26px 0 26px}
+.hero h1 em{font-style:normal;color:#2340ff;position:relative}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:16px;background:#ffd23f;z-index:-1;border-radius:6px}
+.hero .lead{font-size:22px;color:#4b5280;margin-bottom:12px}
+.hero .bnl{font-size:22px;color:#2340ff;margin-bottom:36px}
+.hero .ctas{display:flex;gap:16px;margin-bottom:34px}
+.ticks{display:flex;gap:26px;font-size:16px;color:#4b5280;font-weight:600}
+.ticks span:before{content:"✓";color:#2340ff;font-weight:900;margin-right:8px}
+.shot{position:relative;height:760px}
+.app{position:absolute;left:0;top:10px;width:960px;background:#fff;border-radius:22px;box-shadow:0 40px 90px rgba(14,20,64,.22);border:1px solid #e3e7ff;overflow:hidden}
+.app .bar{height:44px;background:#f1f3ff;display:flex;align-items:center;gap:8px;padding:0 18px}
+.app .bar b{width:12px;height:12px;border-radius:50%;background:#d6dcff}
+.app .bar span{margin-left:20px;font-size:13px;color:#7a80aa;background:#fff;padding:4px 16px;border-radius:8px}
+.appb{display:grid;grid-template-columns:190px 1fr;height:640px}
+.side{background:#0e1440;color:#9aa1d6;padding:22px 16px;font-size:14px}
+.side .lg{color:#fff;font-weight:800;font-size:17px;margin-bottom:24px}
+.side div.it{padding:10px 12px;border-radius:10px;margin-bottom:4px}
+.side div.on{background:#2340ff;color:#fff}
+.main{padding:24px 26px;background:#f7f8ff}
+.main .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.main .hd b{font-size:20px}
+.main .hd small{color:#7a80aa;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border-radius:14px;padding:14px;border:1px solid #e8ebff}
+.kpi small{font-size:12px;color:#7a80aa;display:block}
+.kpi b{font-size:22px}
+.kpi i{font-style:normal;font-size:12px;color:#12a150;font-weight:700}
+.row2{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.card{background:#fff;border-radius:14px;padding:16px;border:1px solid #e8ebff}
+.card h5{font-size:14px;margin-bottom:10px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:170px;border-bottom:1px solid #eceffd;padding-bottom:4px}
+.bars div{flex:1;background:#d6dcff;border-radius:6px 6px 0 0}
+.bars div.h{background:#2340ff}
+.days{display:flex;gap:10px;font-size:11px;color:#9aa0c8;margin-top:6px}
+.days span{flex:1;text-align:center}
+.tl{font-size:13px}
+.tl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #e8ebff}
+.tl div:last-child{border:0}
+.tl em{font-style:normal;color:#7a80aa}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.tbl th{text-align:left;color:#7a80aa;font-weight:600;padding:7px 4px;border-bottom:1px solid #eceffd}
+.tbl td{padding:8px 4px;border-bottom:1px solid #f2f4ff}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:99px}
+.pg{background:#dcfce7;color:#12803f}.py{background:#fff4c2;color:#8a6500}.pr{background:#ffe1e1;color:#c02626}.pb{background:#e4e9ff;color:#2340ff}
+.phone{position:absolute;width:270px;height:560px;border-radius:40px;background:#0e1440;padding:12px;box-shadow:0 30px 70px rgba(14,20,64,.35)}
+.phone .sc{color:#0e1440;width:100%;height:100%;border-radius:30px;background:#fff;overflow:hidden;position:relative}
+.hero .phone{right:0;top:180px}
+.toast{position:absolute;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 18px 40px rgba(14,20,64,.18);display:flex;gap:12px;align-items:center;font-size:14px}
+.toast i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:900}
+/* phone screen content */
+.ps-h{background:#2340ff;color:#fff;padding:26px 18px 18px}
+.ps-h small{opacity:.8;font-size:12px}
+.ps-h b{display:block;font-size:26px}
+.ps-b{padding:14px}
+.ps-b .li{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #f0f2ff;font-size:13px}
+.ps-b .li span b{display:block;font-size:13px}
+.ps-b .li span em{font-style:normal;color:#8a90b8;font-size:11px}
+.ps-btn{margin:10px 14px;background:#ffd23f;border-radius:12px;padding:12px;text-align:center;font-weight:800;font-size:14px}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:20px;background:#0e1440;border-radius:20px;z-index:3}
+
+/* trusted */
+.trust{background:#fff;padding:60px 0 90px}
+.trust p{text-align:center;color:#7a80aa;font-weight:600;margin-bottom:34px}
+.wm{display:flex;justify-content:space-between;align-items:center;color:#8e94bd}
+.wm span{font-size:30px}
+.wm .wa{font-family:Georgia;font-style:italic;font-weight:700}
+.wm .wb{font-family:"Arial Black";letter-spacing:-.04em}
+.wm .wc{font-family:Bahnschrift;letter-spacing:.2em;font-size:26px}
+.wm .wd{font-family:"Nirmala UI";font-weight:700}
+.wm .we{font-family:Impact;letter-spacing:.06em}
+.wm .wf{font-family:Cambria;font-weight:700}
+
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.f{background:#fff;border-radius:26px;padding:34px;border:1px solid #e3e7ff}
+.f .ic{width:60px;height:60px;border-radius:18px;background:#e4e9ff;display:grid;place-items:center;font-size:26px;margin-bottom:22px;color:#2340ff;font-weight:900}
+.f:nth-child(3n+2) .ic{background:#fff4c2;color:#8a6500}
+.f h3{font-size:24px;font-family:"Segoe UI";font-weight:800;margin-bottom:10px;letter-spacing:-.01em}
+.f p{color:#565d8a;font-size:17px}
+
+/* deep dive */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center;margin-bottom:110px}
+.dd:last-child{margin-bottom:0}
+.dd h2{font-size:54px;margin:20px 0 22px}
+.dd p.l{font-size:20px;color:#4b5280;margin-bottom:28px}
+.dd ul{list-style:none}
+.dd li{padding:14px 0;border-top:1px solid #dfe3fb;font-size:18px;display:flex;gap:14px}
+.dd li b{color:#2340ff}
+.mock{background:#fff;border-radius:28px;box-shadow:0 30px 80px rgba(14,20,64,.13);padding:30px;border:1px solid #e3e7ff}
+.bg-blue{background:#2340ff;border-radius:36px;padding:50px}
+.bg-yel{background:#ffd23f;border-radius:36px;padding:50px}
+.posg{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pr-i{background:#f5f7ff;border-radius:14px;padding:12px;font-size:13px}
+.pr-i .sw{height:56px;border-radius:10px;margin-bottom:8px}
+.pr-i b{display:block}
+.cart{background:#0e1440;color:#fff;border-radius:18px;padding:18px;font-size:14px}
+.cart .ci{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #26306a}
+.cart .tot{display:flex;justify-content:space-between;font-size:22px;font-weight:800;margin:14px 0}
+.cart .pay{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cart .pay span{background:#26306a;border-radius:10px;padding:9px;text-align:center;font-size:13px}
+.cart .pay span.on{background:#ffd23f;color:#0e1440;font-weight:800}
+.stk td .m{height:8px;border-radius:9px;background:#eceffd;width:140px;overflow:hidden}
+.stk td .m i{display:block;height:100%;background:#2340ff;border-radius:9px}
+.stk td .m i.lo{background:#ef4444}
+.stk td .m i.md{background:#f5b400}
+.stk{font-size:15px}
+.stk th{font-size:13px}
+.stk td,.stk th{padding:12px 6px}
+
+/* photo band */
+.band{background:#0e1440;color:#fff;padding:0}
+.band .w{display:grid;grid-template-columns:760px 1fr;align-items:stretch}
+.band .ph{height:640px;background:url(img/vendor.jpg) center 30%/cover;border-radius:0}
+.band .tx{padding:70px 0 70px 90px;display:flex;flex-direction:column;justify-content:center}
+.band h2{font-size:58px;margin:22px 0}
+.band p{color:#b8bee8;font-size:20px;margin-bottom:22px;max-width:700px}
+.band .q{font-size:28px;color:#ffd23f;margin:10px 0 30px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;counter-reset:s}
+.st{background:#fff;border-radius:28px;padding:44px;position:relative;border:1px solid #e3e7ff}
+.st .n{font-family:"Segoe UI Black";font-size:96px;color:#2340ff;line-height:1;opacity:.15;position:absolute;right:30px;top:20px}
+.st h3{font-size:30px;margin:20px 0 12px}
+.st p{color:#565d8a}
+.st .mini{margin-top:26px;background:#f5f7ff;border-radius:16px;padding:16px;font-size:14px}
+
+/* integrations */
+.integ{background:#fff}
+.igrid{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.ig{border:1px solid #e3e7ff;border-radius:20px;padding:26px 20px;text-align:center;background:#f9faff}
+.ig b{display:block;font-size:22px;margin-bottom:4px}
+.ig small{color:#7a80aa;font-size:14px}
+.ig .tag{width:56px;height:56px;border-radius:16px;margin:0 auto 14px;display:grid;place-items:center;font-weight:900;color:#fff;font-size:20px}
+
+/* mobile */
+.mob{background:linear-gradient(160deg,#2340ff,#1a2ccc);color:#fff;overflow:hidden}
+.mob .w{display:grid;grid-template-columns:1fr 900px;gap:60px;align-items:center}
+.mob h2{font-size:64px;margin:22px 0}
+.mob p{color:#d3d8ff;font-size:20px;margin-bottom:26px}
+.mob ul{list-style:none;margin-bottom:36px}
+.mob li{padding:10px 0;font-size:19px}
+.mob li:before{content:"●";color:#ffd23f;margin-right:12px}
+.stores{display:flex;gap:16px}
+.stores span{background:#0e1440;border-radius:14px;padding:12px 22px;font-size:14px;line-height:1.2}
+.stores span b{display:block;font-size:19px}
+.phones{position:relative;height:660px}
+.phones .phone{top:40px}
+.p1{left:40px;transform:rotate(-6deg)}
+.p2{left:330px;top:0!important}
+.p3{left:620px;transform:rotate(6deg)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.sx{background:#fff;border-radius:28px;padding:44px 36px;border:1px solid #e3e7ff}
+.sx b{font-family:"Segoe UI Black";font-size:70px;color:#2340ff;display:block;line-height:1}
+.sx span{color:#565d8a;font-size:18px;display:block;margin-top:12px}
+.sx:nth-child(2){background:#ffd23f;border:0}.sx:nth-child(2) b{color:#0e1440}
+
+/* pricing */
+.pricing{background:#fff}
+.tog{display:inline-flex;background:#eef1ff;border-radius:99px;padding:6px;font-weight:700;font-size:17px}
+.tog span{padding:12px 28px;border-radius:99px}
+.tog .on{background:#0e1440;color:#fff}
+.tog em{font-style:normal;background:#ffd23f;color:#0e1440;font-size:12px;padding:3px 9px;border-radius:99px;margin-left:8px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:50px}
+.plan{border:2px solid #e3e7ff;border-radius:28px;padding:38px 32px;background:#f9faff;position:relative}
+.plan h3{font-size:28px;font-family:"Segoe UI";font-weight:800}
+.plan .d{color:#7a80aa;font-size:16px;margin:6px 0 24px;min-height:50px}
+.plan .p{font-family:"Segoe UI Black";font-size:56px;line-height:1}
+.plan .p small{font-family:"Segoe UI";font-size:18px;color:#7a80aa;font-weight:600}
+.plan .old{color:#9aa0c8;text-decoration:line-through;font-size:16px;margin:8px 0 24px}
+.plan .btn{width:100%;justify-content:center;margin-bottom:26px}
+.plan ul{list-style:none;font-size:16px}
+.plan li{padding:8px 0}
+.plan li:before{content:"✓";color:#2340ff;font-weight:900;margin-right:10px}
+.plan.hot{background:#0e1440;color:#fff;border-color:#0e1440;transform:translateY(-14px)}
+.plan.hot .d,.plan.hot .p small{color:#a9b0e0}
+.plan.hot li:before{color:#ffd23f}
+.plan .badge{position:absolute;top:-16px;right:28px;background:#ffd23f;color:#0e1440;font-weight:800;font-size:13px;padding:6px 14px;border-radius:99px}
+
+/* compare */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:26px;overflow:hidden;border:1px solid #e3e7ff;font-size:18px}
+.cmp th,.cmp td{padding:20px 28px;text-align:center;border-bottom:1px solid #eef0fb}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.cmp thead th{background:#0e1440;color:#fff;font-size:19px}
+.cmp thead th.us{background:#2340ff}
+.cmp td.us{background:#f1f3ff;font-weight:700;color:#2340ff}
+.cmp tr:last-child td{border:0}
+.no{color:#c0c4dd}
+
+/* security */
+.sec{display:grid;grid-template-columns:620px 1fr;gap:80px;align-items:center}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sg{background:#fff;border-radius:22px;padding:30px;border:1px solid #e3e7ff}
+.sg b{font-size:21px;display:block;margin-bottom:6px}
+.sg p{color:#565d8a;font-size:16px}
+.shield{width:620px;height:520px;background:#0e1440;border-radius:36px;display:grid;place-items:center;position:relative;overflow:hidden}
+.shield .lock{width:240px;height:280px;border-radius:30px 30px 120px 120px;background:#2340ff;display:grid;place-items:center;color:#ffd23f;font-family:"Segoe UI Black";font-size:44px;box-shadow:0 0 0 30px rgba(35,64,255,.25),0 0 0 70px rgba(35,64,255,.12)}
+.shield small{position:absolute;bottom:30px;color:#a9b0e0;font-size:15px}
+
+/* stories */
+.stories{background:#fff}
+.sgrid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.story{background:#f5f7ff;border-radius:28px;padding:40px;display:flex;flex-direction:column}
+.story .stars{color:#f5b400;font-size:22px;letter-spacing:3px;margin-bottom:18px}
+.story p{font-size:20px;flex:1;margin-bottom:28px}
+.story .who{display:flex;gap:16px;align-items:center}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff;flex:none}
+.story .who b{display:block}
+.story .who small{color:#7a80aa;font-size:15px}
+.story .res{display:flex;gap:10px;margin-bottom:22px}
+.story .res span{background:#fff;border-radius:12px;padding:8px 14px;font-size:14px;font-weight:700;color:#2340ff}
+
+/* faq */
+.faq{display:grid;grid-template-columns:560px 1fr;gap:100px}.qa{padding:22px 34px!important}
+.qa{background:#fff;border-radius:20px;padding:28px 34px;margin-bottom:16px;border:1px solid #e3e7ff}
+.qa b{font-size:21px;display:flex;justify-content:space-between}
+.qa b:after{content:"+";color:#2340ff;font-size:28px;line-height:1}
+.qa.open b:after{content:"–"}
+.qa p{color:#565d8a;margin-top:12px}
+
+/* cta */
+.cta{padding:0 0 120px}
+.cta .box{background:#ffd23f;border-radius:40px;padding:90px;display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:center;position:relative;overflow:hidden}
+.cta h2{font-size:72px}
+.cta p{font-size:22px;margin:22px 0 34px;color:#3d3a1a}
+.cta form{background:#fff;border-radius:28px;padding:36px;position:relative}
+.cta label{font-size:14px;font-weight:700;color:#4b5280;display:block;margin:0 0 6px}
+.cta .in{border:2px solid #e3e7ff;border-radius:14px;padding:14px 16px;color:#9aa0c8;margin-bottom:16px;font-size:16px}
+.cta form .btn{width:100%;justify-content:center}
+
+.ig .tag{background:#2340ff!important}.ig:nth-child(3n+2) .tag{background:#0e1440!important}.ig:nth-child(3n) .tag{background:#ffd23f!important;color:#0e1440}
+footer{background:#0e1440;color:#a9b0e0;padding:90px 0 40px;font-size:16px}
+footer .g{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:60px;margin-bottom:70px}
+footer .logo{color:#fff;margin-bottom:20px}
+footer h4{color:#fff;font-size:17px;margin-bottom:18px}
+footer li{list-style:none;padding:6px 0}
+footer .bt{border-top:1px solid #26306a;padding-top:30px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="top"><div class="w"><span>New: <b style="color:#ffd23f">VAT-ready Mushak 6.3 invoices</b> for every plan</span><span>Support: 09XXX-XXXXXX · <span class="bn">সকাল ৯টা – রাত ১০টা</span></span></div></div>
+<nav><div class="w">
+  <a class="logo"><i>দ</i>Dokanbondhu</a>
+  <ul><li>Features</li><li>Billing</li><li>Inventory</li><li>Pricing</li><li>Stories</li><li>Help</li></ul>
+  <div class="r"><span style="font-weight:600">Log in</span><a class="btn b1">Start free trial</a></div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div style="padding-top:40px">
+    <span class="kick">POS · Inventory · Baki khata</span>
+    <h1>Your whole <em>dokan</em>, in one simple app.</h1>
+    <p class="lead">Bill customers in seconds, know exactly what's on the shelf, and keep every baki in one place. Works on a laptop, tablet or a ৳12,000 Android phone.</p>
+    <p class="bnl bn">হিসাব খাতা নয়, এখন দোকানবন্ধু — সহজ, দ্রুত, বাংলায়।</p>
+    <div class="ctas"><a class="btn b1">Try free for 14 days →</a><a class="btn b2">▶ Watch 2-min demo</a></div>
+    <div class="ticks"><span>No card needed</span><span>Works offline</span><span>Bangla & English</span></div>
+  </div>
+  <div class="shot">
+    <div class="app">
+      <div class="bar"><b></b><b></b><b></b><span>app.dokanbondhu.com.bd/dashboard</span></div>
+      <div class="appb">
+        <div class="side"><div class="lg">Mayer Doa Store</div>
+          <div class="it on">▦ Dashboard</div><div class="it">⌁ New sale</div><div class="it">▤ Products</div><div class="it">◎ Customers</div><div class="it">✎ Baki khata</div><div class="it">⇣ Purchases</div><div class="it">▥ Reports</div><div class="it">⚙ Settings</div>
+        </div>
+        <div class="main">
+          <div class="hd"><b>Good evening, Rafiq bhai</b><small>Mon, 14 Dec · Mirpur 10 branch</small></div>
+          <div class="kpis">
+            <div class="kpi"><small>Today's sales</small><b>৳48,620</b> <i>▲ 12%</i></div>
+            <div class="kpi"><small>Bills</small><b>214</b> <i>▲ 8%</i></div>
+            <div class="kpi"><small>Gross profit</small><b>৳9,310</b> <i>▲ 5%</i></div>
+            <div class="kpi"><small>Baki due</small><b>৳31,400</b> <i style="color:#c02626">17 people</i></div>
+          </div>
+          <div class="row2">
+            <div class="card"><h5>Sales this week</h5>
+              <div class="bars"><div style="height:52%"></div><div style="height:64%"></div><div style="height:48%"></div><div style="height:78%"></div><div style="height:70%"></div><div style="height:92%" class="h"></div><div style="height:60%"></div></div>
+              <div class="days"><span>Sat</span><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            </div>
+            <div class="card"><h5>Payment mix</h5>
+              <div class="tl"><div><span>Cash</span><em>৳26,140</em></div><div><span>bKash</span><em>৳12,880</em></div><div><span>Nagad</span><em>৳5,210</em></div><div><span>Card</span><em>৳2,890</em></div><div><span>Baki</span><em>৳1,500</em></div></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:12px"><h5>Running low</h5>
+            <table class="tbl"><tr><th>Product</th><th>SKU</th><th>In stock</th><th>Status</th></tr>
+            <tr><td>Miniket rice 5kg</td><td>RC-005</td><td>4 bags</td><td><span class="pill pr">Reorder</span></td></tr>
+            <tr><td>Soybean oil 2L</td><td>OL-002</td><td>9 btl</td><td><span class="pill py">Low</span></td></tr>
+            <tr><td>Red lentil 1kg</td><td>DL-101</td><td>22 pk</td><td><span class="pill pg">OK</span></td></tr></table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="phone"><div class="notch"></div><div class="sc">
+      <div class="ps-h"><small>Bill #2141</small><b>৳1,245.00</b><small>3 items · Customer: Nasrin A.</small></div>
+      <div class="ps-b">
+        <div class="li"><span><b>Miniket rice 5kg</b><em>1 × ৳420</em></span><b>৳420</b></div>
+        <div class="li"><span><b>Soybean oil 2L</b><em>2 × ৳355</em></span><b>৳710</b></div>
+        <div class="li"><span><b>Egg (dozen)</b><em>1 × ৳150</em></span><b>৳150</b></div>
+        <div class="li"><span><b>Discount</b><em>Regular customer</em></span><b style="color:#12a150">–৳35</b></div>
+      </div>
+      <div class="ps-btn">Pay with bKash</div>
+      <div class="ps-btn" style="background:#eef1ff">Cash · Print receipt</div>
+    </div></div>
+    <div class="toast" style="left:-40px;top:560px"><i style="background:#dcfce7;color:#12803f">✓</i><div><b>bKash received</b><br><span style="color:#7a80aa">৳1,245 · Bill #2141</span></div></div>
+  </div>
+</div></header>
+
+<div class="trust"><div class="w">
+  <p>Running 6,800+ shops, pharmacies and showrooms across 64 districts</p>
+  <div class="wm"><span class="wa">Shapla Pharma</span><span class="wb">KOLAPATA</span><span class="wc">NIRALA MART</span><span class="wd">মায়ের দোয়া স্টোর</span><span class="we">TOKRI</span><span class="wf">Ruposhi Fabrics</span><span class="wb" style="font-size:26px">ghor+</span></div>
+</div></div>
+
+<section><div class="w">
+  <div class="sec-head"><div><span class="kick">Everything in one place</span><h2 style="margin-top:18px">Built for the way<br>Bangladeshi shops work.</h2></div><p>No more three different notebooks, a calculator and a guess. Dokanbondhu covers the counter, the shelf and the khata.</p></div>
+  <div class="fgrid">
+    <div class="f"><div class="ic">⌁</div><h3>Fast billing</h3><p>Barcode, search or tap. A 10-item bill takes under 20 seconds.</p></div>
+    <div class="f"><div class="ic">▤</div><h3>Live stock</h3><p>Every sale updates the shelf count. Low-stock alerts before you run out.</p></div>
+    <div class="f"><div class="ic">✎</div><h3>Baki khata</h3><p>Track who owes what. Send polite SMS reminders in Bangla.</p></div>
+    <div class="f"><div class="ic">৳</div><h3>bKash & Nagad</h3><p>Show a QR at the counter. Payments match the bill on their own.</p></div>
+    <div class="f"><div class="ic">⇣</div><h3>Purchases & suppliers</h3><p>Log what you buy, what you paid and what you still owe each supplier.</p></div>
+    <div class="f"><div class="ic">▥</div><h3>Profit reports</h3><p>See real profit per product, per day, per branch — not just sales.</p></div>
+    <div class="f"><div class="ic">◎</div><h3>Multi-branch</h3><p>Two shops or twenty. Move stock between branches in two taps.</p></div>
+    <div class="f"><div class="ic">⚑</div><h3>Staff roles</h3><p>Salesmen bill, managers edit prices, only you see profit.</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:20px"><div class="w">
+  <div class="dd">
+    <div class="bg-blue"><div class="mock">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><b style="font-size:20px">New sale</b><span class="pill pb">Counter 1 · Sumon</span></div>
+      <div class="posg">
+        <div>
+          <div style="background:#f5f7ff;border-radius:12px;padding:12px 16px;color:#8a90b8;font-size:14px;margin-bottom:14px">🔍 Scan barcode or search product…</div>
+          <div class="prods">
+            <div class="pr-i"><div class="sw" style="background:#fde68a"></div><b>Atta 2kg</b>৳130</div>
+            <div class="pr-i"><div class="sw" style="background:#bfdbfe"></div><b>Milk 1L</b>৳95</div>
+            <div class="pr-i"><div class="sw" style="background:#fecaca"></div><b>Chili 200g</b>৳60</div>
+            <div class="pr-i"><div class="sw" style="background:#bbf7d0"></div><b>Tea 400g</b>৳240</div>
+            <div class="pr-i"><div class="sw" style="background:#e9d5ff"></div><b>Soap bar</b>৳55</div>
+            <div class="pr-i"><div class="sw" style="background:#fed7aa"></div><b>Sugar 1kg</b>৳135</div>
+            <div class="pr-i"><div class="sw" style="background:#a5f3fc"></div><b>Biscuit</b>৳30</div>
+            <div class="pr-i"><div class="sw" style="background:#fef08a"></div><b>Noodles</b>৳25</div>
+            <div class="pr-i"><div class="sw" style="background:#ddd6fe"></div><b>Salt 1kg</b>৳42</div>
+          </div>
+        </div>
+        <div class="cart">
+          <b style="font-size:15px">Bill #2142</b>
+          <div class="ci"><span>Tea 400g × 1</span><span>৳240</span></div>
+          <div class="ci"><span>Sugar 1kg × 2</span><span>৳270</span></div>
+          <div class="ci"><span>Milk 1L × 3</span><span>৳285</span></div>
+          <div class="ci"><span>Biscuit × 4</span><span>৳120</span></div>
+          <div class="ci" style="color:#ffd23f"><span>VAT incl.</span><span>৳0</span></div>
+          <div class="tot"><span>Total</span><span>৳915</span></div>
+          <div class="pay"><span class="on">Cash</span><span>bKash</span><span>Nagad</span><span>Baki</span></div>
+        </div>
+      </div>
+    </div></div>
+    <div>
+      <span class="kick">01 · Counter billing</span>
+      <h2>Bill the queue,<br>not the calculator.</h2>
+      <p class="l">A counter screen made for rush hour. Big buttons, barcode scanning, split payments and printed or SMS receipts — even when the internet drops.</p>
+      <ul>
+        <li><b>→</b> Works offline, syncs when Wi-Fi is back</li>
+        <li><b>→</b> 58mm & 80mm thermal printer support</li>
+        <li><b>→</b> Loose items by weight: চাল, ডাল, পেঁয়াজ</li>
+        <li><b>→</b> Split one bill across cash + bKash + baki</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="dd">
+    <div>
+      <span class="kick">02 · Inventory</span>
+      <h2>Know your shelf<br>without counting it.</h2>
+      <p class="l">Every bill and purchase moves stock automatically. Set a minimum for each product and Dokanbondhu tells you what to reorder — and from whom.</p>
+      <ul>
+        <li><b>→</b> Expiry dates for medicine and dairy</li>
+        <li><b>→</b> Variants: size, colour, pack</li>
+        <li><b>→</b> One-tap purchase order to your supplier</li>
+        <li><b>→</b> Stock count mode with phone camera</li>
+      </ul>
+    </div>
+    <div class="bg-yel"><div class="mock">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><b style="font-size:20px">Stock · Grocery</b><span style="font-size:14px;color:#7a80aa">1,284 products · ৳6.4 lakh value</span></div>
+      <table class="tbl stk">
+        <tr><th>Product</th><th>Supplier</th><th>Qty</th><th>Level</th><th>Expiry</th></tr>
+        <tr><td><b>Miniket rice 5kg</b></td><td>Barisal Traders</td><td>4</td><td><div class="m"><i class="lo" style="width:12%"></i></div></td><td>—</td></tr>
+        <tr><td><b>Soybean oil 2L</b></td><td>Padma Agency</td><td>9</td><td><div class="m"><i class="md" style="width:30%"></i></div></td><td>Jun 27</td></tr>
+        <tr><td><b>Full cream milk 1L</b></td><td>Green Dairy Co.</td><td>36</td><td><div class="m"><i style="width:72%"></i></div></td><td>Dec 19</td></tr>
+        <tr><td><b>Red lentil 1kg</b></td><td>Barisal Traders</td><td>22</td><td><div class="m"><i style="width:55%"></i></div></td><td>—</td></tr>
+        <tr><td><b>Paracetamol 500</b></td><td>Medilink BD</td><td>140</td><td><div class="m"><i style="width:88%"></i></div></td><td>Mar 27</td></tr>
+        <tr><td><b>Bath soap 100g</b></td><td>Padma Agency</td><td>11</td><td><div class="m"><i class="md" style="width:26%"></i></div></td><td>—</td></tr>
+      </table>
+      <div style="margin-top:18px;background:#0e1440;color:#fff;border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;font-size:15px"><span>3 items below minimum</span><b style="color:#ffd23f">Create purchase order →</b></div>
+    </div></div>
+  </div>
+
+  <div class="dd">
+    <div class="bg-blue" style="background:#0e1440"><div class="mock">
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px"><b style="font-size:20px" class="bn">বাকি খাতা</b><span class="pill pr">৳31,400 due</span></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+        <div>
+          <div class="tl" style="font-size:15px">
+            <div><span><b>Nasrin Akter</b><br><em>Last paid 3 days ago</em></span><b>৳4,250</b></div>
+            <div><span><b>Jahid Hasan</b><br><em>Promised: 20 Dec</em></span><b>৳2,900</b></div>
+            <div><span><b>Kamal Store (wholesale)</b><br><em>Credit limit ৳20,000</em></span><b>৳12,600</b></div>
+            <div><span><b>Shirin Begum</b><br><em>Reminder sent</em></span><b>৳1,180</b></div>
+          </div>
+        </div>
+        <div>
+          <div style="background:#f5f7ff;border-radius:16px;padding:16px;font-size:14px">
+            <b>SMS reminder preview</b>
+            <p class="bn" style="margin-top:10px;background:#fff;border-radius:12px;padding:12px;line-height:1.6">প্রিয় নাসরিন আপা, মায়ের দোয়া স্টোরে আপনার বাকি ৳৪,২৫০। সুবিধামতো পরিশোধ করুন। ধন্যবাদ।</p>
+            <div class="ps-btn" style="margin:12px 0 0">Send to 6 customers</div>
+          </div>
+          <svg width="100%" height="120" viewBox="0 0 300 120" style="margin-top:14px"><polyline fill="none" stroke="#2340ff" stroke-width="4" points="0,30 50,42 100,38 150,62 200,70 250,88 300,96"/><text x="0" y="116" font-size="12" fill="#7a80aa">Total baki, last 6 weeks ↓ 41%</text></svg>
+        </div>
+      </div>
+    </div></div>
+    <div>
+      <span class="kick">03 · Baki & reports</span>
+      <h2>Get your baki<br>back — politely.</h2>
+      <p class="l">Every credit sale lands in a digital khata with the customer's phone number. Gentle reminders go out in Bangla, and payments via bKash close the due automatically.</p>
+      <ul>
+        <li><b>→</b> Credit limit per customer</li>
+        <li><b>→</b> Supplier dues on the same screen</li>
+        <li><b>→</b> Daily closing report on WhatsApp at 11 pm</li>
+        <li><b>→</b> Export to Excel for your accountant</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="w" style="width:100%;grid-template-columns:860px 1fr">
+  <div class="ph"></div>
+  <div class="tx">
+    <span class="kick" style="align-self:flex-start">Made with shopkeepers</span>
+    <h2>We spent 400 hours<br>behind real counters.</h2>
+    <p>Before writing a line of code, our team worked alongside grocers in Mirpur, pharmacists in Chattogram and flower sellers in Shahbag. Every screen in Dokanbondhu comes from something we saw them struggle with.</p>
+    <p class="q bn">"খাতা লিখতে লিখতে কাস্টমার চলে যেত। এখন আর যায় না।"</p>
+    <div style="display:flex;gap:50px">
+      <div><b style="font-size:44px;font-family:'Segoe UI Black'">4 min</b><br><span style="color:#b8bee8">to learn the counter</span></div>
+      <div><b style="font-size:44px;font-family:'Segoe UI Black'">0</b><br><span style="color:#b8bee8">accounting knowledge needed</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="sec-head"><div><span class="kick">How it works</span><h2 style="margin-top:18px">Open your digital dokan<br>before your tea gets cold.</h2></div><p>Setup takes about 15 minutes. If you get stuck, our team will do it with you on a phone call — free.</p></div>
+  <div class="steps">
+    <div class="st"><span class="n">1</span><span class="kick">Step one</span><h3>Sign up with your phone</h3><p>Enter your mobile number, shop name and type. No email or card needed.</p><div class="mini">📱 01XXX-XXXXXX → OTP → <b>Done</b></div></div>
+    <div class="st"><span class="n">2</span><span class="kick">Step two</span><h3>Add your products</h3><p>Pick from 25,000 ready-made Bangladeshi products, scan barcodes, or upload your Excel list.</p><div class="mini">✓ 312 products imported from <b>stock.xlsx</b></div></div>
+    <div class="st"><span class="n">3</span><span class="kick">Step three</span><h3>Start selling</h3><p>Connect a printer and scanner (or just your phone) and make your first bill.</p><div class="mini">🧾 Bill #0001 · ৳560 · <b style="color:#12a150">Paid</b></div></div>
+  </div>
+</div></section>
+
+<section class="integ"><div class="w">
+  <div class="sec-head"><div><span class="kick">Integrations</span><h2 style="margin-top:18px">Plays well with what<br>you already use.</h2></div><p>Payments, delivery, SMS and accounting — connected in a few taps from the Settings page.</p></div>
+  <div class="igrid">
+    <div class="ig"><div class="tag" style="background:#e2136e">bK</div><b>bKash</b><small>QR & merchant payments</small></div>
+    <div class="ig"><div class="tag" style="background:#f26522">Ng</div><b>Nagad</b><small>Instant payment match</small></div>
+    <div class="ig"><div class="tag" style="background:#6b21a8">Rk</div><b>Rocket</b><small>Mobile banking</small></div>
+    <div class="ig"><div class="tag" style="background:#0e1440">💳</div><b>Card POS</b><small>Visa & Mastercard</small></div>
+    <div class="ig"><div class="tag" style="background:#0f766e">✉</div><b>Bulk SMS</b><small>Bangla reminders</small></div>
+    <div class="ig"><div class="tag" style="background:#16a34a">WA</div><b>WhatsApp</b><small>Receipts & reports</small></div>
+    <div class="ig"><div class="tag" style="background:#2340ff">🚚</div><b>Courier</b><small>Parcel booking</small></div>
+    <div class="ig"><div class="tag" style="background:#ca8a04">fb</div><b>Facebook shop</b><small>Sync online orders</small></div>
+    <div class="ig"><div class="tag" style="background:#334155">▦</div><b>Barcode</b><small>USB & Bluetooth scanners</small></div>
+    <div class="ig"><div class="tag" style="background:#9333ea">🖨</div><b>Thermal printer</b><small>58mm / 80mm</small></div>
+    <div class="ig"><div class="tag" style="background:#0284c7">xl</div><b>Excel</b><small>Import & export</small></div>
+    <div class="ig"><div class="tag" style="background:#dc2626">VAT</div><b>Mushak 6.3</b><small>NBR-format invoices</small></div>
+  </div>
+</div></section>
+
+<section class="mob"><div class="w">
+  <div>
+    <span class="kick">Mobile app</span>
+    <h2>Watch your shop<br>from anywhere.</h2>
+    <p>At the wholesale market, at home, or on a bus to Cumilla — see sales, stock and cash in real time. The owner app is free with every plan.</p>
+    <ul><li>Live sales notification for every bill</li><li>Approve discounts and refunds remotely</li><li>Full POS on any Android phone</li><li class="bn">সম্পূর্ণ বাংলা ইন্টারফেস</li></ul>
+    <div class="stores"><span>Get it on<b>Play Store</b></span><span>Download on<b>App Store</b></span></div>
+  </div>
+  <div class="phones">
+    <div class="phone p1"><div class="notch"></div><div class="sc">
+      <div class="ps-h" style="background:#0e1440"><small>Today · all branches</small><b>৳1,12,480</b><small>▲ 9% vs last Monday</small></div>
+      <div class="ps-b">
+        <div class="li"><span><b>Mirpur 10</b><em>214 bills</em></span><b>৳48,620</b></div>
+        <div class="li"><span><b>Pallabi</b><em>166 bills</em></span><b>৳39,110</b></div>
+        <div class="li"><span><b>Kazipara</b><em>98 bills</em></span><b>৳24,750</b></div>
+      </div>
+      <svg width="100%" height="120" viewBox="0 0 240 120" style="padding:0 14px"><path d="M0,90 C40,80 60,40 100,50 S170,20 240,14 L240,120 L0,120Z" fill="#e4e9ff"/><path d="M0,90 C40,80 60,40 100,50 S170,20 240,14" fill="none" stroke="#2340ff" stroke-width="3"/></svg>
+    </div></div>
+    <div class="phone p2"><div class="notch"></div><div class="sc">
+      <div class="ps-h"><small class="bn">স্টক সতর্কতা</small><b>3 items low</b><small>Mirpur 10</small></div>
+      <div class="ps-b">
+        <div class="li"><span><b>Miniket rice 5kg</b><em>Min 10 · Now 4</em></span><span class="pill pr">Low</span></div>
+        <div class="li"><span><b>Soybean oil 2L</b><em>Min 15 · Now 9</em></span><span class="pill py">Low</span></div>
+        <div class="li"><span><b>Bath soap 100g</b><em>Min 20 · Now 11</em></span><span class="pill py">Low</span></div>
+        <div class="li"><span><b>Milk 1L</b><em>Expires in 5 days</em></span><span class="pill pb">Expiry</span></div>
+      </div>
+      <div class="ps-btn">Order from supplier</div>
+    </div></div>
+    <div class="phone p3"><div class="notch"></div><div class="sc">
+      <div class="ps-h" style="background:#ffd23f;color:#0e1440"><small>Pending approval</small><b>Discount ৳200</b><small>Bill #2156 · by Sumon</small></div>
+      <div class="ps-b">
+        <div class="li"><span><b>Customer</b><em>Kamal Store</em></span><b>Wholesale</b></div>
+        <div class="li"><span><b>Bill amount</b><em>12 items</em></span><b>৳6,840</b></div>
+        <div class="li"><span><b>Margin after</b><em>Still healthy</em></span><b style="color:#12a150">14.2%</b></div>
+      </div>
+      <div class="ps-btn" style="background:#2340ff;color:#fff">Approve</div>
+      <div class="ps-btn" style="background:#eef1ff">Decline</div>
+    </div></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="stats">
+    <div class="sx"><b>6,800+</b><span>shops billing every day</span></div>
+    <div class="sx"><b>৳210 cr</b><span>sales recorded in 2026</span></div>
+    <div class="sx"><b>64</b><span>districts, from Teknaf to Tetulia</span></div>
+    <div class="sx"><b>4.8★</b><span>average rating from shop owners</span></div>
+  </div>
+</div></section>
+
+<section class="pricing"><div class="w">
+  <div style="text-align:center"><span class="kick">Pricing</span><h2 style="margin:18px 0 16px">Less than a cup of tea a day.</h2><p style="color:#565d8a;font-size:20px;margin-bottom:30px">Every plan starts with a 14-day free trial. Prices include VAT.</p>
+    <div class="tog"><span>Monthly</span><span class="on">Yearly <em>2 months free</em></span></div></div>
+  <div class="plans">
+    <div class="plan"><h3>Free</h3><p class="d">For a single counter trying it out.</p><div class="p">৳0<small>/month</small></div><p class="old">&nbsp;</p><a class="btn b2">Start free</a><ul><li>1 user, 1 counter</li><li>Up to 200 products</li><li>Billing & receipts</li><li>Basic baki khata</li></ul></div>
+    <div class="plan"><h3>Dokan</h3><p class="d">For a busy single shop.</p><div class="p">৳490<small>/month</small></div><p class="old">৳590 billed monthly</p><a class="btn b2">Try 14 days free</a><ul><li>3 users</li><li>Unlimited products</li><li>Stock alerts & purchases</li><li>bKash / Nagad QR</li><li>SMS reminders (200/mo)</li></ul></div>
+    <div class="plan hot"><span class="badge">Most popular</span><h3>Dokan Plus</h3><p class="d">For growing shops and pharmacies.</p><div class="p">৳990<small>/month</small></div><p class="old" style="color:#6c74ad">৳1,190 billed monthly</p><a class="btn by">Try 14 days free</a><ul><li>10 users, 3 counters</li><li>Expiry & batch tracking</li><li>Profit reports</li><li>Mushak 6.3 VAT invoices</li><li>Owner mobile app</li><li>SMS reminders (1,000/mo)</li></ul></div>
+    <div class="plan"><h3>Chain</h3><p class="d">For 2+ branches and wholesalers.</p><div class="p">৳2,490<small>/month</small></div><p class="old">৳2,990 billed monthly</p><a class="btn b1">Talk to sales</a><ul><li>Unlimited users</li><li>Up to 10 branches</li><li>Stock transfers</li><li>Supplier portal</li><li>Dedicated account manager</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="sec-head"><div><span class="kick">Compare</span><h2 style="margin-top:18px">Why shops switch<br>to Dokanbondhu.</h2></div><p>Compared with the paper khata and the typical desktop billing software most shops use today.</p></div>
+  <table class="cmp">
+    <thead><tr><th>What you need</th><th class="us">Dokanbondhu</th><th>Paper khata</th><th>Old desktop software</th></tr></thead>
+    <tr><td>Bill in under 20 seconds</td><td class="us">✓</td><td class="no">✕</td><td>✓</td></tr>
+    <tr><td>Live stock count</td><td class="us">✓</td><td class="no">✕</td><td>Partly</td></tr>
+    <tr><td>Works on Android phone</td><td class="us">✓</td><td>—</td><td class="no">✕</td></tr>
+    <tr><td>bKash / Nagad auto-match</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+    <tr><td>Baki reminders in Bangla SMS</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+    <tr><td>See sales from home</td><td class="us">✓</td><td class="no">✕</td><td class="no">✕</td></tr>
+    <tr><td>Automatic daily backup</td><td class="us">✓</td><td class="no">✕</td><td>Manual</td></tr>
+    <tr><td>Upfront cost</td><td class="us">৳0</td><td>৳0</td><td>৳15,000+</td></tr>
+  </table>
+</div></section>
+
+<section style="padding-top:0"><div class="w sec">
+  <div class="shield"><div class="lock">256-bit</div><small>Data stored in Bangladesh-region servers · daily encrypted backups</small></div>
+  <div>
+    <span class="kick">Security</span>
+    <h2 style="margin:18px 0 22px">Your hisab stays yours.</h2>
+    <p style="font-size:20px;color:#4b5280;margin-bottom:36px">Shop data is private business data. We treat it the way a bank treats your money.</p>
+    <div class="sgrid">
+      <div class="sg"><b>Encrypted end to end</b><p>All data is encrypted in transit and at rest.</p></div>
+      <div class="sg"><b>Daily backups</b><p>30 days of restore points, kept in two locations.</p></div>
+      <div class="sg"><b>PIN per staff member</b><p>Every bill, edit and refund is logged with who did it.</p></div>
+      <div class="sg"><b>Lost phone? No problem</b><p>Log out any device remotely from the owner app.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stories"><div class="w">
+  <div class="sec-head"><div><span class="kick">Customer stories</span><h2 style="margin-top:18px">Shopkeepers say<br>it better than we do.</h2></div><p>Real results from shops of every size. Names shortened at their request.</p></div>
+  <div class="sgrid3">
+    <div class="story"><div class="stars">★★★★★</div><div class="res"><span>Baki ↓ 41%</span><span>2 branches</span></div><p>"I used to close the shop at 11 and do the hisab until 1 am. Now the report is on my phone before I lock the shutter."</p><div class="who"><div class="av" style="background:#2340ff">RH</div><div><b>R. Hossain</b><small>Grocery, Mirpur 10</small></div></div></div>
+    <div class="story"><div class="stars">★★★★★</div><div class="res"><span>0 expired stock</span><span>Pharmacy</span></div><p>"Expiry alerts alone pay for the plan. Last year we threw away almost ৳60,000 of medicine. This year — nothing."</p><div class="who"><div class="av" style="background:#0e1440">TA</div><div><b>T. Akter</b><small>Pharmacy, Agrabad</small></div></div></div>
+    <div class="story"><div class="stars">★★★★★</div><div class="res"><span>3 min</span><span>Staff training</span></div><p class="bn" style="font-size:21px">"আমার দোকানের ছেলেরা প্রথম দিনেই শিখে ফেলেছে। বাংলায় সব কিছু, তাই কোনো ঝামেলা নেই।"</p><div class="who"><div class="av" style="background:#ca8a04">MK</div><div><b>M. Karim</b><small>Hardware store, Bogura</small></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="w faq">
+  <div><span class="kick">FAQ</span><h2 style="margin:18px 0 22px">Questions shop<br>owners ask us.</h2><p style="color:#4b5280;font-size:20px">Still unsure? Call us on 09XXX-XXXXXX — a real person answers, in Bangla.</p></div>
+  <div>
+    <div class="qa open"><b>Does it work without internet?</b><p>Yes. The counter keeps billing offline and syncs everything as soon as the connection returns. No bills are lost.</p></div>
+    <div class="qa open"><b>Do I need to buy a computer?</b><p>No. Dokanbondhu runs on any Android phone or tablet. A laptop, printer and scanner are optional add-ons.</p></div>
+    <div class="qa"><b>Can I move my old data from Excel?</b></div>
+    <div class="qa"><b>How do bKash and Nagad payments work?</b></div>
+    <div class="qa"><b>Can I give VAT (Mushak) invoices?</b></div>
+    <div class="qa"><b>What happens after the free trial?</b></div>
+    <div class="qa"><b>Can I cancel any time?</b></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="w"><div class="box">
+  <div>
+    <h2>Open your shop on<br>Dokanbondhu today.</h2>
+    <p>14 days free. No card. Free setup call with our team in Bangla or English.</p>
+    <p class="bn" style="font-size:26px;font-weight:700;color:#0e1440;margin:0">আজই শুরু করুন — প্রথম ১৪ দিন একদম ফ্রি।</p>
+  </div>
+  <form>
+    <label>Shop name</label><div class="in">e.g. Mayer Doa Store</div>
+    <label>Mobile number</label><div class="in">01XXX-XXXXXX</div>
+    <label>Shop type</label><div class="in">Grocery ▾</div>
+    <a class="btn b1">Start my free trial →</a>
+  </form>
+</div></div></section>
+
+<footer><div class="w">
+  <div class="g">
+    <div><a class="logo"><i>দ</i>Dokanbondhu</a><p>POS, inventory and baki khata for Bangladeshi shops. Made in Dhaka.</p><p style="margin-top:16px">House 14, Road 7, Mirpur DOHS, Dhaka</p></div>
+    <div><h4>Product</h4><li>Billing</li><li>Inventory</li><li>Baki khata</li><li>Owner app</li><li>Pricing</li></div>
+    <div><h4>For</h4><li>Grocery</li><li>Pharmacy</li><li>Fashion</li><li>Hardware</li><li>Wholesale</li></div>
+    <div><h4>Company</h4><li>About</li><li>Careers</li><li>Partners</li><li>Blog</li></div>
+    <div><h4>Support</h4><li>Help centre</li><li>09XXX-XXXXXX</li><li>hello@dokanbondhu.com.bd</li><li>Status</li></div>
+  </div>
+  <div class="bt"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refund policy</span></div>
+</div></footer>
+</body>
+</html>

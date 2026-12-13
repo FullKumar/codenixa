@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bhitti Engineering &amp; Construction Ltd. | Tejgaon, Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#ecebe6;color:#1c1c1c;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+img{display:block}
+.bn{font-family:"Nirmala UI",sans-serif}
+.HH{font-family:"Arial Black",Arial,sans-serif;font-size:58px;line-height:1.02;text-transform:uppercase;letter-spacing:-.01em}
+.HH em{font-style:normal;color:#d8401f}
+.code{font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#d8401f;margin-bottom:16px}
+.code b{color:#1c1c1c;margin-right:12px}
+.tx{font-size:19px;color:#55544f}
+.btn{display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 30px;font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.06em}
+.br{background:#d8401f;color:#fff}
+.bk{background:#1c1c1c;color:#fff}
+.bw{border:2px solid #1c1c1c;color:#1c1c1c}
+.se{padding:100px 0;position:relative}
+.grid-bg{background-image:linear-gradient(rgba(28,28,28,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(28,28,28,.06) 1px,transparent 1px);background-size:40px 40px}
+/* header */
+.hb{background:#1c1c1c;color:#b9b7ae;font-size:14px}
+.hb .wrap{display:flex;justify-content:space-between;height:44px;align-items:center}
+.hb b{color:#fff}
+.hd{background:#ecebe6;border-bottom:2px solid #1c1c1c}
+.hd .wrap{display:flex;align-items:center;height:100px}
+.mark{display:flex;align-items:center;gap:16px}
+.mark .blocks{display:grid;grid-template-columns:repeat(3,14px);grid-template-rows:repeat(3,14px);gap:3px}
+.mark .blocks i{background:#1c1c1c}
+.mark .blocks i:nth-child(7),.mark .blocks i:nth-child(8),.mark .blocks i:nth-child(9){background:#d8401f}
+.mark .blocks i:nth-child(1),.mark .blocks i:nth-child(3){background:transparent}
+.mark b{font-family:"Arial Black";font-size:30px;letter-spacing:.02em;display:block;line-height:1}
+.mark small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#6d6c66}
+.hd nav{display:flex;gap:0;margin-left:auto;margin-right:30px;height:100%}
+.hd nav span{display:flex;align-items:center;padding:0 22px;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;border-left:1px solid #cfcdc5}
+.hd nav span.on{background:#1c1c1c;color:#fff}
+/* hero */
+.hero{display:grid;grid-template-columns:840px 1fr;min-height:900px;border-bottom:2px solid #1c1c1c}
+.hero .l{padding:100px 70px 70px 120px;display:flex;flex-direction:column}
+.hero h1{font-family:"Arial Black";font-size:82px;line-height:.98;text-transform:uppercase;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#d8401f}
+.hero p{font-size:21px;color:#4e4d48;margin:30px 0 10px;max-width:600px}
+.hero .bnl{font-size:22px;color:#1c1c1c;margin-bottom:36px}
+.hero .acts{display:flex;gap:14px;margin-bottom:56px}
+.spec{margin-top:auto;padding-top:0;position:relative;top:0;display:grid;grid-template-columns:1fr 1fr 1fr;border-top:2px solid #1c1c1c}
+.spec div{padding:24px 0 0}
+.spec b{font-family:"Arial Black";font-size:46px;line-height:1;display:block}
+.spec span{font-size:14px;text-transform:uppercase;letter-spacing:.1em;color:#6d6c66}
+.hero .r{position:relative;overflow:hidden;border-left:2px solid #1c1c1c}
+.hero .r img{width:100%;height:100%;object-fit:cover}
+.hero .tagx{position:absolute;left:0;bottom:0;background:#d8401f;color:#fff;padding:26px 34px;max-width:520px}
+.hero .tagx small{display:block;font-size:13px;letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.hero .tagx b{font-size:22px}
+.hero .ruler{position:absolute;top:0;right:0;width:46px;height:100%;background:repeating-linear-gradient(180deg,#fff 0 2px,transparent 2px 20px);opacity:.6}
+/* stats */
+.stt{background:#1c1c1c;color:#fff}
+.stt .wrap{display:grid;grid-template-columns:repeat(6,1fr)}
+.stt div{padding:46px 26px;border-right:1px solid #3a3a38}
+.stt div:first-child{padding-left:0}
+.stt div:last-child{border:0}
+.stt b{font-family:"Arial Black";font-size:50px;line-height:1;display:block;color:#fff}
+.stt b i{font-style:normal;color:#d8401f}
+.stt span{font-size:14px;color:#a5a49c;text-transform:uppercase;letter-spacing:.08em}
+/* about */
+.ab .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px}
+.ab .tx{margin:24px 0}
+.values{display:grid;grid-template-columns:1fr 1fr;border-top:2px solid #1c1c1c}
+.values div{padding:22px 24px 22px 0;border-bottom:1px solid #c8c6bd}
+.values b{font-size:18px;text-transform:uppercase;letter-spacing:.04em;display:block}
+.values span{font-size:15px;color:#6d6c66}
+.ab-imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ab-imgs img{width:100%;height:560px;object-fit:cover}
+.ab-imgs img:last-child{height:420px;margin-top:140px}
+/* sectors */
+.sx{background:#fff}
+.sx-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}
+.sxg{display:grid;grid-template-columns:repeat(5,1fr);border:2px solid #1c1c1c}
+.sxi{border-right:2px solid #1c1c1c;display:flex;flex-direction:column}
+.sxi:last-child{border:0}
+.sxi img{width:100%;height:300px;object-fit:cover;border-bottom:2px solid #1c1c1c}
+.sxi .b{padding:26px 26px 30px}
+.sxi .n{font-size:13px;font-weight:700;letter-spacing:.16em;color:#d8401f}
+.sxi h3{font-family:"Arial Black";font-size:23px;text-transform:uppercase;margin:6px 0 8px;line-height:1.1}
+.sxi p{font-size:15px;color:#62615b}
+/* projects */
+.pj-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:50px}
+.pjg{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+.pjc{position:relative;background:#1c1c1c;color:#fff;overflow:hidden}
+.pjc img{width:100%;height:520px;object-fit:cover;opacity:.92}
+.pjc .info{display:grid;grid-template-columns:1fr auto;gap:20px;padding:28px 32px}
+.pjc h3{font-family:"Arial Black";font-size:28px;text-transform:uppercase;line-height:1.1}
+.pjc .loc{font-size:15px;color:#a5a49c;margin-top:6px}
+.pjc .st{align-self:start;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;background:#d8401f}
+.pjc .st.done{background:#3a3a38}
+.pjc dl{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #3a3a38}
+.pjc dl div{padding:18px 32px;border-right:1px solid #3a3a38}
+.pjc dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a5a49c}
+.pjc dd{font-weight:700;font-size:19px}
+.pjsmall{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.pjs{background:#fff;border:2px solid #1c1c1c;display:grid;grid-template-columns:200px 1fr}
+.pjs img{width:100%;height:100%;object-fit:cover;min-height:190px}
+.pjs div{padding:22px 24px}
+.pjs h4{font-size:19px;text-transform:uppercase;line-height:1.2}
+.pjs p{font-size:14px;color:#6d6c66;margin-top:6px}
+.pjs small{display:inline-block;margin-top:10px;font-weight:700;font-size:13px;color:#d8401f;letter-spacing:.1em}
+/* method */
+.mt{background:#1c1c1c;color:#fff}
+.mt .wrap{display:grid;grid-template-columns:560px 1fr;gap:90px}
+.mt .HH{color:#fff}
+.mt .tx{color:#a5a49c;margin-top:22px}
+.mt img{width:100%;height:380px;object-fit:cover;margin-top:40px;filter:grayscale(.2)}
+.steps{counter-reset:s}
+.stp{display:grid;grid-template-columns:110px 1fr 220px;gap:30px;padding:30px 0;border-bottom:1px solid #3a3a38;align-items:start}
+.stp:first-child{border-top:1px solid #3a3a38}
+.stp .k{font-family:"Arial Black";font-size:52px;line-height:1;color:#d8401f}
+.stp h4{font-size:23px;text-transform:uppercase;margin-bottom:6px}
+.stp p{font-size:16px;color:#a5a49c}
+.stp .o{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#fff;border:1px solid #55544f;padding:8px 12px;text-align:center}
+/* safety + certs */
+.sf .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.safe{background:#d8401f;color:#fff;padding:60px}
+.safe .HH{color:#fff}
+.safe .big{font-family:"Arial Black";font-size:120px;line-height:1;margin:30px 0 6px}
+.safe .big small{font-size:34px}
+.safe p{font-size:18px;color:#ffe1d8}
+.safe ul{list-style:none;margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.safe li{border-top:1px solid rgba(255,255,255,.35);padding-top:10px;font-weight:700;font-size:16px}
+.crt{background:#fff;padding:60px;border:2px solid #1c1c1c}
+.crt-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:34px}
+.crt-g div{border:2px solid #1c1c1c;padding:20px 18px;position:relative}
+.crt-g div:before{content:"";position:absolute;top:-2px;right:-2px;width:16px;height:16px;background:#d8401f}
+.crt-g b{font-family:"Arial Black";font-size:21px;display:block}
+.crt-g span{font-size:14px;color:#6d6c66}
+/* fleet gallery */
+.fl-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:46px}
+.flg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:320px 320px;gap:16px}
+.flg figure{position:relative;overflow:hidden}
+.flg img{width:100%;height:100%;object-fit:cover}
+.flg .w2{grid-column:span 2}
+.flg .h2{grid-row:span 2}
+.flg figcaption{position:absolute;left:0;top:0;background:#1c1c1c;color:#fff;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px}
+.fleet{display:grid;grid-template-columns:repeat(6,1fr);border:2px solid #1c1c1c;margin-top:16px;background:#fff}
+.fleet div{padding:22px 24px;border-right:1px solid #c8c6bd}
+.fleet div:last-child{border:0}
+.fleet b{font-family:"Arial Black";font-size:32px;display:block;line-height:1.1}
+.fleet span{font-size:14px;color:#6d6c66}
+/* green + map */
+.gm .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.green{position:relative;color:#fff;overflow:hidden;min-height:700px}
+.green img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.green:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.4),rgba(20,20,20,.92) 60%)}
+.green .in{position:relative;z-index:2;padding:60px;display:flex;flex-direction:column;height:100%;justify-content:flex-end;min-height:700px}
+.green .HH{color:#fff;font-size:48px}
+.green p{color:#d9d7cf;margin:16px 0 26px;font-size:17px}
+.gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gstats div{border-top:3px solid #d8401f;padding-top:12px}
+.gstats b{font-family:"Arial Black";font-size:34px;display:block}
+.gstats span{font-size:14px;color:#c9c7bf}
+.mapb{background:#fff;border:2px solid #1c1c1c;padding:50px 50px 30px;position:relative}
+.mapb .HH{font-size:48px}
+.mapb svg{width:100%;height:480px;margin-top:10px}
+.mlist{display:flex;gap:22px;font-size:14px;color:#55544f;flex-wrap:wrap}
+.mlist span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+/* clients */
+.cli{border-top:2px solid #1c1c1c;border-bottom:2px solid #1c1c1c;background:#fff}
+.cli .wrap{display:grid;grid-template-columns:300px repeat(6,1fr);align-items:stretch}
+.cli .wrap>div{height:130px;display:grid;place-items:center;border-right:1px solid #d6d4cb;font-size:22px;color:#3a3a38;text-align:center}
+.cli .wrap>div:first-child{place-items:center start;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d8401f;border-right:2px solid #1c1c1c}
+/* team */
+.tmg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:2px solid #1c1c1c;margin-top:50px;background:#fff}
+.tmm{padding:36px 32px;border-right:2px solid #1c1c1c}
+.tmm:last-child{border:0}
+.tmm .ini{width:96px;height:96px;background:#1c1c1c;color:#fff;font-family:"Arial Black";font-size:32px;display:grid;place-items:center;margin-bottom:24px;position:relative}
+.tmm .ini:after{content:"";position:absolute;right:-8px;bottom:-8px;width:26px;height:26px;background:#d8401f}
+.tmm b{font-size:21px;display:block;text-transform:uppercase}
+.tmm .r{font-size:14px;font-weight:700;color:#d8401f;letter-spacing:.08em;text-transform:uppercase;margin:4px 0 10px}
+.tmm p{font-size:15px;color:#62615b}
+.tmm .cred{font-size:13px;color:#8a8880;margin-top:12px}
+.qt{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.qt div{background:#1c1c1c;color:#fff;padding:40px 44px;position:relative}
+.qt div:before{content:"\201C";position:absolute;right:30px;top:0;font-family:"Arial Black";font-size:140px;color:#d8401f;line-height:1}
+.qt p{font-size:21px;max-width:640px}
+.qt span{display:block;margin-top:20px;font-size:15px;color:#a5a49c}
+.qt span b{color:#fff}
+/* careers + tenders */
+.ctn .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.car{background:#fff;border:2px solid #1c1c1c;display:grid;grid-template-columns:1fr 1fr}
+.car img{width:100%;height:100%;object-fit:cover}
+.car .in{padding:46px 40px}
+.car .HH{font-size:42px}
+.car .tx{font-size:16px;margin:14px 0 20px}
+.car ul{list-style:none;margin-bottom:24px}
+.car li{padding:10px 0;border-bottom:1px solid #d6d4cb;font-weight:700;font-size:16px;display:flex;justify-content:space-between}
+.car li span{font-weight:400;color:#6d6c66;font-size:14px}
+.ten{background:#fff;border:2px solid #1c1c1c;padding:46px 40px}
+.ten .HH{font-size:42px}
+.ten .item{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid #d6d4cb}
+.ten .d{font-family:"Arial Black";font-size:30px;line-height:1;color:#d8401f}
+.ten .d small{display:block;font-family:Arial;font-size:13px;color:#6d6c66;letter-spacing:.1em;margin-top:4px}
+.ten h4{font-size:19px;line-height:1.3}
+.ten p{font-size:14px;color:#6d6c66;margin-top:4px}
+/* contact */
+.ct{background:#1c1c1c;color:#fff}
+.ct .wrap{display:grid;grid-template-columns:1fr 920px;gap:90px}
+.ct .HH{color:#fff}
+.ct .tx{color:#a5a49c;margin:22px 0 30px}
+.ofc div{border-top:1px solid #3a3a38;padding:20px 0;display:grid;grid-template-columns:160px 1fr;font-size:16px;color:#d9d7cf}
+.ofc b{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#d8401f}
+.frm{background:#ecebe6;color:#1c1c1c;padding:50px;border-top:8px solid #d8401f}
+.frm h3{font-family:"Arial Black";font-size:32px;text-transform:uppercase}
+.frm .s{color:#6d6c66;margin:4px 0 26px;font-size:16px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.ff label{display:block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;color:#3a3a38}
+.ff .i{height:56px;background:#fff;border:2px solid #1c1c1c;display:flex;align-items:center;padding:0 16px;color:#8a8880;font-size:16px}
+.ff .i.t{height:110px;align-items:flex-start;padding-top:14px}
+.ptype{display:flex;gap:8px;flex-wrap:wrap}
+.ptype span{border:2px solid #1c1c1c;padding:9px 16px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.ptype span.on{background:#1c1c1c;color:#fff}
+.frm .ftr{display:flex;justify-content:space-between;align-items:center;margin-top:24px;font-size:14px;color:#6d6c66}
+/* footer */
+.fo{background:#121211;color:#8f8d85;padding:76px 0 0;font-size:16px}
+.fo .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:56px}
+.fo h6{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:18px}
+.fo ul{list-style:none;display:grid;gap:10px}
+.fo .bt{border-top:1px solid #2a2a28;padding:26px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+<div class="hb"><div class="wrap"><span>Head office: <b>Tejgaon I/A, Dhaka</b> &nbsp;|&nbsp; Site office: <b>Mirsarai, Chattogram</b> &nbsp;|&nbsp; <b>09XXX-XXXXXX</b></span><span>Tender notices &nbsp;|&nbsp; Vendor registration &nbsp;|&nbsp; <b>EN</b> / <span class="bn">বাংলা</span></span></div></div>
+<header class="hd"><div class="wrap">
+  <div class="mark"><div class="blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>BHITTI</b><small>Engineering &amp; Construction</small></div></div>
+  <nav><span class="on">Home</span><span>Company</span><span>Sectors</span><span>Projects</span><span>Safety</span><span>Careers</span><span>Tenders</span></nav>
+  <span class="btn br">Project enquiry</span>
+</div></header>
+
+<section class="hero">
+  <div class="l grid-bg">
+    <div class="code"><b>EST. 1994</b>Design &middot; Build &middot; Deliver</div>
+    <h1>We build the <em>foundations</em> of a growing nation.</h1>
+    <p>Bhitti is a Class-A civil engineering and construction contractor delivering factories, bridges, high-rise buildings and roads across Bangladesh.</p>
+    <div class="bn bnl">মজবুত ভিত্তি, নিরাপদ নির্মাণ।</div>
+    <div class="acts"><span class="btn br">View our projects &rarr;</span><span class="btn bw">Company profile</span></div>
+    <div class="spec">
+      <div><b>310+</b><span>Projects completed</span></div>
+      <div><b>32</b><span>Years in business</span></div>
+      <div><b>0.08</b><span>LTIFR, 2025</span></div>
+    </div>
+  </div>
+  <div class="r"><img src="img/tower-crane.jpg" alt="" style="object-position:55% center"><div class="ruler"></div><div class="tagx"><small>Now building</small><b>22-storey commercial tower, Kawran Bazar &mdash; 64% complete</b></div></div>
+</section>
+
+<section class="stt"><div class="wrap">
+  <div><b>4,800<i>+</i></b><span>Engineers &amp; workers</span></div>
+  <div><b>38<i>km</i></b><span>Bridges &amp; flyovers built</span></div>
+  <div><b>9.6M<i></i></b><span>sq ft built floor area</span></div>
+  <div><b>650<i>+</i></b><span>Heavy equipment units</span></div>
+  <div><b>27</b><span>Active sites today</span></div>
+  <div><b>48</b><span>Districts worked in</span></div>
+</div></section>
+
+<section class="se ab"><div class="wrap">
+  <div>
+    <div class="code"><b>01</b>About the company</div>
+    <h2 class="HH">Engineering first. <em>Then</em> concrete.</h2>
+    <p class="tx">Founded in 1994 by a team of structural engineers, Bhitti grew from small culverts in Cumilla to some of the largest industrial and infrastructure works in the country. Our in-house design office, testing lab and equipment fleet let us control quality, cost and time on every site.</p>
+    <div class="values">
+      <div><b>In-house design</b><span>120 engineers across civil, structural and MEP.</span></div>
+      <div><b>Own testing lab</b><span>Concrete, soil and steel tested on site.</span></div>
+      <div><b>Own fleet</b><span>650+ machines, from piling rigs to tower cranes.</span></div>
+      <div><b>Safety first</b><span>Zero fatalities across 18 million work hours.</span></div>
+    </div>
+  </div>
+  <div class="ab-imgs"><img src="img/steelworker.jpg" alt="" style="object-position:40% center"><img src="img/crew.jpg" alt="" style="object-position:30% center"></div>
+</div></section>
+
+<section class="se sx"><div class="wrap">
+  <div class="sx-top"><div><div class="code"><b>02</b>Sectors</div><h2 class="HH">What we <em>build</em></h2></div><p class="tx" style="max-width:560px">Five business units, each with its own engineering team and project managers.</p></div>
+  <div class="sxg">
+    <div class="sxi"><img src="img/steel-frame.jpg" alt=""><div class="b"><div class="n">B-01</div><h3>Industrial &amp; factories</h3><p>Pre-engineered steel buildings, garment and food factories, warehouses.</p></div></div>
+    <div class="sxi"><img src="img/highrise.jpg" alt="" style="object-position:center 30%"><div class="b"><div class="n">B-02</div><h3>High-rise buildings</h3><p>Commercial towers, hospitals and residential blocks up to 30 floors.</p></div></div>
+    <div class="sxi"><img src="img/bridge-under.jpg" alt=""><div class="b"><div class="n">B-03</div><h3>Bridges &amp; flyovers</h3><p>PC girder, box girder and steel truss bridges with deep piling.</p></div></div>
+    <div class="sxi"><img src="img/earthworks.jpg" alt=""><div class="b"><div class="n">B-04</div><h3>Roads &amp; earthworks</h3><p>Highways, economic zone land development and embankments.</p></div></div>
+    <div class="sxi"><img src="img/scaffold.jpg" alt=""><div class="b"><div class="n">B-05</div><h3>MEP &amp; fit-out</h3><p>Electrical, fire safety, HVAC and interior fit-out works.</p></div></div>
+  </div>
+</div></section>
+
+<section class="se grid-bg"><div class="wrap">
+  <div class="pj-top"><div><div class="code"><b>03</b>Featured projects</div><h2 class="HH">Recent <em>work</em></h2></div><span class="btn bk">All 310 projects &rarr;</span></div>
+  <div class="pjg">
+    <div class="pjc"><img src="img/industrial-park.jpg" alt=""><div class="info"><div><h3>Mirsarai Industrial Park, Phase 2</h3><div class="loc">Mirsarai, Chattogram &middot; Land development &amp; 14 factory sheds</div></div><span class="st">Ongoing</span></div><dl><div><dt>Area</dt><dd>210 acres</dd></div><div><dt>Value</dt><dd>BDT 860 Cr</dd></div><div><dt>Completion</dt><dd>Q3 2027</dd></div></dl></div>
+    <div class="pjc"><img src="img/bridge-river.jpg" alt=""><div class="info"><div><h3>Dhaleshwari River Bridge</h3><div class="loc">Munshiganj &middot; 1.2 km PC box girder bridge</div></div><span class="st done">Completed</span></div><dl><div><dt>Length</dt><dd>1,240 m</dd></div><div><dt>Spans</dt><dd>31</dd></div><div><dt>Handover</dt><dd>2025</dd></div></dl></div>
+  </div>
+  <div class="pjsmall">
+    <div class="pjs"><img src="img/skyline.jpg" alt=""><div><h4>Riverside Residences</h4><p>Two 20-storey towers, Chattogram</p><small>COMPLETED 2024</small></div></div>
+    <div class="pjs"><img src="img/excavator.jpg" alt=""><div><h4>Gazipur Bypass Link</h4><p>8.4 km four-lane road and drains</p><small>ONGOING</small></div></div>
+    <div class="pjs"><img src="img/site.jpg" alt=""><div><h4>Ashulia Knit Factory</h4><p>6-storey green factory, 420,000 sq ft</p><small>COMPLETED 2025</small></div></div>
+  </div>
+</div></section>
+
+<section class="se mt"><div class="wrap">
+  <div>
+    <div class="code" style="color:#d8401f"><b style="color:#fff">04</b>How we deliver</div>
+    <h2 class="HH">Design-build, <em>one contract</em></h2>
+    <p class="tx">Clients get one team responsible for design, approvals, construction and handover, with a fixed programme and weekly progress reports.</p>
+    <img src="img/timber-frame.jpg" alt="">
+  </div>
+  <div class="steps">
+    <div class="stp"><span class="k">01</span><div><h4>Survey &amp; feasibility</h4><p>Soil tests, topographic survey and a cost estimate within three weeks.</p></div><span class="o">Soil report</span></div>
+    <div class="stp"><span class="k">02</span><div><h4>Design &amp; approvals</h4><p>Architectural, structural and MEP design with RAJUK or local permits.</p></div><span class="o">Drawings set</span></div>
+    <div class="stp"><span class="k">03</span><div><h4>Planning &amp; procurement</h4><p>Baseline programme, BOQ and long-lead orders for steel and equipment.</p></div><span class="o">Baseline schedule</span></div>
+    <div class="stp"><span class="k">04</span><div><h4>Construction</h4><p>Piling, structure, MEP and finishing with daily QA/QC checks.</p></div><span class="o">Weekly reports</span></div>
+    <div class="stp"><span class="k">05</span><div><h4>Testing &amp; commissioning</h4><p>Load tests, fire safety checks and system commissioning.</p></div><span class="o">Test certificates</span></div>
+    <div class="stp"><span class="k">06</span><div><h4>Handover &amp; maintenance</h4><p>As-built drawings, O&amp;M manuals and a 24-month defects period.</p></div><span class="o">Handover pack</span></div>
+  </div>
+</div></section>
+
+<section class="se sf"><div class="wrap">
+  <div class="safe">
+    <div class="code" style="color:#fff"><b style="color:#1c1c1c">05</b>Health &amp; safety</div>
+    <h2 class="HH">Everyone goes <span style="color:#1c1c1c">home safe</span></h2>
+    <div class="big">18.2M<small> hrs</small></div>
+    <p>Work hours without a fatal incident, as of 30 November 2026.</p>
+    <ul><li>Daily toolbox talks</li><li>Full PPE on every site</li><li>Certified scaffold teams</li><li>Site medical rooms</li><li>Monthly safety audits</li><li>Stop-work authority for all</li></ul>
+  </div>
+  <div class="crt">
+    <div class="code"><b>06</b>Certifications &amp; licences</div>
+    <h2 class="HH">Audited <em>systems</em></h2>
+    <div class="crt-g">
+      <div><b>ISO 9001</b><span>Quality management</span></div>
+      <div><b>ISO 14001</b><span>Environmental</span></div>
+      <div><b>ISO 45001</b><span>Occupational H&amp;S</span></div>
+      <div><b>Class A</b><span>Enlisted contractor</span></div>
+      <div><b>BNBC</b><span>Code compliant design</span></div>
+      <div><b>Green</b><span>Building practice</span></div>
+      <div><b>Lab</b><span>Accredited material testing</span></div>
+      <div><b>BIM</b><span>Level 2 workflows</span></div>
+      <div><b>Fire</b><span>Life safety licensed</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="se" style="padding-top:0"><div class="wrap">
+  <div class="fl-top"><div><div class="code"><b>07</b>Sites &amp; fleet</div><h2 class="HH">On site, <em>every day</em></h2></div><p class="tx" style="max-width:560px">A look at some of our 27 active sites and the equipment we own and maintain.</p></div>
+  <div class="flg">
+    <figure class="h2"><img src="img/glass.jpg" alt=""><figcaption>Curtain wall works</figcaption></figure>
+    <figure class="w2"><img src="img/excavator.jpg" alt=""><figcaption>Earthworks &middot; Gazipur</figcaption></figure>
+    <figure><img src="img/steelworker.jpg" alt=""><figcaption>Steel erection</figcaption></figure>
+    <figure><img src="img/crew.jpg" alt="" style="object-position:30% center"><figcaption>Site crew</figcaption></figure>
+    <figure class="w2"><img src="img/skyline.jpg" alt=""><figcaption>High-rise package</figcaption></figure>
+  </div>
+  <div class="fleet">
+    <div><b>14</b><span>Tower cranes</span></div>
+    <div><b>22</b><span>Piling rigs</span></div>
+    <div><b>96</b><span>Excavators</span></div>
+    <div><b>8</b><span>Batching plants</span></div>
+    <div><b>140</b><span>Dump trucks</span></div>
+    <div><b>35</b><span>Transit mixers</span></div>
+  </div>
+</div></section>
+
+<section class="se gm" style="padding-top:0"><div class="wrap">
+  <div class="green"><img src="img/bridge-river.jpg" alt=""><div class="in">
+    <div class="code" style="color:#ff8a6b"><b style="color:#fff">08</b>Sustainability &amp; CSR</div>
+    <h2 class="HH">Building <em>responsibly</em></h2>
+    <p>Fly-ash concrete, recycled formwork and rainwater harvesting on every new site. Our foundation builds school buildings and flood shelters in the haor region.</p>
+    <div class="gstats"><div><b>-18%</b><span>Cement per m&sup3; since 2020</span></div><div><b>24</b><span>Flood shelters built</span></div><div><b>1,600</b><span>Workers trained per year</span></div></div>
+    <p class="bn" style="margin:22px 0 0;color:#fff;font-size:19px">&ldquo;প্রতিটি প্রকল্পে সমাজের জন্য কিছু ফিরিয়ে দেওয়া।&rdquo;</p>
+  </div></div>
+  <div class="mapb grid-bg">
+    <div class="code"><b>09</b>Where we build</div>
+    <h2 class="HH">Projects in <em>48 districts</em></h2>
+    <svg id="bdm" viewBox="0 0 760 470"></svg>
+    <div class="mlist"><span style="--c:#d8401f">Ongoing</span><span style="--c:#1c1c1c">Completed</span><span style="--c:#9b998f">Regional office</span></div>
+  </div>
+</div></section>
+
+<section class="cli"><div class="wrap">
+  <div>Clients &amp; partners</div>
+  <div style="font-family:'Arial Black'">MERIDIA</div>
+  <div style="font-family:Georgia;font-style:italic">Sonartori Group</div>
+  <div style="letter-spacing:.3em;font-weight:300">AXIS&nbsp;ZONE</div>
+  <div style="font-family:Cambria;font-weight:700">Padma Steelworks</div>
+  <div style="font-family:Bahnschrift">vertexa</div>
+  <div style="font-weight:700;letter-spacing:.08em">KARNAPHULI&nbsp;EZ</div>
+</div></section>
+
+<section class="se"><div class="wrap">
+  <div class="code"><b>10</b>Leadership</div>
+  <h2 class="HH">Board &amp; <em>management</em></h2>
+  <div class="tmg">
+    <div class="tmm"><div class="ini">MZ</div><b>Eng. Mozammel Zaman</b><div class="r">Chairman</div><p>Structural engineer and founder. Led over 120 bridge projects.</p><div class="cred">BSc Civil &middot; FIEB</div></div>
+    <div class="tmm"><div class="ini">RS</div><b>Rokeya Sharmin</b><div class="r">Managing Director</div><p>Leads strategy, finance and client relations since 2015.</p><div class="cred">MBA &middot; Chartered Accountant</div></div>
+    <div class="tmm"><div class="ini">HK</div><b>Eng. Habibul Kabir</b><div class="r">Director, Projects</div><p>Oversees all 27 active sites and project controls.</p><div class="cred">MSc Structural &middot; PMP</div></div>
+    <div class="tmm"><div class="ini">DP</div><b>Dipankar Paul</b><div class="r">Head of HSE</div><p>Built the safety system behind 18 million safe hours.</p><div class="cred">NEBOSH IGC &middot; MIOSH</div></div>
+  </div>
+  <div class="qt">
+    <div><p>Bhitti handed over our six-storey factory two weeks early, with every test certificate in order. We have already signed them for phase two.</p><span><b>A. Rahman</b> &middot; Director, Ashulia knit factory (demo)</span></div>
+    <div><p>The bridge team solved a difficult river-bed piling problem without changing the budget. Clear reporting from start to finish.</p><span><b>Project Director</b> &middot; Public works client (demo)</span></div>
+  </div>
+</div></section>
+
+<section class="se ctn" style="padding-top:0"><div class="wrap">
+  <div class="car"><img src="img/crew.jpg" alt="" style="object-position:35% center"><div class="in">
+    <div class="code"><b>11</b>Careers</div>
+    <h2 class="HH">Build with <em>us</em></h2>
+    <p class="tx">Graduate engineer program, site jobs and diploma apprenticeships.</p>
+    <ul><li>Site Engineer (Civil) <span>Mirsarai</span></li><li>Quantity Surveyor <span>Dhaka</span></li><li>MEP Engineer <span>Dhaka</span></li><li>HSE Officer <span>Munshiganj</span></li></ul>
+    <span class="btn bk">12 openings &rarr;</span>
+  </div></div>
+  <div class="ten">
+    <div class="code"><b>12</b>News &amp; tenders</div>
+    <h2 class="HH">Latest <em>updates</em></h2>
+    <div class="item"><div class="d">08<small>DEC 2026</small></div><div><h4>Kawran Bazar tower reaches the 15th floor slab</h4><p>Structure on schedule for topping out in March 2027.</p></div></div>
+    <div class="item"><div class="d">21<small>NOV 2026</small></div><div><h4>Tender notice: supply of 12,000 tonnes of reinforcing steel</h4><p>Vendor submissions close 05 January 2027.</p></div></div>
+    <div class="item"><div class="d">02<small>NOV 2026</small></div><div><h4>Bhitti crosses 18 million work hours without a fatal incident</h4><p>Recognised at the national construction safety awards.</p></div></div>
+  </div>
+</div></section>
+
+<section class="se ct"><div class="wrap">
+  <div>
+    <div class="code"><b style="color:#fff">13</b>Contact</div>
+    <h2 class="HH">Have a project <em>in mind?</em></h2>
+    <p class="tx">Share the basics and our business development team will call you within two working days.</p>
+    <div class="ofc">
+      <div><b>Head office</b><span>Plot 18, Tejgaon I/A, Dhaka 1208<br>09XXX-XXXXXX &middot; projects@bhitti.com.bd</span></div>
+      <div><b>Chattogram</b><span>Site office, Mirsarai, Chattogram<br>09XXX-XXXXXX</span></div>
+      <div><b>Plant &amp; yard</b><span>Kanchpur, Narayanganj<br>09XXX-XXXXXX</span></div>
+      <div><b class="bn" style="font-family:'Nirmala UI';letter-spacing:0;font-size:16px">যোগাযোগ</b><span class="bn">দরপত্র ও ভেন্ডর নিবন্ধন: 09XXX-XXXXXX</span></div>
+    </div>
+  </div>
+  <div class="frm">
+    <h3>Project enquiry / RFQ</h3>
+    <p class="s">Fields marked * are required.</p>
+    <div class="fr"><div class="ff"><label>Name *</label><div class="i">Full name</div></div><div class="ff"><label>Organisation *</label><div class="i">Company or agency</div></div></div>
+    <div class="fr"><div class="ff"><label>Email *</label><div class="i">name@company.com</div></div><div class="ff"><label>Phone</label><div class="i">01XXX-XXXXXX</div></div></div>
+    <div class="ff" style="margin-bottom:16px"><label>Project type</label><div class="ptype"><span class="on">Factory</span><span>High-rise</span><span>Bridge</span><span>Road</span><span>MEP</span><span>Other</span></div></div>
+    <div class="fr"><div class="ff"><label>Location</label><div class="i">District / upazila</div></div><div class="ff"><label>Approx. built area or length</label><div class="i">sq ft / km</div></div></div>
+    <div class="ff"><label>Scope &amp; timeline</label><div class="i t">Design-build, construction only, target start date...</div></div>
+    <div class="ftr"><span>Attach drawings or BOQ (PDF, DWG, max 50 MB)</span><span class="btn br">Submit enquiry &rarr;</span></div>
+  </div>
+</div></section>
+
+<footer class="fo"><div class="wrap">
+  <div class="cols">
+    <div><div class="mark" style="color:#fff"><div class="blocks"><i></i><i style="background:#fff"></i><i></i><i style="background:#fff"></i><i style="background:#fff"></i><i style="background:#fff"></i><i></i><i></i><i></i></div><div><b>BHITTI</b><small style="color:#8f8d85">Engineering &amp; Construction</small></div></div><p style="margin-top:22px;max-width:400px">Class-A civil engineering and construction contractor. Tejgaon, Dhaka.</p></div>
+    <div><h6>Company</h6><ul><li>About</li><li>Leadership</li><li>Safety</li><li>Careers</li></ul></div>
+    <div><h6>Sectors</h6><ul><li>Industrial</li><li>High-rise</li><li>Bridges</li><li>Roads</li></ul></div>
+    <div><h6>Suppliers</h6><ul><li>Tender notices</li><li>Vendor registration</li><li>Code of conduct</li></ul></div>
+    <div><h6>Contact</h6><ul><li>09XXX-XXXXXX</li><li>projects@bhitti.com.bd</li><li>Tejgaon I/A, Dhaka 1208</li></ul></div>
+  </div>
+  <div class="bt"><span>&copy; 2026 CodeNixa. All rights reserved.</span><span>Privacy &middot; Terms &middot; Whistleblower policy</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg',s=document.getElementById('bdm');
+  function el(t,a,x){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(x)e.textContent=x;s.appendChild(e);return e}
+  var poly=[[250,20],[330,15],[410,40],[460,30],[500,65],[530,120],[510,170],[545,225],[560,290],[590,360],[610,450],[565,455],[530,390],[495,345],[450,370],[400,410],[340,410],[300,370],[265,315],[230,260],[215,195],[240,140],[230,80]];
+  function inside(x,y){var c=false;for(var i=0,j=poly.length-1;i<poly.length;j=i++){var xi=poly[i][0],yi=poly[i][1],xj=poly[j][0],yj=poly[j][1];if(((yi>y)!=(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+  for(var y=10;y<465;y+=18)for(var x=200;x<620;x+=18)if(inside(x,y))el('rect',{x:x-6,y:y-6,width:12,height:12,fill:'#dcdad2'});
+  var pins=[[345,205,'#d8401f','Dhaka'],[372,165,'#d8401f','Gazipur'],[530,360,'#d8401f','Mirsarai'],[340,245,'#1c1c1c','Munshiganj'],[580,420,'#1c1c1c','Chattogram'],[300,120,'#1c1c1c','Mymensingh'],[450,90,'#1c1c1c','Sylhet'],[260,280,'#1c1c1c','Khulna'],[455,275,'#d8401f','Cumilla'],[280,60,'#1c1c1c','Rangpur'],[240,200,'#9b998f','Rajshahi'],[330,330,'#9b998f','Barishal']];
+  pins.forEach(function(p){el('rect',{x:p[0]-9,y:p[1]-9,width:18,height:18,fill:p[2],stroke:'#fff','stroke-width':2});el('text',{x:p[0]+16,y:p[1]+5,'font-size':15,'font-family':'Arial','font-weight':700,fill:'#1c1c1c'},p[3])});
+  el('text',{x:10,y:455,'font-size':12,'font-family':'Arial',fill:'#8a8880','letter-spacing':'1.5'},'SCHEMATIC, NOT TO SCALE');
+})();
+</script>
+</body>
+</html>

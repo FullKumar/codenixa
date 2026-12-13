@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sutoloom Apparels Ltd. | Knit & Denim Manufacturer, Gazipur</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fff;color:#1b2a3a;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+.bn{font-family:"Nirmala UI",sans-serif}
+img{display:block}
+.eyebrow{font-size:14px;letter-spacing:.22em;text-transform:uppercase;color:#138a7e;font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:36px;height:2px;background:#138a7e}
+.h2{font-size:50px;line-height:1.12;color:#0e2240;letter-spacing:-.01em}
+.h2 em{color:#138a7e}
+.lead{font-size:20px;color:#4a5a6b;max-width:760px}
+.btn{display:inline-flex;align-items:center;gap:12px;height:58px;padding:0 32px;border-radius:2px;font-weight:600;font-size:17px;text-decoration:none}
+.btn-teal{background:#138a7e;color:#fff}
+.btn-line{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn-navy{background:#0e2240;color:#fff}
+.sec{padding:84px 0}
+/* top bar */
+.topbar{background:#0a1a31;color:#a9b7c8;font-size:14px}
+.topbar .wrap{display:flex;justify-content:space-between;height:46px;align-items:center}
+.topbar span{margin-right:34px}
+.topbar b{color:#fff;font-weight:600}
+/* nav */
+.nav{background:#fff;border-bottom:1px solid #e3e8ee}
+.nav .wrap{display:flex;align-items:center;height:100px}
+.logo{display:flex;align-items:center;gap:14px;text-decoration:none;color:#0e2240}
+.logo-mark{width:50px;height:50px;border:2px solid #0e2240;display:grid;place-items:center;position:relative}
+.logo-mark:after{content:"";position:absolute;width:30px;height:2px;background:#138a7e;transform:rotate(-45deg)}
+.logo-mark i{font-family:Georgia,serif;font-style:normal;font-size:26px}
+.logo b{font-family:Georgia,serif;font-size:28px;font-weight:normal;display:block;line-height:1}
+.logo small{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#6b7a8b}
+.menu{display:flex;gap:40px;margin-left:auto;margin-right:44px;font-size:16px;font-weight:600;color:#2b3b4c}
+.menu .on{color:#138a7e}
+/* hero */
+.hero{position:relative;height:960px;background:#0e2240;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,24,46,.95) 0%,rgba(9,24,46,.82) 38%,rgba(9,24,46,.2) 75%,rgba(9,24,46,.05))}
+.hero .wrap{position:relative;z-index:2;padding-top:110px;color:#fff}
+.hero h1{font-size:92px;line-height:1.02;max-width:900px;letter-spacing:-.015em}
+.hero h1 em{color:#5fd0c3}
+.hero p{font-size:22px;color:#c9d4e0;max-width:660px;margin:34px 0 46px}
+.hero .bn-line{font-size:22px;color:#5fd0c3;margin-top:-20px;margin-bottom:40px}
+.hero .btns{display:flex;gap:18px}
+.stats{position:relative;z-index:3;margin-top:-130px;margin-bottom:-20px}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;box-shadow:0 30px 60px rgba(14,34,64,.15)}
+.stat{padding:44px 40px;border-right:1px solid #e6ebf0}
+.stat:last-child{border:0;background:#138a7e;color:#fff}
+.stat b{font-family:Georgia,serif;font-weight:normal;font-size:58px;color:#0e2240;line-height:1}
+.stat:last-child b{color:#fff}
+.stat span{display:block;font-size:15px;color:#5d6d7e;margin-top:12px}
+.stat:last-child span{color:#d6f3ef}
+/* buyers strip */
+.strip{padding:70px 0 40px}
+.strip .wrap{display:flex;align-items:center;gap:60px}
+.strip p{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#7a8898;width:220px;flex:none}
+.strip .wm{display:flex;justify-content:space-between;flex:1;color:#8796a6;font-size:28px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:110px;align-items:center}
+.about-img{position:relative;height:660px}
+.about-img img{position:absolute;object-fit:cover}
+.about-img .a1{left:0;top:0;width:560px;height:540px}
+.about-img .a2{right:0;bottom:0;width:400px;height:360px;border:12px solid #fff}
+.about-img .badge{position:absolute;left:40px;bottom:30px;background:#0e2240;color:#fff;padding:30px 34px;width:300px}
+.about-img .badge b{font-family:Georgia,serif;font-size:60px;font-weight:normal;color:#5fd0c3;line-height:1}
+.about .lead{margin:28px 0 36px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:18px 30px;margin-bottom:44px}
+.checks div{padding-left:34px;position:relative;font-weight:600;color:#24364a}
+.checks div:before{content:"";position:absolute;left:0;top:7px;width:18px;height:10px;border-left:3px solid #138a7e;border-bottom:3px solid #138a7e;transform:rotate(-45deg)}
+.quote-bn{border-left:3px solid #138a7e;padding:6px 0 6px 24px;font-size:21px;color:#0e2240}
+/* timeline */
+.tl{background:#f3f6f8}
+.tl-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:56px}
+.tl-row{display:grid;grid-template-columns:repeat(6,1fr);position:relative}
+.tl-row:before{content:"";position:absolute;left:0;right:0;top:86px;height:2px;background:#c9d3dd}
+.tl-item{padding-right:34px}
+.tl-item .yr{font-family:Georgia,serif;font-size:44px;color:#0e2240;height:70px}
+.tl-item .dot{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #138a7e;margin:4px 0 36px;position:relative}
+.tl-item h4{font-size:20px;color:#0e2240;margin-bottom:10px}
+.tl-item p{font-size:16px;color:#5a6a7b}
+/* products */
+.prod-head{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:end;margin-bottom:50px}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pcard{background:#fff;border:1px solid #e3e8ee}
+.pcard img{width:100%;height:270px;object-fit:cover}
+.pcard .pb{padding:28px 32px 30px}
+.pcard .tag{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#138a7e;font-weight:700}
+.pcard h3{font-size:32px;color:#0e2240;margin:10px 0 12px}
+.pcard p{font-size:16px;color:#5a6a7b}
+.pcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pcard li{font-size:13px;background:#eef3f6;color:#30465c;padding:5px 12px;border-radius:20px}
+/* capacity band */
+.cap{background:#0e2240;color:#fff;padding:90px 0}
+.cap .wrap{display:grid;grid-template-columns:520px 1fr;gap:100px;align-items:center}
+.cap .h2{color:#fff}
+.cap .lead{color:#a9b9cb;margin-top:24px}
+.cap-bars{display:grid;gap:30px}
+.bar-row{display:grid;grid-template-columns:260px 1fr 140px;align-items:center;gap:30px}
+.bar-row .lbl{font-size:18px;color:#dbe4ee}
+.bar{height:12px;background:rgba(255,255,255,.12)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#138a7e,#5fd0c3)}
+.bar-row .val{font-family:Georgia,serif;font-size:28px;text-align:right}
+/* process */
+.proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1px solid #dde4ea;border-left:1px solid #dde4ea}
+.step{padding:38px 40px 40px;border-right:1px solid #dde4ea;border-bottom:1px solid #dde4ea}
+.step .n{font-family:Georgia,serif;font-size:64px;color:#d7e9e6;line-height:1}
+.step h4{font-size:23px;color:#0e2240;margin:22px 0 10px}
+.step p{font-size:16px;color:#5a6a7b}
+.step.hl{background:#138a7e}
+.step.hl .n{color:#5fd0c3}.step.hl h4{color:#fff}.step.hl p{color:#dff5f2}
+/* gallery */
+.gal{background:#f3f6f8}
+.gal-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:290px 290px;gap:20px;margin-top:44px}
+.gal-grid figure{position:relative;overflow:hidden}
+.gal-grid img{width:100%;height:100%;object-fit:cover}
+.gal-grid figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:12px 22px;font-size:15px;font-weight:600;color:#0e2240}
+.gal-grid .g1{grid-row:span 2}
+.gal-head{display:flex;justify-content:space-between;align-items:end}
+/* certs */
+.cert .wrap{display:grid;grid-template-columns:560px 1fr;gap:100px}
+.cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cbadge{border:1px solid #dde4ea;padding:26px 26px;display:flex;gap:22px;align-items:flex-start}
+.cbadge .ring{flex:none;width:72px;height:72px;border-radius:50%;border:2px solid #0e2240;display:grid;place-items:center;font-family:Georgia,serif;font-size:17px;color:#0e2240;text-align:center;line-height:1.05}
+.cbadge h4{font-size:19px;color:#0e2240;margin-bottom:6px}
+.cbadge p{font-size:15px;color:#5f6f80}
+.audit{margin-top:40px;background:#f3f6f8;padding:30px 36px;display:flex;gap:60px}
+.audit div b{font-family:Georgia,serif;font-size:40px;color:#138a7e;font-weight:normal;display:block;line-height:1.1}
+.audit div span{font-size:15px;color:#5a6a7b}
+/* sustainability */
+.sus{position:relative;color:#fff;padding:0}
+.sus .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sus:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,40,44,.96) 0%,rgba(6,40,44,.75) 45%,rgba(6,40,44,.35) 100%)}
+.sus .wrap{position:relative;z-index:2;padding:120px 0 96px}
+.sus .h2{color:#fff;max-width:900px}
+.sus .lead{color:#cfe3e1;margin-top:24px}
+.sus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px}
+.scard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);padding:36px 34px;backdrop-filter:blur(4px)}
+.scard b{font-family:Georgia,serif;font-size:56px;font-weight:normal;color:#7fe0d4;line-height:1}
+.scard h4{font-size:20px;margin:16px 0 8px}
+.scard p{font-size:15px;color:#c6dcda}
+.csr{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.csr div{border-top:2px solid #7fe0d4;padding-top:20px}
+.csr h5{font-size:19px;margin-bottom:6px}
+.csr p{font-size:15px;color:#c6dcda}
+/* markets */
+.mk .wrap{display:grid;grid-template-columns:480px 1fr;gap:80px;align-items:center}
+.mapbox{position:relative;background:#f3f6f8;height:560px;padding:20px}
+.mapbox svg{width:100%;height:100%}
+.mk-list{margin-top:40px;display:grid;gap:0}
+.mk-list div{display:flex;justify-content:space-between;padding:18px 0;border-bottom:1px solid #e1e7ed;font-size:18px}
+.mk-list b{font-family:Georgia,serif;font-weight:normal;font-size:24px;color:#138a7e}
+/* clients */
+.cl{background:#0e2240;padding:90px 0}
+.cl .h2{color:#fff;text-align:center}
+.cl .sub{text-align:center;color:#9fb0c3;margin-top:14px}
+.cl-grid{display:grid;grid-template-columns:repeat(6,1fr);margin-top:60px;border-top:1px solid rgba(255,255,255,.12);border-left:1px solid rgba(255,255,255,.12)}
+.cl-grid div{height:120px;display:grid;place-items:center;border-right:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);color:#c5d1de;font-size:26px}
+/* leadership */
+.lead-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;margin-top:50px}
+.person{border:1px solid #e1e7ed;padding:34px 32px}
+.mono{width:88px;height:88px;border-radius:50%;background:#0e2240;color:#fff;font-family:Georgia,serif;font-size:32px;display:grid;place-items:center;margin-bottom:24px;position:relative}
+.mono:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1.5px solid #138a7e}
+.person h4{font-family:Georgia,serif;font-weight:normal;font-size:28px;color:#0e2240}
+.person .role{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:#138a7e;font-weight:700;margin:6px 0 16px}
+.person p{font-size:15px;color:#5a6a7b}
+/* testimonials */
+.testi{background:#f3f6f8}
+.t-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:30px;margin-top:44px}
+.tcard{background:#fff;padding:40px 40px;position:relative}
+.tcard .q{font-family:Georgia,serif;font-size:90px;color:#138a7e;line-height:.6;height:40px}
+.tcard p{font-family:Georgia,serif;font-size:22px;color:#1d3047;line-height:1.5}
+.tcard.big p{font-size:25px}
+.tcard .who{display:flex;gap:16px;align-items:center;margin-top:34px}
+.tcard .who i{width:54px;height:54px;border-radius:50%;background:#d7e9e6;color:#0e2240;font-style:normal;font-weight:700;display:grid;place-items:center}
+.tcard .who b{display:block;font-size:17px;color:#0e2240}
+.tcard .who span{font-size:14px;color:#6b7a8b}
+/* careers */
+.car .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#0e2240;color:#fff}
+.car img{width:100%;height:100%;object-fit:cover;min-height:560px}
+.car .cb{padding:70px 80px}
+.car .h2{color:#fff}
+.car .lead{color:#b4c3d4;margin:24px 0 36px}
+.jobs{display:grid;gap:0;margin-bottom:40px}
+.jobs div{display:flex;justify-content:space-between;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:18px}
+.jobs span{color:#7fe0d4;font-size:15px}
+/* news */
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:44px}
+.ncard img{width:100%;height:250px;object-fit:cover}
+.ncard .meta{font-size:14px;color:#138a7e;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:24px 0 10px}
+.ncard h4{font-family:Georgia,serif;font-weight:normal;font-size:27px;color:#0e2240;line-height:1.3}
+.ncard p{font-size:16px;color:#5a6a7b;margin-top:12px}
+.news-head{display:flex;justify-content:space-between;align-items:end}
+/* contact */
+.ct{background:#f3f6f8}
+.ct .wrap{display:grid;grid-template-columns:560px 1fr;gap:80px}
+.office{margin-top:40px;display:grid;gap:28px}
+.office div{background:#fff;padding:28px 32px;border-left:4px solid #138a7e}
+.office h5{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#138a7e;margin-bottom:6px}
+.office p{font-size:17px;color:#24364a}
+.rfq{background:#fff;padding:50px 56px;box-shadow:0 20px 50px rgba(14,34,64,.08)}
+.rfq h3{font-size:38px;color:#0e2240}
+.rfq .sub{color:#5a6a7b;margin:8px 0 36px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:22px}
+.fld label{display:block;font-size:14px;font-weight:600;color:#3b4d60;margin-bottom:8px}
+.fld .in{height:56px;border:1px solid #cfd8e1;background:#fafbfc;padding:0 18px;display:flex;align-items:center;color:#8a97a5;font-size:16px}
+.fld .in.ta{height:130px;align-items:flex-start;padding-top:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips span{border:1px solid #cfd8e1;padding:8px 18px;font-size:15px;color:#3b4d60}
+.chips span.on{background:#0e2240;color:#fff;border-color:#0e2240}
+.rfq .foot{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.rfq .foot small{color:#6b7a8b;font-size:14px;max-width:520px}
+/* footer */
+.ft{background:#081629;color:#9fb0c3;padding:80px 0 0;font-size:16px}
+.ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:60px;padding-bottom:70px}
+.ft .logo{color:#fff}.ft .logo-mark{border-color:#fff}.ft .logo small{color:#7f91a6}
+.ft h6{font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:22px}
+.ft ul{list-style:none;display:grid;gap:12px}
+.ft .about-f{margin-top:26px;max-width:400px}
+.news-in{display:flex;margin-top:16px}
+.news-in span{flex:1;height:52px;border:1px solid #2a3d55;padding:0 16px;display:flex;align-items:center;color:#6d8098}
+.news-in b{background:#138a7e;color:#fff;padding:0 22px;display:flex;align-items:center;font-size:15px}
+.ft-bot{border-top:1px solid #1d2f46;padding:30px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div><span>Factory: <b>Konabari, Gazipur</b></span><span>Corporate: <b>Gulshan-2, Dhaka</b></span><span>Hotline: <b>09XXX-XXXXXX</b></span></div>
+  <div><span>Buyer portal</span><span>Supplier code of conduct</span><span><b>EN</b> / <span class="bn" style="margin:0">বাংলা</span></span></div>
+</div></div>
+
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#"><div class="logo-mark"><i>S</i></div><div><b>Sutoloom</b><small>Apparels Ltd.</small></div></a>
+  <nav class="menu"><span class="on">Home</span><span>About</span><span>Products</span><span>Manufacturing</span><span>Sustainability</span><span>Careers</span><span>Newsroom</span></nav>
+  <a class="btn btn-teal" href="#">Request a quote &rarr;</a>
+</div></header>
+
+<section class="hero">
+  <img src="img/sewing-floor.jpg" alt="">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#5fd0c3">Knit &middot; Woven &middot; Denim &mdash; since 1998</div>
+    <h1>Garments made right, <em>shipped on time,</em> every season.</h1>
+    <p>A vertically integrated apparel manufacturer and exporter in Gazipur, producing knitwear, denim and woven basics for brands in 34 countries.</p>
+    <div class="bn bn-line">সুতো থেকে শিপমেন্ট &mdash; এক ছাদের নিচে।</div>
+    <div class="btns"><a class="btn btn-teal" href="#">Explore capabilities</a><a class="btn btn-line" href="#">Download company profile (PDF)</a></div>
+  </div>
+</section>
+
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>28</b><span>Years of export experience</span></div>
+  <div class="stat"><b>14,500</b><span>Skilled team members</span></div>
+  <div class="stat"><b>2.4M</b><span>Pieces produced per month</span></div>
+  <div class="stat"><b>34</b><span>Export countries</span></div>
+  <div class="stat"><b>98.6%</b><span>On-time delivery, FY 2025-26</span></div>
+</div></div>
+
+
+
+<section class="sec about" style="padding-top:110px"><div class="wrap">
+  <div class="about-img">
+    <img class="a1" src="img/denim-line.jpg" alt="" style="object-position:70% center">
+    <img class="a2" src="img/finishing.jpg" alt="">
+    <div class="badge"><b>6</b><div>production units on a 42-acre campus in Gazipur</div></div>
+  </div>
+  <div>
+    <div class="eyebrow">About Sutoloom</div>
+    <h2 class="h2">From yarn to carton, <em>one accountable partner.</em></h2>
+    <p class="lead">Founded in 1998 with 120 sewing machines, Sutoloom has grown into a full-package manufacturer. We knit, dye, cut, sew, wash and pack under one management, so buyers deal with a single team from first sample to final shipment.</p>
+    <div class="checks">
+      <div>In-house knitting &amp; dyeing</div><div>Dedicated denim wash plant</div>
+      <div>Product development studio</div><div>Third-party audited facilities</div>
+      <div>Bonded warehouse &amp; logistics desk</div><div>EDI-ready order tracking</div>
+    </div>
+    <div class="quote-bn bn">&ldquo;মানুষ, মান আর সময় &mdash; এই তিনটিই আমাদের প্রতিশ্রুতি।&rdquo;</div>
+  </div>
+</div></section>
+
+<section class="sec tl"><div class="wrap">
+  <div class="tl-head">
+    <div><div class="eyebrow">Our journey</div><h2 class="h2">Twenty-eight years of <em>steady growth</em></h2></div>
+    <p class="lead" style="max-width:520px">Each step was built on long relationships with buyers who stayed with us season after season.</p>
+  </div>
+  <div class="tl-row">
+    <div class="tl-item"><div class="yr">1998</div><div class="dot"></div><h4>First sewing unit</h4><p>Started in Tongi with 120 machines and two European buyers.</p></div>
+    <div class="tl-item"><div class="yr">2005</div><div class="dot"></div><h4>Move to Gazipur</h4><p>Built the Konabari campus and added in-house knitting.</p></div>
+    <div class="tl-item"><div class="yr">2011</div><div class="dot"></div><h4>Denim &amp; wash plant</h4><p>Opened a denim line with laser finishing and ozone wash.</p></div>
+    <div class="tl-item"><div class="yr">2016</div><div class="dot"></div><h4>Green building</h4><p>New sewing block built to green factory standards.</p></div>
+    <div class="tl-item"><div class="yr">2021</div><div class="dot"></div><h4>Solar &amp; ETP upgrade</h4><p>3.2 MW rooftop solar and a biological effluent plant.</p></div>
+    <div class="tl-item"><div class="yr">2026</div><div class="dot"></div><h4>Recycled fibre line</h4><p>Launched a dedicated line for recycled cotton blends.</p></div>
+  </div>
+</div></section>
+
+<section class="sec prod"><div class="wrap">
+  <div class="prod-head">
+    <div><div class="eyebrow">Products &amp; capabilities</div><h2 class="h2">Six product categories, <em>one quality system</em></h2></div>
+    <p class="lead">We work on full-package (FOB) and CM terms. Minimum order from 3,000 pieces per style, with sampling turnaround in 7 to 10 days.</p>
+  </div>
+  <div class="prod-grid">
+    <div class="pcard"><img src="img/knitting.jpg" alt=""><div class="pb"><div class="tag">Knitwear</div><h3>Tees, polos &amp; sweatshirts</h3><p>Single jersey, pique, fleece and French terry in 140 to 380 GSM.</p><ul><li>Organic cotton</li><li>Melange</li><li>Pigment dye</li></ul></div></div>
+    <div class="pcard"><img src="img/denim-stack.jpg" alt=""><div class="pb"><div class="tag">Denim</div><h3>Jeans &amp; denim jackets</h3><p>Five-pocket, slim to relaxed fits with laser, ozone and eco washes.</p><ul><li>Stretch denim</li><li>Laser finish</li><li>Low-water wash</li></ul></div></div>
+    <div class="pcard"><img src="img/folded-shirts.jpg" alt=""><div class="pb"><div class="tag">Woven</div><h3>Shirts &amp; chinos</h3><p>Poplin, oxford, twill and flannel tops and bottoms for men and boys.</p><ul><li>Yarn-dyed</li><li>Non-iron</li><li>Garment dye</li></ul></div></div>
+    <div class="pcard"><img src="img/embroidery.jpg" alt=""><div class="pb"><div class="tag">Embellishment</div><h3>Embroidery &amp; print</h3><p>48-head embroidery, screen, digital and puff print in-house.</p><ul><li>Applique</li><li>Heat transfer</li><li>DTG</li></ul></div></div>
+    <div class="pcard"><img src="img/fabric-rolls.jpg" alt="" style="object-position:center 42%"><div class="pb"><div class="tag">Fabric</div><h3>Knit fabric &amp; dyeing</h3><p>38 circular knitting machines and a 60-ton per day dyeing house.</p><ul><li>Reactive dye</li><li>Lab dips in 48h</li><li>Peach finish</li></ul></div></div>
+    <div class="pcard"><img src="img/studio.jpg" alt="" style="object-position:center 40%"><div class="pb"><div class="tag">Development</div><h3>Design &amp; sampling studio</h3><p>CAD patterns, 3D sampling and fit sessions for buyer teams.</p><ul><li>3D samples</li><li>Size sets</li><li>Costing</li></ul></div></div>
+  </div>
+</div></section>
+
+<section class="cap"><div class="wrap">
+  <div><div class="eyebrow" style="color:#5fd0c3">Monthly capacity</div><h2 class="h2">Built for volume, <em style="color:#5fd0c3">set up for detail</em></h2><p class="lead">Capacity is planned per buyer and per season, with line booking confirmed at order placement.</p></div>
+  <div class="cap-bars">
+    <div class="bar-row"><span class="lbl">Knit tops</span><div class="bar"><i style="width:92%"></i></div><span class="val">1.2M pcs</span></div>
+    <div class="bar-row"><span class="lbl">Denim bottoms</span><div class="bar"><i style="width:56%"></i></div><span class="val">540K pcs</span></div>
+    <div class="bar-row"><span class="lbl">Woven shirts</span><div class="bar"><i style="width:44%"></i></div><span class="val">420K pcs</span></div>
+    <div class="bar-row"><span class="lbl">Fleece &amp; sweats</span><div class="bar"><i style="width:28%"></i></div><span class="val">240K pcs</span></div>
+    <div class="bar-row"><span class="lbl">Fabric dyeing</span><div class="bar"><i style="width:74%"></i></div><span class="val">1,800 t</span></div>
+  </div>
+</div></section>
+
+<section class="sec proc"><div class="wrap">
+  <div class="eyebrow">How we work</div>
+  <h2 class="h2">An eight-step process, <em>tracked line by line</em></h2>
+  <div class="proc-grid">
+    <div class="step"><div class="n">01</div><h4>Tech pack &amp; costing</h4><p>Our merchandisers review specs and send a costed quote within 48 hours.</p></div>
+    <div class="step"><div class="n">02</div><h4>Sampling</h4><p>Proto, fit and salesman samples made in the development studio.</p></div>
+    <div class="step"><div class="n">03</div><h4>Fabric &amp; trims</h4><p>Knitting, dyeing and lab-tested trims sourced to approved standards.</p></div>
+    <div class="step hl"><div class="n">04</div><h4>Cutting</h4><p>Auto spreading and CAD marker cutting for consistent yield.</p></div>
+    <div class="step"><div class="n">05</div><h4>Sewing</h4><p>148 lines with hourly output and quality data on every floor.</p></div>
+    <div class="step"><div class="n">06</div><h4>Wash &amp; finish</h4><p>Low-water wash, pressing and needle detection on 100% of pieces.</p></div>
+    <div class="step"><div class="n">07</div><h4>Final inspection</h4><p>AQL 2.5 internal audit before buyer or third-party inspection.</p></div>
+    <div class="step"><div class="n">08</div><h4>Pack &amp; ship</h4><p>Cartons booked from Chattogram port by sea or Dhaka by air.</p></div>
+  </div>
+</div></section>
+
+<section class="sec gal"><div class="wrap">
+  <div class="gal-head"><div><div class="eyebrow">Inside our facilities</div><h2 class="h2">A campus of <em>six production units</em></h2></div><a class="btn btn-navy" href="#">Book a factory visit</a></div>
+  <div class="gal-grid">
+    <figure class="g1"><img src="img/sewing-floor.jpg" alt="" style="object-position:30% center"><figcaption>Unit 3 &middot; Knit sewing floor</figcaption></figure>
+    <figure><img src="img/knitting.jpg" alt=""><figcaption>Circular knitting</figcaption></figure>
+    <figure><img src="img/finishing.jpg" alt=""><figcaption>Finishing section</figcaption></figure>
+    <figure><img src="img/embroidery.jpg" alt=""><figcaption>Embroidery hall</figcaption></figure>
+    <figure><img src="img/denim-line.jpg" alt="" style="object-position:70% center"><figcaption>Denim line</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec cert"><div class="wrap">
+  <div>
+    <div class="eyebrow">Quality &amp; compliance</div>
+    <h2 class="h2">Audited, certified, <em>open to inspection</em></h2>
+    <p class="lead" style="margin-top:24px">Every unit is audited each year by independent firms. Reports are shared with buyers on request through our buyer portal.</p>
+    <div class="audit"><div><b>0</b><span>Major non-compliances in 2025 audits</span></div><div><b>11</b><span>Independent audits per year</span></div></div>
+  </div>
+  <div class="cert-grid">
+    <div class="cbadge"><div class="ring">ISO<br>9001</div><div><h4>Quality management</h4><p>Certified quality system across all six units.</p></div></div>
+    <div class="cbadge"><div class="ring">ISO<br>14001</div><div><h4>Environment</h4><p>Environmental management for water, energy and waste.</p></div></div>
+    <div class="cbadge"><div class="ring">OHS</div><div><h4>Health &amp; safety</h4><p>Occupational safety system with trained floor teams.</p></div></div>
+    <div class="cbadge"><div class="ring">OCS</div><div><h4>Organic content</h4><p>Chain-of-custody for organic cotton programs.</p></div></div>
+    <div class="cbadge"><div class="ring">RCS</div><div><h4>Recycled content</h4><p>Traceability for recycled fibre blends.</p></div></div>
+    <div class="cbadge"><div class="ring">LEED</div><div><h4>Green factory</h4><p>Unit 5 rated as a green building.</p></div></div>
+    <div class="cbadge"><div class="ring">SA</div><div><h4>Social compliance</h4><p>Fair wages, working hours and worker voice.</p></div></div>
+    <div class="cbadge"><div class="ring">Fire</div><div><h4>Building safety</h4><p>Structural, fire and electrical safety remediation done.</p></div></div>
+    <div class="cbadge"><div class="ring">OEKO</div><div><h4>Chemical safety</h4><p>Tested fabrics and restricted-substance controls.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sus">
+  <img class="bg" src="img/solar-roof.jpg" alt="">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#7fe0d4">Sustainability &amp; people</div>
+    <h2 class="h2">Less water, cleaner power, <em style="color:#7fe0d4">better workplaces</em></h2>
+    <p class="lead">Our 2030 plan sets clear yearly targets, and progress is published every June in our sustainability report.</p>
+    <div class="sus-grid">
+      <div class="scard"><b>3.2 MW</b><h4>Rooftop solar</h4><p>Covers about 28% of campus power demand.</p></div>
+      <div class="scard"><b>41%</b><h4>Less water per kg</h4><p>Compared with our 2018 dyeing baseline.</p></div>
+      <div class="scard"><b>100%</b><h4>Effluent treated</h4><p>Biological ETP with online monitoring.</p></div>
+      <div class="scard"><b>62%</b><h4>Women supervisors</h4><p>Through our in-house leadership program.</p></div>
+    </div>
+    <div class="csr">
+      <div><h5>Day-care &amp; medical centre</h5><p>Free on-site child care and a 20-bed medical centre for workers and families.</p></div>
+      <div><h5 class="bn">সুতোর পাঠশালা</h5><p>Evening literacy and digital skills classes for 1,800 team members each year.</p></div>
+      <div><h5>Community water points</h5><p>Safe drinking water points serving 9 villages around Konabari.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mk"><div class="wrap">
+  <div>
+    <div class="eyebrow">Global markets</div>
+    <h2 class="h2">Shipping to <em>34 countries</em> on four continents</h2>
+    <div class="mk-list">
+      <div><span>European Union &amp; UK</span><b>54%</b></div>
+      <div><span>North America</span><b>23%</b></div>
+      <div><span>Japan, Korea &amp; Australia</span><b>13%</b></div>
+      <div><span>Middle East &amp; others</span><b>10%</b></div>
+    </div>
+  </div>
+  <div class="mapbox"><svg id="map" viewBox="0 0 1000 520"></svg></div>
+</div></section>
+
+<section class="cl"><div class="wrap">
+  <h2 class="h2">Brands we make for</h2>
+  <p class="sub">Selected long-term buyers (names shown as wordmarks)</p>
+  <div class="cl-grid">
+    <div style="font-family:Georgia;letter-spacing:.2em">NORDLINE</div>
+    <div style="font-family:Georgia;font-style:italic">Atelier Vos</div>
+    <div style="font-weight:900">KESTREL&amp;CO</div>
+    <div style="font-family:Cambria;letter-spacing:.12em">MAREN</div>
+    <div style="font-weight:300;letter-spacing:.3em">OSLOW</div>
+    <div style="font-family:Georgia">Fieldhouse</div>
+    <div style="font-family:'Arial Black';font-size:22px">URBANE/7</div>
+    <div style="font-family:'Times New Roman';font-style:italic;font-size:30px">Linnea</div>
+    <div style="letter-spacing:.4em;font-size:20px">PALE OAK</div>
+    <div style="font-family:Bahnschrift;font-size:28px">tidewear</div>
+    <div style="font-family:Georgia;font-size:24px">Hollis &amp; Brann</div>
+    <div style="font-weight:700;letter-spacing:.08em">QUAYSIDE</div>
+  </div>
+</div></section>
+
+<section class="sec leaders"><div class="wrap">
+  <div class="eyebrow">Leadership</div>
+  <h2 class="h2">The people <em>accountable</em> for your orders</h2>
+  <div class="lead-grid">
+    <div class="person"><div class="mono">AH</div><h4>Anwar Hossain Talukder</h4><div class="role">Chairman</div><p>Founded Sutoloom in 1998 after 12 years in garment merchandising.</p></div>
+    <div class="person"><div class="mono">NR</div><h4>Nasrin Rahman Chowdhury</h4><div class="role">Managing Director</div><p>Leads buyer relations, strategy and the 2030 sustainability plan.</p></div>
+    <div class="person"><div class="mono">TI</div><h4>Tanvir Imtiaz</h4><div class="role">Director, Operations</div><p>Runs the six production units, planning and industrial engineering.</p></div>
+    <div class="person"><div class="mono">FS</div><h4>Farzana Sultana Mitu</h4><div class="role">Head of Compliance</div><p>Oversees audits, worker welfare and environmental reporting.</p></div>
+  </div>
+</div></section>
+
+<section class="sec testi"><div class="wrap">
+  <div class="eyebrow">Buyer feedback</div>
+  <h2 class="h2">What our partners say</h2>
+  <div class="t-grid">
+    <div class="tcard big"><div class="q">&ldquo;</div><p>Eleven seasons together and they have missed one ship date, with a week of warning. That kind of planning is why we keep giving them our core basics.</p><div class="who"><i>LK</i><div><b>L. Kaarsen</b><span>Sourcing Director, Nordline (demo)</span></div></div></div>
+    <div class="tcard"><div class="q">&ldquo;</div><p>Their denim team understands wash recipes as well as our own designers do.</p><div class="who"><i>MB</i><div><b>M. Brandt</b><span>Product Lead, Atelier Vos (demo)</span></div></div></div>
+    <div class="tcard"><div class="q">&ldquo;</div><p>Audit reports are clean, shared on time and easy to follow up.</p><div class="who"><i>JO</i><div><b>J. Okafor</b><span>CSR Manager, Kestrel&amp;Co (demo)</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec car"><div class="wrap">
+  <img src="img/meeting.jpg" alt="" style="object-position:40% center">
+  <div class="cb">
+    <div class="eyebrow" style="color:#7fe0d4">Careers</div>
+    <h2 class="h2">Grow with a team of <em style="color:#7fe0d4">14,500 people</em></h2>
+    <p class="lead">We hire engineers, merchandisers, designers and operators, and promote from within whenever we can.</p>
+    <div class="jobs">
+      <div>Senior Merchandiser, Knit <span>Gulshan &middot; Full-time</span></div>
+      <div>Industrial Engineer <span>Gazipur &middot; Full-time</span></div>
+      <div>Wash Technician, Denim <span>Gazipur &middot; Full-time</span></div>
+      <div>Compliance Officer <span>Gazipur &middot; Full-time</span></div>
+    </div>
+    <a class="btn btn-teal" href="#">See all 23 openings</a>
+  </div>
+</div></section>
+
+<section class="sec news" style="padding-top:0"><div class="wrap">
+  <div class="news-head"><div><div class="eyebrow">Newsroom</div><h2 class="h2">Latest from Sutoloom</h2></div><a class="btn btn-navy" href="#">All news</a></div>
+  <div class="news-grid">
+    <div class="ncard"><img src="img/solar-roof.jpg" alt=""><div class="meta">Sustainability &middot; 02 Dec 2026</div><h4>Second solar phase adds 1.1 MW to the Konabari campus</h4><p>The new array brings total rooftop capacity to 3.2 MW.</p></div>
+    <div class="ncard"><img src="img/denim-stack.jpg" alt=""><div class="meta">Products &middot; 18 Nov 2026</div><h4>Recycled cotton denim line starts bulk production</h4><p>First orders ship to two European buyers in January.</p></div>
+    <div class="ncard"><img src="img/facade.jpg" alt="" style="object-position:center 30%"><div class="meta">Company &middot; 27 Oct 2026</div><h4>New Gulshan office opens for buyer meetings and sampling reviews</h4><p>Includes a showroom and fit room for visiting teams.</p></div>
+  </div>
+</div></section>
+
+<section class="sec ct"><div class="wrap">
+  <div>
+    <div class="eyebrow">Contact &amp; RFQ</div>
+    <h2 class="h2">Let&rsquo;s talk about your <em>next season</em></h2>
+    <p class="lead" style="margin-top:22px">Send your tech pack or a short brief. A merchandiser will reply within one working day.</p>
+    <div class="office">
+      <div><h5>Corporate office</h5><p>Level 9, Road 41, Gulshan-2, Dhaka 1212<br>09XXX-XXXXXX &middot; sales@sutoloom.com.bd</p></div>
+      <div><h5>Factory campus</h5><p>Konabari, Gazipur 1751<br>09XXX-XXXXXX &middot; visits@sutoloom.com.bd</p></div>
+      <div><h5 class="bn">বাংলায় যোগাযোগ</h5><p class="bn">সরবরাহকারী ও চাকরির তথ্য: 09XXX-XXXXXX</p></div>
+    </div>
+  </div>
+  <div class="rfq">
+    <h3>Request for quotation</h3>
+    <p class="sub">All fields are confidential and shared only with our sales team.</p>
+    <div class="frow"><div class="fld"><label>Full name</label><div class="in">Your name</div></div><div class="fld"><label>Company / brand</label><div class="in">Brand name</div></div></div>
+    <div class="frow"><div class="fld"><label>Work email</label><div class="in">name@brand.com</div></div><div class="fld"><label>Country</label><div class="in">Select country &#9662;</div></div></div>
+    <div class="fld" style="margin-bottom:22px"><label>Product category</label><div class="chips"><span class="on">Knit tops</span><span>Denim</span><span>Woven shirts</span><span>Fleece</span><span>Kids</span><span>Other</span></div></div>
+    <div class="frow"><div class="fld"><label>Order quantity per style</label><div class="in">e.g. 10,000 pcs</div></div><div class="fld"><label>Target ship date</label><div class="in">MM / YYYY</div></div></div>
+    <div class="fld"><label>Brief or tech pack notes</label><div class="in ta">Fabric, GSM, wash, sizes, target price...</div></div>
+    <div class="foot"><small>Attach tech pack (PDF, XLSX, max 20 MB). We sign NDAs on request.</small><a class="btn btn-teal" href="#">Send RFQ &rarr;</a></div>
+  </div>
+</div></section>
+
+<footer class="ft"><div class="wrap">
+  <div class="ft-grid">
+    <div><a class="logo" href="#"><div class="logo-mark"><i>S</i></div><div><b>Sutoloom</b><small>Apparels Ltd.</small></div></a><p class="about-f">Knit, denim and woven apparel manufacturer and exporter. Konabari, Gazipur, Bangladesh.</p></div>
+    <div><h6>Company</h6><ul><li>About us</li><li>Leadership</li><li>History</li><li>Careers</li></ul></div>
+    <div><h6>Products</h6><ul><li>Knitwear</li><li>Denim</li><li>Woven</li><li>Embellishment</li></ul></div>
+    <div><h6>Responsibility</h6><ul><li>Sustainability</li><li>Compliance</li><li>Code of conduct</li><li>Reports</li></ul></div>
+    <div><h6>Newsletter</h6><p>Quarterly updates for buyers.</p><div class="news-in"><span>Work email</span><b>Subscribe</b></div></div>
+  </div>
+  <div class="ft-bot"><span>&copy; 2026 CodeNixa. All rights reserved.</span><span>Privacy &middot; Terms &middot; Cookie settings</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var svg=document.getElementById('map'),ns='http://www.w3.org/2000/svg';
+  var blobs=[[200,140,110,80],[270,235,40,38],[310,340,60,100],[500,120,62,50],[520,300,80,110],[700,150,160,90],[760,270,60,50],[860,380,60,40],[600,210,40,40]];
+  function inBlob(x,y){for(var i=0;i<blobs.length;i++){var b=blobs[i],dx=(x-b[0])/b[2],dy=(y-b[1])/b[3];if(dx*dx+dy*dy<1)return true}return false}
+  for(var y=20;y<500;y+=14)for(var x=20;x<990;x+=14){if(inBlob(x,y)){var c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',4);c.setAttribute('fill','#c4d0db');svg.appendChild(c)}}
+  var home=[712,222],pts=[[500,110,'EU'],[470,95,'UK'],[220,150,'USA'],[180,110,'Canada'],[860,170,'Japan'],[870,385,'Australia'],[600,205,'UAE'],[830,150,'Korea']];
+  pts.forEach(function(p){var path=document.createElementNS(ns,'path');var mx=(home[0]+p[0])/2,my=Math.min(home[1],p[1])-90;path.setAttribute('d','M'+home[0]+' '+home[1]+' Q'+mx+' '+my+' '+p[0]+' '+p[1]);path.setAttribute('fill','none');path.setAttribute('stroke','#138a7e');path.setAttribute('stroke-width','2');path.setAttribute('stroke-dasharray','6 6');svg.appendChild(path);
+    var c=document.createElementNS(ns,'circle');c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',8);c.setAttribute('fill','#0e2240');svg.appendChild(c);
+    var t=document.createElementNS(ns,'text');t.setAttribute('x',p[0]+14);t.setAttribute('y',p[1]+5);t.setAttribute('font-size','16');t.setAttribute('font-family','Segoe UI');t.setAttribute('font-weight','600');t.setAttribute('fill','#0e2240');t.textContent=p[2];svg.appendChild(t)});
+  var h=document.createElementNS(ns,'circle');h.setAttribute('cx',home[0]);h.setAttribute('cy',home[1]);h.setAttribute('r',22);h.setAttribute('fill','rgba(19,138,126,.25)');svg.appendChild(h);
+  var h2=document.createElementNS(ns,'circle');h2.setAttribute('cx',home[0]);h2.setAttribute('cy',home[1]);h2.setAttribute('r',10);h2.setAttribute('fill','#138a7e');svg.appendChild(h2);
+  var t=document.createElementNS(ns,'text');t.setAttribute('x',home[0]-20);t.setAttribute('y',home[1]+44);t.setAttribute('font-size','17');t.setAttribute('font-family','Segoe UI');t.setAttribute('font-weight','700');t.setAttribute('fill','#138a7e');t.textContent='Gazipur, BD';svg.appendChild(t);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Rangtori</title>
+<style>
+  :root {
+    --cream: #f6f1ea;
+    --sand: #ece3d6;
+    --ink: #1b1714;
+    --muted: #7b7068;
+    --line: #ddd2c4;
+    --mar: #7a1f2b;
+    --mar-d: #4e121b;
+    --gold: #b8892f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; background: var(--cream); font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: var(--ink); }
+  .serif { font-family: Georgia, "Times New Roman", serif; }
+  .bn { font-family: "Nirmala UI", "Segoe UI", sans-serif; }
+  .wrap { width: 1680px; margin: 0 auto; }
+  img { display: block; }
+  .ph { width: 100%; height: 100%; object-fit: cover; }
+
+  .ann { background: var(--ink); color: #e9dfd2; font-size: 14px; letter-spacing: 1px; }
+  .ann .wrap { display: flex; justify-content: space-between; align-items: center; height: 40px; }
+  .ann b { color: #e7c27a; font-weight: 600; }
+
+  header { border-bottom: 1px solid var(--line); background: var(--cream); }
+  .head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 104px; }
+  .lnav { display: flex; gap: 34px; font-size: 15px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; }
+  .lnav .red { color: var(--mar); }
+  .brand { text-align: center; }
+  .brand .w { font-family: Georgia, serif; font-size: 42px; letter-spacing: 12px; font-weight: 400; padding-left: 12px; }
+  .brand .w i { color: var(--mar); font-style: normal; }
+  .brand small { display: block; font-size: 12px; letter-spacing: 5px; color: var(--muted); margin-top: 2px; }
+  .rnav { display: flex; justify-content: flex-end; gap: 26px; align-items: center; font-size: 14px; font-weight: 600; }
+  .rnav .s { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--ink); padding: 6px 2px; width: 240px; color: var(--muted); font-weight: 400; }
+  .rnav .ic { display: flex; align-items: center; gap: 6px; }
+  .rnav .cnt { background: var(--mar); color: #fff; border-radius: 50%; width: 20px; height: 20px; font-size: 11px; display: grid; place-items: center; }
+  .subnav { display: flex; justify-content: center; gap: 40px; height: 48px; align-items: center; font-size: 14px; color: #4a413a; border-top: 1px solid var(--line); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; height: 760px; margin-top: 28px; gap: 0; }
+  .hero .big { position: relative; overflow: hidden; }
+  .hero .big img { object-position: center 25%; }
+  .hero .big .num { position: absolute; left: 34px; bottom: 30px; color: #fff; font-family: Georgia, serif; font-size: 18px; letter-spacing: 3px; }
+  .hero .big .num b { font-size: 34px; }
+  .hero .txt { background: var(--sand); padding: 80px 70px; position: relative; overflow: hidden; }
+  .hero .eyebrow { font-size: 14px; letter-spacing: 5px; color: var(--mar); font-weight: 700; }
+  .hero h1 { font-family: Georgia, serif; font-weight: 400; font-size: 92px; line-height: 1.02; margin: 24px 0 26px; }
+  .hero h1 em { color: var(--mar); }
+  .hero p { font-size: 19px; color: #5d524a; line-height: 1.6; max-width: 430px; }
+  .hero .btns { display: flex; gap: 14px; margin-top: 36px; }
+  .btn { display: inline-block; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 18px 34px; }
+  .btn.o { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
+  .hero .mini { position: absolute; right: 60px; bottom: 60px; width: 250px; height: 330px; border: 10px solid var(--cream); box-shadow: 0 20px 40px rgba(0,0,0,.15); }
+  .hero .mini img { object-position: center 20%; }
+  .hero .mini span { position: absolute; left: -10px; top: -46px; font-family: Georgia, serif; font-style: italic; font-size: 20px; color: var(--mar); }
+  .hero .dotsv { position: absolute; left: 70px; bottom: 60px; display: flex; gap: 10px; }
+  .hero .dotsv i { width: 40px; height: 2px; background: #c9b9a6; }
+  .hero .dotsv i:first-child { background: var(--ink); }
+
+  .marq { background: var(--mar); color: #f4dcc0; margin-top: 50px; overflow: hidden; }
+  .marq div { white-space: nowrap; font-family: Georgia, serif; font-style: italic; font-size: 30px; padding: 20px 0; }
+  .marq span { margin: 0 26px; }
+  .marq b { color: #e7c27a; font-style: normal; font-weight: 400; }
+
+  section { margin-top: 90px; }
+  .ttl { text-align: center; margin-bottom: 44px; }
+  .ttl small { font-size: 13px; letter-spacing: 5px; color: var(--mar); font-weight: 700; }
+  .ttl h2 { font-family: Georgia, serif; font-weight: 400; font-size: 54px; margin-top: 10px; }
+  .ttl h2 em { color: var(--mar); }
+  .ttl p { color: var(--muted); font-size: 16px; margin-top: 8px; }
+  .lt { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 36px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+  .lt h2 { font-family: Georgia, serif; font-weight: 400; font-size: 46px; }
+  .lt h2 em { color: var(--mar); }
+  .lt .tabs { display: flex; gap: 30px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .lt .tabs .on { color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 20px; margin-bottom: -22px; }
+  .lt a { font-size: 14px; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 3px; }
+
+  .arches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 26px; }
+  .arch { text-align: center; }
+  .arch .a { height: 340px; border-radius: 140px 140px 0 0; overflow: hidden; }
+  .arch .a img { object-position: center 20%; }
+  .arch b { display: block; font-family: Georgia, serif; font-weight: 400; font-size: 24px; margin-top: 16px; }
+  .arch span { font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+
+  .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .prod .im { position: relative; height: 430px; overflow: hidden; background: var(--sand); }
+  .grid4 .prod .im { height: 520px; }
+  .prod .im img { object-position: center 18%; }
+  .prod .tag { position: absolute; top: 16px; left: 16px; background: var(--cream); font-size: 12px; font-weight: 700; letter-spacing: 1.5px; padding: 6px 10px; text-transform: uppercase; }
+  .prod .tag.red { background: var(--mar); color: #fff; }
+  .prod .heart { position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; }
+  .prod .quick { position: absolute; left: 16px; right: 16px; bottom: 16px; background: rgba(27,23,20,.9); color: #fff; text-align: center; font-size: 13px; letter-spacing: 2px; font-weight: 700; padding: 13px; }
+  .prod .meta { padding-top: 16px; }
+  .prod .cat { font-size: 12px; letter-spacing: 2px; color: var(--muted); text-transform: uppercase; }
+  .prod h4 { font-weight: 500; font-size: 17px; margin: 6px 0 8px; }
+  .prod .pr { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+  .prod .pr s { color: #a99d91; font-weight: 400; font-size: 15px; }
+  .prod .pr .off { color: var(--mar); font-size: 14px; }
+  .prod .sw { display: flex; gap: 6px; margin-top: 10px; }
+  .prod .sw i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.15); }
+
+  .story { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 640px; }
+  .story .p { overflow: hidden; }
+  .story .t { background: var(--ink); color: #f3ebe0; padding: 70px 60px; display: flex; flex-direction: column; justify-content: center; }
+  .story .t small { letter-spacing: 5px; color: #e7c27a; font-size: 13px; font-weight: 700; }
+  .story .t h3 { font-family: Georgia, serif; font-weight: 400; font-size: 58px; line-height: 1.08; margin: 18px 0; }
+  .story .t h3 em { color: #e7c27a; }
+  .story .t p { color: #bdb1a4; font-size: 17px; line-height: 1.7; }
+  .story .t .btn { background: #e7c27a; color: var(--ink); align-self: flex-start; margin-top: 30px; }
+  .story .p img { object-position: center 22%; }
+
+  .sale { margin-top: 90px; background: var(--mar-d); color: #f6e6d2; }
+  .sale .wrap { display: grid; grid-template-columns: 1fr 1.25fr; height: 560px; align-items: center; gap: 60px; }
+  .sale small { letter-spacing: 5px; color: #e7c27a; font-weight: 700; font-size: 13px; }
+  .sale h3 { font-family: Georgia, serif; font-weight: 400; font-size: 100px; line-height: 1; margin: 16px 0; }
+  .sale h3 em { color: #e7c27a; }
+  .sale p { font-size: 19px; color: #e0c4b4; max-width: 520px; }
+  .clock { display: flex; gap: 14px; margin: 30px 0; }
+  .clock div { border: 1px solid rgba(231,194,122,.5); width: 92px; text-align: center; padding: 12px 0; }
+  .clock b { display: block; font-family: Georgia, serif; font-size: 40px; font-weight: 400; color: #fff; }
+  .clock span { font-size: 11px; letter-spacing: 2px; color: #e7c27a; }
+  .sale .btn { background: #e7c27a; color: var(--ink); }
+  .collage { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; height: 440px; }
+  .collage div { overflow: hidden; position: relative; }
+  .collage div:nth-child(2) { margin-top: 40px; margin-bottom: -40px; }
+  .collage img { object-position: center 20%; }
+  .collage span { position: absolute; top: 14px; left: 14px; background: #e7c27a; color: var(--ink); font-weight: 800; font-size: 14px; padding: 6px 10px; }
+
+  .look { display: grid; grid-template-columns: 1.2fr 1fr 1fr; grid-template-rows: 380px 380px; gap: 20px; }
+  .look .c { position: relative; overflow: hidden; }
+  .look .c img { object-position: center 18%; }
+  .look .c:first-child { grid-row: span 2; }
+  .look .lab { position: absolute; left: 24px; bottom: 24px; background: var(--cream); padding: 14px 20px; }
+  .look .lab b { font-family: Georgia, serif; font-weight: 400; font-size: 22px; display: block; }
+  .look .lab span { font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+  .hot { position: absolute; width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 0 0 8px rgba(255,255,255,.35); display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+
+  .jew { margin-top: 90px; background: #0f0d0c; color: #f0e6d8; padding: 90px 0; }
+  .jew .ttl h2 { color: #fff; } .jew .ttl h2 em { color: #e7c27a; } .jew .ttl small { color: #e7c27a; } .jew .ttl p { color: #9b8f83; }
+  .jgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+  .jc .im { height: 400px; overflow: hidden; }
+  .jc .meta { display: flex; justify-content: space-between; padding-top: 16px; border-top: 1px solid #2c2622; margin-top: 16px; }
+  .jc b { font-family: Georgia, serif; font-weight: 400; font-size: 21px; }
+  .jc span { color: #e7c27a; font-weight: 700; }
+  .jc small { display: block; color: #8d8277; font-size: 13px; margin-top: 4px; }
+
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .duo { grid-template-rows: 560px; }
+  .duo .d { height: 560px; position: relative; overflow: hidden; }
+  .duo .d img { object-position: center 22%; }
+  .duo .d .t { position: absolute; left: 0; right: 0; bottom: 0; padding: 120px 50px 46px; background: linear-gradient(0deg, rgba(20,14,10,.85), rgba(20,14,10,0)); color: #fff; }
+  .duo .d small { letter-spacing: 4px; font-size: 13px; color: #e7c27a; font-weight: 700; }
+  .duo .d h3 { font-family: Georgia, serif; font-weight: 400; font-size: 52px; margin: 8px 0 18px; }
+  .duo .d a { font-size: 14px; letter-spacing: 2px; font-weight: 700; border-bottom: 1px solid #fff; padding-bottom: 4px; }
+
+  .craft { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .craft .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; height: 560px; }
+  .craft .pics div { overflow: hidden; }
+  .craft .pics div:last-child { margin-top: 70px; }
+  .craft small { letter-spacing: 5px; color: var(--mar); font-weight: 700; font-size: 13px; }
+  .craft h3 { font-family: Georgia, serif; font-weight: 400; font-size: 56px; line-height: 1.1; margin: 16px 0 22px; }
+  .craft h3 em { color: var(--mar); }
+  .craft p { font-size: 18px; line-height: 1.75; color: #5d524a; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 40px; border-top: 1px solid var(--line); }
+  .stats div { padding-top: 24px; }
+  .stats b { font-family: Georgia, serif; font-weight: 400; font-size: 48px; color: var(--mar); display: block; }
+  .stats span { font-size: 14px; color: var(--muted); }
+
+  .size { background: var(--sand); padding: 70px 0; margin-top: 90px; }
+  .size .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .svc { display: flex; gap: 18px; align-items: flex-start; }
+  .svc i { flex: none; width: 58px; height: 58px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-items: center; }
+  .svc b { font-family: Georgia, serif; font-weight: 400; font-size: 22px; display: block; margin-bottom: 6px; }
+  .svc span { font-size: 15px; color: var(--muted); line-height: 1.5; }
+
+  .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .rv { border: 1px solid var(--line); padding: 36px; background: #fbf8f3; }
+  .rv .q { font-family: Georgia, serif; font-size: 70px; line-height: .6; color: var(--mar); }
+  .rv p { font-size: 17px; line-height: 1.7; color: #3e3630; margin: 14px 0 22px; }
+  .rv .who { display: flex; align-items: center; gap: 14px; }
+  .rv .who i { width: 54px; height: 54px; border-radius: 50%; background: var(--sand); color: var(--mar); font-style: normal; font-family: Georgia, serif; font-size: 22px; display: grid; place-items: center; }
+  .rv .who b { display: block; } .rv .who span { font-size: 13px; color: var(--muted); }
+  .rv .st { color: var(--gold); letter-spacing: 3px; margin-left: auto; }
+
+  .insta { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .insta div { height: 290px; overflow: hidden; }
+  .insta img { object-position: center 20%; }
+
+  .news { margin-top: 90px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 70px 0; text-align: center; }
+  .news h3 { font-family: Georgia, serif; font-weight: 400; font-size: 50px; }
+  .news h3 em { color: var(--mar); }
+  .news p { color: var(--muted); margin: 10px 0 30px; font-size: 17px; }
+  .news .f { display: flex; width: 640px; margin: 0 auto; border-bottom: 1px solid var(--ink); }
+  .news .f span { flex: 1; text-align: left; padding: 16px 0; color: #a99d91; }
+  .news .f b { font-size: 14px; letter-spacing: 2px; padding: 16px 0; }
+
+  footer { background: var(--ink); color: #b8ada1; margin-top: 0; }
+  .fcols { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr 1.3fr; gap: 50px; padding: 80px 0 60px; }
+  footer .brand { text-align: left; }
+  footer .brand .w { color: #fff; padding-left: 0; font-size: 36px; }
+  footer .brand .w i { color: #e7c27a; }
+  footer .about p { font-size: 15px; line-height: 1.7; margin: 20px 0; max-width: 340px; }
+  footer h5 { color: #fff; font-size: 13px; letter-spacing: 3px; margin-bottom: 20px; font-weight: 700; }
+  footer li { list-style: none; font-size: 15px; margin-bottom: 12px; }
+  .soc { display: flex; gap: 10px; }
+  .soc i { width: 40px; height: 40px; border: 1px solid #4a413a; border-radius: 50%; display: grid; place-items: center; color: #fff; font-style: normal; font-size: 13px; font-weight: 700; }
+  .pay { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+  .pay span { border: 1px solid #4a413a; color: #e9dfd2; font-size: 13px; padding: 7px 12px; }
+  .copy { border-top: 1px solid #2f2924; }
+  .copy .wrap { display: flex; justify-content: space-between; height: 66px; align-items: center; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="ann"><div class="wrap">
+  <span>Free delivery inside Dhaka on orders over <b>৳2,500</b></span>
+  <span class="bn">শীতের উৎসব কালেকশন এখন অনলাইনে · <b>WINTER26</b> কোডে ১৫% ছাড়</span>
+  <span>Help · Track order · <b>EN</b> / বাং</span>
+</div></div>
+
+<header>
+  <div class="wrap head">
+    <div class="lnav"><span>Women</span><span>Men</span><span>Kids</span><span>Jewellery</span><span class="red">Sale</span></div>
+    <div class="brand"><div class="w">RANG<i>T</i>ORI</div><small>CLOTHING · CRAFT · COLOUR</small></div>
+    <div class="rnav">
+      <div class="s"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1714" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>Search styles</div>
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1714" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1714" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span class="cnt">3</span></div>
+      <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1b1714" stroke-width="1.6"><path d="M5 8h14l-1 12H6z"/><path d="M9 8a3 3 0 016 0"/></svg>Bag <span class="cnt">2</span></div>
+    </div>
+  </div>
+  <div class="subnav"><span>New In</span><span>Saree</span><span>Salwar Kameez</span><span>Kurti &amp; Tops</span><span>Dresses</span><span>Panjabi</span><span>Shirts</span><span>Footwear</span><span>Bags</span><span>Watches</span><span>Gifts</span></div>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="big"><img class="ph" src="img/saree.jpg" alt=""><div class="num"><b>01</b> / 04</div></div>
+    <div class="txt">
+      <div class="eyebrow">WINTER FESTIVE EDIT · 2026</div>
+      <h1>Draped in<br><em>quiet</em><br>colour.</h1>
+      <p class="bn">হাতে বোনা শাড়ি, নরম সিল্ক আর উৎসবের রং। এ শীতে নিজের মতো করে সাজুন।</p>
+      <div class="btns"><span class="btn">Shop women</span><span class="btn o">View lookbook</span></div>
+      <div class="dotsv"><i></i><i></i><i></i><i></i></div>
+      <div class="mini"><span>new for him →</span><img class="ph" src="img/kurtared.jpg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<div class="marq"><div>
+  <span>Saree</span><b>✦</b><span>Panjabi</span><b>✦</b><span>Salwar Kameez</span><b>✦</b><span>Handcrafted Jewellery</span><b>✦</b><span>Leather Bags</span><b>✦</b><span>Winter Shawls</span><b>✦</b><span>Kids Festive</span><b>✦</b><span>Footwear</span><b>✦</b><span>Watches</span>
+</div></div>
+
+<div class="wrap">
+  <section>
+    <div class="ttl"><small>SHOP BY EDIT</small><h2>Find your <em>story</em></h2><p class="bn">আপনার পছন্দের কালেকশন বেছে নিন</p></div>
+    <div class="arches" id="arches"></div>
+  </section>
+
+  <section>
+    <div class="lt"><h2>New <em>arrivals</em></h2><div class="tabs"><span class="on">All</span><span>Women</span><span>Men</span><span>Accessories</span></div><a>View all</a></div>
+    <div class="grid5" id="newin"></div>
+  </section>
+
+  <section class="story">
+    <div class="p"><img class="ph" src="img/kurtarail.jpg" alt=""></div>
+    <div class="t">
+      <small>THE PANJABI EDIT</small>
+      <h3>Made for <em>long</em> evenings.</h3>
+      <p class="bn">সুতি আর এন্ডি সিল্কের পাঞ্জাবি, হাতে করা সূক্ষ্ম এমব্রয়ডারি। দাওয়াত থেকে আড্ডা, সব জায়গায় মানানসই।</p>
+      <span class="btn">Shop panjabi</span>
+    </div>
+    <div class="p"><img class="ph" src="img/kurtablue.jpg" alt=""></div>
+  </section>
+
+  <section>
+    <div class="lt"><h2>Best <em>sellers</em></h2><div class="tabs"><span class="on">This week</span><span>This month</span><span>All time</span></div><a>Shop best sellers</a></div>
+    <div class="grid4" id="best"></div>
+  </section>
+</div>
+
+<div class="sale"><div class="wrap">
+  <div>
+    <small>YEAR END SALE</small>
+    <h3>Up to <em>40%</em> off</h3>
+    <p class="bn">বছরের শেষ সেল। বাছাই করা শাড়ি, পাঞ্জাবি আর ব্যাগে বিশেষ ছাড়, স্টক থাকা পর্যন্ত।</p>
+    <div class="clock"><div><b>04</b><span>DAYS</span></div><div><b>11</b><span>HOURS</span></div><div><b>26</b><span>MINS</span></div><div><b>08</b><span>SECS</span></div></div>
+    <span class="btn">Shop the sale</span>
+  </div>
+  <div class="collage">
+    <div><img class="ph" src="img/purple.jpg" alt=""><span>-40%</span></div>
+    <div><img class="ph" src="img/kurtagreen.jpg" alt=""><span>-30%</span></div>
+    <div><img class="ph" src="img/bag.jpg" alt=""><span>-25%</span></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <section>
+    <div class="ttl"><small>THE LOOKBOOK</small><h2>Shop the <em>look</em></h2><p class="bn">ছবিতে ক্লিক করে পুরো সাজ কিনুন</p></div>
+    <div class="look">
+      <div class="c"><img class="ph" src="img/salgreen.jpg" alt=""><span class="hot" style="left:46%;top:34%">+</span><span class="hot" style="left:60%;top:56%">+</span><div class="lab"><b>Mint Chikan Set</b><span>3 pieces · ৳6,450</span></div></div>
+      <div class="c"><img class="ph" src="img/attire.jpg" alt=""><span class="hot" style="left:40%;top:60%">+</span><div class="lab"><b>Jamdani Moments</b><span>Saree + jewellery</span></div></div>
+      <div class="c"><img class="ph" src="img/street.jpg" alt=""><span class="hot" style="left:48%;top:40%">+</span><div class="lab"><b>City Layers</b><span>Jacket · trousers · scarf</span></div></div>
+      <div class="c"><img class="ph" src="img/salpink.jpg" alt=""><span class="hot" style="left:52%;top:45%">+</span><div class="lab"><b>Blush Festive</b><span>Kameez + dupatta</span></div></div>
+      <div class="c"><img class="ph" src="img/terracotta.jpg" alt=""><span class="hot" style="left:50%;top:50%">+</span><div class="lab"><b>Terracotta Day</b><span>Linen wrap dress</span></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="jew">
+  <div class="wrap">
+    <div class="ttl"><small>FINE JEWELLERY</small><h2>Gold, the <em>Bengali</em> way</h2><p class="bn">ঐতিহ্যের নকশায় হাতে গড়া গয়না</p></div>
+    <div class="jgrid" id="jew"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="lt"><h2>Women's <em>ethnic</em></h2><div class="tabs"><span class="on">Saree</span><span>Salwar Kameez</span><span>Kurti</span><span>Dupatta</span></div><a>View all</a></div>
+    <div class="grid5" id="women"></div>
+  </section>
+
+  <section class="duo">
+    <div class="d"><img class="ph" src="img/blackdress.jpg" alt=""><div class="t"><small>EVENING</small><h3>After-dark dresses</h3><a>SHOP DRESSES</a></div></div>
+    <div class="d"><img class="ph" src="img/leather.jpg" alt=""><div class="t"><small>MENSWEAR</small><h3>Sharp &amp; easy</h3><a>SHOP MEN</a></div></div>
+  </section>
+
+  <section>
+    <div class="lt"><h2>For <em>him</em></h2><div class="tabs"><span class="on">Panjabi</span><span>Shirts</span><span>Jackets</span><span>Shoes</span></div><a>View all</a></div>
+    <div class="grid5" id="men"></div>
+  </section>
+
+  <section>
+    <div class="lt"><h2>The <em>finishing</em> touch</h2><div class="tabs"><span class="on">Bags</span><span>Watches</span><span>Footwear</span><span>Gifts</span></div><a>View all</a></div>
+    <div class="grid4" id="acc"></div>
+  </section>
+
+  <section class="craft">
+    <div class="pics"><div><img class="ph" src="img/shirts.jpg" alt=""></div><div><img class="ph" src="img/denim.jpg" alt=""></div></div>
+    <div>
+      <small>CRAFTED IN BANGLADESH</small>
+      <h3>Every thread has a <em>maker</em>.</h3>
+      <p class="bn">টাঙ্গাইল, মিরপুর আর রাজশাহীর তাঁতিদের সাথে আমরা সরাসরি কাজ করি। ন্যায্য মজুরি, প্রাকৃতিক রং আর ধীরে বানানো পোশাক, যা অনেক দিন টেকে।</p>
+      <div class="stats"><div><b>350+</b><span>Artisans we work with</span></div><div><b>18</b><span>Weaving clusters</span></div><div><b>92%</b><span>Cotton &amp; natural fibre</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="ttl"><small>LITTLE ONES</small><h2>Kids' <em>festive</em> corner</h2></div>
+    <div class="duo">
+      <div class="d"><img class="ph" src="img/kidsrack.jpg" alt=""><div class="t"><small>AGES 2–12</small><h3>Bright &amp; playful</h3><a>SHOP KIDS</a></div></div>
+      <div class="d"><img class="ph" src="img/salfloral.jpg" alt=""><div class="t"><small>TEENS</small><h3>Festive for teens</h3><a>SHOP TEENS</a></div></div>
+    </div>
+  </section>
+</div>
+
+<div class="size"><div class="wrap" id="svc"></div></div>
+
+<div class="wrap">
+  <section>
+    <div class="ttl"><small>KIND WORDS</small><h2>Loved by <em>you</em></h2></div>
+    <div class="revs bn" id="revs"></div>
+  </section>
+
+  <section>
+    <div class="ttl"><small>#WEARRANGTORI</small><h2>On the <em>gram</em></h2></div>
+    <div class="insta" id="insta"></div>
+  </section>
+</div>
+
+<div class="news"><div class="wrap">
+  <h3>Be the first to <em>know</em></h3>
+  <p class="bn">নতুন কালেকশন আর এক্সক্লুসিভ অফার সবার আগে পেতে সাবস্ক্রাইব করুন।</p>
+  <div class="f"><span>Your email address</span><b>SUBSCRIBE →</b></div>
+</div></div>
+
+<footer>
+  <div class="wrap fcols">
+    <div class="about"><div class="brand"><div class="w">RANG<i>T</i>ORI</div></div><p>Clothing, jewellery and accessories made with Bangladeshi weavers and craftspeople. Delivered across the country.</p><div class="soc"><i>f</i><i>in</i><i>▶</i><i>◎</i></div></div>
+    <div><h5>SHOP</h5><ul><li>Women</li><li>Men</li><li>Kids</li><li>Jewellery</li><li>Sale</li></ul></div>
+    <div><h5>HELP</h5><ul><li>Size guide</li><li>Track order</li><li>Shipping</li><li>Exchanges &amp; returns</li><li>Contact us</li></ul></div>
+    <div><h5>ABOUT</h5><ul><li>Our story</li><li>Artisans</li><li>Stores</li><li>Careers</li><li>Privacy policy</li></ul></div>
+    <div><h5>WE ACCEPT</h5><div class="pay"><span>bKash</span><span>Nagad</span><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>Cash on delivery</span></div></div>
+  </div>
+  <div class="copy"><div class="wrap"><span>© 2026 CodeNixa. All rights reserved.</span><span>Terms · Privacy · Cookies</span></div></div>
+</footer>
+
+<script>
+const pic = (k, pos) => `<img class="ph" src="img/${k}.jpg" alt=""${pos ? ` style="object-position:${pos}"` : ""}>`;
+const heart = `<span class="heart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1b1714" stroke-width="1.7"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></span>`;
+
+document.getElementById("arches").innerHTML = [["salpink","Women","1,240 styles"],["kurtared","Men","860 styles"],["kidsrack","Kids","420 styles"],["jewel2","Jewellery","310 pieces"],["loafer","Footwear","280 pairs"],["bag","Bags","190 styles"]]
+  .map(([k,n,s]) => `<div class="arch"><div class="a">${pic(k)}</div><b>${n}</b><span>${s}</span></div>`).join("");
+
+const prod = (p, i) => `<div class="prod"><div class="im">${pic(p.k, p.pos)}${p.tag ? `<span class="tag ${p.tag === "Sale" ? "red" : ""}">${p.tag}</span>` : ""}${heart}${i === 1 ? `<div class="quick">QUICK ADD +</div>` : ""}</div>
+  <div class="meta"><div class="cat">${p.c}</div><h4>${p.t}</h4><div class="pr">৳${p.p}${p.w ? `<s>৳${p.w}</s><span class="off">-${Math.round((1 - p.p.replace(",","") / p.w.replace(",","")) * 100)}%</span>` : ""}</div>
+  <div class="sw">${p.sw.map(c => `<i style="background:${c}"></i>`).join("")}</div></div></div>`;
+const fill = (id, arr) => document.getElementById(id).innerHTML = arr.map(prod).join("");
+
+fill("newin", [
+  {k:"salgreen",c:"Salwar Kameez",t:"Mint Chikankari 3-Piece",p:"4,850",tag:"New",sw:["#b9d8c6","#f1ece2","#d7b9c4"]},
+  {k:"kurtagreen",c:"Panjabi",t:"Bottle Green Silk Panjabi",p:"3,990",tag:"New",sw:["#1f4a35","#2b2b2b"]},
+  {k:"whitedress",c:"Dresses",t:"Ivory Pintuck Midi Dress",p:"3,250",sw:["#f2ede4","#c9b9a6"]},
+  {k:"watchgold",c:"Watches",t:"Olive Dial Gold Watch",p:"8,900",tag:"New",sw:["#c8a85a","#b9b9b9"]},
+  {k:"polka",c:"Dresses",t:"Polka Flare Wrap Dress",p:"2,690",w:"3,450",tag:"Sale",sw:["#1b1714","#2f3e66"]},
+]);
+fill("best", [
+  {k:"saree",c:"Saree",t:"Midnight Sequin Georgette Saree",p:"7,450",tag:"Best seller",sw:["#1d2a4a","#4e121b","#2b2b2b"]},
+  {k:"kurtablue",c:"Panjabi",t:"Powder Blue Cotton Panjabi",p:"2,450",sw:["#bcd0e4","#f2ede4","#9aa69c"]},
+  {k:"salpink",c:"Salwar Kameez",t:"Blush Embroidered Set",p:"5,650",w:"6,900",tag:"Sale",sw:["#f0cfc4","#e9dcc8"]},
+  {k:"bag",c:"Bags",t:"Woven Leather Tote",p:"6,200",tag:"Best seller",sw:["#a2541f","#1b1714"]},
+]);
+document.getElementById("jew").innerHTML = [["jewel","Mayur Necklace Set","22K gold plated · with earrings","18,500"],["jewel3","Jali Choker","Filigree work · matte finish","12,900"],["jewel4","Kalka Earrings & Pendant","Gold plated brass","4,250"],["jewel2","Rajkanya Bridal Set","Necklace · earrings · tikli","32,000"]]
+  .map(([k,t,s,p]) => `<div class="jc"><div class="im">${pic(k)}</div><div class="meta"><div><b>${t}</b><small>${s}</small></div><span>৳${p}</span></div></div>`).join("");
+fill("women", [
+  {k:"attire",c:"Saree",t:"Red &amp; Green Taant Saree",p:"3,850",tag:"Handloom",sw:["#a3242d","#3c7a3a"]},
+  {k:"salfloral",c:"Salwar Kameez",t:"Lilac Block Print Set",p:"3,450",sw:["#cdb5d9","#f2ede4"]},
+  {k:"terracotta",c:"Kurti",t:"Terracotta Linen Kurti Dress",p:"2,350",sw:["#c8553d","#1b1714","#e9dcc8"]},
+  {k:"purple",c:"Party wear",t:"Amethyst Sequin Gown",p:"8,450",w:"10,500",tag:"Sale",sw:["#5b2a7a","#1b1714"]},
+  {k:"whiteshirt",c:"Western",t:"Crisp Shirt &amp; Skater Skirt",p:"2,890",sw:["#f2ede4","#1b1714"]},
+]);
+fill("men", [
+  {k:"kurtared",c:"Panjabi",t:"Crimson Block Print Panjabi",p:"3,250",tag:"New",sw:["#9d1f24","#1b1714"]},
+  {k:"kurtarail",c:"Panjabi",t:"Off-white Cotton Panjabi",p:"2,150",sw:["#efe8da","#bcd0e4"]},
+  {k:"street",c:"Jackets",t:"Corduroy Overshirt Jacket",p:"4,990",sw:["#7a4a2a","#3d3d3d"]},
+  {k:"leather",c:"Shirts",t:"Black Satin Resort Shirt",p:"2,750",w:"3,290",tag:"Sale",sw:["#1b1714","#efe8da"]},
+  {k:"loafer",c:"Footwear",t:"Tan Leather Boat Shoes",p:"4,450",sw:["#8a5a34","#2b2b2b"]},
+]);
+fill("acc", [
+  {k:"sandals",c:"Footwear",t:"Ankle Strap Block Heels",p:"3,650",tag:"New",sw:["#1b1714","#c9b9a6"]},
+  {k:"watchgold",c:"Watches",t:"Classic Gold Bracelet Watch",p:"8,900",sw:["#c8a85a"]},
+  {k:"jewel4",c:"Jewellery",t:"Leaf Drop Earrings",p:"1,850",sw:["#c8a85a"]},
+  {k:"bag",c:"Bags",t:"Cognac Weave Shopper",p:"5,800",w:"6,900",tag:"Sale",sw:["#a2541f","#4e3b2c"]},
+]);
+
+const svcIcons = ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>','<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>','<path d="M4 7h16M4 12h10M4 17h7"/>','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'];
+document.getElementById("svc").innerHTML = [["Nationwide delivery","Inside Dhaka in 24 hours, 64 districts in 3–5 days."],["7-day exchange","Wrong size? Exchange it free, no questions."],["Personal sizing","Chat with a stylist to find your perfect fit."],["Pay your way","bKash, Nagad, cards or cash on delivery."]]
+  .map(([b,s],i) => `<div class="svc"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1b1714" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${svcIcons[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></div>`).join("");
+
+document.getElementById("revs").innerHTML = [["ত","তানিয়া আ.","Dhanmondi","কাপড়ের মান অসাধারণ, ছবিতে যেমন দেখেছি ঠিক তেমনই। এমব্রয়ডারির কাজ খুব সূক্ষ্ম।"],["ফ","ফাহিম র.","Chattogram","বিয়ের দাওয়াতের জন্য পাঞ্জাবি নিয়েছিলাম। সাইজ ঠিক না হওয়ায় বদলে দিয়েছে, একদম ঝামেলা ছাড়া।"],["ম","মিথিলা স.","Sylhet","তাঁতের শাড়িটা হাতে পেয়ে মন ভরে গেছে। প্যাকেজিংও খুব সুন্দর ছিল।"]]
+  .map(([k,n,a,t]) => `<div class="rv"><div class="q">“</div><p>${t}</p><div class="who"><i>${k}</i><div><b>${n}</b><span>${a}</span></div><span class="st">★★★★★</span></div></div>`).join("");
+
+document.getElementById("insta").innerHTML = ["salfloral","kurtared","jewel3","whiteshirt","street","saree"].map(k => `<div>${pic(k)}</div>`).join("");
+</script>
+</body>
+</html>

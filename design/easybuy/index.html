@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EasyBuy</title>
+<style>
+  :root {
+    --navy: #0b1530;
+    --navy-2: #13224a;
+    --teal: #0e9f8e;
+    --teal-d: #0a7d70;
+    --gold: #f6b414;
+    --red: #e5484d;
+    --ink: #121826;
+    --muted: #667085;
+    --line: #e4e7ee;
+    --bg: #f3f5f9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; background: var(--bg); font-family: "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  .wrap { width: 1680px; margin: 0 auto; }
+  svg { display: block; }
+
+  /* top strip */
+  .strip { background: var(--teal); color: #fff; font-size: 14px; }
+  .strip .wrap { display: flex; justify-content: space-between; height: 38px; align-items: center; }
+  .strip b { color: #ffe08a; }
+
+  /* header */
+  header { background: var(--navy); color: #fff; }
+  .head { display: flex; align-items: center; gap: 36px; height: 92px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 34px; font-weight: 800; letter-spacing: -0.5px; }
+  .logo span { color: var(--gold); }
+  .loc { font-size: 13px; color: #aab4cf; line-height: 1.3; }
+  .loc b { color: #fff; font-size: 15px; display: block; }
+  .search { flex: 1; display: flex; height: 50px; border-radius: 10px; overflow: hidden; background: #fff; }
+  .search .cat { padding: 0 18px; display: flex; align-items: center; color: var(--ink); font-size: 14px; background: #eef1f6; border-right: 1px solid var(--line); }
+  .search .q { flex: 1; display: flex; align-items: center; padding: 0 18px; color: #98a2b3; font-size: 15px; }
+  .search .go { width: 64px; background: var(--gold); display: grid; place-items: center; }
+  .hicons { display: flex; gap: 28px; }
+  .hi { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #aab4cf; line-height: 1.25; position: relative; }
+  .hi b { display: block; color: #fff; font-size: 15px; }
+  .badge { position: absolute; top: -6px; left: 18px; background: var(--gold); color: var(--navy); font-size: 11px; font-weight: 800; border-radius: 9px; padding: 1px 6px; }
+  nav { background: var(--navy-2); }
+  nav .wrap { display: flex; gap: 30px; height: 50px; align-items: center; font-size: 15px; color: #dfe5f5; }
+  nav .all { background: var(--teal); color: #fff; font-weight: 700; padding: 0 18px; height: 50px; display: flex; align-items: center; gap: 10px; }
+  nav .hot { margin-left: auto; color: var(--gold); font-weight: 700; }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 290px 1fr 400px; gap: 20px; margin-top: 22px; }
+  .side { background: #fff; border-radius: 14px; padding: 10px 0; border: 1px solid var(--line); }
+  .side div { display: flex; align-items: center; gap: 12px; padding: 11px 22px; font-size: 15px; }
+  .side div::after { content: "›"; margin-left: auto; color: #98a2b3; font-size: 18px; }
+  .side i { width: 30px; height: 30px; border-radius: 8px; background: #e8f6f4; display: grid; place-items: center; font-style: normal; }
+  .banner { border-radius: 18px; overflow: hidden; position: relative; background: linear-gradient(90deg, rgba(11,21,48,.95) 0%, rgba(11,21,48,.75) 45%, rgba(11,21,48,.05) 80%), url(img/setup.jpg) center/cover; color: #fff; padding: 56px 60px; height: 520px; }
+  .banner .tag { display: inline-block; background: var(--gold); color: var(--navy); font-weight: 800; font-size: 14px; padding: 6px 14px; border-radius: 20px; letter-spacing: 1px; }
+  .banner h1 { font-size: 72px; line-height: 1; margin: 22px 0 14px; font-weight: 900; letter-spacing: -2px; }
+  .banner h1 span { color: var(--gold); }
+  .banner p { font-size: 22px; color: #cfd8f0; max-width: 420px; }
+  .banner .cta { display: inline-block; margin-top: 30px; background: #fff; color: var(--navy); font-weight: 800; padding: 15px 30px; border-radius: 12px; font-size: 17px; }
+  .banner .art { position: absolute; right: 40px; bottom: 30px; }
+  .dots { position: absolute; left: 60px; bottom: 28px; display: flex; gap: 8px; }
+  .dots i { width: 10px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.35); }
+  .dots i:first-child { width: 30px; background: var(--gold); }
+  .promos { display: grid; gap: 20px; }
+  .promo { border-radius: 18px; padding: 30px; position: relative; overflow: hidden; height: 250px; }
+  .promo h3 { font-size: 30px; line-height: 1.1; font-weight: 900; max-width: 210px; position: relative; }
+  .promo p { margin-top: 10px; font-size: 15px; max-width: 200px; }
+  .promo .art { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; }
+  .promo .art img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%); }
+  .promo a { position: absolute; left: 30px; bottom: 28px; font-weight: 800; font-size: 15px; }
+  .p1 { background: #f6b414; color: #3a2a00; }
+  .p2 { background: #bff0e6; color: #053b35; }
+
+  /* sections */
+  section { margin-top: 44px; }
+  .sh { display: flex; align-items: baseline; gap: 18px; margin-bottom: 20px; }
+  .sh h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+  .sh p { color: var(--muted); font-size: 15px; }
+  .sh a { margin-left: auto; color: var(--teal-d); font-weight: 700; font-size: 15px; }
+
+  .cats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px; }
+  .cat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px 10px 16px; text-align: center; font-size: 15px; font-weight: 600; }
+  .cat .ic { width: 110px; height: 110px; margin: 0 auto 12px; border-radius: 50%; overflow: hidden; }
+  .cat .ic img { width: 100%; height: 100%; object-fit: cover; }
+
+  .deals { background: #fff; border-radius: 18px; padding: 28px; border: 1px solid var(--line); }
+  .timer { display: flex; gap: 8px; align-items: center; color: var(--muted); font-size: 15px; }
+  .timer b { background: var(--red); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 17px; }
+  .grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; position: relative; }
+  .card .img { height: 190px; border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; }
+  .card .off { position: absolute; top: 14px; left: 14px; background: var(--red); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 6px; }
+  .card .new { background: var(--teal); }
+  .card .heart { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+  .card .stars { color: var(--gold); font-size: 14px; letter-spacing: 1px; }
+  .card .stars span { color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .card h4 { font-size: 15px; font-weight: 600; line-height: 1.35; margin: 8px 0 10px; height: 40px; overflow: hidden; }
+  .card .price { display: flex; align-items: baseline; gap: 8px; }
+  .card .price b { font-size: 22px; }
+  .card .price s { color: #98a2b3; font-size: 14px; }
+  .card .bar { height: 6px; background: #f1f3f7; border-radius: 3px; margin-top: 12px; overflow: hidden; }
+  .card .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--red)); }
+  .card .sold { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .card .add { margin-top: 14px; background: var(--navy); color: #fff; text-align: center; padding: 11px; border-radius: 10px; font-weight: 700; font-size: 14px; }
+
+  .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .wide { border-radius: 18px; height: 230px; padding: 38px 44px; position: relative; overflow: hidden; color: #fff; }
+  .wide h3 { font-size: 40px; font-weight: 900; line-height: 1.05; letter-spacing: -1px; max-width: 420px; }
+  .wide p { margin-top: 12px; font-size: 17px; opacity: .85; }
+  .wide { background-size: cover !important; background-position: center !important; }
+  .w1 { background: linear-gradient(90deg, rgba(59,29,143,.96) 25%, rgba(59,29,143,.55) 50%, rgba(0,0,0,0) 80%), url(img/keyboard2.jpg); }
+  .w2 { background: linear-gradient(90deg, rgba(10,125,112,.96) 25%, rgba(10,125,112,.55) 50%, rgba(0,0,0,0) 80%), url(img/work.jpg); }
+
+  .panels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .panel { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+  .panel h3 { font-size: 21px; font-weight: 800; margin-bottom: 16px; }
+  .panel .g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .panel .g div { text-align: center; font-size: 14px; font-weight: 600; }
+  .panel .g .t { height: 130px; border-radius: 12px; overflow: hidden; margin-bottom: 8px; }
+  .panel .g .t img { width: 100%; height: 100%; object-fit: cover; }
+  .panel a { display: block; margin-top: 16px; color: var(--teal-d); font-weight: 700; font-size: 14px; }
+
+  .tools { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .tool { border-radius: 16px; padding: 24px; height: 210px; position: relative; overflow: hidden; color: #fff; background-size: cover !important; background-position: center !important; }
+  .tool h4 { font-size: 21px; font-weight: 800; }
+  .tool p { font-size: 14px; opacity: .85; margin-top: 6px; max-width: 150px; }
+  
+
+  .brands { display: grid; grid-template-columns: repeat(8, 1fr); gap: 16px; }
+  .brand { background: #fff; border: 1px solid var(--line); border-radius: 14px; height: 92px; display: grid; place-items: center; font-weight: 900; font-size: 26px; letter-spacing: -0.5px; color: #344054; }
+
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+  .perk { display: flex; gap: 16px; align-items: center; }
+  .perk i { width: 56px; height: 56px; border-radius: 14px; background: #e8f6f4; display: grid; place-items: center; flex: none; }
+  .perk b { font-size: 17px; display: block; }
+  .perk span { color: var(--muted); font-size: 14px; }
+
+  .news { margin-top: 44px; background: linear-gradient(120deg, var(--teal-d), var(--teal)); }
+  .news .wrap { display: flex; align-items: center; height: 130px; color: #fff; gap: 30px; }
+  .news h3 { font-size: 28px; font-weight: 800; }
+  .news p { opacity: .85; font-size: 15px; margin-top: 4px; }
+  .news .f { margin-left: auto; display: flex; width: 560px; height: 54px; background: #fff; border-radius: 12px; overflow: hidden; }
+  .news .f span { flex: 1; display: flex; align-items: center; padding: 0 18px; color: #98a2b3; }
+  .news .f b { background: var(--navy); padding: 0 28px; display: flex; align-items: center; }
+
+  footer { background: var(--navy); color: #aab4cf; }
+  .fcols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; gap: 40px; padding: 56px 0 40px; }
+  footer h5 { color: #fff; font-size: 17px; margin-bottom: 16px; }
+  footer li { list-style: none; font-size: 15px; margin-bottom: 11px; }
+  footer .about p { font-size: 15px; line-height: 1.6; margin: 16px 0; max-width: 330px; }
+  .soc { display: flex; gap: 10px; }
+  .soc i { width: 38px; height: 38px; border-radius: 10px; background: var(--navy-2); display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; font-size: 14px; }
+  .apps div { background: var(--navy-2); border-radius: 10px; padding: 10px 16px; margin-bottom: 12px; color: #fff; font-size: 13px; }
+  .apps b { display: block; font-size: 16px; }
+  .pay { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+  .pay span { background: #fff; color: var(--navy); font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 7px; }
+  .copy { border-top: 1px solid #22305a; }
+  .copy .wrap { display: flex; justify-content: space-between; height: 64px; align-items: center; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span>Free delivery inside Dhaka on orders over <b>৳5,000</b></span>
+  <span>Hotline: <b>16XXX</b> · Track order · Store locator · Help</span>
+</div></div>
+
+<header>
+  <div class="wrap head">
+    <div class="logo" id="logo"></div>
+    <div class="loc">Deliver to<b>Dhaka 1207</b></div>
+    <div class="search">
+      <div class="cat">All categories ▾</div>
+      <div class="q">Search laptops, phones, gaming gear and more...</div>
+      <div class="go"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0b1530" stroke-width="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></div>
+    </div>
+    <div class="hicons">
+      <div class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div>Hello, sign in<b>Account</b></div></div>
+      <div class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg><span class="badge">3</span><div>Saved<b>Wishlist</b></div></div>
+      <div class="hi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M3 4h2.5l2.2 11h10.8L21 7H7"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="badge">2</span><div>৳4,250<b>Cart</b></div></div>
+    </div>
+  </div>
+  <nav><div class="wrap">
+    <div class="all">☰ All Departments</div>
+    <span>Laptops</span><span>Desktops</span><span>Components</span><span>Monitors</span><span>Phones &amp; Tablets</span><span>Gaming</span><span>Networking</span><span>Smart Home</span><span>Cameras</span><span>Accessories</span>
+    <span class="hot">★ Today's Deals</span>
+  </div></nav>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="side" id="side"></div>
+    <div class="banner">
+      <span class="tag">★ YEAR END MEGA SALE</span>
+      <h1>Upgrade more.<br><span>Pay less.</span></h1>
+      <p>Up to 40% off laptops, gaming PCs and accessories. 0% EMI on 20+ banks.</p>
+      <span class="cta">Shop the sale →</span>
+      
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="promos">
+      <div class="promo p1"><h3>Build your dream PC</h3><p>Pick parts, check compatibility, get it assembled.</p><a>Start building →</a><div class="art"><img src="img/tower.jpg"></div></div>
+      <div class="promo p2"><h3>Trade in your old phone</h3><p>Get up to ৳25,000 off a new one.</p><a>Check value →</a><div class="art"><img src="img/phone.jpg"></div></div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sh"><h2>Shop by category</h2><a>All categories →</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="deals">
+    <div class="sh"><h2>★ Flash Deals</h2><div class="timer">Ends in <b>05</b>:<b>42</b>:<b>17</b></div><a>View all deals →</a></div>
+    <div class="grid6" id="deals"></div>
+  </section>
+
+  <section class="twin">
+    <div class="wide w1"><h3>Level up your gaming setup</h3><p>Consoles, controllers and RGB gear from ৳1,200</p></div>
+    <div class="wide w2"><h3>Work from anywhere</h3><p>Thin and light laptops with all-day battery</p></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Explore more</h2><p>Hand picked collections for every need</p></div>
+    <div class="panels" id="panels"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Best sellers</h2><p>What shoppers are buying this week</p><a>See more →</a></div>
+    <div class="grid6" id="best"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Shopping tools</h2><p>Smart helpers to choose the right product</p></div>
+    <div class="tools" id="tools"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Top brands</h2><a>All brands →</a></div>
+    <div class="brands" id="brands"></div>
+  </section>
+
+  <section class="perks" id="perks"></section>
+</div>
+
+<div class="news"><div class="wrap">
+  <div><h3>Get deals before anyone else</h3><p>Join 50,000+ shoppers who get our weekly offers.</p></div>
+  <div class="f"><span>Enter your email address</span><b>Subscribe</b></div>
+</div></div>
+
+<footer>
+  <div class="wrap fcols">
+    <div class="about"><div class="logo" id="flogo"></div><p>EasyBuy is your one stop shop for computers, phones, gaming gear and smart home products, delivered all over Bangladesh.</p><div class="soc"><i>f</i><i>in</i><i>▶</i><i>◎</i></div></div>
+    <div><h5>Shop</h5><ul><li>Laptops</li><li>Desktops</li><li>Components</li><li>Gaming</li><li>Accessories</li></ul></div>
+    <div><h5>Customer care</h5><ul><li>Help center</li><li>Track order</li><li>Returns &amp; refunds</li><li>Warranty</li><li>EMI information</li></ul></div>
+    <div><h5>Company</h5><ul><li>About us</li><li>Careers</li><li>Store locator</li><li>Blog</li><li>Contact</li></ul></div>
+    <div class="apps"><h5>We accept</h5><div class="pay"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>bKash</span><span>Nagad</span><span>Rocket</span><span>COD</span></div></div>
+  </div>
+  <div class="copy"><div class="wrap"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy policy · Terms of use · Cookie settings</span></div></div>
+</footer>
+
+<script>
+const C = { teal:"#0e9f8e", navy:"#0b1530", gold:"#f6b414", red:"#e5484d", purple:"#7c3aed", blue:"#2f6fed", gray:"#9aa4b8", dark:"#1f2937" };
+const star = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path fill="${c}" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>`;
+const logo = s => `${star(s, C.gold)}<div>Easy<span>Buy</span></div>`;
+document.getElementById("logo").innerHTML = logo(36);
+document.getElementById("flogo").innerHTML = logo(32);
+
+// simple product illustrations, viewBox 120x90
+const A = {
+  laptop: c => `<rect x="22" y="14" width="76" height="48" rx="4" fill="${C.dark}"/><rect x="26" y="18" width="68" height="40" rx="2" fill="${c}"/><path d="M30 50l18-14 12 9 14-12 16 17z" fill="#fff" opacity=".35"/><path d="M10 64h100l-6 9H16z" fill="#cfd5e1"/><rect x="50" y="64" width="20" height="3" rx="1.5" fill="#9aa4b8"/>`,
+  monitor: c => `<rect x="14" y="10" width="92" height="56" rx="4" fill="${C.dark}"/><rect x="18" y="14" width="84" height="48" rx="2" fill="${c}"/><circle cx="78" cy="30" r="10" fill="#fff" opacity=".3"/><rect x="54" y="66" width="12" height="12" fill="#9aa4b8"/><rect x="38" y="78" width="44" height="5" rx="2.5" fill="#6b7280"/>`,
+  tower: c => `<rect x="34" y="6" width="52" height="78" rx="5" fill="${C.dark}"/><rect x="40" y="12" width="30" height="66" rx="3" fill="#111827"/><circle cx="55" cy="28" r="9" fill="none" stroke="${c}" stroke-width="3"/><circle cx="55" cy="56" r="9" fill="none" stroke="${c}" stroke-width="3"/><rect x="74" y="14" width="6" height="6" rx="1" fill="${c}"/><rect x="74" y="24" width="6" height="2" fill="#4b5563"/>`,
+  phone: c => `<rect x="40" y="4" width="40" height="82" rx="8" fill="${C.dark}"/><rect x="44" y="12" width="32" height="64" rx="3" fill="${c}"/><circle cx="60" cy="81" r="2.5" fill="#6b7280"/><path d="M44 56l14-12 18 14v18H44z" fill="#fff" opacity=".3"/>`,
+  headphones: c => `<path d="M26 54V44a34 34 0 0168 0v10" fill="none" stroke="${C.dark}" stroke-width="7"/><rect x="18" y="48" width="20" height="32" rx="8" fill="${c}"/><rect x="82" y="48" width="20" height="32" rx="8" fill="${c}"/>`,
+  watch: c => `<rect x="46" y="2" width="28" height="86" rx="8" fill="#374151"/><rect x="36" y="20" width="48" height="50" rx="12" fill="${C.dark}"/><rect x="41" y="25" width="38" height="40" rx="8" fill="${c}"/><text x="60" y="50" font-size="13" font-weight="800" fill="#fff" text-anchor="middle" font-family="Segoe UI">10:08</text>`,
+  gpu: c => `<rect x="8" y="22" width="104" height="44" rx="6" fill="${C.dark}"/><circle cx="34" cy="44" r="16" fill="#111827" stroke="${c}" stroke-width="3"/><circle cx="76" cy="44" r="16" fill="#111827" stroke="${c}" stroke-width="3"/><circle cx="34" cy="44" r="4" fill="${c}"/><circle cx="76" cy="44" r="4" fill="${c}"/><rect x="16" y="66" width="60" height="6" fill="${C.gold}"/>`,
+  keyboard: c => `<rect x="6" y="26" width="108" height="40" rx="6" fill="${C.dark}"/>${[0,1,2].map(r=>[...Array(10)].map((_,i)=>`<rect x="${12+i*10}" y="${31+r*10}" width="8" height="7" rx="1.5" fill="${(i+r)%4?'#374151':c}"/>`).join('')).join('')}`,
+  mouse: c => `<rect x="38" y="8" width="44" height="74" rx="22" fill="${C.dark}"/><path d="M60 8v26" stroke="#4b5563" stroke-width="2"/><rect x="57" y="18" width="6" height="12" rx="3" fill="${c}"/><path d="M42 60q18 14 36 0" stroke="${c}" stroke-width="3" fill="none"/>`,
+  speaker: c => `<rect x="36" y="6" width="48" height="80" rx="10" fill="${C.dark}"/><circle cx="60" cy="58" r="16" fill="#111827" stroke="${c}" stroke-width="3"/><circle cx="60" cy="26" r="8" fill="#111827" stroke="${c}" stroke-width="2"/>`,
+  router: c => `<path d="M34 40L26 8M86 40l8-32M60 40V6" stroke="${C.dark}" stroke-width="4" stroke-linecap="round"/><rect x="16" y="40" width="88" height="30" rx="8" fill="${C.dark}"/>${[0,1,2,3].map(i=>`<circle cx="${34+i*12}" cy="55" r="3" fill="${c}"/>`).join('')}`,
+  camera: c => `<rect x="14" y="24" width="92" height="56" rx="8" fill="${C.dark}"/><rect x="30" y="16" width="26" height="10" rx="3" fill="${C.dark}"/><circle cx="62" cy="52" r="20" fill="#111827" stroke="${c}" stroke-width="4"/><circle cx="62" cy="52" r="8" fill="${c}" opacity=".6"/><circle cx="94" cy="34" r="3" fill="${C.red}"/>`,
+  ssd: c => `<rect x="10" y="30" width="100" height="30" rx="4" fill="${C.dark}"/><rect x="20" y="36" width="26" height="18" rx="2" fill="#374151"/><rect x="52" y="36" width="26" height="18" rx="2" fill="#374151"/><rect x="84" y="38" width="18" height="14" rx="2" fill="${c}"/><rect x="10" y="60" width="26" height="4" fill="${C.gold}"/>`,
+  controller: c => `<path d="M30 28h60c14 0 22 22 22 38 0 12-12 14-18 6l-8-10H34l-8 10c-6 8-18 6-18-6 0-16 8-38 22-38z" fill="${C.dark}"/><path d="M34 42v14M27 49h14" stroke="${c}" stroke-width="4" stroke-linecap="round"/><circle cx="82" cy="44" r="4" fill="${C.gold}"/><circle cx="90" cy="52" r="4" fill="${C.red}"/><circle cx="74" cy="52" r="4" fill="${c}"/>`,
+  printer: c => `<rect x="30" y="8" width="60" height="22" fill="#e5e7eb" stroke="#9aa4b8"/><rect x="12" y="28" width="96" height="38" rx="6" fill="${C.dark}"/><rect x="30" y="58" width="60" height="26" fill="#fff" stroke="#9aa4b8"/><circle cx="94" cy="40" r="3" fill="${c}"/>`,
+  tablet: c => `<rect x="20" y="8" width="80" height="74" rx="8" fill="${C.dark}"/><rect x="26" y="14" width="68" height="62" rx="3" fill="${c}"/><circle cx="74" cy="34" r="9" fill="#fff" opacity=".3"/>`,
+  cpu: c => `<rect x="30" y="16" width="60" height="60" rx="6" fill="#c7cdd8"/><rect x="40" y="26" width="40" height="40" rx="4" fill="${C.dark}"/><text x="60" y="51" font-size="12" font-weight="900" fill="${c}" text-anchor="middle" font-family="Segoe UI">CORE</text>${[0,1,2,3,4].map(i=>`<rect x="${36+i*11}" y="10" width="3" height="6" fill="#9aa4b8"/><rect x="${36+i*11}" y="76" width="3" height="6" fill="#9aa4b8"/>`).join('')}`,
+  ram: c => `<rect x="8" y="26" width="104" height="34" rx="3" fill="${C.dark}"/><rect x="8" y="22" width="104" height="6" fill="${c}"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${14+i*12}" y="34" width="9" height="16" rx="1" fill="#374151"/>`).join('')}<rect x="8" y="60" width="104" height="5" fill="${C.gold}"/>`,
+};
+const pic = k => `<img src="img/${k}.jpg">`;
+const art = (k, c, s = 1) => `<svg width="${120*s}" height="${90*s}" viewBox="0 0 120 90">${A[k](c)}</svg>`;
+
+
+const sideItems = [["laptop","Laptops"],["tower","Desktops & PC builds"],["cpu","Components"],["monitor","Monitors"],["phone","Phones & Tablets"],["controller","Gaming"],["router","Networking"],["camera","Cameras"],["headphones","Audio"],["watch","Smart wearables"],["printer","Office equipment"]];
+document.getElementById("side").innerHTML = sideItems.map(([k,n]) => `<div><i>${art(k, C.teal, .24)}</i>${n}</div>`).join("");
+
+const catColors = ["#e8f6f4","#fff4d6","#eae6ff","#e6efff","#ffe8e8","#e8f6f4","#fff4d6","#eae6ff","#e6efff","#ffe8e8"];
+const cats = [["laptop","Laptops",C.blue],["monitor","Monitors",C.teal],["gpu","Graphics cards",C.purple],["cpu","Processors",C.teal],["phone2","Smartphones",C.red],["headphones","Headphones",C.teal],["keyboard","Keyboards",C.gold],["router","Routers",C.purple],["watch","Smart watches",C.blue],["camera","Cameras",C.red]];
+document.getElementById("cats").innerHTML = cats.map(([k,n,c],i) => `<div class="cat"><div class="ic">${pic(k)}</div>${n}</div>`).join("");
+
+const card = (p, deal) => `<div class="card"><span class="off ${p.n?'new':''}">${p.n ? 'NEW' : '-' + p.o + '%'}</span><span class="heart">${'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>'}</span>
+  <div class="img">${pic(p.k)}</div>
+  <div class="stars">★★★★${p.r>4.5?'★':'☆'}<span>(${p.rv})</span></div>
+  <h4>${p.t}</h4>
+  <div class="price"><b>৳${p.p}</b>${p.w?`<s>৳${p.w}</s>`:''}</div>
+  ${deal ? `<div class="bar"><i style="width:${p.s}%"></i></div><div class="sold">${p.s}% sold</div>` : `<div class="add">Add to cart</div>`}
+</div>`;
+const deals = [
+  {k:"laptop",c:C.blue,bg:"#eef3ff",t:"Voltix AirBook 14 Core i5 16GB 512GB SSD",p:"74,900",w:"89,500",o:16,r:4.7,rv:214,s:72},
+  {k:"gpu",c:C.teal,bg:"#e8f6f4",t:"Nexora RTX 5060 8GB Dual Fan Graphics Card",p:"48,500",w:"55,000",o:12,r:4.8,rv:96,s:58},
+  {k:"headphones",c:C.red,bg:"#fff0f0",t:"Kraft Audio Q7 Wireless Noise Cancelling Headphones",p:"6,990",w:"9,500",o:26,r:4.6,rv:381,s:84},
+  {k:"monitor",c:C.purple,bg:"#f3efff",t:"Pixelon 27\" QHD 180Hz IPS Gaming Monitor",p:"28,900",w:"34,000",o:15,r:4.7,rv:142,s:41},
+  {k:"watch",c:C.teal,bg:"#e8f6f4",t:"Aurion Fit Pro AMOLED Smart Watch with GPS",p:"4,250",w:"5,990",o:29,r:4.4,rv:530,s:90},
+  {k:"ssd",c:C.gold,bg:"#fff8e6",t:"Corelink NV3 1TB NVMe Gen4 M.2 SSD",p:"8,750",w:"10,200",o:14,r:4.9,rv:267,s:63},
+];
+document.getElementById("deals").innerHTML = deals.map(p => card(p, true)).join("");
+
+const best = [
+  {k:"phone",c:C.blue,bg:"#eef3ff",t:"Nexora N12 Pro 8GB 256GB 5G Smartphone",p:"32,999",w:"36,500",o:10,r:4.6,rv:812},
+  {k:"tower",c:C.purple,bg:"#f3efff",t:"EasyBuy Gamer Ryzen 5 RTX 5060 Desktop PC",p:"1,12,000",w:"1,24,000",o:10,r:4.8,rv:65},
+  {k:"keyboard",c:C.gold,bg:"#fff8e6",t:"Kraft K68 Hot Swap RGB Mechanical Keyboard",p:"3,450",w:"",n:1,r:4.7,rv:190},
+  {k:"router",c:C.teal,bg:"#e8f6f4",t:"Corelink AX3000 Dual Band WiFi 6 Router",p:"5,990",w:"7,200",o:17,r:4.5,rv:333},
+  {k:"camera",c:C.red,bg:"#fff0f0",t:"Pixelon Z30 Mirrorless Camera with 18-55mm Lens",p:"78,500",w:"86,000",o:9,r:4.8,rv:48},
+  {k:"tablet",c:C.teal,bg:"#e8f6f4",t:"Aurion Tab 11 8GB 128GB WiFi Tablet",p:"24,900",w:"",n:1,r:4.6,rv:121},
+  {k:"cpu",c:C.red,bg:"#fff0f0",t:"Voltix Core 7 14th Gen 20 Core Desktop Processor",p:"38,200",w:"41,000",o:7,r:4.9,rv:88},
+  {k:"ram",c:C.purple,bg:"#f3efff",t:"Corelink Fury 16GB DDR5 6000MHz RGB RAM",p:"7,150",w:"8,000",o:11,r:4.8,rv:402},
+  {k:"mouse",c:C.teal,bg:"#e8f6f4",t:"Kraft M3 Lightweight Wireless Gaming Mouse",p:"2,890",w:"3,500",o:17,r:4.6,rv:276},
+  {k:"speaker",c:C.blue,bg:"#eef3ff",t:"Kraft Audio Boom 2 Portable Bluetooth Speaker",p:"5,450",w:"",n:1,r:4.5,rv:158},
+  {k:"printer",c:C.teal,bg:"#e8f6f4",t:"Pixelon InkTank 330 All in One Colour Printer",p:"16,800",w:"18,500",o:9,r:4.4,rv:73},
+  {k:"controller",c:C.purple,bg:"#f3efff",t:"Nexora Play Wireless Controller for PC and Mobile",p:"3,990",w:"4,800",o:17,r:4.7,rv:219},
+];
+document.getElementById("best").innerHTML = best.map(p => card(p, false)).join("");
+
+const panels = [
+  ["Components", [["cpu","Processors",C.teal,"#e8f6f4"],["gpu","Graphics cards",C.purple,"#f3efff"],["ram","Memory",C.gold,"#fff8e6"],["ssd","Storage",C.blue,"#eef3ff"]]],
+  ["Work & study", [["laptop2","Laptops",C.blue,"#eef3ff"],["monitor","Monitors",C.teal,"#e8f6f4"],["printer","Printers",C.red,"#fff0f0"],["tablet","Tablets",C.purple,"#f3efff"]]],
+  ["Gaming zone", [["controller2","Controllers",C.red,"#fff0f0"],["keyboard2","Keyboards",C.gold,"#fff8e6"],["mouse","Mice",C.teal,"#e8f6f4"],["headphones2","Headsets",C.purple,"#f3efff"]]],
+  ["Smart living", [["watch","Wearables",C.teal,"#e8f6f4"],["speaker","Speakers",C.blue,"#eef3ff"],["camera","Cameras",C.red,"#fff0f0"],["router","WiFi & mesh",C.gold,"#fff8e6"]]],
+];
+document.getElementById("panels").innerHTML = panels.map(([h, items]) => `<div class="panel"><h3>${h}</h3><div class="g">${items.map(([k,n,c,bg]) => `<div><div class="t">${pic(k)}</div>${n}</div>`).join("")}</div><a>Shop ${h.toLowerCase()} →</a></div>`).join("");
+
+const tools = [
+  ["PC Builder","Pick compatible parts step by step","tower","#0b1530",C.gold],
+  ["Laptop Finder","Answer 5 questions, get a match","laptop","#2f6fed","#ffffff"],
+  ["Compare","Side by side specs and prices","monitor","#7c3aed","#ffffff"],
+  ["EMI Calculator","0% EMI on 20+ partner banks","phone","#0a7d70","#ffe08a"],
+  ["Trade In","Swap your old device for credit","tablet","#e5484d","#ffffff"],
+  ["Track Order","Live updates from warehouse to door","router","#1f2937",C.teal],
+];
+document.getElementById("tools").innerHTML = tools.map(([h,p,k,bg,c]) => `<div class="tool" style="background:linear-gradient(180deg, ${bg}f2 35%, ${bg}55), url(img/${k}.jpg)"><h4>${h}</h4><p>${p}</p></div>`).join("");
+
+const brands = [["VOLTIX","#2f6fed"],["nexora","#0e9f8e"],["PIXELON","#7c3aed"],["Kraft","#e5484d"],["AURION","#0b1530"],["corelink","#f59e0b"],["ZENTRA","#0a7d70"],["Orbita","#2563eb"]];
+document.getElementById("brands").innerHTML = brands.map(([n,c]) => `<div class="brand" style="color:${c}">${n}</div>`).join("");
+
+const perks = [["Fast delivery","Same day inside Dhaka"],["Official warranty","On every product we sell"],["Easy returns","7 day hassle free returns"],["Secure payment","Cards, mobile banking, COD"]];
+const pIcons = ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L16 9.5"/>','<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>','<rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/>'];
+document.getElementById("perks").innerHTML = perks.map(([b,s],i) => `<div class="perk"><i><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0e9f8e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${pIcons[i]}</svg></i><div><b>${b}</b><span>${s}</span></div></div>`).join("");
+</script>
+</body>
+</html>

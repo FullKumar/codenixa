@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lohaghor Strength Club</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#0d0e11;color:#e9eae4;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.w{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI";}
+.lime{color:#c8ff2e}
+h1,h2,h3,.cond{font-family:Bahnschrift,"Arial Narrow",Impact,sans-serif;font-stretch:condensed;letter-spacing:.5px}
+h2{font-size:84px;line-height:.95;text-transform:uppercase;font-weight:700}
+.kick{font-family:Bahnschrift;font-size:16px;letter-spacing:4px;text-transform:uppercase;color:#c8ff2e;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.kick:before{content:"";width:46px;height:3px;background:#c8ff2e}
+.btn{display:inline-block;font-family:Bahnschrift;font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:17px;padding:20px 36px;background:#c8ff2e;color:#0d0e11;clip-path:polygon(0 0,100% 0,calc(100% - 16px) 100%,0 100%)}
+.btn.o{background:transparent;color:#e9eae4;border:2px solid #444;clip-path:none}
+section{padding:84px 0}
+/* top */
+.tick{background:#c8ff2e;color:#0d0e11;font-family:Bahnschrift;font-weight:700;letter-spacing:2px;font-size:15px;padding:10px 0;white-space:nowrap;overflow:hidden}
+.tick span{margin:0 34px}
+nav.top{display:flex;align-items:center;justify-content:space-between;padding:26px 0;border-bottom:1px solid #23252b}
+.logo{display:flex;align-items:center;gap:14px;font-family:Bahnschrift;font-weight:700;font-size:30px;letter-spacing:2px}
+.logo i{width:48px;height:48px;background:#c8ff2e;display:grid;place-items:center;color:#0d0e11;font-style:normal;font-size:26px;transform:skewX(-10deg)}
+.logo small{display:block;font-size:12px;letter-spacing:5px;color:#8a8d85;font-weight:400}
+nav.top ul{display:flex;gap:40px;list-style:none;font-size:16px;color:#b8bab2;text-transform:uppercase;letter-spacing:1.5px}
+/* hero */
+.hero{position:relative;height:960px;overflow:hidden;border-bottom:1px solid #23252b}
+.hero img{position:absolute;right:0;top:0;width:1200px;height:960px;object-fit:cover;object-position:60% 50%;filter:contrast(1.15) brightness(1.5)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0d0e11 38%,rgba(13,14,17,.55) 62%,rgba(13,14,17,.1))}
+.hero .w{position:relative;z-index:2;padding-top:70px}
+.hero h1{font-size:180px;line-height:.82;text-transform:uppercase;font-weight:700}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:3px #c8ff2e}
+.hero p{max-width:640px;font-size:22px;color:#b8bab2;margin:26px 0 36px}
+.hero .bn.big{font-size:30px;color:#c8ff2e;margin-top:22px}
+.hstats{position:absolute;z-index:3;bottom:0;right:120px;display:flex;background:#16181c;border-top:4px solid #c8ff2e}
+.hstats div{padding:30px 44px;border-right:1px solid #2a2c32}
+.hstats b{display:block;font-family:Bahnschrift;font-size:54px;line-height:1;color:#fff}
+.hstats span{font-size:14px;letter-spacing:2px;color:#8a8d85;text-transform:uppercase}
+/* marquee */
+.mq{background:#16181c;padding:30px 0;font-family:Bahnschrift;font-weight:700;font-size:46px;text-transform:uppercase;white-space:nowrap;overflow:hidden;color:#3a3d44}
+.mq b{color:#c8ff2e;margin:0 26px}
+/* programs */
+.prog{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:60px}
+.pc{background:#16181c;border:1px solid #23252b;position:relative}
+.pc .ph{height:260px;overflow:hidden}
+.pc .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+.pc .ph.lime{background:repeating-linear-gradient(-45deg,#c8ff2e 0 18px,#b4e826 18px 36px);display:grid;place-items:center;font-family:Bahnschrift;font-size:140px;font-weight:700;color:#0d0e11}
+.pc .tx{padding:30px}
+.pc h3{font-size:36px;text-transform:uppercase}
+.pc p{color:#9a9c95;font-size:16px;margin:10px 0 18px}
+.pc .tg{display:flex;gap:8px;flex-wrap:wrap}
+.pc .tg span{font-size:13px;border:1px solid #3a3d44;padding:4px 10px;color:#c9cbc3}
+.pc .no{position:absolute;top:16px;left:16px;background:#0d0e11;color:#c8ff2e;font-family:Bahnschrift;font-weight:700;padding:4px 12px}
+.head2{display:flex;justify-content:space-between;align-items:flex-end}
+.head2 p{max-width:520px;color:#9a9c95}
+/* plans */
+.plans{background:#c8ff2e;color:#0d0e11}
+.plans .kick{color:#0d0e11}.plans .kick:before{background:#0d0e11}
+.pl{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border:3px solid #0d0e11}
+.pp{padding:44px 36px;border-right:3px solid #0d0e11;position:relative}
+.pp:last-child{border-right:0}
+.pp.hot{background:#0d0e11;color:#e9eae4}
+.pp .nm{font-family:Bahnschrift;font-size:26px;font-weight:700;text-transform:uppercase;letter-spacing:2px}
+.pp .pr{font-family:Bahnschrift;font-size:76px;font-weight:700;line-height:1;margin:22px 0 6px}
+.pp .pr small{font-size:22px}
+.pp .sub{font-size:15px;opacity:.7}
+.pp ul{list-style:none;margin:28px 0 34px;font-size:16px}
+.pp li{padding:9px 0;border-bottom:1px dashed rgba(0,0,0,.25)}
+.pp.hot li{border-color:#2f3238}
+.pp li:before{content:"+ ";font-weight:700}
+.pp .b2{display:block;text-align:center;padding:16px;border:2px solid #0d0e11;font-family:Bahnschrift;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.pp.hot .b2{background:#c8ff2e;color:#0d0e11;border-color:#c8ff2e}
+.pp .flag{position:absolute;top:-18px;right:24px;background:#ff4d2e;color:#fff;font-family:Bahnschrift;font-weight:700;font-size:14px;padding:6px 14px;letter-spacing:2px}
+.plnote{margin-top:24px;font-size:16px;display:flex;justify-content:space-between}
+/* timetable */
+.tt{margin-top:56px;display:grid;grid-template-columns:150px repeat(6,1fr);gap:6px}
+.tt div{background:#16181c;padding:16px;min-height:86px;font-size:15px}
+.tt .hd{background:none;min-height:0;font-family:Bahnschrift;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a8d85;padding:8px 16px}
+.tt .tm{background:none;font-family:Bahnschrift;font-size:24px;font-weight:700;color:#fff}
+.tt b{display:block;font-family:Bahnschrift;font-size:19px;text-transform:uppercase;color:#fff}
+.tt span{color:#8a8d85;font-size:13px}
+.tt .c1{border-left:4px solid #c8ff2e}.tt .c2{border-left:4px solid #ff4d2e}.tt .c3{border-left:4px solid #3ad0ff}.tt .c4{border-left:4px solid #f7a8ff}
+.tt .e{background:repeating-linear-gradient(45deg,#121317 0 8px,#15171b 8px 16px)}
+.legend{display:flex;gap:30px;margin-top:26px;font-size:15px;color:#9a9c95}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
+/* BMI */
+.bmi{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#16181c;border:1px solid #23252b}
+.bmi .l{padding:70px}
+.bmi .r{padding:70px;background:#1b1d22;border-left:1px solid #2a2c32}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
+.fld label{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8a8d85;display:block;margin-bottom:8px}
+.fld .in{background:#0d0e11;border:1px solid #33363d;padding:18px 20px;font-family:Bahnschrift;font-size:26px;color:#fff;display:flex;justify-content:space-between}
+.fld .in span{color:#5d6068;font-size:18px}
+.seg{display:flex;border:1px solid #33363d}
+.seg div{flex:1;padding:18px;text-align:center;font-family:Bahnschrift;font-size:18px;color:#8a8d85}
+.seg .on{background:#c8ff2e;color:#0d0e11;font-weight:700}
+.res{font-family:Bahnschrift;font-size:170px;font-weight:700;line-height:1;color:#c8ff2e}
+.scale{display:flex;height:22px;margin:34px 0 10px;position:relative}
+.scale div{flex:1}
+.scale .pin{position:absolute;left:47%;top:-14px;width:4px;height:50px;background:#fff}
+.sl{display:flex;justify-content:space-between;font-size:14px;color:#8a8d85}
+.adv{margin-top:36px;padding:26px;border:1px dashed #3a3d44;font-size:16px;color:#c9cbc3}
+/* coaches */
+.co{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.cc{border:1px solid #23252b;background:#121317}
+.cc .av{height:220px;display:grid;place-items:center;font-family:Bahnschrift;font-size:150px;font-weight:700;color:#0d0e11;position:relative;overflow:hidden}
+.cc .av:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.07) 22px 44px)}
+.cc .tx{padding:26px 28px}
+.cc h3{font-size:30px;text-transform:uppercase}
+.cc .rl{color:#c8ff2e;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.cc p{color:#9a9c95;font-size:15px;margin-top:12px}
+.cc .cert{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.cc .cert span{font-size:12px;background:#1e2026;padding:4px 10px;color:#c9cbc3}
+/* transformations */
+.tr{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.tc{background:#16181c;padding:40px;border-top:4px solid #c8ff2e}
+.tc .who{display:flex;align-items:center;gap:16px}
+.ini{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:Bahnschrift;font-weight:700;font-size:22px;color:#0d0e11;flex-shrink:0}
+.tc .who b{font-size:19px;display:block}.tc .who span{font-size:14px;color:#8a8d85}
+.bars{display:flex;gap:18px;align-items:flex-end;height:160px;margin:40px 0 14px;border-bottom:1px solid #33363d}
+.bars div{flex:1;position:relative;background:#2a2c32}
+.bars div.a{background:#c8ff2e}
+.bars div em{position:absolute;top:-30px;left:0;right:0;text-align:center;font-style:normal;font-family:Bahnschrift;font-size:18px;color:#fff}
+.bl{display:flex;gap:18px;font-size:13px;color:#8a8d85;text-align:center}.bl span{flex:1}
+.tc .big{font-family:Bahnschrift;font-size:48px;font-weight:700;color:#c8ff2e;margin-top:24px;line-height:1}
+.tc p{color:#b8bab2;font-size:16px;margin-top:10px}
+.disc{margin-top:26px;font-size:14px;color:#6e7169}
+/* facility */
+.fac{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.fac .pics{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:290px 290px;gap:14px}
+.fac .pics img{width:100%;height:100%;object-fit:cover}
+.fac .pics img:first-child{grid-row:span 2}
+.fl{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.fl div{border-left:3px solid #c8ff2e;padding:6px 0 6px 20px}
+.fl b{font-family:Bahnschrift;font-size:22px;text-transform:uppercase;display:block}
+.fl span{font-size:15px;color:#9a9c95}
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:340px 340px;gap:14px;margin-top:50px}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal img:first-child{grid-row:span 2}
+.gal .q{background:#c8ff2e;color:#0d0e11;padding:40px;font-family:Bahnschrift;font-size:44px;font-weight:700;line-height:1;text-transform:uppercase;display:flex;align-items:flex-end}
+/* offers */
+.off{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.oc{border:2px dashed #3a3d44;padding:40px;position:relative}
+.oc .pct{font-family:Bahnschrift;font-size:96px;font-weight:700;line-height:1;color:#c8ff2e}
+.oc h3{font-size:30px;text-transform:uppercase;margin:12px 0}
+.oc p{color:#9a9c95;font-size:16px}
+.oc .code{margin-top:24px;display:inline-block;background:#1e2026;padding:8px 16px;font-family:Consolas,monospace;font-size:16px;color:#fff;letter-spacing:2px}
+/* app */
+.app{background:linear-gradient(120deg,#16181c,#1d2026);overflow:hidden}
+.app .w{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.mcard{width:620px;height:380px;border-radius:26px;background:#c8ff2e;color:#0d0e11;padding:40px;position:relative;transform:rotate(-6deg);box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden}
+.mcard:before{content:"";position:absolute;right:-120px;top:-120px;width:380px;height:380px;border:60px solid rgba(0,0,0,.08);border-radius:50%}
+.mcard .t{font-family:Bahnschrift;font-weight:700;font-size:28px;letter-spacing:3px}
+.mcard .n{font-family:Bahnschrift;font-size:40px;font-weight:700;margin-top:120px}
+.mcard .m{display:flex;gap:40px;font-size:14px;margin-top:8px;letter-spacing:1px}
+.qr{position:absolute;right:40px;bottom:40px;width:110px;height:110px;background:
+ conic-gradient(#0d0e11 25%,transparent 0 50%,#0d0e11 0 75%,transparent 0) 0 0/22px 22px;border:8px solid #0d0e11}
+.mcard2{width:620px;height:380px;border-radius:26px;background:#0d0e11;border:1px solid #33363d;position:absolute;left:160px;top:90px;transform:rotate(4deg)}
+.cardwrap{position:relative;height:520px}
+.cardwrap .mcard{position:absolute;left:40px;top:40px;z-index:2}
+.feat{list-style:none;margin:34px 0 40px}
+.feat li{padding:14px 0;border-bottom:1px solid #2a2c32;display:flex;gap:16px;font-size:18px}
+.feat li b{color:#c8ff2e;font-family:Bahnschrift}
+.stores{display:flex;gap:16px}
+.stores div{border:1px solid #44474e;padding:12px 24px;font-size:14px;color:#9a9c95}
+.stores div b{display:block;color:#fff;font-size:20px;font-family:Bahnschrift}
+/* booking */
+.bk{display:grid;grid-template-columns:600px 1fr;gap:0;border:1px solid #23252b}
+.bk .l{background:#c8ff2e;color:#0d0e11;padding:70px}
+.bk .l h2{font-size:76px}
+.bk .l .kick{color:#0d0e11}.bk .l .kick:before{background:#0d0e11}
+.bk .l ul{list-style:none;margin-top:40px;font-size:18px}
+.bk .l li{padding:14px 0;border-bottom:2px solid rgba(0,0,0,.15)}
+.bk .r{padding:70px;background:#16181c}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form .f label{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#8a8d85;display:block;margin-bottom:8px}
+.form .f div{background:#0d0e11;border:1px solid #33363d;padding:18px 20px;color:#6e7169;font-size:17px}
+.form .full{grid-column:span 2}
+.slots{display:flex;gap:10px;flex-wrap:wrap}
+.slots span{border:1px solid #33363d;padding:12px 20px;font-family:Bahnschrift;font-size:17px;color:#c9cbc3}
+.slots span.on{background:#c8ff2e;color:#0d0e11;border-color:#c8ff2e;font-weight:700}
+/* testimonials */
+.ts{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.tq{background:#121317;border:1px solid #23252b;padding:40px}
+.tq .st{color:#c8ff2e;letter-spacing:4px;font-size:20px}
+.tq p{font-size:19px;margin:18px 0 28px;color:#dfe0da}
+.tq .who{display:flex;gap:14px;align-items:center}
+.tq .who b{display:block}.tq .who span{font-size:14px;color:#8a8d85}
+/* faq */
+.faq{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.qa{border-top:1px solid #2a2c32}
+.qa div{border-bottom:1px solid #2a2c32;padding:28px 0}
+.qa b{font-size:21px;display:flex;justify-content:space-between}
+.qa b:after{content:"+";color:#c8ff2e;font-family:Bahnschrift;font-size:28px;line-height:1}
+.qa .open b:after{content:"–"}
+.qa p{color:#9a9c95;margin-top:12px;font-size:17px;max-width:900px}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border:1px solid #23252b}
+.visit>div{padding:50px;border-right:1px solid #23252b}
+.visit>div:last-child{border-right:0}
+.visit h3{font-size:28px;text-transform:uppercase;margin-bottom:16px;color:#c8ff2e}
+.visit p,.visit li{color:#b8bab2;font-size:17px}
+.visit ul{list-style:none}.visit li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #2a2c32}
+.map{height:100%;min-height:260px;background:
+ linear-gradient(#1b1d22 2px,transparent 2px) 0 0/60px 60px,linear-gradient(90deg,#1b1d22 2px,transparent 2px) 0 0/60px 60px,#121317;position:relative}
+.map:before{content:"";position:absolute;left:0;right:0;top:45%;height:16px;background:#23252b;transform:rotate(-8deg)}
+.map:after{content:"L";position:absolute;left:50%;top:38%;width:56px;height:56px;background:#c8ff2e;color:#0d0e11;display:grid;place-items:center;font-family:Bahnschrift;font-weight:700;font-size:28px;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+/* cta */
+.cta{text-align:center;padding:110px 0;background:repeating-linear-gradient(-45deg,#c8ff2e 0 30px,#bdf522 30px 60px);color:#0d0e11}
+.cta h2{font-size:150px}
+.cta .btn{background:#0d0e11;color:#c8ff2e;margin-top:40px}
+footer{padding:80px 0 40px;background:#08090b}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px}
+footer h4{font-family:Bahnschrift;text-transform:uppercase;letter-spacing:2px;font-size:16px;color:#c8ff2e;margin-bottom:18px}
+footer li{list-style:none;color:#8a8d85;font-size:16px;padding:5px 0}
+footer p{color:#8a8d85;font-size:16px;margin-top:18px;max-width:380px}
+.copy{margin-top:60px;padding-top:28px;border-top:1px solid #1e2026;display:flex;justify-content:space-between;color:#6e7169;font-size:15px}
+</style></head><body>
+<div class="tick"><span>NEW YEAR DROP — ADMISSION ৳0 TILL 15 JAN</span><span>//</span><span>WOMEN-ONLY FLOOR 10AM–2PM DAILY</span><span>//</span><span>FREE 3-DAY TRIAL PASS</span><span>//</span><span>OPEN 5:30AM – 11PM, SAT–THU</span><span>//</span><span class="bn">নতুন বছরে নতুন শুরু</span><span>//</span><span>NEW YEAR DROP — ADMISSION ৳0</span></div>
+<div class="w"><nav class="top"><div class="logo"><i>L</i><div>LOHAGHOR<small>STRENGTH CLUB · MIRPUR DOHS</small></div></div>
+<ul><li>Programs</li><li>Membership</li><li>Timetable</li><li>Coaches</li><li>Results</li><li>Contact</li></ul>
+<div style="display:flex;gap:16px;align-items:center"><span style="color:#8a8d85;font-size:16px">09XXX-XXXXXX</span><span class="btn" style="padding:14px 26px;font-size:15px">Free Trial</span></div></nav></div>
+
+<section class="hero" style="padding:0"><img src="img/g1.jpg" alt="">
+<div class="w"><div class="kick">Strength · CrossFit · Boxing</div>
+<h1>Forged<br>in <em>Mirpur</em><br>Daily.</h1>
+<div class="bn big">লোহা গরম থাকতেই পেটাও — শুরু করুন আজই</div>
+<p>A 9,000 sq ft strength club with Olympic platforms, a CrossFit box and a boxing corner. Real coaches, small groups and a plan written for your body.</p>
+<span class="btn">Join Lohaghor</span>&nbsp;&nbsp;&nbsp;<span class="btn o">Book a free trial</span></div>
+<div class="hstats"><div><b>9K</b><span>Sq ft floor</span></div><div><b>14</b><span>Certified coaches</span></div><div><b>62</b><span>Classes / week</span></div><div><b>1,800+</b><span>Members</span></div></div>
+</section>
+
+<div class="mq"><b>✕</b>Deadlift<b>✕</b>Clean &amp; Jerk<b>✕</b>Kettlebell<b>✕</b>Boxing<b>✕</b>HIIT<b>✕</b>Mobility<b>✕</b>Rowing<b>✕</b>Sled Push<b>✕</b>Deadlift</div>
+
+<section><div class="w"><div class="head2"><div><div class="kick">What we train</div><h2>Four ways<br>to get strong</h2></div><p>Every new member gets a 45-minute movement assessment before the first class. We then place you in the right program and level.</p></div>
+<div class="prog">
+<div class="pc"><span class="no">01</span><div class="ph"><img src="img/g9.jpg" alt=""></div><div class="tx"><h3>Strength Lab</h3><p>Barbell basics, progressive overload and coached lifting on 6 platforms.</p><div class="tg"><span>All levels</span><span>60 min</span><span>Max 8</span></div></div></div>
+<div class="pc"><span class="no">02</span><div class="ph lime">WOD</div><div class="tx"><h3>CrossFit Box</h3><p>Daily workout of the day mixing gymnastics, lifting and conditioning.</p><div class="tg"><span>Intermediate</span><span>50 min</span><span>Max 14</span></div></div></div>
+<div class="pc"><span class="no">03</span><div class="ph"><img src="img/g12.jpg" alt="" style="object-position:50% 30%"></div><div class="tx"><h3>Boxing Corner</h3><p>Pad work, bag rounds and footwork drills. Gloves and wraps provided.</p><div class="tg"><span>Beginner+</span><span>45 min</span><span>Max 10</span></div></div></div>
+<div class="pc"><span class="no">04</span><div class="ph"><img src="img/g11.jpg" alt="" style="object-position:60% 50%"></div><div class="tx"><h3>Burn &amp; Cardio</h3><p>Treadmill intervals, rower sprints and circuits for fat loss and stamina.</p><div class="tg"><span>All levels</span><span>40 min</span><span>Max 16</span></div></div></div>
+</div></div></section>
+
+<section class="plans"><div class="w"><div class="head2"><div><div class="kick">Membership</div><h2>Pick your plan.<br>No hidden fees.</h2></div><p class="bn" style="font-size:24px;max-width:560px;color:#0d0e11">ভর্তি ফি নেই — ১৫ জানুয়ারি পর্যন্ত। বিকাশ / নগদ / কার্ডে পেমেন্ট।</p></div>
+<div class="pl">
+<div class="pp"><div class="nm">Day Pass</div><div class="pr">৳400</div><div class="sub">single visit</div><ul><li>Open gym floor</li><li>Locker &amp; shower</li><li>One drop-in class</li><li>Valid 24 hours</li></ul><span class="b2">Buy pass</span></div>
+<div class="pp"><div class="nm">Monthly</div><div class="pr">৳3,500<small>/mo</small></div><div class="sub">cancel any time</div><ul><li>Unlimited gym floor</li><li>12 group classes</li><li>Body scan every month</li><li>Lohaghor app access</li></ul><span class="b2">Join monthly</span></div>
+<div class="pp hot"><span class="flag">BEST VALUE</span><div class="nm lime">Quarterly</div><div class="pr">৳9,000</div><div class="sub">৳3,000 per month</div><ul><li>Unlimited everything</li><li>All classes incl. CrossFit</li><li>2 PT sessions included</li><li>Diet chart by our nutritionist</li><li>1 guest pass / month</li></ul><span class="b2">Join quarterly</span></div>
+<div class="pp"><div class="nm">Annual</div><div class="pr">৳30,000</div><div class="sub">৳2,500 per month</div><ul><li>Everything in Quarterly</li><li>8 PT sessions included</li><li>Free club tee &amp; shaker</li><li>2-month freeze option</li></ul><span class="b2">Join annual</span></div>
+</div>
+<div class="plnote"><span>Couple plan: 15% off two Quarterly or Annual plans. Students with valid ID: ৳2,800/month.</span><span><b>Personal training:</b> ৳1,200 / session · ৳10,000 for 10</span></div>
+</div></section>
+
+<section><div class="w"><div class="head2"><div><div class="kick">Class timetable</div><h2>This week<br>on the floor</h2></div><p>Book a spot from the app up to 48 hours before class. Friday is open-gym only, 3pm–10pm.</p></div>
+<div class="tt" id="tt"></div>
+<div class="legend"><span><i style="background:#c8ff2e"></i>Strength</span><span><i style="background:#ff4d2e"></i>CrossFit</span><span><i style="background:#3ad0ff"></i>Boxing</span><span><i style="background:#f7a8ff"></i>Women-only</span></div>
+</div></section>
+
+<section style="padding-top:0"><div class="w"><div class="bmi">
+<div class="l"><div class="kick">Tool</div><h2>Know your<br>numbers</h2><p style="color:#9a9c95;margin-top:20px;max-width:560px">A quick BMI check is just a starting point. Book a free body-composition scan to see muscle mass, body fat and water percentage.</p>
+<div class="fld"><div><label>Height</label><div class="in">172<span>cm</span></div></div><div><label>Weight</label><div class="in">78<span>kg</span></div></div><div><label>Age</label><div class="in">29<span>yrs</span></div></div><div><label>Gender</label><div class="seg"><div class="on">Male</div><div>Female</div></div></div></div>
+<div style="margin-top:30px"><span class="btn">Calculate BMI</span></div></div>
+<div class="r"><div style="font-size:14px;letter-spacing:3px;color:#8a8d85;text-transform:uppercase">Your BMI</div><div class="res">26.4</div><div style="font-family:Bahnschrift;font-size:30px;text-transform:uppercase">Slightly over — <span class="lime">fixable</span></div>
+<div class="scale"><div style="background:#3ad0ff"></div><div style="background:#c8ff2e"></div><div style="background:#ffc42e"></div><div style="background:#ff4d2e"></div><span class="pin"></span></div>
+<div class="sl"><span>Under 18.5</span><span>Normal 18.5–24.9</span><span>Over 25–29.9</span><span>Obese 30+</span></div>
+<div class="adv"><b class="lime">Coach's suggestion:</b> 3× Strength Lab + 2× Burn &amp; Cardio per week, with a 300 kcal daily deficit. Target BMI 24 in about 14 weeks.<div class="bn" style="margin-top:10px;color:#8a8d85">ফ্রি বডি স্ক্যান বুক করুন — মাত্র ১০ মিনিট</div></div></div>
+</div></div></section>
+
+<section style="background:#121317"><div class="w"><div class="head2"><div><div class="kick">The coaches</div><h2>People who<br>push you</h2></div><p>All coaches hold international certifications and first-aid training. Female coaches lead every women-only session.</p></div>
+<div class="co">
+<div class="cc"><div class="av" style="background:#c8ff2e">TR</div><div class="tx"><div class="rl">Head Coach · Strength</div><h3>Tanvir Rahat</h3><p>11 years coaching powerlifting. Built the club's lifting program from scratch.</p><div class="cert"><span>NSCA-CPT</span><span>USAW L1</span></div></div></div>
+<div class="cc"><div class="av" style="background:#ff4d2e">NJ</div><div class="tx"><div class="rl">CrossFit Lead</div><h3>Nusrat Jahin</h3><p>Runs the morning WODs and the women's strength series.</p><div class="cert"><span>CF-L2</span><span>Kettlebell</span></div></div></div>
+<div class="cc"><div class="av" style="background:#3ad0ff">SK</div><div class="tx"><div class="rl">Boxing Coach</div><h3>Shakil Karim</h3><p>Former national-level amateur boxer. Patient with first-timers.</p><div class="cert"><span>AIBA Coach</span><span>CPR</span></div></div></div>
+<div class="cc"><div class="av" style="background:#f7a8ff">MA</div><div class="tx"><div class="rl">Nutrition &amp; Mobility</div><h3>Mahia Anjum</h3><p>Writes diet charts using local food — rice, dal, fish — not imported powders.</p><div class="cert"><span>Dietitian</span><span>FRC</span></div></div></div>
+</div></div></section>
+
+<section><div class="w"><div class="head2"><div><div class="kick">Transformation stories</div><h2>Numbers,<br>not filters</h2></div><p>We track progress with scans and lift logs. Shared with each member's permission; names shortened for privacy.</p></div>
+<div class="tr">
+<div class="tc"><div class="who"><div class="ini" style="background:#c8ff2e">RH</div><div><b>R. Hasan, 34</b><span>Banker · 6 months</span></div></div>
+<div class="bars"><div style="height:92%"><em>96</em></div><div style="height:84%"><em>88</em></div><div style="height:77%"><em>81</em></div><div class="a" style="height:72%"><em>76</em></div></div><div class="bl"><span>Jan</span><span>Mar</span><span>May</span><span>Jul</span></div>
+<div class="big">−20 kg</div><p>Body weight in kg. Lost 9% body fat while adding muscle on a 4-day split.</p></div>
+<div class="tc" style="border-color:#ff4d2e"><div class="who"><div class="ini" style="background:#ff4d2e;color:#fff">SA</div><div><b>S. Akter, 27</b><span>Designer · 4 months</span></div></div>
+<div class="bars"><div style="height:30%"><em>40</em></div><div style="height:48%"><em>60</em></div><div style="height:66%"><em>80</em></div><div class="a" style="height:80%;background:#ff4d2e"><em>100</em></div></div><div class="bl"><span>Wk 1</span><span>Wk 6</span><span>Wk 12</span><span>Wk 16</span></div>
+<div class="big" style="color:#ff4d2e">100 kg deadlift</div><p>Started in the women-only hours. Now coaches her own office team on Fridays.</p></div>
+<div class="tc" style="border-color:#3ad0ff"><div class="who"><div class="ini" style="background:#3ad0ff">FM</div><div><b>F. Mahmud, 45</b><span>Doctor · 8 months</span></div></div>
+<div class="bars"><div style="height:90%"><em>142</em></div><div style="height:80%"><em>134</em></div><div style="height:72%"><em>128</em></div><div class="a" style="height:64%;background:#3ad0ff"><em>121</em></div></div><div class="bl"><span>Start</span><span>2 mo</span><span>5 mo</span><span>8 mo</span></div>
+<div class="big" style="color:#3ad0ff">BP 142 → 121</div><p>Systolic blood pressure. Light strength plus walking intervals, three days a week.</p></div>
+</div><div class="disc">Results vary from person to person. Progress shown is from our own member tracking, not a guarantee.</div></div></section>
+
+<section style="background:#121317"><div class="w fac">
+<div class="pics"><img src="img/g10.jpg" alt=""><img src="img/g7.jpg" alt=""><img src="img/g14.jpg" alt="" style="object-position:50% 30%"></div>
+<div><div class="kick">The floor · Gallery</div><h2>Built for<br>serious work</h2><p style="color:#9a9c95;margin-top:24px;font-size:19px">Two floors in Mirpur DOHS with rubber flooring, 24-hour air conditioning and a generator backup so your session never stops during load-shedding.</p>
+<div class="fl"><div><b>6 Olympic platforms</b><span>Calibrated plates up to 250 kg</span></div><div><b>CrossFit rig</b><span>Rings, ropes, rowers, sleds</span></div><div><b>Women-only zone</b><span>Separate floor and changing room</span></div><div><b>Boxing corner</b><span>8 heavy bags and a ring</span></div><div><b>Recovery room</b><span>Foam rollers, ice bath, sauna</span></div><div><b>Parking</b><span>20 cars, free for members</span></div></div></div>
+</div></section>
+
+
+
+<section><div class="w"><div class="kick">Offers &amp; packages</div><h2>Deals this season</h2>
+<div class="off">
+<div class="oc"><div class="pct">৳0</div><h3>Admission fee</h3><p>Join any Monthly, Quarterly or Annual plan before 15 January and skip the ৳2,000 admission fee.</p><span class="code">NEWYEAR26</span></div>
+<div class="oc"><div class="pct">20%</div><h3>Corporate teams</h3><p>Five or more people from one office get 20% off Quarterly plans and a monthly team challenge.</p><span class="code">TEAMLOHA</span></div>
+<div class="oc"><div class="pct">3+1</div><h3>Bring a friend</h3><p>Pay for three months, get the fourth free when a friend joins with your referral code.</p><span class="code">FRIEND+1</span></div>
+</div></div></section>
+
+<section class="app"><div class="w">
+<div class="cardwrap"><div class="mcard2"></div><div class="mcard"><div class="t">LOHAGHOR ✕ MEMBER</div><div class="n">ARIFUL I.</div><div class="m"><span>ID LG-20417</span><span>QUARTERLY</span><span>VALID 03/27</span></div><div class="qr"></div></div></div>
+<div><div class="kick">Member app</div><h2>Your gym in<br>your pocket</h2>
+<ul class="feat"><li><b>01</b>Book classes and get a reminder 1 hour before</li><li><b>02</b>Scan your digital card at the door — no plastic needed</li><li><b>03</b>Log lifts and see your personal records</li><li><b>04</b>Pay renewals with bKash, Nagad or card</li></ul>
+<div class="stores"><div>Download on<b>App Store</b></div><div>Get it on<b>Google Play</b></div></div></div>
+</div></section>
+
+<section><div class="w"><div class="bk">
+<div class="l"><div class="kick">Free trial</div><h2>3 days.<br>On us.</h2><p style="margin-top:20px;font-size:19px">Try any class, meet a coach and get a body scan. No payment needed to book.</p><p class="bn" style="font-size:22px;margin-top:16px">৩ দিনের ফ্রি ট্রায়াল — কোনো শর্ত নেই</p>
+<ul><li>✓ Movement assessment</li><li>✓ Body-composition scan</li><li>✓ Two group classes</li><li>✓ Locker &amp; towel</li></ul></div>
+<div class="r"><div class="form">
+<div class="f"><label>Full name</label><div>Your name</div></div>
+<div class="f"><label>Mobile</label><div>01X-XXXX-XXXX</div></div>
+<div class="f"><label>Goal</label><div>Lose fat ▾</div></div>
+<div class="f"><label>Preferred program</label><div>Strength Lab ▾</div></div>
+<div class="f full"><label>Pick a date</label><div>Saturday, 19 December 2026 ▾</div></div>
+<div class="f full"><label>Time slot</label><div class="slots" style="background:none;border:0;padding:0"><span>6:00 AM</span><span>7:30 AM</span><span class="on">10:00 AM ♀</span><span>5:00 PM</span><span>6:30 PM</span><span>8:00 PM</span></div></div>
+<div class="f full"><label>Any injuries or health notes?</label><div style="height:110px">Optional</div></div>
+<div class="full"><span class="btn">Book my free trial →</span><span style="color:#6e7169;font-size:15px;margin-left:24px">We'll confirm by SMS within 2 hours.</span></div>
+</div></div></div></div></section>
+
+<section style="background:#121317"><div class="w"><div class="head2"><div><div class="kick">Members say</div><h2>Straight from<br>the floor</h2></div><p><span class="lime" style="font-family:Bahnschrift;font-size:64px;font-weight:700">4.9</span> &nbsp;average from 640+ member reviews</p></div>
+<div class="ts">
+<div class="tq"><div class="st">★★★★★</div><p>"The coaches actually watch your form. I came for weight loss and stayed because I love deadlifting now."</p><div class="who"><div class="ini" style="background:#c8ff2e">TM</div><div><b>Tahmid M.</b><span>Member since 2024</span></div></div></div>
+<div class="tq"><div class="st">★★★★★</div><p>"The women-only floor made it easy for me to start. Clean changing rooms and a calm vibe in the morning."</p><div class="who"><div class="ini" style="background:#f7a8ff">LF</div><div><b>Lamia F.</b><span>Member since 2025</span></div></div></div>
+<div class="tq"><div class="st">★★★★★</div><p class="bn">"বক্সিং ক্লাসটা দারুণ। অফিসের স্ট্রেস কমানোর জন্য এর চেয়ে ভালো কিছু পাইনি।"</p><div class="who"><div class="ini" style="background:#3ad0ff">RK</div><div><b>Rakib K.</b><span>Member since 2023</span></div></div></div>
+</div></div></section>
+
+<section><div class="w faq"><div><div class="kick">FAQ</div><h2>Before<br>you join</h2><p style="color:#9a9c95;margin-top:20px">Still unsure? Call the front desk on 09XXX-XXXXXX or message us on WhatsApp.</p></div>
+<div class="qa">
+<div class="open"><b>I've never lifted before. Is this gym for me?</b><p>Yes. Most of our members started as beginners. Your first week includes a movement assessment and coached intro sessions before you join regular classes.</p></div>
+<div><b>Are there separate hours for women?</b></div>
+<div><b>Can I freeze my membership?</b></div>
+<div><b>Do you have showers, lockers and parking?</b></div>
+<div><b>What payment methods do you accept?</b></div>
+<div><b>Is there a backup during load-shedding?</b></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="w visit">
+<div><h3>Find us</h3><p>House 21, Road 9, Mirpur DOHS<br>Dhaka 1216</p><p style="margin-top:16px">09XXX-XXXXXX<br>hello@lohaghor.com.bd</p></div>
+<div><h3>Hours</h3><ul><li><span>Sat – Thu</span><span>5:30 AM – 11 PM</span></li><li><span>Women-only</span><span>10 AM – 2 PM</span></li><li><span>Friday</span><span>3 PM – 10 PM</span></li><li><span>Public holidays</span><span>8 AM – 6 PM</span></li></ul></div>
+<div class="map"></div>
+</div></section>
+
+<section class="cta"><h2>Stop scrolling.<br>Start lifting.</h2><p class="bn" style="font-size:28px;margin-top:20px">আজই যোগ দিন লোহাঘরে</p><span class="btn">Claim free trial</span></section>
+
+<footer><div class="w"><div class="fg">
+<div><div class="logo"><i>L</i><div>LOHAGHOR<small>STRENGTH CLUB</small></div></div><p>A coached strength and conditioning club in Mirpur DOHS, Dhaka. Train hard, recover well, come back tomorrow.</p></div>
+<div><h4>Train</h4><li>Strength Lab</li><li>CrossFit Box</li><li>Boxing Corner</li><li>Burn &amp; Cardio</li><li>Personal Training</li></div>
+<div><h4>Club</h4><li>Membership</li><li>Timetable</li><li>Coaches</li><li>Careers</li><li>Corporate plans</li></div>
+<div><h4>Contact</h4><li>09XXX-XXXXXX</li><li>hello@lohaghor.com.bd</li><li>Mirpur DOHS, Dhaka</li><li>Facebook · Instagram · YouTube</li></div>
+</div><div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refund policy</span></div></div></footer>
+<script>
+const days=['Sat','Sun','Mon','Tue','Wed','Thu'];
+const times=['6:00 AM','7:30 AM','10:00 AM','5:00 PM','6:30 PM','8:00 PM'];
+const C={S:['c1','Strength Lab'],C:['c2','CrossFit WOD'],B:['c3','Boxing'],W:['c4','Women Strength'],H:['c1','Olympic Lifting']};
+const coach={S:'Tanvir',C:'Nusrat',B:'Shakil',W:'Nusrat',H:'Tanvir'};
+const g=['SCSCSC','CHCBCH','WWWWWW','BSBSBS','CCSCCS','SBHBSB'];
+let h='<div class="hd"></div>'+days.map(d=>'<div class="hd">'+d+'</div>').join('');
+times.forEach((t,i)=>{h+='<div class="tm">'+t+'</div>';[...g[i]].forEach((k,j)=>{if((i+j)%7==5){h+='<div class="e"></div>';return}const c=C[k];h+='<div class="'+c[0]+'"><b>'+c[1]+'</b><span>'+coach[k]+' · '+(k=='B'?'45':'60')+' min</span></div>'})});
+document.getElementById('tt').innerHTML=h;
+</script>
+</body></html>

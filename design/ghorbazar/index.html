@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>GhorBazar</title>
+<style>
+  :root {
+    --g: #138a43;
+    --g-d: #0b5e2d;
+    --g-l: #e8f6ec;
+    --o: #f97316;
+    --o-l: #fff1e6;
+    --ink: #17202a;
+    --muted: #667085;
+    --line: #e5e9ee;
+    --bg: #f5f7f6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; background: var(--bg); font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; color: var(--ink); }
+  .bn { font-family: "Nirmala UI", "Segoe UI", sans-serif; }
+  .wrap { width: 1680px; margin: 0 auto; }
+  img { display: block; }
+
+  .strip { background: var(--g-d); color: #d8f0df; font-size: 14px; }
+  .strip .wrap { display: flex; justify-content: space-between; height: 38px; align-items: center; }
+  .strip b { color: #fff; }
+
+  header { background: #fff; border-bottom: 1px solid var(--line); }
+  .head { display: flex; align-items: center; gap: 34px; height: 92px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 32px; font-weight: 800; color: var(--g-d); letter-spacing: -0.5px; }
+  .logo span { color: var(--o); }
+  .logo i { width: 46px; height: 46px; border-radius: 12px; background: var(--g); display: grid; place-items: center; }
+  .loc { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.3; border: 1px solid var(--line); padding: 8px 14px; border-radius: 10px; }
+  .loc b { color: var(--ink); font-size: 15px; display: block; }
+  .search { flex: 1; display: flex; height: 50px; border-radius: 12px; overflow: hidden; border: 2px solid var(--g); }
+  .search .q { flex: 1; display: flex; align-items: center; padding: 0 18px; color: #98a2b3; font-size: 15px; }
+  .search .go { width: 120px; background: var(--g); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .hicons { display: flex; gap: 14px; }
+  .hbtn { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; padding: 10px 16px; border-radius: 10px; border: 1px solid var(--line); position: relative; }
+  .hbtn.cart { background: var(--o); color: #fff; border: 0; }
+  .badge { position: absolute; top: -8px; right: -8px; background: var(--g-d); color: #fff; font-size: 12px; font-weight: 800; border-radius: 10px; padding: 1px 7px; border: 2px solid #fff; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 30px; height: 50px; align-items: center; font-size: 15px; font-weight: 600; color: #344054; }
+  nav .all { background: var(--g); color: #fff; padding: 0 18px; height: 50px; display: flex; align-items: center; gap: 10px; }
+  nav .hot { margin-left: auto; color: var(--o); font-weight: 800; }
+
+  .hero { display: grid; grid-template-columns: 280px 1fr 420px; gap: 20px; margin-top: 22px; }
+  .side { background: #fff; border-radius: 16px; padding: 10px 0; border: 1px solid var(--line); }
+  .side div { display: flex; align-items: center; gap: 12px; padding: 8px 20px; font-size: 15px; font-weight: 600; }
+  .side div::after { content: "›"; margin-left: auto; color: #98a2b3; font-size: 18px; }
+  .side img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+  .banner { border-radius: 20px; overflow: hidden; position: relative; height: 540px; padding: 60px 64px; color: #fff; background: linear-gradient(90deg, rgba(8,58,28,.96) 0%, rgba(8,58,28,.82) 40%, rgba(8,58,28,.05) 75%), url(img/market.jpg) center/cover; }
+  .banner .tag { display: inline-block; background: var(--o); font-weight: 800; font-size: 15px; padding: 7px 16px; border-radius: 30px; }
+  .banner h1 { font-size: 70px; line-height: 1.12; font-weight: 800; margin: 22px 0 12px; }
+  .banner h1 span { color: #ffd27a; }
+  .banner p { font-size: 22px; color: #d6ecdc; max-width: 520px; }
+  .banner .cta { display: inline-block; margin-top: 30px; background: #fff; color: var(--g-d); font-weight: 800; padding: 15px 30px; border-radius: 12px; font-size: 18px; }
+  .banner .code { display: inline-block; margin-left: 14px; border: 2px dashed #ffd27a; color: #ffd27a; padding: 13px 20px; border-radius: 12px; font-weight: 700; font-size: 16px; }
+  .dots { position: absolute; left: 64px; bottom: 28px; display: flex; gap: 8px; }
+  .dots i { width: 10px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.4); }
+  .dots i:first-child { width: 30px; background: #ffd27a; }
+  .promos { display: grid; gap: 20px; }
+  .promo { border-radius: 20px; padding: 30px; position: relative; overflow: hidden; height: 260px; background-size: cover; background-position: center; }
+  .promo h3 { font-size: 30px; line-height: 1.2; font-weight: 800; max-width: 230px; position: relative; }
+  .promo p { margin-top: 8px; font-size: 16px; max-width: 220px; position: relative; font-weight: 600; }
+  .promo a { position: absolute; left: 30px; bottom: 26px; font-weight: 800; font-size: 15px; padding: 9px 16px; border-radius: 10px; }
+  .p1 { color: #3b1d00; background-image: linear-gradient(90deg, #ffe3c7 45%, rgba(255,227,199,0) 75%), url(img/vegbasket.jpg); }
+  .p1 a { background: var(--o); color: #fff; }
+  .p2 { color: #fff; background-image: linear-gradient(90deg, rgba(14,52,82,.95) 40%, rgba(14,52,82,.1) 80%), url(img/fish.jpg); }
+  .p2 a { background: #fff; color: #0e3452; }
+
+  .perks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 24px; }
+  .perk { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 22px; display: flex; gap: 14px; align-items: center; }
+  .perk i { width: 50px; height: 50px; border-radius: 12px; background: var(--g-l); display: grid; place-items: center; flex: none; }
+  .perk b { font-size: 16px; display: block; }
+  .perk span { color: var(--muted); font-size: 14px; }
+
+  section { margin-top: 44px; }
+  .sh { display: flex; align-items: baseline; gap: 16px; margin-bottom: 20px; }
+  .sh h2 { font-size: 30px; font-weight: 800; }
+  .sh p { color: var(--muted); font-size: 15px; }
+  .sh a { margin-left: auto; color: var(--g); font-weight: 700; font-size: 15px; }
+
+  .cats { display: grid; grid-template-columns: repeat(10, 1fr); gap: 16px; }
+  .cat { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 16px 10px 14px; text-align: center; font-size: 15px; font-weight: 700; }
+  .cat img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; border: 4px solid var(--g-l); }
+  .cat small { display: block; color: var(--muted); font-weight: 500; font-size: 13px; margin-top: 2px; }
+
+  .deals { background: linear-gradient(180deg, var(--o-l), #fff 60%); border: 1px solid #ffd9bd; border-radius: 20px; padding: 28px; }
+  .timer { display: flex; gap: 6px; align-items: center; color: var(--muted); font-size: 15px; }
+  .timer b { background: var(--o); color: #fff; padding: 6px 10px; border-radius: 8px; font-size: 17px; }
+  .grid6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 14px; position: relative; }
+  .card .img { height: 190px; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+  .card .img img { width: 100%; height: 100%; object-fit: cover; }
+  .card .off { position: absolute; top: 22px; left: 22px; background: var(--o); color: #fff; font-size: 13px; font-weight: 800; padding: 4px 9px; border-radius: 6px; }
+  .card .fresh { background: var(--g); }
+  .card .eta { font-size: 12px; color: var(--g); font-weight: 700; }
+  .card h4 { font-size: 16px; font-weight: 700; margin: 6px 0 2px; }
+  .card .unit { font-size: 13px; color: var(--muted); }
+  .card .row { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+  .card .price b { font-size: 22px; }
+  .card .price s { color: #98a2b3; font-size: 14px; margin-left: 6px; }
+  .card .add { background: var(--g); color: #fff; font-weight: 800; font-size: 14px; padding: 9px 14px; border-radius: 10px; }
+  .card .bar { height: 6px; background: #f1f3f5; border-radius: 3px; margin-top: 12px; overflow: hidden; }
+  .card .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffb27a, var(--o)); }
+  .card .sold { font-size: 12px; color: var(--muted); margin-top: 5px; }
+
+  .twin { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .wide { border-radius: 20px; height: 250px; padding: 40px 46px; position: relative; overflow: hidden; color: #fff; background-size: cover; background-position: center; }
+  .wide h3 { font-size: 40px; font-weight: 800; line-height: 1.15; max-width: 420px; }
+  .wide p { margin-top: 10px; font-size: 18px; opacity: .9; max-width: 400px; }
+  .wide a { display: inline-block; margin-top: 18px; background: #fff; color: var(--ink); font-weight: 800; padding: 10px 18px; border-radius: 10px; font-size: 15px; }
+  .w1 { background-image: linear-gradient(90deg, rgba(120,20,20,.95) 35%, rgba(120,20,20,.1) 75%), url(img/chicken.jpg); }
+  .w2 { background-image: linear-gradient(90deg, rgba(150,80,0,.95) 35%, rgba(150,80,0,.05) 75%), url(img/mango.jpg); }
+
+  .app { margin-top: 44px; border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; background: var(--g-d); color: #fff; height: 300px; }
+  .app .t { padding: 48px 56px; }
+  .app h3 { font-size: 40px; font-weight: 800; line-height: 1.2; }
+  .app p { font-size: 18px; color: #cfe9d7; margin-top: 10px; max-width: 520px; }
+  .app .stores { display: flex; gap: 14px; margin-top: 24px; }
+  .app .stores span { background: #000; border-radius: 12px; padding: 10px 18px; font-size: 13px; color: #ccc; }
+  .app .stores b { display: block; color: #fff; font-size: 18px; }
+  .app .pic { background: url(img/bag.jpg) center/cover; }
+
+
+  .week { display: grid; grid-template-columns: 360px 1fr; gap: 18px; }
+  .week .grid5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+  .wpromo { border-radius: 18px; padding: 34px 30px; color: #fff; position: relative; overflow: hidden; background: linear-gradient(180deg, rgba(11,94,45,.95) 0%, rgba(11,94,45,.75) 45%, rgba(11,94,45,0) 85%), url(img/vegmarket.jpg) center bottom/cover; }
+  .wpromo small { background: #ffd27a; color: #3b2a00; font-weight: 800; padding: 5px 12px; border-radius: 20px; font-size: 13px; }
+  .wpromo h3 { font-size: 36px; line-height: 1.15; margin: 18px 0 10px; font-weight: 800; }
+  .wpromo p { font-size: 16px; color: #d6ecdc; }
+  .wpromo a { display: inline-block; margin-top: 20px; background: #fff; color: var(--g-d); font-weight: 800; padding: 10px 18px; border-radius: 10px; }
+  .pack { border-radius: 22px; height: 300px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; background: #fff7e8; border: 1px solid #f3dfb8; }
+  .pack .t { padding: 46px 56px; }
+  .pack small { color: var(--o); font-weight: 800; font-size: 15px; letter-spacing: .5px; }
+  .pack h3 { font-size: 44px; font-weight: 800; color: #4a2a00; margin: 10px 0; line-height: 1.15; }
+  .pack p { font-size: 18px; color: #7a5a2e; max-width: 560px; }
+  .pack .opts { display: flex; gap: 12px; margin-top: 22px; }
+  .pack .opts span { background: #fff; border: 1px solid #f1d9ad; border-radius: 12px; padding: 10px 16px; font-size: 14px; color: #7a5a2e; }
+  .pack .opts b { display: block; font-size: 20px; color: #4a2a00; }
+  .pack .pic { background: linear-gradient(90deg, #fff7e8 0%, rgba(255,247,232,0) 30%), url(img/dalbhat.jpg) center/cover; }
+  .dark { background: #0f2f1d; border-radius: 24px; padding: 34px; color: #fff; }
+  .dark .sh h2 { color: #fff; } .dark .sh p { color: #9fc3ab; } .dark .sh a { color: #ffd27a; }
+  .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .ft { height: 300px; border-radius: 18px; overflow: hidden; position: relative; }
+  .ft img { width: 100%; height: 100%; object-fit: cover; }
+  .ft div { position: absolute; left: 0; right: 0; bottom: 0; padding: 70px 22px 20px; background: linear-gradient(0deg, rgba(0,0,0,.85), rgba(0,0,0,0)); }
+  .ft b { font-size: 22px; display: block; } .ft span { color: #ffd27a; font-weight: 700; font-size: 15px; }
+  .happy { background: linear-gradient(90deg, #fff1e6, #fff); border: 1px solid #ffd9bd; border-radius: 20px; padding: 28px; }
+  .happy .sh h2 { color: #c2410c; }
+  .farms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .farm { background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .farm img { width: 100%; height: 170px; object-fit: cover; }
+  .farm div { padding: 16px 20px 20px; }
+  .farm b { font-size: 18px; display: block; } .farm span { color: var(--muted); font-size: 14px; }
+  .farm em { display: inline-block; margin-top: 10px; font-style: normal; background: var(--g-l); color: var(--g-d); font-weight: 700; font-size: 13px; padding: 4px 10px; border-radius: 20px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .step { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 30px; display: flex; gap: 20px; align-items: flex-start; }
+  .step i { flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--g); color: #fff; font-style: normal; font-weight: 800; font-size: 26px; display: grid; place-items: center; }
+  .step b { font-size: 20px; display: block; margin-bottom: 6px; } .step span { color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rev { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px 28px; }
+  .rev .st { color: #f5a524; font-size: 20px; letter-spacing: 2px; }
+  .rev p { font-size: 16px; line-height: 1.6; margin: 12px 0 18px; color: #344054; }
+  .rev .who { display: flex; align-items: center; gap: 12px; }
+  .rev .who i { width: 44px; height: 44px; border-radius: 50%; background: var(--g-l); color: var(--g-d); font-style: normal; font-weight: 800; display: grid; place-items: center; }
+  .rev .who b { display: block; } .rev .who span { color: var(--muted); font-size: 13px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tags span { background: #fff; border: 1px solid var(--line); border-radius: 30px; padding: 8px 16px; font-size: 14px; color: #344054; }
+
+  .news { margin-top: 44px; background: #fff; border-top: 1px solid var(--line); }
+  .news .wrap { display: flex; align-items: center; height: 120px; gap: 30px; }
+  .news h3 { font-size: 26px; font-weight: 800; }
+  .news p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .news .f { margin-left: auto; display: flex; width: 560px; height: 54px; border: 2px solid var(--g); border-radius: 12px; overflow: hidden; }
+  .news .f span { flex: 1; display: flex; align-items: center; padding: 0 18px; color: #98a2b3; }
+  .news .f b { background: var(--g); color: #fff; padding: 0 28px; display: flex; align-items: center; }
+
+  footer { background: #0d2b1a; color: #a9c4b2; }
+  .fcols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; gap: 40px; padding: 56px 0 40px; }
+  footer .logo { color: #fff; }
+  footer h5 { color: #fff; font-size: 17px; margin-bottom: 16px; }
+  footer li { list-style: none; font-size: 15px; margin-bottom: 11px; }
+  footer .about p { font-size: 15px; line-height: 1.6; margin: 16px 0; max-width: 330px; }
+  .soc { display: flex; gap: 10px; }
+  .soc i { width: 38px; height: 38px; border-radius: 10px; background: #173f27; display: grid; place-items: center; color: #fff; font-style: normal; font-weight: 800; font-size: 14px; }
+  .pay { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pay span { background: #fff; color: #0d2b1a; font-weight: 800; font-size: 13px; padding: 7px 12px; border-radius: 7px; }
+  .copy { border-top: 1px solid #1d4a30; }
+  .copy .wrap { display: flex; justify-content: space-between; height: 64px; align-items: center; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<div class="strip"><div class="wrap">
+  <span>🚚 ঢাকার ভেতরে <b>১ ঘণ্টায়</b> ডেলিভারি · ৳৯৯৯-এর বেশি অর্ডারে ডেলিভারি ফ্রি</span>
+  <span>Hotline: <b>16XXX</b> · Track order · Help</span>
+</div></div>
+
+<header>
+  <div class="wrap head">
+    <div class="logo" id="logo"></div>
+    <div class="loc"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#138a43" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div>Deliver to<b>Agargaon, Dhaka</b></div></div>
+    <div class="search"><div class="q">চাল, ডাল, সবজি, মাছ খুঁজুন... / Search groceries</div><div class="go"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg>Search</div></div>
+    <div class="hicons">
+      <div class="hbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#17202a" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Sign in</div>
+      <div class="hbtn cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/></svg>My Bag · ৳1,240<span class="badge">5</span></div>
+    </div>
+  </div>
+  <nav><div class="wrap">
+    <div class="all">☰ All Categories</div>
+    <span>Fresh Vegetables</span><span>Fruits</span><span>Fish</span><span>Meat &amp; Poultry</span><span>Rice &amp; Dal</span><span>Oil &amp; Spices</span><span>Dairy &amp; Eggs</span><span>Snacks</span><span>Household</span><span>Baby Care</span>
+    <span class="hot bn">🔥 আজকের অফার</span>
+  </div></nav>
+</header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="side" id="side"></div>
+    <div class="banner bn">
+      <span class="tag">🌿 প্রতিদিনের তাজা বাজার</span>
+      <h1>বাজারের ব্যাগ<br><span>এখন ঘরে হাজির</span></h1>
+      <p>খেত থেকে সরাসরি তাজা সবজি, দেশি মাছ আর নিত্যপণ্য। অর্ডার করুন, ১ ঘণ্টায় পৌঁছে যাবে।</p>
+      <span class="cta">এখনই অর্ডার করুন →</span><span class="code">কোড: FRESH20</span>
+      <div class="dots"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="promos bn">
+      <div class="promo p1"><h3>তাজা সবজিতে ২০% ছাড়</h3><p>প্রতি শুক্র ও শনিবার</p><a>Shop vegetables →</a></div>
+      <div class="promo p2"><h3>নদীর দেশি মাছ</h3><p>কেটে-ধুয়ে প্যাক করে দিচ্ছি</p><a>Shop fish →</a></div>
+    </div>
+  </div>
+
+  <div class="perks" id="perks"></div>
+
+  <section>
+    <div class="sh"><h2>Shop by category</h2><p class="bn">যা দরকার, এক জায়গায়</p><a>All categories →</a></div>
+    <div class="cats" id="cats"></div>
+  </section>
+
+  <section class="deals">
+    <div class="sh"><h2>🔥 Flash Deals</h2><div class="timer">Ends in <b>03</b>:<b>18</b>:<b>45</b></div><a>View all →</a></div>
+    <div class="grid6" id="deals"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Recommended for you</h2><p class="bn">আপনার আগের বাজারের ভিত্তিতে</p><a>See more →</a></div>
+    <div class="grid6" id="reco"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Fresh vegetables &amp; fruits</h2><p class="bn">আজ সকালেই খেত থেকে তোলা</p><a>See more →</a></div>
+    <div class="grid6" id="fresh"></div>
+  </section>
+
+  <section class="twin bn">
+    <div class="wide w1"><h3>দেশি মুরগি ও গরুর মাংস</h3><p>হালাল, পরিষ্কার করে কাটা, ঠান্ডা অবস্থায় ডেলিভারি</p><a>Shop meat →</a></div>
+    <div class="wide w2"><h3>মৌসুমি ফলের মেলা</h3><p>রাজশাহীর আম, সাগর কলা আর আরও অনেক কিছু</p><a>Shop fruits →</a></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Weekend Deals</h2><p class="bn">শুক্র-শনি স্পেশাল দাম</p><a>View all →</a></div>
+    <div class="week">
+      <div class="wpromo bn"><small>WEEKEND ONLY</small><h3>সাপ্তাহিক বাজারে বাড়তি সাশ্রয়</h3><p>৳১৫০০+ অর্ডারে আরও ৳১০০ ছাড়</p><a>Shop weekend deals →</a></div>
+      <div class="grid5" id="week"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>🔥 Hot &amp; Trending</h2><p class="bn">এই সপ্তাহে সবচেয়ে বেশি বিক্রি</p><a>See more →</a></div>
+    <div class="grid6" id="hot"></div>
+  </section>
+
+  <section class="pack bn">
+    <div class="t"><small>MONTHLY BAZAR PACKAGE</small><h3>মাসের বাজার, এক প্যাকেজে</h3><p>চাল, ডাল, তেল, মশলা আর নিত্যপণ্য। পরিবারের মাপ বেছে নিন, আমরা গুছিয়ে পৌঁছে দেব।</p>
+      <div class="opts"><span>২-৩ জন<b>৳৪,৯৫০</b></span><span>৪-৫ জন<b>৳৭,৪৫০</b></span><span>৬+ জন<b>৳৯,৮০০</b></span></div></div>
+    <div class="pic"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Fish &amp; Meat Corner</h2><p class="bn">কেটে-ধুয়ে, ঠান্ডা প্যাকে</p><a>See more →</a></div>
+    <div class="grid6" id="fishmeat"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Cooking essentials</h2><p class="bn">রান্নাঘরের প্রতিদিনের দরকার</p><a>See more →</a></div>
+    <div class="grid6" id="cook"></div>
+  </section>
+
+  <section class="dark">
+    <div class="sh"><h2>Featured finds</h2><p class="bn">এই মাসের বাছাই করা পণ্য</p><a>Explore →</a></div>
+    <div class="feat" id="feat"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Breakfast &amp; dairy</h2><p class="bn">সকালের নাস্তার সব কিছু</p><a>See more →</a></div>
+    <div class="grid6" id="breakfast"></div>
+  </section>
+
+  <section class="happy">
+    <div class="sh"><h2>⏰ Happy Hour</h2><div class="timer">প্রতিদিন বিকেল ৪টা – ৬টা · Ends in <b>01</b>:<b>42</b>:<b>10</b></div><a>View all →</a></div>
+    <div class="grid6" id="happy"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Healthy &amp; organic</h2><p class="bn">কীটনাশক ছাড়া চাষ করা</p><a>See more →</a></div>
+    <div class="grid6" id="organic"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Seasonal fruits</h2><p class="bn">মৌসুমের সেরা ফল</p><a>See more →</a></div>
+    <div class="grid6" id="fruits"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Daily essentials</h2><p class="bn">মাসের বাজার এক ক্লিকে</p><a>See more →</a></div>
+    <div class="grid6" id="daily"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Our partner farms</h2><p class="bn">যাদের খেত থেকে আপনার বাজার আসে</p><a>Meet them →</a></div>
+    <div class="farms" id="farms"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>How GhorBazar works</h2><p class="bn">৩ ধাপে বাজার</p></div>
+    <div class="steps bn">
+      <div class="step"><i>১</i><div><b>পণ্য বেছে নিন</b><span>৫,০০০+ তাজা পণ্য থেকে ব্যাগে যোগ করুন, অথবা আগের লিস্ট আবার অর্ডার করুন।</span></div></div>
+      <div class="step"><i>২</i><div><b>সময় ঠিক করুন</b><span>এখনই ১ ঘণ্টায়, অথবা আপনার সুবিধামতো ডেলিভারি স্লট বেছে নিন।</span></div></div>
+      <div class="step"><i>৩</i><div><b>দরজায় বুঝে নিন</b><span>পণ্য দেখে পেমেন্ট করুন। পছন্দ না হলে সাথে সাথে ফেরত।</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>What customers say</h2><p class="bn">৪.৮ ★ গড় রেটিং</p></div>
+    <div class="revs bn" id="revs"></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Popular searches</h2></div>
+    <div class="tags bn" id="tags"></div>
+  </section>
+
+  <div class="app bn">
+    <div class="t">
+      <h3>GhorBazar অ্যাপে বাজার করুন আরও সহজে</h3>
+      <p>অ্যাপে প্রথম অর্ডারে ১৫০৳ ছাড়, সাথে লাইভ ডেলিভারি ট্র্যাকিং।</p>
+      <div class="stores"><span>Download on the<b>App Store</b></span><span>Get it on<b>Google Play</b></span></div>
+    </div>
+    <div class="pic"></div>
+  </div>
+</div>
+
+<div class="news"><div class="wrap">
+  <div><h3>সাপ্তাহিক অফার পেতে সাবস্ক্রাইব করুন</h3><p>Weekly deals on fresh groceries, straight to your inbox.</p></div>
+  <div class="f"><span>Enter your email address</span><b>Subscribe</b></div>
+</div></div>
+
+<footer>
+  <div class="wrap fcols">
+    <div class="about"><div class="logo" id="flogo"></div><p>GhorBazar brings fresh vegetables, fish, meat and daily groceries to your door across Dhaka, in about an hour.</p><div class="soc"><i>f</i><i>in</i><i>▶</i><i>◎</i></div></div>
+    <div><h5>Shop</h5><ul><li>Fresh vegetables</li><li>Fruits</li><li>Fish &amp; meat</li><li>Rice &amp; dal</li><li>Household</li></ul></div>
+    <div><h5>Help</h5><ul><li>Help center</li><li>Track order</li><li>Delivery areas</li><li>Returns &amp; refunds</li><li>Contact us</li></ul></div>
+    <div><h5>Company</h5><ul><li>About us</li><li>Careers</li><li>Become a supplier</li><li>Blog</li><li>Privacy policy</li></ul></div>
+    <div><h5>We accept</h5><div class="pay"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>VISA</span><span>Mastercard</span><span>Cash on delivery</span></div></div>
+  </div>
+  <div class="copy"><div class="wrap"><span>© 2026 CodeNixa. All rights reserved.</span><span>Terms · Privacy · Cookie settings</span></div></div>
+</footer>
+
+<script>
+const leaf = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M5 19c0-8 5-14 15-14-0.5 9-5.5 14-13 14" fill="#fff"/><path d="M5 19c3-4 6-7 10-9" stroke="#138a43" stroke-width="2" stroke-linecap="round"/></svg>`;
+const logo = `<i>${leaf}</i><div>Ghor<span>Bazar</span></div>`;
+document.getElementById("logo").innerHTML = logo;
+document.getElementById("flogo").innerHTML = logo;
+const pic = k => `<img src="img/${k}.jpg" alt="">`;
+
+const side = [["tomato","Vegetables"],["apple","Fruits"],["fish","Fish"],["chicken","Meat & Poultry"],["eggs","Dairy & Eggs"],["rice","Rice"],["dal","Dal & Lentils"],["spice","Spices"],["milk","Beverages"],["dalbhat","Ready to cook"],["bag","Household"]];
+document.getElementById("side").innerHTML = side.map(([k,n]) => `<div>${pic(k)}${n}</div>`).join("");
+
+const perkIcons = ['<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>','<path d="M5 19c0-8 5-14 15-14-.5 9-5.5 14-13 14"/><path d="M5 19c3-4 6-7 10-9"/>','<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>','<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>'];
+const perks = [["১ ঘণ্টায় ডেলিভারি","Dhaka city, 8am to 11pm"],["খেত থেকে তাজা","Sourced fresh every morning"],["সহজ রিটার্ন","Not fresh? We replace it"],["নিরাপদ পেমেন্ট","bKash, Nagad, cards, COD"]];
+document.getElementById("perks").innerHTML = perks.map(([b,s],i) => `<div class="perk"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#138a43" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${perkIcons[i]}</svg></i><div><b class="bn">${b}</b><span>${s}</span></div></div>`).join("");
+
+const cats = [["tomato","Vegetables","সবজি"],["banana","Fruits","ফল"],["fish","Fish","মাছ"],["chicken","Meat","মাংস"],["eggs","Eggs","ডিম"],["rice","Rice","চাল"],["dal","Dal","ডাল"],["spice","Spices","মশলা"],["milk","Dairy","দুধ"],["carrot2","Salad","সালাদ"]];
+document.getElementById("cats").innerHTML = cats.map(([k,n,b]) => `<div class="cat">${pic(k)}${n}<small class="bn">${b}</small></div>`).join("");
+
+const card = (p, deal) => `<div class="card">${p.o ? `<span class="off">-${p.o}%</span>` : `<span class="off fresh">FRESH</span>`}
+  <div class="img">${pic(p.k)}</div>
+  <div class="eta">⚡ Delivery in 1 hour</div>
+  <h4>${p.t}</h4><div class="unit">${p.u}</div>
+  <div class="row"><div class="price"><b>৳${p.p}</b>${p.w ? `<s>৳${p.w}</s>` : ""}</div><span class="add">+ Add</span></div>
+  ${deal ? `<div class="bar"><i style="width:${p.s}%"></i></div><div class="sold">${p.s}% sold</div>` : ""}
+</div>`;
+
+const deals = [
+  {k:"onion",t:"Deshi Onion",u:"1 kg",p:"95",w:"120",o:21,s:78},
+  {k:"potato",t:"Diamond Potato",u:"1 kg",p:"45",w:"55",o:18,s:64},
+  {k:"eggs",t:"Farm Fresh Brown Eggs",u:"12 pcs",p:"150",w:"170",o:12,s:85},
+  {k:"rice",t:"Miniket Rice Premium",u:"5 kg",p:"420",w:"465",o:10,s:52},
+  {k:"dal",t:"Masoor Dal (Deshi)",u:"1 kg",p:"135",w:"150",o:10,s:47},
+  {k:"banana",t:"Sagor Kola",u:"12 pcs",p:"120",w:"140",o:14,s:69},
+];
+document.getElementById("deals").innerHTML = deals.map(p => card(p, true)).join("");
+
+const fresh = [
+  {k:"tomato",t:"Local Tomato",u:"500 gm",p:"40"},
+  {k:"carrot",t:"Fresh Carrot",u:"500 gm",p:"35"},
+  {k:"chili",t:"Green Chili",u:"250 gm",p:"30"},
+  {k:"apple",t:"Red Apple (Fuji)",u:"1 kg",p:"320",w:"350",o:9},
+  {k:"mango",t:"Himsagar Mango",u:"1 kg",p:"150"},
+  {k:"vegbasket",t:"Weekly Veg Basket",u:"8 items · approx 5 kg",p:"499",w:"580",o:14},
+];
+document.getElementById("fresh").innerHTML = fresh.map(p => card(p, false)).join("");
+
+const daily = [
+  {k:"fish",t:"Fresh Chapila Fish",u:"1 kg · cleaned",p:"380"},
+  {k:"fish2",t:"Tilapia Fish",u:"1 kg · cleaned",p:"260",w:"290",o:10},
+  {k:"chicken",t:"Broiler Chicken (Whole)",u:"approx 1.2 kg",p:"275"},
+  {k:"milk",t:"Pasteurized Cow Milk",u:"1 litre",p:"95"},
+  {k:"spice",t:"Turmeric Powder",u:"200 gm",p:"90",w:"100",o:10},
+  {k:"spice2",t:"Spice Combo Pack",u:"6 jars",p:"650",w:"720",o:10},
+];
+document.getElementById("daily").innerHTML = daily.map(p => card(p, false)).join("");
+
+const fill = (id, arr, deal) => document.getElementById(id).innerHTML = arr.map(p => card(p, deal)).join("");
+fill("reco", [
+  {k:"cucumber",t:"Deshi Cucumber",u:"500 gm",p:"35"},
+  {k:"garlic",t:"Deshi Garlic",u:"500 gm",p:"110",w:"130",o:15},
+  {k:"yogurt",t:"Plain Sweet Yogurt",u:"500 gm",p:"120"},
+  {k:"lemon",t:"Kagoji Lemon",u:"4 pcs",p:"40"},
+  {k:"shrimp2",t:"Golda Chingri",u:"500 gm",p:"520",w:"580",o:10},
+  {k:"tea",t:"Premium Black Tea",u:"400 gm",p:"240"},
+]);
+fill("week", [
+  {k:"beef",t:"Beef (Bone-in)",u:"1 kg",p:"750",w:"800",o:6},
+  {k:"cauli2",t:"Cauliflower",u:"1 pc · approx 700 gm",p:"45",w:"55",o:18},
+  {k:"orange",t:"Malta Orange",u:"1 kg",p:"260",w:"300",o:13},
+  {k:"oil2",t:"Mustard Oil",u:"1 litre",p:"320",w:"350",o:9},
+  {k:"eggs2",t:"Deshi Hen Eggs",u:"12 pcs",p:"210",w:"230",o:9},
+]);
+fill("hot", [
+  {k:"watermelon",t:"Sweet Watermelon",u:"1 pc · approx 4 kg",p:"280",w:"320",o:12},
+  {k:"onion",t:"Deshi Onion",u:"2 kg",p:"185"},
+  {k:"chili2",t:"Bombai Chili",u:"100 gm",p:"30"},
+  {k:"fish2",t:"Rui Fish (Cut)",u:"1 kg",p:"360",w:"390",o:8},
+  {k:"dates2",t:"Premium Dates",u:"500 gm",p:"450"},
+  {k:"potato",t:"Red Potato",u:"2 kg",p:"90"},
+]);
+fill("fishmeat", [
+  {k:"fish",t:"Chapila Fish",u:"1 kg · cleaned",p:"380"},
+  {k:"shrimp2",t:"Bagda Chingri",u:"500 gm",p:"480"},
+  {k:"beef2",t:"Beef Boneless",u:"1 kg",p:"880",w:"920",o:4},
+  {k:"chicken",t:"Deshi Chicken",u:"approx 900 gm",p:"520"},
+  {k:"fish2",t:"Tilapia (Whole)",u:"1 kg",p:"260"},
+  {k:"beef",t:"Mutton Curry Cut",u:"1 kg",p:"1150"},
+]);
+fill("cook", [
+  {k:"oil2",t:"Soybean Oil",u:"2 litre",p:"340"},
+  {k:"garlic",t:"Chinese Garlic",u:"500 gm",p:"95"},
+  {k:"gingermix",t:"Ginger & Garlic Mix",u:"250 gm",p:"70",w:"80",o:12},
+  {k:"spice",t:"Chili Powder",u:"200 gm",p:"85"},
+  {k:"spice2",t:"Garam Masala",u:"100 gm",p:"110"},
+  {k:"dal",t:"Mug Dal",u:"1 kg",p:"165"},
+]);
+document.getElementById("feat").innerHTML = [["vegbasket","Family Veg Box","from ৳499"],["dalbhat","Ready-to-cook Combo","from ৳350"],["dates2","Ramadan Pantry","from ৳1,250"],["shrimp2","Seafood Weekend","up to 15% off"]].map(([k,t,s]) => `<div class="ft">${pic(k)}<div><b>${t}</b><span>${s}</span></div></div>`).join("");
+fill("breakfast", [
+  {k:"eggs2",t:"Brown Eggs",u:"12 pcs",p:"150"},
+  {k:"milk",t:"Fresh Cow Milk",u:"1 litre",p:"95"},
+  {k:"yogurt2",t:"Greek Style Yogurt",u:"400 gm",p:"180",w:"200",o:10},
+  {k:"tea",t:"Black Tea Leaves",u:"200 gm",p:"130"},
+  {k:"dates2",t:"Ajwa Dates",u:"250 gm",p:"520"},
+  {k:"banana",t:"Champa Kola",u:"12 pcs",p:"100"},
+]);
+fill("happy", [
+  {k:"tomato",t:"Local Tomato",u:"1 kg",p:"60",w:"80",o:25,s:58},
+  {k:"cucumber2",t:"Hybrid Cucumber",u:"1 kg",p:"50",w:"65",o:23,s:41},
+  {k:"carrot",t:"Fresh Carrot",u:"1 kg",p:"55",w:"70",o:21,s:66},
+  {k:"apple",t:"Green & Red Apple",u:"1 kg",p:"290",w:"350",o:17,s:72},
+  {k:"yogurt",t:"Sour Yogurt",u:"500 gm",p:"90",w:"110",o:18,s:35},
+  {k:"rice",t:"Chinigura Rice",u:"2 kg",p:"290",w:"330",o:12,s:49},
+], true);
+fill("organic", [
+  {k:"greens",t:"Organic Lal Shak",u:"1 bundle",p:"30"},
+  {k:"cucumber2",t:"Organic Cucumber",u:"500 gm",p:"45"},
+  {k:"cauli2",t:"Organic Cauliflower",u:"1 pc",p:"60"},
+  {k:"lemon",t:"Organic Lemon",u:"6 pcs",p:"60"},
+  {k:"carrot2",t:"Baby Carrot",u:"500 gm",p:"70"},
+  {k:"gingermix",t:"Organic Ginger",u:"250 gm",p:"65"},
+]);
+fill("fruits", [
+  {k:"mango",t:"Langra Mango",u:"1 kg",p:"170"},
+  {k:"orange",t:"Kamala Orange",u:"1 kg",p:"240"},
+  {k:"watermelon",t:"Watermelon",u:"1 pc",p:"280"},
+  {k:"apple",t:"Gala Apple",u:"1 kg",p:"330"},
+  {k:"banana",t:"Sabri Kola",u:"12 pcs",p:"130"},
+  {k:"dates2",t:"Medjool Dates",u:"500 gm",p:"780",w:"850",o:8},
+]);
+document.getElementById("farms").innerHTML = [["vegmarket","Sobuj Mati Farm","Savar, Dhaka","Vegetables"],["greens","Nodi Tir Krishi","Bogura","Leafy greens"],["fish2","Meghna Fish Co-op","Chandpur","River fish"],["mango","Amrapali Orchard","Chapainawabganj","Mangoes"]].map(([k,n,l,t]) => `<div class="farm">${pic(k)}<div><b>${n}</b><span>${l}</span><br><em>${t}</em></div></div>`).join("");
+document.getElementById("revs").innerHTML = [["স","সাদিয়া ই.","Mirpur","সবজি একদম তাজা ছিল, আর ৫০ মিনিটেই পৌঁছে গেছে। এখন প্রতি সপ্তাহে এখান থেকেই বাজার করি।"],["র","রাকিব এইচ.","Mohammadpur","মাছ কেটে-ধুয়ে প্যাক করে দেয়, এটাই সবচেয়ে ভালো লেগেছে। দামও বাজারের মতোই।"],["ন","নুসরাত জে.","Uttara","মাসের বাজার প্যাকেজ নিয়েছিলাম। সব জিনিস গুছিয়ে দিয়েছে, কিছু বাদ পড়েনি।"]].map(([i,n,a,t]) => `<div class="rev"><div class="st">★★★★★</div><p>${t}</p><div class="who"><i>${i}</i><div><b>${n}</b><span>${a}</span></div></div></div>`).join("");
+document.getElementById("tags").innerHTML = ["পেঁয়াজ","আলু","ডিম","মিনিকেট চাল","সয়াবিন তেল","ইলিশ","গরুর মাংস","কাঁচা মরিচ","দুধ","মসুর ডাল","টমেটো","আম","চা পাতা","খেজুর","রসুন","আদা","লাল শাক","মুরগি"].map(t => `<span>${t}</span>`).join("");
+</script>
+</body>
+</html>

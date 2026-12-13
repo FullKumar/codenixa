@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Jontrolipi | Full-stack developer, Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#0b0f0d;color:#d6e2da;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.mono{font-family:Consolas,"Courier New",monospace}
+.bn{font-family:"Nirmala UI",sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+section{padding:110px 0;border-top:1px solid #1b2620}
+.g{color:#3dff8f}.a{color:#ffb547}.p{color:#c792ff}.c{color:#5fd4ff}.m{color:#6b7d72}.r{color:#ff6b7a}
+.lbl{font-family:Consolas,monospace;font-size:16px;color:#3dff8f}
+.lbl:before{content:"// "}
+h2.h{font-family:"Segoe UI Semibold","Segoe UI";font-weight:600;font-size:66px;line-height:1.05;letter-spacing:-.02em;margin-top:14px;color:#f1f7f3}
+h2.h em{font-style:normal;color:#3dff8f}
+.btn{display:inline-block;font-family:Consolas,monospace;font-size:17px;padding:16px 28px;border-radius:6px;border:1px solid #3dff8f;color:#3dff8f}
+.btn.f{background:#3dff8f;color:#0b0f0d;font-weight:700}
+.win{background:#111814;border:1px solid #23312a;border-radius:12px;overflow:hidden}
+.win .tb{height:42px;background:#16201b;border-bottom:1px solid #23312a;display:flex;align-items:center;padding:0 16px;gap:8px;font-family:Consolas,monospace;font-size:14px;color:#6b7d72}
+.win .tb i{width:12px;height:12px;border-radius:50%;display:block}
+.win .tb i:nth-child(1){background:#ff6b7a}.win .tb i:nth-child(2){background:#ffb547}.win .tb i:nth-child(3){background:#3dff8f}
+.win .tb span{margin-left:14px}
+/* nav */
+nav{border-bottom:1px solid #1b2620;padding:22px 0;background:#0d1310}
+nav .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:Consolas,monospace;font-size:26px;font-weight:700;color:#f1f7f3}
+.logo b{color:#3dff8f}
+nav ul{display:flex;gap:6px;list-style:none;font-family:Consolas,monospace;font-size:15px}
+nav li{padding:8px 16px;border-radius:6px;color:#8fa298}
+nav li.on{background:#16201b;color:#3dff8f}
+.status{font-family:Consolas,monospace;font-size:15px;color:#8fa298;display:flex;align-items:center;gap:10px}
+.status i{width:9px;height:9px;border-radius:50%;background:#3dff8f;box-shadow:0 0 12px #3dff8f}
+/* hero */
+.hero{padding:100px 0 110px;border:none;background:radial-gradient(circle at 75% 30%,rgba(61,255,143,.08),transparent 50%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 780px;gap:80px;align-items:center}
+.prompt{font-family:Consolas,monospace;font-size:20px;color:#6b7d72}
+.prompt b{color:#3dff8f;font-weight:400}
+.hero h1{font-family:"Segoe UI Semibold","Segoe UI";font-weight:600;font-size:108px;line-height:1;letter-spacing:-.035em;margin:24px 0 28px;color:#f1f7f3}
+.hero h1 em{font-style:normal;color:#3dff8f}
+.hero h1 .cur{display:inline-block;width:46px;height:88px;background:#3dff8f;vertical-align:-6px;margin-left:8px}
+.hero .lead{font-size:22px;color:#a9bab0;max-width:780px}
+.hero .bn{font-size:22px;color:#ffb547;margin:20px 0 40px}
+.hero .ctas{display:flex;gap:16px}
+.hero .meta{display:flex;gap:40px;margin-top:50px;font-family:Consolas,monospace;font-size:15px;color:#6b7d72}
+.hero .meta b{display:block;color:#f1f7f3;font-size:30px;font-family:"Segoe UI Semibold","Segoe UI"}
+.code{padding:26px 0;font-family:Consolas,monospace;font-size:18px;line-height:1.75}
+.code div{display:flex}
+.code .ln{width:60px;text-align:right;padding-right:22px;color:#36463d;flex:none}
+.tabs2{display:flex;background:#0e1411;border-bottom:1px solid #23312a;font-family:Consolas,monospace;font-size:14px}
+.tabs2 span{padding:10px 20px;color:#6b7d72;border-right:1px solid #23312a}
+.tabs2 span.on{background:#111814;color:#f1f7f3;border-top:2px solid #3dff8f}
+.term{border-top:1px solid #23312a;padding:16px 22px;font-family:Consolas,monospace;font-size:15px;background:#0d1310}
+/* about */
+.about .wrap{display:grid;grid-template-columns:680px 1fr;gap:100px;align-items:center}
+.about .ph{height:680px;border-radius:12px;overflow:hidden;position:relative;border:1px solid #23312a}
+.about .ph .tag{position:absolute;left:20px;bottom:20px;background:rgba(11,15,13,.85);border:1px solid #23312a;border-radius:6px;padding:10px 16px;font-family:Consolas,monospace;font-size:14px}
+.about p{color:#a9bab0;font-size:20px;margin-top:24px}
+.about .av{display:flex;align-items:center;gap:18px;margin-top:36px}
+.about .av i{width:72px;height:72px;border-radius:14px;background:#3dff8f;color:#0b0f0d;font-style:normal;font-family:Consolas,monospace;font-weight:700;font-size:28px;display:flex;align-items:center;justify-content:center}
+.about .av b{display:block;color:#f1f7f3;font-size:20px}
+.about .av span{font-family:Consolas,monospace;font-size:14px;color:#6b7d72}
+.kv{margin-top:34px;font-family:Consolas,monospace;font-size:16px;border:1px solid #23312a;border-radius:10px;overflow:hidden}
+.kv div{display:grid;grid-template-columns:220px 1fr;border-bottom:1px solid #1b2620;padding:12px 20px}
+.kv div:last-child{border:none}
+.kv span{color:#6b7d72}
+/* stack */
+.stack .top{display:flex;justify-content:space-between;align-items:flex-end}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.sg{background:#111814;border:1px solid #23312a;border-radius:12px;padding:30px}
+.sg h4{font-family:Consolas,monospace;font-size:16px;color:#3dff8f;font-weight:400;margin-bottom:18px}
+.sg .row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #23312a;font-size:17px}
+.sg .row:last-child{border:none}
+.sg .dots{display:flex;gap:4px}
+.sg .dots i{width:16px;height:8px;border-radius:2px;background:#3dff8f;display:block}
+.sg .dots i.o{background:#23312a}
+.heat{margin-top:22px;background:#111814;border:1px solid #23312a;border-radius:12px;padding:30px}
+.heat .hd{display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:15px;color:#6b7d72;margin-bottom:18px}
+.heat .hd b{color:#f1f7f3;font-weight:400}
+#hm{display:grid;grid-template-rows:repeat(7,22px);grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+#hm i{border-radius:4px;display:block}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-top:56px}
+.pj{background:#111814;border:1px solid #23312a;border-radius:14px;overflow:hidden}
+.pj .vis{height:400px;border-bottom:1px solid #23312a;position:relative;overflow:hidden;padding:36px}
+.pj .bd{padding:28px 32px}
+.pj .bd h3{font-size:30px;color:#f1f7f3;font-weight:600}
+.pj .bd p{color:#a9bab0;font-size:17px;margin:8px 0 18px}
+.pj .tags{display:flex;gap:8px;flex-wrap:wrap}
+.pj .tags span{font-family:Consolas,monospace;font-size:13px;border:1px solid #2c3d34;color:#8fa298;border-radius:4px;padding:4px 10px}
+.pj .bd .lk{float:right;font-family:Consolas,monospace;font-size:14px;color:#3dff8f}
+.mini{background:#0b0f0d;border:1px solid #2c3d34;border-radius:10px;padding:18px;font-family:Consolas,monospace;font-size:15px;line-height:1.7}
+.ln2{height:9px;border-radius:4px;background:#23312a;margin:9px 0}
+/* case */
+.case .grid{display:grid;grid-template-columns:620px 1fr;gap:80px;margin-top:20px}
+.case p{color:#a9bab0;font-size:19px;margin-top:22px}
+.case ul{list-style:none;margin-top:26px}
+.case li{font-family:Consolas,monospace;font-size:16px;padding:8px 0;color:#c7d6cd}
+.case li:before{content:"✓ ";color:#3dff8f}
+.arch{background:#111814;border:1px solid #23312a;border-radius:14px;padding:40px;position:relative}
+.arch .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px;position:relative}
+.node{border:1px solid #3dff8f;border-radius:8px;padding:16px 20px;font-family:Consolas,monospace;font-size:15px;background:#0b0f0d;text-align:center;min-width:200px;position:relative;z-index:1}
+.node small{display:block;color:#6b7d72;font-size:12px}
+.node.a2{border-color:#ffb547}.node.c2{border-color:#5fd4ff}.node.p2{border-color:#c792ff}
+.arch .line{position:absolute;left:100px;right:100px;top:50%;border-top:1px dashed #3a4d43}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.metrics div{border:1px solid #23312a;border-radius:10px;padding:20px;background:#0d1310}
+.metrics b{font-size:40px;line-height:1;display:block;color:#3dff8f;font-weight:600}
+.metrics span{font-size:14px;color:#6b7d72;font-family:Consolas,monospace}
+.chart{margin-top:20px;height:160px;border:1px solid #23312a;border-radius:10px;padding:20px;display:flex;align-items:flex-end;gap:8px;background:#0d1310}
+.chart i{flex:1;display:block;border-radius:3px 3px 0 0}
+/* pricing */
+.pr{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:56px}
+.pc{background:#111814;border:1px solid #23312a;border-radius:14px;padding:40px}
+.pc.hl{border-color:#3dff8f;box-shadow:0 0 0 1px #3dff8f,0 20px 60px rgba(61,255,143,.08)}
+.pc .k{font-family:Consolas,monospace;font-size:15px;color:#3dff8f}
+.pc h3{font-size:32px;color:#f1f7f3;font-weight:600;margin-top:6px}
+.pc .bn{font-size:17px;color:#ffb547}
+.pc .amt{font-size:56px;font-weight:600;color:#f1f7f3;margin:22px 0 4px;line-height:1}
+.pc .amt small{font-size:17px;color:#6b7d72;font-weight:400;font-family:Consolas,monospace}
+.pc .d{color:#8fa298;font-size:16px}
+.pc ul{list-style:none;margin:26px 0 32px;font-family:Consolas,monospace;font-size:15px}
+.pc li{padding:9px 0;border-bottom:1px dashed #23312a}
+.pc li:before{content:"+ ";color:#3dff8f}
+.pc .btn{display:block;text-align:center}
+.extra{margin-top:26px;font-family:Consolas,monospace;font-size:15px;color:#8fa298;text-align:center}
+/* process */
+.gitlog{margin-top:50px;border-left:2px solid #23312a;margin-left:12px}
+.cm{position:relative;padding:0 0 34px 46px;display:grid;grid-template-columns:140px 1fr 260px;gap:30px;align-items:start}
+.cm:before{content:"";position:absolute;left:-10px;top:6px;width:18px;height:18px;border-radius:50%;background:#0b0f0d;border:2px solid #3dff8f}
+.cm .hash{font-family:Consolas,monospace;color:#ffb547;font-size:16px}
+.cm h4{font-size:24px;color:#f1f7f3;font-weight:600}
+.cm p{color:#a9bab0;font-size:16px}
+.cm .bn{font-size:15px;color:#6b7d72}
+.cm .t{font-family:Consolas,monospace;font-size:14px;color:#6b7d72;justify-self:end}
+/* experience */
+.exp .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:56px}
+.job{background:#111814;border:1px solid #23312a;border-radius:12px;padding:30px;display:grid;grid-template-columns:150px 1fr;gap:24px}
+.job .y{font-family:Consolas,monospace;font-size:15px;color:#3dff8f}
+.job h4{font-size:24px;color:#f1f7f3;font-weight:600;line-height:1.2}
+.job .co{font-family:Consolas,monospace;font-size:14px;color:#ffb547;margin:4px 0 8px}
+.job p{font-size:16px;color:#a9bab0}
+/* clients */
+.cl{padding:70px 0}
+.cl .wrap{display:flex;align-items:center;justify-content:space-between}
+.cl .t{font-family:Consolas,monospace;font-size:15px;color:#6b7d72;width:220px}
+.cl .w{font-size:28px;color:#8fa298}
+/* testimonials */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.tq{background:#111814;border:1px solid #23312a;border-radius:12px;padding:34px}
+.tq .h{font-family:Consolas,monospace;font-size:14px;color:#6b7d72;margin-bottom:16px}
+.tq p{font-size:20px;color:#dfe9e3;line-height:1.5}
+.tq .who{display:flex;align-items:center;gap:14px;margin-top:26px}
+.tq .who i{width:52px;height:52px;border-radius:10px;border:1px solid #3dff8f;color:#3dff8f;display:flex;align-items:center;justify-content:center;font-style:normal;font-family:Consolas,monospace;font-weight:700}
+.tq .who b{display:block;color:#f1f7f3}
+.tq .who span{font-size:14px;color:#6b7d72}
+/* blog */
+.blog .list{margin-top:46px;border-top:1px solid #23312a}
+.post{display:grid;grid-template-columns:160px 1fr 220px 120px;gap:30px;padding:30px 0;border-bottom:1px solid #23312a;align-items:center}
+.post .d{font-family:Consolas,monospace;font-size:15px;color:#6b7d72}
+.post h4{font-size:26px;color:#f1f7f3;font-weight:600}
+.post p{font-size:16px;color:#8fa298}
+.post .tt{font-family:Consolas,monospace;font-size:14px;color:#c792ff}
+.post .rt{font-family:Consolas,monospace;font-size:14px;color:#3dff8f;text-align:right}
+/* contact */
+.contact .grid{display:grid;grid-template-columns:1fr 900px;gap:90px}
+.contact p.l{color:#a9bab0;font-size:20px;margin-top:22px}
+.contact .ch{margin-top:36px;font-family:Consolas,monospace;font-size:17px}
+.contact .ch div{padding:14px 0;border-bottom:1px dashed #23312a}
+.contact .ch span{color:#6b7d72;display:inline-block;width:150px}
+.tform{padding:34px;font-family:Consolas,monospace;font-size:17px}
+.tform .q{color:#3dff8f;margin-top:16px}
+.tform .q:first-child{margin-top:0}
+.tform .ans{border:1px solid #2c3d34;border-radius:6px;padding:14px 16px;margin-top:8px;color:#6b7d72;background:#0b0f0d}
+.tform .ans.w{color:#f1f7f3}
+.tform .opts{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+.tform .opts span{border:1px solid #2c3d34;border-radius:4px;padding:8px 14px;font-size:15px;color:#8fa298}
+.tform .opts span.on{border-color:#3dff8f;color:#0b0f0d;background:#3dff8f}
+/* footer */
+footer{border-top:1px solid #1b2620;padding:80px 0 40px;background:#080b09}
+footer .top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px}
+footer .big{font-family:Consolas,monospace;font-size:64px;font-weight:700;color:#f1f7f3;line-height:1}
+footer .big b{color:#3dff8f}
+footer h5{font-family:Consolas,monospace;color:#3dff8f;font-size:15px;font-weight:400;margin-bottom:14px}
+footer li{list-style:none;color:#8fa298;padding:4px 0;font-size:16px}
+footer .bot{margin-top:60px;border-top:1px solid #1b2620;padding-top:28px;display:flex;justify-content:space-between;font-family:Consolas,monospace;font-size:15px;color:#6b7d72}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo">jontro<b>lipi</b>_</div>
+  <ul><li class="on">~/home</li><li>~/about</li><li>~/stack</li><li>~/projects</li><li>~/pricing</li><li>~/notes</li><li>~/contact</li></ul>
+  <div class="status"><i></i>available for Q1 2027 · Dhaka (GMT+6)</div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="prompt"><b>arif@jontrolipi</b>:~$ whoami</div>
+    <h1>I build fast,<br><em>boring-reliable</em><br>web software.<span class="cur"></span></h1>
+    <p class="lead">Jontrolipi is the freelance practice of Arif Mahmud, a full-stack developer from Dhaka. I design APIs, build web apps and fix slow systems for startups, NGOs and SMEs.</p>
+    <p class="bn">কোড লিখি পরিষ্কার করে, যাতে আপনার টিম সহজে চালাতে পারে।</p>
+    <div class="ctas"><a class="btn f">$ view projects</a><a class="btn">$ get a quote</a></div>
+    <div class="meta"><div><b>9 yrs</b>shipping code</div><div><b>60+</b>projects live</div><div><b>99.95%</b>avg uptime</div><div><b>4.9/5</b>client rating</div></div>
+  </div>
+  <div class="win">
+    <div class="tb"><i></i><i></i><i></i><span>arif.ts — jontrolipi</span></div>
+    <div class="tabs2"><span class="on">arif.ts</span><span>stack.json</span><span>README.md</span></div>
+    <div class="code">
+      <div><span class="ln">1</span><span><span class="p">const</span> <span class="c">developer</span> = {</span></div>
+      <div><span class="ln">2</span><span>&nbsp;&nbsp;name: <span class="a">"Arif Mahmud"</span>,</span></div>
+      <div><span class="ln">3</span><span>&nbsp;&nbsp;role: <span class="a">"Full-stack developer"</span>,</span></div>
+      <div><span class="ln">4</span><span>&nbsp;&nbsp;base: <span class="a">"Mirpur DOHS, Dhaka"</span>,</span></div>
+      <div><span class="ln">5</span><span>&nbsp;&nbsp;stack: [<span class="a">"TypeScript"</span>, <span class="a">"Go"</span>, <span class="a">"PostgreSQL"</span>],</span></div>
+      <div><span class="ln">6</span><span>&nbsp;&nbsp;loves: [<span class="a">"clean APIs"</span>, <span class="a">"cha"</span>, <span class="a">"tests"</span>],</span></div>
+      <div><span class="ln">7</span><span>&nbsp;&nbsp;yearsCoding: <span class="g">9</span>,</span></div>
+      <div><span class="ln">8</span><span>&nbsp;&nbsp;openToWork: <span class="p">true</span>,</span></div>
+      <div><span class="ln">9</span><span>};</span></div>
+      <div><span class="ln">10</span><span>&nbsp;</span></div>
+      <div><span class="ln">11</span><span class="m">// ship small, ship often, sleep well</span></div>
+      <div><span class="ln">12</span><span><span class="p">export async function</span> <span class="c">hire</span>(project) {</span></div>
+      <div><span class="ln">13</span><span>&nbsp;&nbsp;<span class="p">await</span> developer.<span class="c">understand</span>(project.goals);</span></div>
+      <div><span class="ln">14</span><span>&nbsp;&nbsp;<span class="p">return</span> developer.<span class="c">build</span>({ tested: <span class="p">true</span> });</span></div>
+      <div><span class="ln">15</span><span>}</span></div>
+    </div>
+    <div class="term"><span class="g">✓</span> 148 tests passed <span class="m">·</span> build 2.4s <span class="m">·</span> deployed to <span class="c">production</span></div>
+  </div>
+</div></header>
+
+<section class="about"><div class="wrap">
+  <div class="ph"><img src="img/d3.jpg" alt=""><div class="tag"><span class="g">●</span> my desk, 11:48 pm, fixing a payment webhook</div></div>
+  <div>
+    <div class="lbl">about</div>
+    <h2 class="h">Developer first.<br>Problem <em>solver</em> always.</h2>
+    <p>I wrote my first PHP script in a cyber café in Rangpur in 2014. Since then I've built courier tracking systems, school management software, NGO data tools and e-commerce backends that handle Eid traffic without falling over.</p>
+    <p>I like small teams, clear scopes and honest timelines. You get a single developer who writes the code, the tests and the documentation, and answers the phone.</p>
+    <div class="av"><i>AM</i><div><b>Arif Mahmud</b><span>founder @ jontrolipi · github/jontrolipi</span></div></div>
+    <div class="kv">
+      <div><span>location</span>Dhaka, Bangladesh (remote worldwide)</div>
+      <div><span>languages</span>বাংলা, English</div>
+      <div><span>response_time</span>&lt; 24 hours, Sat–Thu</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stack"><div class="wrap">
+  <div class="top"><div><div class="lbl">skills & tools</div><h2 class="h">The <em>stack</em> I trust</h2></div><p style="max-width:520px;color:#8fa298">Boring, proven tools chosen for the job. Five dots = I've used it in production for years.</p></div>
+  <div class="sgrid">
+    <div class="sg"><h4>frontend/</h4>
+      <div class="row">TypeScript<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">React / Next.js<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">Tailwind CSS<div class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+      <div class="row">React Native<div class="dots"><i></i><i></i><i></i><i class="o"></i><i class="o"></i></div></div>
+    </div>
+    <div class="sg"><h4>backend/</h4>
+      <div class="row">Node.js<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">Go<div class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+      <div class="row">PostgreSQL<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">Redis / queues<div class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+    </div>
+    <div class="sg"><h4>devops/</h4>
+      <div class="row">Docker<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">Linux servers<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+      <div class="row">CI/CD pipelines<div class="dots"><i></i><i></i><i></i><i></i><i class="o"></i></div></div>
+      <div class="row">Payment gateways (BD)<div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+    </div>
+  </div>
+  <div class="heat"><div class="hd"><span><b>1,912 contributions</b> in the last year</span><span>less <i style="display:inline-block;width:12px;height:12px;background:#16201b;border-radius:3px"></i> <i style="display:inline-block;width:12px;height:12px;background:#1d6b42;border-radius:3px"></i> <i style="display:inline-block;width:12px;height:12px;background:#2bb866;border-radius:3px"></i> <i style="display:inline-block;width:12px;height:12px;background:#3dff8f;border-radius:3px"></i> more</span></div><div id="hm"></div></div>
+</div></section>
+
+<section class="projects"><div class="wrap">
+  <div class="lbl">selected work</div>
+  <h2 class="h">Projects in <em>production</em></h2>
+  <div class="pgrid">
+    <div class="pj"><div class="vis" style="background:linear-gradient(135deg,#102018,#0b0f0d)">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;height:100%">
+        <div class="mini"><span class="m">GET</span> /v2/parcels/<span class="a">DHK-48213</span><br><span class="g">200 OK</span> <span class="m">· 38ms</span><br>{<br>&nbsp;&nbsp;status: <span class="a">"out_for_delivery"</span>,<br>&nbsp;&nbsp;hub: <span class="a">"Tejgaon"</span>,<br>&nbsp;&nbsp;eta: <span class="a">"16:30"</span>,<br>&nbsp;&nbsp;rider: <span class="a">"R-0912"</span><br>}</div>
+        <div class="mini" style="display:flex;flex-direction:column;gap:12px"><span class="m">live parcels / hour</span><div style="flex:1;display:flex;align-items:flex-end;gap:6px"><i style="flex:1;height:30%;background:#1d6b42"></i><i style="flex:1;height:45%;background:#1d6b42"></i><i style="flex:1;height:40%;background:#1d6b42"></i><i style="flex:1;height:70%;background:#2bb866"></i><i style="flex:1;height:85%;background:#3dff8f"></i><i style="flex:1;height:65%;background:#2bb866"></i><i style="flex:1;height:92%;background:#3dff8f"></i></div><span><span class="g">▲ 12,480</span> today</span></div>
+      </div>
+    </div><div class="bd"><span class="lk">case study →</span><h3>Pathik Courier — tracking API</h3><p>Real-time parcel tracking for 300 riders and 40 merchant integrations.</p><div class="tags"><span>Go</span><span>PostgreSQL</span><span>Redis</span><span>WebSockets</span></div></div></div>
+
+    <div class="pj"><div class="vis" style="background:#0d1621">
+      <div style="background:#f4f7f5;border-radius:10px;height:100%;display:grid;grid-template-columns:150px 1fr;overflow:hidden">
+        <div style="background:#16201b;padding:18px"><div class="ln2" style="background:#3dff8f;width:70%"></div><div class="ln2"></div><div class="ln2" style="width:80%"></div><div class="ln2" style="width:60%"></div><div class="ln2"></div></div>
+        <div style="padding:22px;color:#111">
+          <b style="font-size:20px">ছাত্র-ছাত্রী তালিকা · Class 8</b>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0"><div style="background:#e1f7ea;border-radius:8px;padding:12px;font-size:13px">Present<br><b style="font-size:24px">412</b></div><div style="background:#fff2db;border-radius:8px;padding:12px;font-size:13px">Absent<br><b style="font-size:24px">18</b></div><div style="background:#e6f0ff;border-radius:8px;padding:12px;font-size:13px">Fees due<br><b style="font-size:24px">৳62k</b></div></div>
+          <div style="border:1px solid #dde4e0;border-radius:8px;font-size:13px">
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:9px 12px;border-bottom:1px solid #dde4e0;color:#777">Name<span>Roll</span><span>Status</span></div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:9px 12px;border-bottom:1px solid #dde4e0">Student 01<span>01</span><span style="color:#1a9c55">Paid</span></div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:9px 12px;border-bottom:1px solid #dde4e0">Student 02<span>02</span><span style="color:#d98a00">Due</span></div>
+            <div style="display:grid;grid-template-columns:2fr 1fr 1fr;padding:9px 12px">Student 03<span>03</span><span style="color:#1a9c55">Paid</span></div>
+          </div>
+        </div>
+      </div>
+    </div><div class="bd"><span class="lk">case study →</span><h3>Shikkhaloy ERP</h3><p>School management for 22 schools: attendance, fees, results and SMS.</p><div class="tags"><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span><span>SMS API</span></div></div></div>
+
+    <div class="pj"><div class="vis" style="background:linear-gradient(135deg,#1b1424,#0b0f0d);display:flex;gap:30px;justify-content:center">
+      <div style="width:200px;background:#0b0f0d;border:2px solid #2c3d34;border-radius:28px;padding:16px;margin-top:10px">
+        <div style="font-size:14px;color:#8fa298">আজকের অর্ডার</div><b style="font-size:30px;color:#f1f7f3">৳18,450</b>
+        <div style="background:#3dff8f;height:90px;border-radius:12px;margin:12px 0;opacity:.85"></div>
+        <div class="ln2"></div><div class="ln2" style="width:70%"></div><div class="ln2"></div><div class="ln2" style="width:50%"></div>
+        <div style="background:#c792ff;height:40px;border-radius:10px;margin-top:20px"></div>
+      </div>
+      <div class="mini" style="width:340px;margin-top:40px;height:270px"><span class="g">$</span> npm run deploy:mobile<br><span class="m">› bundling android…</span><br><span class="m">› bundling ios…</span><br><span class="g">✓</span> build 1.8.2 uploaded<br><span class="g">✓</span> OTA update to 3,912 devices<br><span class="a">!</span> 2 devices on old version<br><span class="g">$</span> _</div>
+    </div><div class="bd"><span class="lk">case study →</span><h3>Dokanee — shop owner app</h3><p>Offline-first order and stock app for small shops, works on 2G.</p><div class="tags"><span>React Native</span><span>SQLite</span><span>Node.js</span><span>Offline sync</span></div></div></div>
+
+    <div class="pj"><div class="vis" style="background:#101a14">
+      <div class="mini" style="height:100%;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:24px">
+        <div><span class="m">donations by district</span>
+          <div style="margin-top:14px"><div style="display:flex;justify-content:space-between">Kurigram<span class="g">৳4.1M</span></div><div style="height:8px;background:#3dff8f;width:92%;border-radius:4px;margin:4px 0 12px"></div>
+          <div style="display:flex;justify-content:space-between">Sunamganj<span class="g">৳3.2M</span></div><div style="height:8px;background:#2bb866;width:74%;border-radius:4px;margin:4px 0 12px"></div>
+          <div style="display:flex;justify-content:space-between">Bhola<span class="g">৳2.6M</span></div><div style="height:8px;background:#1d6b42;width:58%;border-radius:4px;margin:4px 0 12px"></div>
+          <div style="display:flex;justify-content:space-between">Satkhira<span class="g">৳1.9M</span></div><div style="height:8px;background:#1d6b42;width:44%;border-radius:4px;margin:4px 0 12px"></div></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:center"><div style="width:220px;height:220px;border-radius:50%;background:conic-gradient(#3dff8f 0 46%,#ffb547 46% 72%,#c792ff 72% 88%,#5fd4ff 88%);display:flex;align-items:center;justify-content:center"><div style="width:130px;height:130px;border-radius:50%;background:#0b0f0d;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#f1f7f3"><b style="font-size:28px">11.8M</b><span class="m" style="font-size:12px">BDT raised</span></div></div></div>
+      </div>
+    </div><div class="bd"><span class="lk">case study →</span><h3>Bonna Relief — donor portal</h3><p>Flood relief donations, receipts and district reports for an NGO.</p><div class="tags"><span>Next.js</span><span>Payments</span><span>PDF receipts</span><span>Charts</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="case"><div class="wrap">
+  <div class="lbl">case study</div>
+  <div class="grid">
+    <div>
+      <h2 class="h">Keeping a courier <em>online</em> through Eid rush</h2>
+      <p>Pathik Courier's old PHP system crashed every Eid when parcel volume tripled. Merchants couldn't print labels and riders lost their routes. I rebuilt the tracking core as a small Go service with a queue, kept the old admin panel running, and moved traffic over in three weekends without downtime.</p>
+      <ul><li>Mapped 14 legacy endpoints, kept them backward compatible</li><li>Added Redis queue for label printing and SMS</li><li>Load-tested at 5× normal traffic before Eid</li><li>On-call support during the 10 busiest days</li></ul>
+    </div>
+    <div>
+      <div class="arch">
+        <div class="row"><div class="line"></div><div class="node c2">Merchant apps<small>40 integrations</small></div><div class="node">API gateway<small>Go · rate limits</small></div><div class="node c2">Rider app<small>300 riders</small></div></div>
+        <div class="row" style="margin-bottom:0"><div class="line"></div><div class="node a2">Redis queue<small>labels · SMS</small></div><div class="node p2">PostgreSQL<small>primary + replica</small></div><div class="node a2">Workers ×6<small>auto-scaled</small></div></div>
+      </div>
+      <div class="metrics"><div><b>0</b><span>minutes down on Eid</span></div><div><b>38ms</b><span>p95 API latency</span></div><div><b>3.1×</b><span>peak traffic handled</span></div><div><b>-62%</b><span>server cost / parcel</span></div></div>
+      <div class="chart" id="ch"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="pricing"><div class="wrap">
+  <div class="lbl">services & pricing</div>
+  <h2 class="h">Fixed scopes, <em>fair</em> prices</h2>
+  <p style="color:#8fa298;margin-top:16px;font-size:19px">Prices in BDT, VAT excluded. Every project includes source code, docs and a 30-day bug-fix warranty. <span class="bn" style="color:#ffb547">সব কোড আপনার নিজের।</span></p>
+  <div class="pr">
+    <div class="pc"><div class="k">01 / website</div><h3>Business Website</h3><div class="bn">ব্যবসার ওয়েবসাইট</div><div class="amt">৳45,000<small> /from</small></div><div class="d">Fast Next.js site with CMS, 2–3 weeks.</div><ul><li>Up to 8 pages</li><li>Bangla + English content</li><li>CMS for blog / products</li><li>SEO & speed setup</li><li>1 year hosting help</li></ul><a class="btn">$ start website</a></div>
+    <div class="pc hl"><div class="k">02 / web app</div><h3>Custom Web App</h3><div class="bn">কাস্টম সফটওয়্যার</div><div class="amt">৳2,50,000<small> /from</small></div><div class="d">Dashboards, portals, ERP modules, 6–10 weeks.</div><ul><li>Discovery & data modelling</li><li>Auth, roles, admin panel</li><li>bKash / card payments</li><li>Automated tests + CI</li><li>Staging + production deploy</li></ul><a class="btn f">$ plan my app</a></div>
+    <div class="pc"><div class="k">03 / retainer</div><h3>Dev on Call</h3><div class="bn">মাসিক সাপোর্ট</div><div class="amt">৳60,000<small> /month</small></div><div class="d">For live products that need steady care.</div><ul><li>40 dev hours / month</li><li>Uptime & error monitoring</li><li>Security updates</li><li>Same-day critical fixes</li><li>Monthly report</li></ul><a class="btn">$ book retainer</a></div>
+  </div>
+  <div class="extra">also: code audit ৳25,000 · performance fix sprint ৳40,000 · API integration from ৳20,000</div>
+</div></section>
+
+<section class="process"><div class="wrap">
+  <div class="lbl">process</div>
+  <h2 class="h">How we'll work, as a <em>git log</em></h2>
+  <div class="gitlog">
+    <div class="cm"><span class="hash">a1f3c9e</span><div><h4>feat: discovery call & scope doc</h4><p>One hour call, then a written scope with features, timeline and fixed price.</p><p class="bn">প্রয়োজন বোঝা ও স্কোপ লেখা</p></div><span class="t">day 1–3</span></div>
+    <div class="cm"><span class="hash">7b2d410</span><div><h4>chore: data model & clickable wireframe</h4><p>We agree on screens and data before I write production code.</p><p class="bn">ডেটা মডেল ও ওয়্যারফ্রেম</p></div><span class="t">week 1</span></div>
+    <div class="cm"><span class="hash">c90e5ab</span><div><h4>build: weekly demos on staging</h4><p>Every Thursday you get a working link and a short changelog.</p><p class="bn">প্রতি সপ্তাহে ডেমো</p></div><span class="t">week 2–8</span></div>
+    <div class="cm"><span class="hash">e44a8f2</span><div><h4>test: QA, load test, security pass</h4><p>Automated tests, a real-device check and a simple pen-test checklist.</p><p class="bn">টেস্টিং ও নিরাপত্তা</p></div><span class="t">final week</span></div>
+    <div class="cm" style="padding-bottom:0"><span class="hash">f00d123</span><div><h4>release: launch + 30-day warranty</h4><p>Deploy, hand over docs and credentials, and fix any bug free for 30 days.</p><p class="bn">লঞ্চ ও সাপোর্ট</p></div><span class="t">launch day</span></div>
+  </div>
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <div class="lbl">experience</div>
+  <h2 class="h">Nine years of <em>commits</em></h2>
+  <div class="grid">
+    <div class="job"><div class="y">2022 → now</div><div><h4>Founder & lead developer</h4><div class="co">@ Jontrolipi (freelance)</div><p>30+ client projects for startups, NGOs and SMEs in Bangladesh, UK and Malaysia.</p></div></div>
+    <div class="job"><div class="y">2019 → 2022</div><div><h4>Senior backend engineer</h4><div class="co">@ Pathorghata Logistics</div><p>Built routing and billing services; led a team of four developers.</p></div></div>
+    <div class="job"><div class="y">2017 → 2019</div><div><h4>Full-stack developer</h4><div class="co">@ Shonarbangla Soft</div><p>E-commerce and school software for 50+ local clients.</p></div></div>
+    <div class="job"><div class="y">2014 → 2017</div><div><h4>Junior PHP developer & student</h4><div class="co">@ Rangpur, BSc in CSE</div><p>WordPress sites, first Laravel apps and too many all-nighters.</p></div></div>
+  </div>
+</div></section>
+
+<div class="cl" style="border-top:1px solid #1b2620"><div class="wrap">
+  <div class="t">// trusted by teams at</div>
+  <span class="w" style="font-family:Bahnschrift;font-weight:700;letter-spacing:.04em">PATHIK<span style="color:#3dff8f">.</span></span>
+  <span class="w" style="font-family:Georgia;font-style:italic">Shikkhaloy</span>
+  <span class="w mono" style="font-weight:700">dokanee_</span>
+  <span class="w bn" style="font-weight:700">বন্যা রিলিফ</span>
+  <span class="w" style="font-family:'Arial Black';font-size:22px">KHOTIAN</span>
+  <span class="w" style="font-family:'Segoe UI';font-weight:300;letter-spacing:.24em;font-size:22px">NIRAPOD</span>
+</div></div>
+
+<section class="tst"><div class="wrap">
+  <div class="lbl">testimonials</div>
+  <h2 class="h">What clients <em>say</em></h2>
+  <div class="tg">
+    <div class="tq"><div class="h">★★★★★ · Pathik Courier</div><p>"First Eid in four years without a single crash. Arif explained everything in plain words and stayed online through the rush."</p><div class="who"><i>KH</i><div><b>K. Hasan</b><span>Operations head</span></div></div></div>
+    <div class="tq"><div class="h">★★★★★ · Shikkhaloy</div><p>"Weekly demos meant no surprises. Our teachers learned the system in a day, and fee collection is finally on time."</p><div class="who"><i>MB</i><div><b>M. Begum</b><span>Principal, partner school</span></div></div></div>
+    <div class="tq"><div class="h">★★★★★ · Bonna Relief</div><p>"খুব দ্রুত কাজ করেছেন, আর ডকুমেন্টেশন এত পরিষ্কার যে আমাদের নতুন ডেভেলপার এক সপ্তাহেই কাজ শুরু করেছে।"</p><div class="who"><i>SR</i><div><b>S. Rahman</b><span>Program manager</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="blog"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="lbl">notes</div><h2 class="h">From the <em>dev log</em></h2></div><a class="btn">$ ls ~/notes --all</a></div>
+  <div class="list">
+    <div class="post"><span class="d">2026-11-28</span><div><h4>Integrating bKash and card payments without losing orders</h4><p>Webhooks, idempotency keys and the retry table that saved a client's Eid sale.</p></div><span class="tt">#payments #node</span><span class="rt">9 min →</span></div>
+    <div class="post"><span class="d">2026-10-12</span><div><h4>Offline-first apps for 2G: lessons from Dokanee</h4><p>SQLite on device, conflict rules, and syncing when the signal comes back.</p></div><span class="tt">#mobile #sync</span><span class="rt">12 min →</span></div>
+    <div class="post"><span class="d">2026-08-03</span><div><h4>Bangla full-text search in PostgreSQL</h4><p>Unicode normalisation, trigram indexes and why "ক্ষ" broke our search.</p></div><span class="tt">#postgres #bangla</span><span class="rt">7 min →</span></div>
+    <div class="post"><span class="d">2026-06-19</span><div><h4>A ৳3,000/month server setup that handles 1M requests a day</h4><p>One VPS, Docker, a CDN and good caching beat an expensive cluster.</p></div><span class="tt">#devops #cost</span><span class="rt">6 min →</span></div>
+  </div>
+</div></section>
+
+<section class="contact"><div class="wrap"><div class="grid">
+  <div>
+    <div class="lbl">contact</div>
+    <h2 class="h">Let's build<br>something <em>solid.</em></h2>
+    <p class="l">Send a short brief. I'll reply within 24 hours with questions, a rough estimate and a time for a call.</p>
+    <p class="bn" style="color:#ffb547;font-size:22px;margin-top:14px">বাংলায় লিখলেও চলবে।</p>
+    <div class="ch">
+      <div><span>email</span>hello@jontrolipi.com.bd</div>
+      <div><span>phone</span>09XXX-XXXXXX</div>
+      <div><span>office</span>Mirpur DOHS, Dhaka</div>
+      <div><span>hours</span>Sat–Thu, 10:00–19:00</div>
+    </div>
+  </div>
+  <div class="win">
+    <div class="tb"><i></i><i></i><i></i><span>new-project.sh</span></div>
+    <div class="tform">
+      <div class="q">? What's your name</div><div class="ans">Your name</div>
+      <div class="q">? Email or phone</div><div class="ans">you@company.com</div>
+      <div class="q">? What are we building</div><div class="opts"><span>Website</span><span class="on">Web app</span><span>Mobile app</span><span>API</span><span>Fix / audit</span></div>
+      <div class="q">? Budget range (BDT)</div><div class="opts"><span>&lt; 50k</span><span class="on">50k – 3L</span><span>3L – 8L</span><span>8L+</span></div>
+      <div class="q">? Tell me about the project</div><div class="ans" style="height:110px">Users, main features, deadline…</div>
+      <div style="margin-top:24px;display:flex;justify-content:space-between;align-items:center"><span class="m">↵ press enter to send</span><a class="btn f">$ ./send --now</a></div>
+    </div>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="top">
+    <div><div class="big">jontro<b>lipi</b>_</div><p style="color:#8fa298;margin-top:18px;max-width:460px">Full-stack development by Arif Mahmud. Web apps, APIs and calm launches, from Dhaka.</p><p class="bn" style="color:#ffb547;margin-top:10px">যন্ত্রের ভাষায় আপনার ব্যবসার গল্প।</p></div>
+    <div><h5>~/site</h5><ul><li>About</li><li>Projects</li><li>Pricing</li><li>Notes</li></ul></div>
+    <div><h5>~/services</h5><ul><li>Websites</li><li>Web apps</li><li>APIs</li><li>Retainers</li></ul></div>
+    <div><h5>~/social</h5><ul><li>GitHub</li><li>LinkedIn</li><li>Dev.to</li><li>Email</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 CodeNixa. All rights reserved.</span><span>demo website · built with ♥ and cha</span></div>
+</div></footer>
+<script>
+var hm=document.getElementById('hm'),cols=['#16201b','#16201b','#1d6b42','#2bb866','#3dff8f'];
+var s=7;function r(){s=(s*9301+49297)%233280;return s/233280;}
+for(var i=0;i<52*7;i++){var v=r();var k=v<.22?0:v<.4?1:v<.7?2:v<.9?3:4;var e=document.createElement('i');e.style.background=cols[k];hm.appendChild(e);}
+var ch=document.getElementById('ch');
+for(var j=0;j<30;j++){var h=20+r()*30+(j>18&&j<26?40:0);var b=document.createElement('i');b.style.height=Math.min(h,100)+'%';b.style.background=(j>18&&j<26)?'#3dff8f':'#1d6b42';ch.appendChild(b);}
+</script>
+</body>
+</html>

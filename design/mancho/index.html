@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mancho Live — Corporate events, concerts &amp; production, Dhaka</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; background: #0D0D10; color: #E8E8EC; font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+.bn { font-family: "Nirmala UI", sans-serif; }
+.wrap { width: 1680px; margin: 0 auto; }
+.disp, h1, h2, h3, h4 { font-family: Bahnschrift, "Segoe UI", sans-serif; font-weight: 700; text-transform: uppercase; line-height: .95; letter-spacing: -.5px; color: #fff; }
+h2 { font-size: 82px; }
+.lime { color: #C8F031; }
+.tag { display: inline-block; font-family: Bahnschrift; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; color: #C8F031; border: 1px solid #C8F031; padding: 6px 14px; border-radius: 30px; margin-bottom: 26px; }
+.sec { padding: 96px 0; }
+.muted { color: #9A9AA6; }
+.btn { display: inline-block; padding: 20px 36px; font-family: Bahnschrift; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; font-size: 17px; border-radius: 60px; }
+.btn-l { background: #C8F031; color: #0D0D10; }
+.btn-o { border: 2px solid #fff; color: #fff; }
+.sh { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 64px; }
+.sh p { width: 520px; color: #9A9AA6; font-size: 18px; }
+
+nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 30px 0; }
+.logo { display: flex; align-items: center; gap: 14px; font-family: Bahnschrift; font-weight: 700; font-size: 34px; letter-spacing: 1px; color: #fff; }
+.logo i { width: 48px; height: 48px; background: #C8F031; border-radius: 50%; position: relative; }
+.logo i::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 12px; height: 8px; background: #0D0D10; border-radius: 2px; }
+.logo i::before { content: ""; position: absolute; left: 20px; top: 8px; width: 8px; height: 18px; background: #0D0D10; border-radius: 2px; }
+.logo small { font-size: 14px; color: #C8F031; letter-spacing: 3px; font-weight: 400; margin-left: -4px; }
+nav ul { list-style: none; display: flex; gap: 42px; font-family: Bahnschrift; text-transform: uppercase; letter-spacing: 1.5px; font-size: 16px; }
+nav .r { display: flex; gap: 24px; align-items: center; }
+
+.hero { padding: 40px 0 0; }
+.hero .wrap { position: relative; }
+.hero h1 { font-size: 220px; line-height: .84; letter-spacing: -4px; position: relative; z-index: 2; }
+.hero h1 .o { -webkit-text-stroke: 3px #fff; color: transparent; }
+.hero .ph { position: absolute; right: 0; top: 30px; width: 860px; height: 640px; border-radius: 30px; overflow: hidden; z-index: 1; }
+.hero .ph img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.1); }
+.hero .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,13,16,.6), transparent 40%); }
+.hero .live { position: absolute; right: 30px; top: 30px; z-index: 3; background: #0D0D10; border-radius: 40px; padding: 10px 20px; font-family: Bahnschrift; letter-spacing: 2px; font-size: 14px; display: flex; gap: 10px; align-items: center; }
+.hero .live b { width: 12px; height: 12px; border-radius: 50%; background: #FF4D4D; box-shadow: 0 0 0 5px rgba(255,77,77,.25); }
+.hero .row { display: grid; grid-template-columns: 640px 1fr; gap: 80px; margin-top: 70px; align-items: end; padding-bottom: 90px; }
+.hero .row p { font-size: 21px; color: #B8B8C2; }
+.hero .bnl { font-size: 24px; color: #C8F031; margin-bottom: 14px; }
+.hero .ctas { display: flex; gap: 18px; margin-top: 34px; }
+.hstat { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #2A2A32; }
+.hstat div { padding: 28px 0 0; }
+.hstat b { font-family: Bahnschrift; font-size: 64px; color: #fff; display: block; line-height: 1; }
+.hstat span { color: #8A8A96; font-size: 15px; text-transform: uppercase; letter-spacing: 1.5px; }
+
+.ticker { background: #C8F031; color: #0D0D10; overflow: hidden; white-space: nowrap; padding: 26px 0; transform: rotate(-1.2deg); margin: 20px -20px; }
+.ticker span { font-family: Bahnschrift; font-weight: 700; font-size: 44px; text-transform: uppercase; margin-right: 50px; }
+.ticker span::after { content: "✦"; margin-left: 50px; }
+
+.clients { padding: 90px 0 40px; }
+.clients .wrap { display: flex; align-items: center; gap: 60px; }
+.clients .lbl { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; color: #6E6E7A; width: 200px; flex: none; }
+.clients .lg { display: flex; justify-content: space-between; flex: 1; align-items: center; }
+.clients .lg span { color: #6E6E7A; font-size: 28px; font-weight: 700; }
+
+/* services */
+.svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: #2A2A32; border: 2px solid #2A2A32; border-radius: 30px; overflow: hidden; }
+.sv { background: #0D0D10; padding: 44px 46px; min-height: 300px; position: relative; }
+.sv .n { font-family: Bahnschrift; color: #C8F031; font-size: 18px; letter-spacing: 2px; }
+.sv h3 { font-size: 44px; margin: 44px 0 14px; }
+.sv p { color: #9A9AA6; }
+.sv .ar { position: absolute; right: 40px; top: 40px; width: 60px; height: 60px; border-radius: 50%; border: 2px solid #3A3A44; display: grid; place-items: center; font-size: 24px; color: #fff; }
+.sv.hl { background: #C8F031; }
+.sv.hl h3, .sv.hl .n { color: #0D0D10; }
+.sv.hl p { color: #2A3405; }
+.sv.hl .ar { border-color: #0D0D10; color: #0D0D10; background: #0D0D10; color: #C8F031; }
+
+/* show */
+.show { background: #15151A; }
+.showtop { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 30px; overflow: hidden; }
+.showtop .im { position: relative; min-height: 640px; }
+.showtop .im img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+.showtop .im .date { position: absolute; left: 40px; top: 40px; background: #C8F031; color: #0D0D10; border-radius: 20px; padding: 18px 26px; text-align: center; font-family: Bahnschrift; font-weight: 700; line-height: 1; }
+.showtop .im .date b { font-size: 70px; display: block; }
+.showtop .im .date span { font-size: 18px; letter-spacing: 2px; }
+.showtop .info { background: #1E1E25; padding: 60px; }
+.showtop .info h3 { font-size: 78px; }
+.showtop .info .where { color: #B8B8C2; margin: 18px 0 30px; font-size: 18px; }
+.lineup { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lineup div { background: #0D0D10; border-radius: 16px; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
+.lineup b { font-family: Bahnschrift; font-size: 24px; text-transform: uppercase; color: #fff; }
+.lineup span { color: #C8F031; font-family: Bahnschrift; font-size: 16px; }
+.sched { margin-top: 26px; }
+.sched div { display: grid; grid-template-columns: 120px 1fr auto; padding: 12px 0; border-bottom: 1px solid #2E2E36; font-size: 16px; }
+.sched div b { font-family: Bahnschrift; color: #C8F031; }
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 30px; }
+.tr { border-radius: 26px; padding: 40px; background: #0D0D10; border: 1px solid #2E2E36; position: relative; overflow: hidden; }
+.tr::before { content: ""; position: absolute; left: -20px; top: 50%; width: 40px; height: 40px; border-radius: 50%; background: #15151A; }
+.tr::after { content: ""; position: absolute; right: -20px; top: 50%; width: 40px; height: 40px; border-radius: 50%; background: #15151A; }
+.tr .k { font-family: Bahnschrift; letter-spacing: 2px; text-transform: uppercase; color: #9A9AA6; font-size: 15px; }
+.tr h4 { font-size: 40px; margin: 8px 0 20px; }
+.tr .p { font-family: Bahnschrift; font-size: 64px; font-weight: 700; color: #fff; line-height: 1; }
+.tr ul { list-style: none; margin: 26px 0; border-top: 1px dashed #3A3A44; padding-top: 18px; color: #B8B8C2; font-size: 16px; }
+.tr li { padding: 5px 0; }
+.tr li::before { content: "→ "; color: #C8F031; }
+.tr .left { font-size: 14px; color: #FF7A7A; font-family: Bahnschrift; letter-spacing: 1px; text-transform: uppercase; }
+.tr.v { background: #C8F031; border: 0; }
+.tr.v .k, .tr.v ul, .tr.v .left { color: #2A3405; }
+.tr.v h4, .tr.v .p { color: #0D0D10; }
+.tr.v li::before { color: #0D0D10; }
+.tr.v ul { border-color: #7F9A1A; }
+
+/* cases */
+.cases { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.cs { border-radius: 30px; overflow: hidden; position: relative; height: 470px; }
+.cs img { width: 100%; height: 100%; object-fit: cover; }
+.cs::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,13,16,.05) 30%, rgba(13,13,16,.92)); }
+.cs .t { position: absolute; left: 44px; right: 44px; bottom: 40px; z-index: 2; }
+.cs .t .k { display: inline-block; background: rgba(255,255,255,.15); padding: 6px 14px; border-radius: 20px; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+.cs h3 { font-size: 50px; }
+.cs .m { display: flex; gap: 44px; margin-top: 22px; }
+.cs .m b { font-family: Bahnschrift; font-size: 40px; color: #C8F031; display: block; line-height: 1; }
+.cs .m span { font-size: 14px; color: #B8B8C2; text-transform: uppercase; letter-spacing: 1px; }
+.cs.wide { grid-column: span 2; height: 440px; }
+
+/* production */
+.prod { background: #F2F2EE; color: #0D0D10; }
+.prod h2, .prod h3 { color: #0D0D10; }
+.prod .tag { color: #0D0D10; border-color: #0D0D10; }
+.prod .sh p { color: #55555F; }
+.pgrid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 300px 300px; gap: 24px; }
+.pi { border-radius: 26px; overflow: hidden; position: relative; }
+.pi img { width: 100%; height: 100%; object-fit: cover; }
+.pi.tall { grid-row: span 2; }
+.inv { background: #0D0D10; color: #fff; border-radius: 26px; padding: 40px; }
+.inv h3 { color: #fff; font-size: 34px; margin-bottom: 18px; }
+.inv div { display: flex; justify-content: space-between; padding: 15px 0; border-bottom: 1px solid #2A2A32; font-size: 16px; }
+.inv div b { font-family: Bahnschrift; color: #C8F031; font-size: 20px; }
+.limebox { background: #C8F031; border-radius: 26px; padding: 40px; display: flex; flex-direction: column; justify-content: space-between; }
+.limebox b { font-family: Bahnschrift; font-size: 110px; line-height: .9; }
+.limebox p { font-size: 18px; font-weight: 600; }
+
+/* venues */
+.vtab { border: 1px solid #2A2A32; border-radius: 26px; overflow: hidden; }
+.vr { display: grid; grid-template-columns: 70px 2fr 1.2fr 1fr 1fr 1.4fr; align-items: center; padding: 26px 40px; border-bottom: 1px solid #2A2A32; font-size: 17px; }
+.vr:last-child { border: 0; }
+.vr.h { background: #1A1A20; font-family: Bahnschrift; letter-spacing: 2px; text-transform: uppercase; font-size: 14px; color: #8A8A96; }
+.vr .i { font-family: Bahnschrift; color: #C8F031; font-size: 22px; }
+.vr b { font-family: Bahnschrift; font-size: 28px; text-transform: uppercase; color: #fff; display: block; line-height: 1.1; }
+.vr small { color: #8A8A96; font-size: 14px; }
+.vr .bar { height: 8px; background: #2A2A32; border-radius: 4px; position: relative; width: 220px; }
+.vr .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: #C8F031; border-radius: 4px; }
+.vr .cap { font-family: Bahnschrift; font-size: 26px; color: #fff; }
+
+/* season calendar */
+.season { background: #15151A; }
+.seas { display: grid; grid-template-columns: 200px repeat(12, 1fr); gap: 6px; }
+.seas .mh { font-family: Bahnschrift; text-transform: uppercase; letter-spacing: 1px; color: #8A8A96; text-align: center; font-size: 15px; padding-bottom: 8px; }
+.seas .rh { font-family: Bahnschrift; text-transform: uppercase; font-size: 17px; color: #fff; display: flex; align-items: center; }
+.seas .c { height: 64px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: Bahnschrift; font-size: 15px; }
+.c0 { background: #22222A; color: #6E6E7A; } .c1 { background: #3D4A14; color: #D9F57A; } .c2 { background: #7E9C1C; color: #0D0D10; } .c3 { background: #C8F031; color: #0D0D10; } .cx { background: repeating-linear-gradient(45deg, #3A1D1D 0 8px, #2A1616 8px 16px); color: #FF8A8A; }
+.slegend { display: flex; gap: 30px; margin-top: 30px; color: #9A9AA6; font-size: 15px; }
+.slegend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: 8px; vertical-align: -3px; }
+
+/* quote */
+.quote .wrap { display: grid; grid-template-columns: 1fr 560px; gap: 40px; }
+.qp { background: #15151A; border-radius: 30px; padding: 56px; }
+.qs { margin-bottom: 40px; }
+.qs .ql { font-family: Bahnschrift; letter-spacing: 2px; text-transform: uppercase; color: #9A9AA6; font-size: 15px; margin-bottom: 16px; }
+.chips { display: flex; flex-wrap: wrap; gap: 12px; }
+.chips span { border: 1px solid #3A3A44; border-radius: 40px; padding: 13px 24px; font-size: 16px; }
+.chips span.on { background: #C8F031; color: #0D0D10; border-color: #C8F031; font-weight: 700; }
+.rng { height: 8px; background: #2A2A32; border-radius: 4px; position: relative; margin: 28px 0 14px; }
+.rng i { position: absolute; left: 0; top: 0; bottom: 0; width: 38%; background: #C8F031; border-radius: 4px; }
+.rng b { position: absolute; left: 38%; top: -12px; width: 32px; height: 32px; border-radius: 50%; background: #fff; transform: translateX(-50%); border: 6px solid #C8F031; }
+.rl { display: flex; justify-content: space-between; color: #8A8A96; font-size: 14px; }
+.qsum { background: #C8F031; color: #0D0D10; border-radius: 30px; padding: 50px; }
+.qsum h3 { color: #0D0D10; font-size: 44px; margin-bottom: 24px; }
+.qsum .l { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid rgba(13,13,16,.2); font-size: 16px; }
+.qsum .tot { font-family: Bahnschrift; font-size: 76px; font-weight: 700; line-height: 1; margin-top: 30px; }
+.qsum .btn { background: #0D0D10; color: #C8F031; display: block; text-align: center; margin-top: 30px; }
+
+/* process */
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.stp { border-top: 3px solid #C8F031; padding-top: 30px; }
+.stp .d { font-family: Bahnschrift; font-size: 90px; font-weight: 700; color: #2A2A32; line-height: .9; }
+.stp h4 { font-size: 34px; margin: 18px 0 12px; }
+.stp p { color: #9A9AA6; font-size: 16px; }
+.stp .w { font-family: Bahnschrift; color: #C8F031; letter-spacing: 1.5px; font-size: 14px; text-transform: uppercase; }
+
+/* team */
+.team { background: #F2F2EE; color: #0D0D10; }
+.team h2, .team h4 { color: #0D0D10; }
+.team .tag { color: #0D0D10; border-color: #0D0D10; }
+.team .sh p { color: #55555F; }
+.tms { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; }
+.tm { background: #fff; border-radius: 24px; padding: 34px 28px; }
+.tm .a { width: 100%; height: 150px; border-radius: 18px; display: grid; place-items: center; font-family: Bahnschrift; font-size: 80px; font-weight: 700; margin-bottom: 22px; }
+.tm h4 { font-size: 28px; }
+.tm span { color: #55555F; font-size: 15px; }
+
+/* testimonials */
+.tg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.tq { border: 1px solid #2A2A32; border-radius: 26px; padding: 44px; }
+.tq .s { color: #C8F031; letter-spacing: 4px; }
+.tq p { font-size: 20px; margin: 18px 0 30px; color: #E8E8EC; }
+.tq .w { display: flex; gap: 16px; align-items: center; }
+.tq .w i { width: 58px; height: 58px; border-radius: 50%; background: #C8F031; color: #0D0D10; display: grid; place-items: center; font-style: normal; font-family: Bahnschrift; font-weight: 700; font-size: 20px; }
+.tq .w b { display: block; }
+.tq .w span { font-size: 14px; color: #8A8A96; }
+
+/* faq + form */
+.ff .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
+.fq { border-bottom: 1px solid #2A2A32; padding: 26px 0; }
+.fq h4 { font-size: 30px; display: flex; justify-content: space-between; }
+.fq h4 span { color: #C8F031; }
+.fq p { color: #9A9AA6; margin-top: 12px; }
+.form { background: #15151A; border-radius: 30px; padding: 56px; }
+.form h3 { font-size: 60px; }
+.fgr { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 34px; }
+.fd { background: #0D0D10; border: 1px solid #2E2E36; border-radius: 16px; padding: 16px 20px; }
+.fd label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #8A8A96; font-family: Bahnschrift; }
+.fd div { color: #6E6E7A; font-size: 17px; margin-top: 4px; }
+.fd.f { grid-column: span 2; }
+.fd.f div { height: 80px; }
+
+footer { border-top: 1px solid #2A2A32; padding-top: 90px; }
+.bigfoot { font-family: Bahnschrift; font-weight: 700; font-size: 250px; line-height: .8; text-transform: uppercase; color: #C8F031; letter-spacing: -6px; margin-bottom: 70px; }
+.fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 50px; padding-bottom: 60px; }
+footer h5 { font-family: Bahnschrift; letter-spacing: 2px; text-transform: uppercase; font-size: 15px; color: #fff; margin-bottom: 18px; }
+footer ul { list-style: none; color: #9A9AA6; line-height: 2.2; }
+.cp { border-top: 1px solid #2A2A32; padding: 28px 0; display: flex; justify-content: space-between; color: #8A8A96; font-size: 15px; }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><i></i>MANCHO<small>LIVE</small></div>
+  <ul><li>Services</li><li>Shows</li><li>Work</li><li>Production</li><li>Venues</li><li>Contact</li></ul>
+  <div class="r"><span class="muted">09XXX-XXXXXX</span><a class="btn btn-l" style="padding:14px 28px">Plan an event</a></div>
+</div></nav>
+
+<section class="hero"><div class="wrap">
+  <div class="ph"><img src="img/concert_white.jpg"></div>
+  <div class="live"><b></b>ON STAGE THIS FRIDAY</div>
+  <h1>We build<br>the <span class="lime">night</span>.<br><span class="o">You own</span><br>the room.</h1>
+  <div class="row">
+    <div><div class="bnl bn">মঞ্চ থেকে আলো — পুরো অনুষ্ঠান আমাদের হাতে।</div><p>Corporate conferences, concerts, product launches and gala nights across Bangladesh. Stage, sound, light, LED, crew and tickets — one contract.</p>
+      <div class="ctas"><a class="btn btn-l">Get a quote in 24h</a><a class="btn btn-o">Watch showreel</a></div></div>
+    <div class="hstat"><div><b>1,100+</b><span>Events run</span></div><div><b>45K</b><span>Biggest crowd</span></div><div><b>6,000</b><span>Sq ft LED owned</span></div><div><b>64</b><span>Districts reached</span></div></div>
+  </div>
+</div></section>
+
+<div class="ticker"><span>Conferences</span><span>Concerts</span><span>Product launches</span><span>Gala dinners</span><span>Dealer meets</span><span>Award nights</span><span>Festivals</span><span>Conferences</span></div>
+
+<section class="clients"><div class="wrap">
+  <div class="lbl">Trusted by teams at</div>
+  <div class="lg"><span style="font-family:Georgia;font-style:italic">Nodibank</span><span style="font-family:'Arial Black'">BOLTPAY</span><span style="font-family:Bahnschrift;letter-spacing:4px">SONARTORI PHARMA</span><span style="font-family:Impact">Kachbari Motors</span><span style="font-family:Cambria">Ghuri Air</span><span style="font-family:'Segoe UI';font-weight:300">bunobash group</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="tag">What we do</span><h2>Six ways<br>we take the <span class="lime">stage</span></h2></div><p>We plan, design and run the whole event, or just bring the production kit and crew. Either way, one producer owns the day.</p></div>
+  <div class="svc">
+    <div class="sv"><span class="n">01</span><span class="ar">↗</span><h3>Corporate<br>conferences</h3><p>Plenary stage, breakouts, registration desks, live streaming and simultaneous translation.</p></div>
+    <div class="sv hl"><span class="n">02</span><span class="ar">↗</span><h3>Concerts &amp;<br>festivals</h3><p>Artist booking, permits, ticketing, crowd barriers and full stage builds up to 45,000 fans.</p></div>
+    <div class="sv"><span class="n">03</span><span class="ar">↗</span><h3>Product<br>launches</h3><p>Reveal moments, press zones and launch films for phones, cars and FMCG brands.</p></div>
+    <div class="sv"><span class="n">04</span><span class="ar">↗</span><h3>Gala &amp;<br>award nights</h3><p>Table plans, host scripts, trophy runs and backstage cue calling for 1,500 guests.</p></div>
+    <div class="sv"><span class="n">05</span><span class="ar">↗</span><h3>Dealer meets<br>&amp; AGMs</h3><p>Out-of-Dhaka logistics, hotel blocks, travel desks and voting systems for AGMs.</p></div>
+    <div class="sv"><span class="n">06</span><span class="ar">↗</span><h3>Production<br>rental</h3><p>Line arrays, moving heads, LED walls, truss and generators with our own crew.</p></div>
+  </div>
+</div></section>
+
+<section class="sec show"><div class="wrap">
+  <div class="sh"><div><span class="tag">Our own show · Tickets live</span><h2>Dhaka Winter<br><span class="lime">Sound '27</span></h2></div><p>Our yearly open-air concert. Seven acts, one night, 18,000 people. Book early — Fan Pit sold out in 9 days last year.</p></div>
+  <div class="showtop">
+    <div class="im"><img src="img/concert_blue.jpg"><div class="date"><b>05</b><span>FEB 2027</span></div></div>
+    <div class="info">
+      <h3>Lineup</h3><div class="where">Kurmitola Open Ground, Dhaka · Gates 3:00pm · Show 4:00pm – 11:00pm</div>
+      <div class="lineup">
+        <div><b>Nodir Dheu</b><span>Headliner</span></div><div><b>Shohor Bondi</b><span>Rock</span></div>
+        <div><b>Mitali &amp; The Rain</b><span>Pop</span></div><div><b>Baul Express</b><span>Folk fusion</span></div>
+        <div><b>DJ Kuasha</b><span>Electronic</span></div><div><b>Tin Gola</b><span>Indie</span></div>
+      </div>
+      <div class="sched">
+        <div><b>4:00 PM</b><span>Tin Gola · Mitali &amp; The Rain</span><span class="muted">Stage A</span></div>
+        <div><b>6:15 PM</b><span>Baul Express · Shohor Bondi</span><span class="muted">Stage A</span></div>
+        <div><b>8:45 PM</b><span>DJ Kuasha</span><span class="muted">Stage B</span></div>
+        <div><b>9:40 PM</b><span>Nodir Dheu — headline set</span><span class="muted">Stage A</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="tiers">
+    <div class="tr"><div class="k">Tier 01</div><h4>General</h4><div class="p">৳1,500</div><ul><li>Standing entry, all stages</li><li>Food court access</li><li>e-ticket by SMS</li></ul><div class="left">4,200 left</div></div>
+    <div class="tr v"><div class="k">Tier 02 · Most picked</div><h4>Fan Pit</h4><div class="p">৳3,500</div><ul><li>Front zone, 20 m from stage</li><li>Fast-lane entry gate</li><li>Free event T-shirt</li></ul><div class="left">Only 620 left</div></div>
+    <div class="tr"><div class="k">Tier 03</div><h4>VIP Lounge</h4><div class="p">৳8,000</div><ul><li>Raised deck with seating</li><li>Dinner &amp; drinks included</li><li>Private washrooms &amp; parking</li></ul><div class="left">180 left</div></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="tag">Selected work</span><h2>Rooms we<br><span class="lime">filled</span></h2></div><a class="btn btn-o">All case studies</a></div>
+  <div class="cases">
+    <div class="cs wide"><img src="img/concert_crowd.jpg" style="object-position:50% 40%"><div class="t"><span class="k">Concert · Feb 2026</span><h3>Dhaka Winter Sound '26</h3><div class="m"><div><b>21,000</b><span>Fans</span></div><div><b>2</b><span>Stages</span></div><div><b>0</b><span>Safety incidents</span></div><div><b>11 days</b><span>To sell out</span></div></div></div></div>
+    <div class="cs"><img src="img/conf_crowd.jpg"><div class="t"><span class="k">Conference · Nodibank</span><h3>Annual Leaders Summit</h3><div class="m"><div><b>2,400</b><span>Delegates</span></div><div><b>14</b><span>Sessions</span></div><div><b>3</b><span>Languages</span></div></div></div></div>
+    <div class="cs"><img src="img/gala_people.jpg"><div class="t"><span class="k">Gala · Sonartori Pharma</span><h3>25-Year Gala Night</h3><div class="m"><div><b>900</b><span>Guests</span></div><div><b>40</b><span>Awards</span></div><div><b>1</b><span>Night</span></div></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec prod"><div class="wrap">
+  <div class="sh"><div><span class="tag">In-house production</span><h2>We own<br>the kit</h2></div><p>No sub-renting on the day. Our warehouse in Tongi holds the full rig, serviced and tested before every show.</p></div>
+  <div class="pgrid">
+    <div class="pi tall"><img src="img/truss.jpg" style="object-position:40% 50%"></div>
+    <div class="inv" style="grid-row:span 2"><h3>Inventory</h3><div><span>LED wall (P2.9 / P3.9)</span><b>6,000 sq ft</b></div><div><span>Line-array speakers</span><b>48 boxes</b></div><div><span>Moving-head lights</span><b>160</b></div><div><span>Aluminium truss</span><b>1,200 m</b></div><div><span>Silent generators</span><b>8 × 250 kVA</b></div><div><span>Wireless mics &amp; IEMs</span><b>64 ch</b></div><div><span>Broadcast cameras</span><b>6</b></div><div style="border:0"><span>Crew vans &amp; trucks</span><b>11</b></div></div>
+    <div class="pi"><img src="img/light_board.jpg"></div>
+    <div class="limebox"><b>48h</b><p>Average time from first call to a full technical rider and stage drawing.</p></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="tag">Venue partners</span><h2>Where we<br>can <span class="lime">go big</span></h2></div><p>Venues we have rigged before, with load-in plans and power maps on file. Capacity shown for standing concerts / seated conferences.</p></div>
+  <div class="vtab">
+    <div class="vr h"><span>#</span><span>Venue</span><span>Type</span><span>Standing</span><span>Seated</span><span>Our 2026 bookings</span></div>
+    <div class="vr"><span class="i">01</span><div><b>Kurmitola Open Ground</b><small>Dhaka Cantonment area</small></div><span>Open air</span><span class="cap">45,000</span><span class="cap">—</span><div class="bar"><i style="width:80%"></i></div></div>
+    <div class="vr"><span class="i">02</span><div><b>Meghna Expo Hall</b><small>Purbachal</small></div><span>Indoor hall</span><span class="cap">8,000</span><span class="cap">3,500</span><div class="bar"><i style="width:65%"></i></div></div>
+    <div class="vr"><span class="i">03</span><div><b>Karnaphuli Sea Lawn</b><small>Chattogram</small></div><span>Open air</span><span class="cap">15,000</span><span class="cap">—</span><div class="bar"><i style="width:40%"></i></div></div>
+    <div class="vr"><span class="i">04</span><div><b>Tejgaon Rooftop Arena</b><small>Tejgaon I/A</small></div><span>Rooftop</span><span class="cap">1,500</span><span class="cap">700</span><div class="bar"><i style="width:90%"></i></div></div>
+    <div class="vr"><span class="i">05</span><div><b>Surma Grand Ballroom</b><small>Sylhet</small></div><span>Hotel ballroom</span><span class="cap">2,000</span><span class="cap">1,100</span><div class="bar"><i style="width:55%"></i></div></div>
+  </div>
+</div></section>
+
+<section class="sec season"><div class="wrap">
+  <div class="sh"><div><span class="tag">2027 availability</span><h2>Book the<br><span class="lime">season</span> early</h2></div><p>Crew and kit availability by month. Winter is peak for concerts; Q1 and Q3 for corporate. During Ramadan (mid-Feb to early Mar) we take iftar events only.</p></div>
+  <div class="seas" id="seas"></div>
+  <div class="slegend"><span><i class="c0"></i>Wide open</span><span><i class="c1"></i>Some dates</span><span><i class="c2"></i>Few dates</span><span><i class="c3"></i>Almost full</span><span><i class="cx"></i>Iftar events only</span></div>
+</div></section>
+
+<section class="sec quote"><div class="wrap">
+  <div class="qp">
+    <span class="tag">Quote builder</span><h2 style="font-size:72px;margin-bottom:46px">Price your event</h2>
+    <div class="qs"><div class="ql">Event type</div><div class="chips"><span>Conference</span><span class="on">Product launch</span><span>Concert</span><span>Gala / awards</span><span>Dealer meet</span></div></div>
+    <div class="qs"><div class="ql">Expected audience</div><div class="rng"><i></i><b></b></div><div class="rl"><span>50</span><span style="color:#fff;font-family:Bahnschrift;font-size:18px">1,200 people</span><span>45,000</span></div></div>
+    <div class="qs"><div class="ql">What should we handle?</div><div class="chips"><span class="on">Stage &amp; set</span><span class="on">Sound</span><span class="on">Lighting</span><span class="on">LED wall</span><span>Live stream</span><span class="on">Host &amp; script</span><span>Catering</span><span>Ticketing</span><span>Permits</span></div></div>
+    <div class="qs" style="margin-bottom:0"><div class="ql">City</div><div class="chips"><span class="on">Dhaka</span><span>Chattogram</span><span>Sylhet</span><span>Cox's Bazar</span><span>Other</span></div></div>
+  </div>
+  <div class="qsum">
+    <h3>Estimate</h3>
+    <div class="l"><span>Stage &amp; set build (40 × 24 ft)</span><b>৳3,80,000</b></div>
+    <div class="l"><span>Sound — line array, 1,200 pax</span><b>৳1,60,000</b></div>
+    <div class="l"><span>Lighting — 48 moving heads</span><b>৳1,20,000</b></div>
+    <div class="l"><span>LED wall 600 sq ft</span><b>৳2,40,000</b></div>
+    <div class="l"><span>Host, script &amp; show caller</span><b>৳95,000</b></div>
+    <div class="l"><span>Producer &amp; crew (2 days)</span><b>৳1,45,000</b></div>
+    <div class="tot">৳11,40,000</div><div style="font-size:15px;margin-top:6px">Estimate before VAT · final quote in 24 hours</div>
+    <a class="btn">Send me the full quote</a>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="tag">How we work</span><h2>Brief to<br><span class="lime">bow</span></h2></div><p>Five stages, one producer, one WhatsApp group. You always know what is booked and what is next.</p></div>
+  <div class="steps">
+    <div class="stp"><div class="d">01</div><div class="w">Day 1–2</div><h4>Brief</h4><p>Call or meeting. Goals, audience, date, budget range.</p></div>
+    <div class="stp"><div class="d">02</div><div class="w">Day 3–7</div><h4>Concept</h4><p>Stage drawing, run of show and itemised quote.</p></div>
+    <div class="stp"><div class="d">03</div><div class="w">Weeks 2–6</div><h4>Build</h4><p>Artists, permits, vendors, rehearsals and content.</p></div>
+    <div class="stp"><div class="d">04</div><div class="w">Show day</div><h4>Run</h4><p>Producer calls every cue. Backup power and kit on site.</p></div>
+    <div class="stp"><div class="d">05</div><div class="w">+3 days</div><h4>Wrap</h4><p>Photos, video, attendance report and final invoice.</p></div>
+  </div>
+</div></section>
+
+<section class="sec team"><div class="wrap">
+  <div class="sh"><div><span class="tag">The crew</span><h2>People<br>behind the cue</h2></div><p>A core team of 28, plus 150 trained show-day crew across Dhaka and Chattogram.</p></div>
+  <div class="tms">
+    <div class="tm"><div class="a" style="background:#C8F031">IR</div><h4>Imran Rashid</h4><span>Founder · Executive producer</span></div>
+    <div class="tm"><div class="a" style="background:#0D0D10;color:#C8F031">SN</div><h4>Sadia Nawrin</h4><span>Head of corporate events</span></div>
+    <div class="tm"><div class="a" style="background:#D9D9D2">TB</div><h4>Tanvir Bari</h4><span>Technical director</span></div>
+    <div class="tm"><div class="a" style="background:#0D0D10;color:#fff">LM</div><h4>Lamia Mostofa</h4><span>Artist &amp; talent booking</span></div>
+    <div class="tm"><div class="a" style="background:#C8F031">AK</div><h4>Arif Kamal</h4><span>Show caller · Stage manager</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="tag">Client words</span><h2>Said after<br>the <span class="lime">lights</span> went down</h2></div></div>
+  <div class="tg">
+    <div class="tq"><div class="s">★★★★★</div><p>“2,400 delegates, three languages, zero delays. Their show caller ran the plenary like clockwork.”</p><div class="w"><i>RH</i><div><b>R. Haque</b><span>Head of Comms, banking client</span></div></div></div>
+    <div class="tq"><div class="s">★★★★★</div><p>“The car reveal worked first time, in front of 60 journalists. The LED content was ready two days early.”</p><div class="w"><i>NA</i><div><b>N. Alam</b><span>Brand manager, auto client</span></div></div></div>
+    <div class="tq"><div class="s">★★★★★</div><p>“Clear quote, clear crew list, clear clean-up. We have booked them for our dealer meet three years running.”</p><div class="w"><i>SJ</i><div><b>S. Jahan</b><span>Sales director, FMCG client</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec ff" style="padding-top:40px"><div class="wrap">
+  <div>
+    <span class="tag">FAQ</span><h2 style="font-size:80px;margin-bottom:30px">Quick<br>answers</h2>
+    <div class="fq"><h4>How early should we book? <span>–</span></h4><p>Concerts: 3–4 months. Conferences and launches: 4–8 weeks. We have done 10-day turnarounds when the kit is free.</p></div>
+    <div class="fq"><h4>Do you handle permits? <span>+</span></h4></div>
+    <div class="fq"><h4>Can we rent only sound &amp; light? <span>+</span></h4></div>
+    <div class="fq"><h4>Do you work outside Dhaka? <span>+</span></h4></div>
+    <div class="fq"><h4>What are the payment terms? <span>+</span></h4></div>
+  </div>
+  <div class="form">
+    <span class="tag">Start a project</span><h3>Tell us about<br>your event</h3>
+    <p class="bn" style="color:#C8F031;margin-top:14px;font-size:18px">২৪ ঘণ্টার মধ্যে প্রস্তাব পাঠাব</p>
+    <div class="fgr">
+      <div class="fd"><label>Name</label><div>Your name</div></div>
+      <div class="fd"><label>Company</label><div>Company name</div></div>
+      <div class="fd"><label>Phone</label><div>01XXX-XXXXXX</div></div>
+      <div class="fd"><label>Email</label><div>you@company.com</div></div>
+      <div class="fd"><label>Event type</label><div>Product launch</div></div>
+      <div class="fd"><label>Date &amp; city</label><div>March 2027 · Dhaka</div></div>
+      <div class="fd"><label>Audience</label><div>~1,200</div></div>
+      <div class="fd"><label>Budget</label><div>৳10 – 15 lakh</div></div>
+      <div class="fd f"><label>Brief</label><div>What should people feel when they walk out?</div></div>
+    </div>
+    <a class="btn btn-l" style="margin-top:30px">Send brief →</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="bigfoot">Mancho<span style="color:#fff">.</span>Live</div>
+  <div class="fcols">
+    <div><div class="logo"><i></i>MANCHO<small>LIVE</small></div><p class="muted" style="margin-top:20px;width:360px">Event management and live production company. Head office in Tejgaon, warehouse in Tongi.</p></div>
+    <div><h5>Services</h5><ul><li>Conferences</li><li>Concerts</li><li>Product launches</li><li>Gala nights</li></ul></div>
+    <div><h5>Company</h5><ul><li>Work</li><li>Crew</li><li>Careers</li><li>Press kit</li></ul></div>
+    <div><h5>Tickets</h5><ul><li>Winter Sound '27</li><li>My tickets</li><li>Refund policy</li><li>Venue map</li></ul></div>
+    <div><h5>Contact</h5><ul><li>09XXX-XXXXXX</li><li>hello@mancho.com.bd</li><li>Tejgaon I/A, Dhaka</li></ul></div>
+  </div>
+  <div class="cp"><span>© 2026 CodeNixa. All rights reserved.</span><span class="bn">মঞ্চ লাইভ · ঢাকা</span></div>
+</div></footer>
+
+<script>
+const mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const rows=[['Concerts',[3,3,0,1,0,0,0,0,1,1,2,3]],['Conferences',[2,'x',2,3,2,1,2,3,3,2,2,1]],['Launches',[1,'x',1,2,1,0,1,2,2,3,2,1]],['Gala & awards',[2,'x',0,2,1,0,0,1,1,2,3,3]]];
+const lbl={0:'Open',1:'Some',2:'Few',3:'Full','x':'Iftar'};
+let h='<div></div>'+mons.map(m=>`<div class="mh">${m}</div>`).join('');
+rows.forEach(r=>{h+=`<div class="rh">${r[0]}</div>`+r[1].map(v=>`<div class="c c${v}">${lbl[v]}</div>`).join('');});
+document.getElementById('seas').innerHTML=h;
+</script>
+</body>
+</html>

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uddipta Women's Livelihood Trust</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--plum:#3d0f3a;--plum2:#5b1a55;--mag:#d6336c;--gold:#e8a317;--sage:#7fa38a;--blush:#fbeee9;--rose:#f5d9d0;--ink:#2a0f28}
+body{width:1920px;background:var(--blush);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.65}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.serif,h1,h2,h3{font-family:Cambria,Georgia,serif;font-weight:400}
+h2{font-size:68px;line-height:1.05}
+h2 em,h1 em{font-style:italic;color:var(--mag)}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;gap:10px;align-items:center;padding:18px 36px;border-radius:999px;font-weight:600;font-size:18px}
+.b-mag{background:var(--mag);color:#fff}
+.b-gold{background:var(--gold);color:var(--plum)}
+.b-plum{background:var(--plum);color:#fff}
+.b-ghost{border:1.5px solid currentColor}
+.over{font-size:14px;letter-spacing:4px;text-transform:uppercase;font-weight:600;color:var(--mag);margin-bottom:18px}
+.sec{padding:120px 0}
+.arch{border-radius:999px 999px 24px 24px;background-size:cover;background-position:center}
+
+/* top */
+.top{background:var(--ink);color:#e9cfe2;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;padding:10px 0;letter-spacing:.5px}
+.top b{color:var(--gold)}
+nav{background:var(--plum);color:#fff}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+nav .l,nav .r{display:flex;gap:34px;font-size:16px;color:#e8cfe3}
+nav .r{justify-content:flex-end;align-items:center}
+.logo{text-align:center}
+.logo b{font-family:Cambria;font-size:40px;line-height:1;letter-spacing:1px;display:block}
+.logo b i{color:var(--gold)}
+.logo small{font-size:12px;letter-spacing:5px;color:#d7b4cf}
+/* hero */
+.hero{background:var(--plum);color:#fff;padding:80px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 620px 330px;gap:50px;align-items:end}
+.hero h1{font-size:94px;line-height:1.02;margin-bottom:30px}
+.hero h1 em{color:var(--gold)}
+.hero .lead{font-size:21px;color:#e6cde0;max-width:620px}
+.hero .bnl{font-size:28px;color:#f6b7cf;margin:18px 0 34px}
+.hero .ctas{display:flex;gap:16px;margin-bottom:90px}
+.hero .main{height:820px;border-radius:999px 999px 0 0;background:url(img/hero.jpg) 30% center/cover;border:10px solid var(--plum2);border-bottom:0}
+.hero .side{padding-bottom:90px;display:grid;gap:24px}
+.hero .side .sm{height:330px;border-radius:999px 999px 20px 20px;background:url(img/embroid.jpg) center/cover}
+.hstat{background:var(--gold);color:var(--plum);border-radius:24px;padding:26px 28px}
+.hstat b{font-family:Cambria;font-size:56px;line-height:1;display:block}
+.hstat span{font-size:15px;font-weight:600}
+.hstat2{border:1.5px solid rgba(255,255,255,.3);border-radius:24px;padding:24px 28px}
+.hstat2 b{font-family:Cambria;font-size:44px;line-height:1;display:block;color:#fff}
+.hstat2 span{font-size:15px;color:#e6cde0}
+/* marquee */
+.mq{background:var(--mag);color:#fff;overflow:hidden}
+.mq div{display:flex;gap:46px;padding:22px 0;white-space:nowrap;font-family:Cambria;font-size:30px;font-style:italic}
+.mq span.bn{font-style:normal;font-size:26px}
+.mq i{color:var(--gold);font-style:normal}
+/* impact */
+.imp{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #d9b9b3;border-bottom:1px solid #d9b9b3}
+.imp div{padding:50px 40px;border-right:1px solid #d9b9b3}
+.imp div:last-child{border:0}
+.imp b{font-family:Cambria;font-size:96px;line-height:1;color:var(--plum);display:block}
+.imp b sup{font-size:40px;color:var(--mag)}
+.imp span{color:#6b4a66;font-size:17px;display:block;margin-top:10px}
+/* model */
+.model{display:grid;grid-template-columns:520px 1fr;gap:90px}
+.model .intro p{color:#5d4359;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.step .arch{height:420px;position:relative}
+.step .no{position:absolute;bottom:-28px;left:30px;width:64px;height:64px;border-radius:50%;background:var(--gold);color:var(--plum);font-family:Cambria;font-size:30px;display:grid;place-items:center;border:5px solid var(--blush)}
+.step h3{font-size:38px;margin:44px 0 6px}
+.step .bn{color:var(--mag);font-size:18px}
+.step p{color:#5d4359;font-size:16px;margin-top:8px}
+/* programs */
+.progs{background:#fff}
+.ph{display:flex;justify-content:space-between;align-items:end;margin-bottom:60px}
+.ph p{max-width:520px;color:#5d4359}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.pcard{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:30px;border-radius:28px;background:var(--blush)}
+.pcard .arch{height:250px}
+.pcard .k{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--sage);font-weight:700}
+.pcard h3{font-size:30px;line-height:1.1;margin:6px 0 10px;color:var(--plum)}
+.pcard p{font-size:15px;color:#5d4359;margin-bottom:18px}
+.bar{height:8px;background:#efd6cd;border-radius:9px}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mag),var(--gold))}
+.nums{display:flex;justify-content:space-between;font-size:13px;white-space:nowrap;margin-top:8px;color:#6b4a66}
+.nums b{color:var(--plum);font-family:Cambria;font-size:18px}
+/* market */
+.mk{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.prod .im{height:380px;border-radius:24px;background-size:cover;background-position:center;position:relative}
+.prod .im span{position:absolute;left:16px;top:16px;background:#fff;border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;color:var(--plum)}
+.prod h3{font-size:26px;margin:18px 0 2px;color:var(--plum)}
+.prod .by{font-size:15px;color:#7b5d76}
+.prod .pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.prod .pr b{font-family:Cambria;font-size:26px;color:var(--mag)}
+.prod .pr a{font-size:15px;font-weight:700;border-bottom:2px solid var(--gold)}
+/* donate */
+.don{background:var(--plum);color:#fff}
+.don .wrap{display:grid;grid-template-columns:1fr 820px;gap:100px;align-items:center}
+.don h2 em{color:var(--gold)}
+.don .loop{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.don .loop div{border:1.5px solid rgba(255,255,255,.25);border-radius:22px;padding:24px}
+.don .loop b{font-family:Cambria;font-size:40px;color:var(--gold);display:block;line-height:1}
+.don .loop span{font-size:15px;color:#e6cde0}
+.fm{background:var(--blush);color:var(--ink);border-radius:36px;padding:54px}
+.fm h3{font-size:40px;color:var(--plum)}
+.fm .sub{color:#6b4a66;font-size:16px}
+.tg{display:flex;gap:10px;margin:26px 0 20px}
+.tg span{padding:11px 22px;border-radius:999px;border:1.5px solid #d9b9b3;font-weight:600;font-size:16px}
+.tg span.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.ams{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ams div{background:#fff;border-radius:20px;padding:18px 14px;border:2px solid transparent}
+.ams div b{font-family:Cambria;font-size:30px;color:var(--plum);display:block;line-height:1.1}
+.ams div span{font-size:13px;color:#7b5d76}
+.ams div.on{border-color:var(--mag)}
+.ams div.on b{color:var(--mag)}
+.fl{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fl div{background:#fff;border-radius:14px;padding:16px 18px;color:#a08a9c}
+.pm{display:flex;gap:12px;margin-top:16px}
+.pm span{flex:1;text-align:center;background:#fff;border-radius:14px;padding:15px;font-weight:700;border:2px solid transparent}
+.pm span.on{border-color:var(--plum)}
+.fm .btn{width:100%;justify-content:center;margin-top:26px;font-size:20px;padding:22px}
+.fm .fine{font-size:13px;color:#7b5d76;text-align:center;margin-top:14px}
+/* campaigns */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.cm{display:grid;grid-template-columns:340px 1fr;background:#fff;border-radius:32px;overflow:hidden}
+.cm .im{background-size:cover;background-position:center;min-height:430px}
+.cm .bd{padding:44px}
+.cm .k{display:inline-block;background:var(--rose);color:var(--mag);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:700;letter-spacing:1px}
+.cm h3{font-size:38px;line-height:1.1;color:var(--plum);margin:16px 0 12px}
+.cm p{color:#5d4359;font-size:16px;margin-bottom:24px}
+.cm .row{display:flex;gap:30px;margin-top:16px;font-size:14px;color:#7b5d76}
+.cm .row b{display:block;font-family:Cambria;font-size:26px;color:var(--plum)}
+/* stories */
+.stw{display:grid;grid-template-columns:1fr 1fr 1fr;gap:34px}
+.sc{border-top:3px solid var(--plum);padding-top:30px}
+.sc .qq{font-family:Cambria;font-size:28px;line-height:1.35;color:var(--plum);font-style:italic}
+.sc .tag{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:16px}
+.who{display:flex;gap:14px;align-items:center;margin-top:28px}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:Cambria;font-size:22px;color:#fff;flex:none}
+.who b{display:block;color:var(--plum)}
+.who span{font-size:14px;color:#7b5d76}
+.ba{display:flex;gap:10px;margin-top:22px}
+.ba div{flex:1;background:#fff;border-radius:16px;padding:14px 18px}
+.ba div small{font-size:12px;letter-spacing:2px;color:#7b5d76;text-transform:uppercase}
+.ba div b{display:block;font-family:Cambria;font-size:24px;color:var(--plum)}
+.ba div:last-child b{color:var(--mag)}
+/* mentor */
+.ment{background:var(--gold);border-radius:44px;display:grid;grid-template-columns:1fr 700px;overflow:hidden}
+.ment .bd{padding:80px}
+.ment h2{color:var(--plum)}
+.ment h2 em{color:#fff}
+.ment p{color:#4a2a12;margin:20px 0 30px;max-width:680px}
+.skills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.skills span{background:rgba(255,255,255,.55);border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px;color:var(--plum)}
+.mf{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:760px}
+.mf div{background:#fff;border-radius:14px;padding:16px 18px;color:#a08a9c}
+.ment .im{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:40px 40px 0 0}
+.ment .im div{border-radius:999px 999px 0 0;background-size:cover;background-position:center}
+/* events */
+.evg{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.ev{background:#fff;border-radius:30px;padding:38px;position:relative}
+.ev .dt{display:flex;gap:16px;align-items:baseline;border-bottom:1px solid #eedad3;padding-bottom:20px;margin-bottom:20px}
+.ev .dt b{font-family:Cambria;font-size:64px;line-height:1;color:var(--mag)}
+.ev .dt span{font-size:15px;font-weight:600;color:var(--plum);letter-spacing:2px;text-transform:uppercase}
+.ev h3{font-size:30px;line-height:1.15;color:var(--plum)}
+.ev p{color:#5d4359;font-size:16px;margin:10px 0 18px}
+.ev .lc{font-size:15px;color:var(--sage);font-weight:700}
+/* partners */
+.pts{display:flex;justify-content:space-between;align-items:center;padding:50px 0;border-top:1px solid #d9b9b3;border-bottom:1px solid #d9b9b3}
+.pts div{font-size:28px;color:#8a6a85}
+/* transparency */
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.tbox{background:#fff;border-radius:36px;padding:56px}
+.ring{display:flex;gap:40px;align-items:center;margin:30px 0}
+.donut{width:220px;height:220px;border-radius:50%;background:conic-gradient(var(--plum) 0 62%,var(--mag) 62% 80%,var(--gold) 80% 92%,var(--sage) 92% 100%);display:grid;place-items:center;flex:none}
+.donut div{width:130px;height:130px;border-radius:50%;background:#fff;display:grid;place-items:center;text-align:center;font-family:Cambria;font-size:34px;color:var(--plum);line-height:1.1}
+.donut small{display:block;font-family:"Segoe UI";font-size:12px;color:#7b5d76}
+.lg div{display:flex;justify-content:space-between;gap:30px;padding:10px 0;border-bottom:1px solid #f0e0da;font-size:16px;width:380px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:10px}
+.kpis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.kpis div{background:var(--blush);border-radius:20px;padding:20px}
+.kpis b{font-family:Cambria;font-size:40px;color:var(--plum);display:block;line-height:1.1}
+.kpis span{font-size:14px;color:#6b4a66}
+.rep{display:flex;align-items:center;gap:20px;padding:22px 0;border-bottom:1px solid #f0e0da}
+.rep .ic{width:56px;height:68px;border-radius:8px;background:var(--rose);color:var(--mag);display:grid;place-items:center;font-weight:800;font-size:13px}
+.rep b{display:block;color:var(--plum);font-size:19px}
+.rep span{font-size:14px;color:#7b5d76}
+.rep a{margin-left:auto;font-weight:700;color:var(--mag)}
+/* news */
+.nws{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.nw .im{height:320px;border-radius:28px;background-size:cover;background-position:center}
+.nw .m{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--sage);font-weight:700;margin-top:22px}
+.nw h3{font-size:32px;line-height:1.15;color:var(--plum);margin:8px 0}
+.nw p{color:#5d4359;font-size:16px}
+/* faq */
+.fq{display:grid;grid-template-columns:600px 1fr;gap:100px}
+.qa{padding:26px 0;border-bottom:1px solid #d9b9b3}
+.qa h4{font-family:Cambria;font-weight:400;font-size:28px;color:var(--plum);display:flex;justify-content:space-between}
+.qa h4:after{content:"+";color:var(--mag)}
+.qa.op h4:after{content:"−"}
+.qa p{color:#5d4359;margin-top:10px;max-width:880px}
+/* foot */
+footer{background:var(--ink);color:#d7b4cf;padding:100px 0 40px}
+.fc{text-align:center;padding-bottom:80px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fc h2{color:#fff;font-size:80px}
+.fc h2 em{color:var(--gold)}
+.fc .bn{font-size:28px;color:#f6b7cf;margin:16px 0 34px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.3fr;gap:60px;padding-top:70px}
+footer h5{color:#fff;font-size:16px;letter-spacing:3px;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+footer li{list-style:none;margin-bottom:9px;font-size:16px}
+.fb{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:70px;padding-top:28px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>Registered non-profit · NGO Affairs Bureau Reg. DEMO-3381 · <span class="bn">নারীর আয়, পরিবারের আলো</span></span><span>Donor care 09XXX-XXXXXX · <b>98.4% of seed grants recycled to the next woman</b></span></div></div>
+<nav><div class="wrap">
+ <div class="l"><a>About</a><a>Our model</a><a>Programs</a><a>Members' market</a></div>
+ <div class="logo"><b>Uddip<i>ta</i></b><small>WOMEN'S LIVELIHOOD TRUST</small></div>
+ <div class="r"><a>Stories</a><a>Mentor</a><a>Reports</a><a class="btn b-gold" style="padding:13px 28px">Donate</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <div class="over" style="color:var(--gold)">Training · seed grants · markets</div>
+  <h1>When a woman earns, a <em>whole family</em> rises.</h1>
+  <p class="lead">Uddipta helps rural and low-income women start and grow small businesses: tailoring, handloom, poultry, vegetable farming and small shops. We train, give a seed grant, and connect their products to buyers.</p>
+  <p class="bnl bn">উদ্দীপ্তা — নিজের পায়ে দাঁড়ানোর গল্প।</p>
+  <div class="ctas"><a class="btn b-gold">Fund a seed grant · ৳10,000</a><a class="btn b-ghost">How it works</a></div>
+ </div>
+ <div class="main"></div>
+ <div class="side">
+  <div class="sm"></div>
+  <div class="hstat"><b>27,600</b><span>women running their own business</span></div>
+  <div class="hstat2"><b>৳9,200</b><span>average monthly income after 2 years (from ৳2,100)</span></div>
+ </div>
+</div></header>
+<div class="mq"><div><span>Tailoring</span><i>✦</i><span class="bn">সেলাই</span><i>✦</i><span>Handloom</span><i>✦</i><span class="bn">তাঁত</span><i>✦</i><span>Nakshi kantha</span><i>✦</i><span>Poultry</span><i>✦</i><span class="bn">হাঁস-মুরগি</span><i>✦</i><span>Vegetable farming</span><i>✦</i><span>Small shops</span><i>✦</i><span class="bn">মুদি দোকান</span><i>✦</i><span>Digital skills</span><i>✦</i><span>Savings groups</span></div></div>
+
+<section class="sec" style="padding-bottom:60px"><div class="wrap">
+ <div class="imp">
+  <div><b>27.6<sup>k</sup></b><span>women entrepreneurs supported since 2009</span></div>
+  <div><b>4.4<sup>×</sup></b><span>average income growth after two years</span></div>
+  <div><b>1,140</b><span>savings groups run by members</span></div>
+  <div><b>98<sup>%</sup></b><span>seed grants repaid into the revolving fund</span></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap model">
+ <div class="intro">
+  <div class="over">Our model</div>
+  <h2>Train. Fund. <em>Sell.</em></h2>
+  <p>A grant alone rarely changes a life. Our members get six months of training, a small seed grant, and help reaching buyers. When the business is stable, they pay the grant back into the fund so the next woman can start.</p>
+  <p class="bn" style="font-size:22px;color:var(--plum);margin-top:20px">একজনের ফেরত দেওয়া টাকায় শুরু হয় আরেকজনের ব্যবসা।</p>
+  <a class="btn b-plum" style="margin-top:30px">Read our approach →</a>
+ </div>
+ <div class="steps">
+  <div class="step"><div class="arch" style="background-image:url(img/tailor.jpg)"><div class="no">1</div></div><h3>Train</h3><div class="bn">প্রশিক্ষণ</div><p>Six months of skills, bookkeeping, pricing and mobile banking, in groups of 25 women.</p></div>
+  <div class="step"><div class="arch" style="background-image:url(img/farmer.jpg);background-position:55% center"><div class="no">2</div></div><h3>Fund</h3><div class="bn">মূলধন</div><p>A seed grant of ৳10,000–৳30,000 for a sewing machine, loom, chicks or shop stock.</p></div>
+  <div class="step"><div class="arch" style="background-image:url(img/market.jpg)"><div class="no">3</div></div><h3>Sell</h3><div class="bn">বাজার</div><p>Our buyers' network, monthly haat fairs and an online shop bring steady orders.</p></div>
+ </div>
+</div></section>
+
+<section class="sec progs"><div class="wrap">
+ <div class="ph"><div><div class="over">Programs & causes</div><h2>Where your gift <em>goes to work</em></h2></div><p>Each program shows how much we need this year and how much has been raised so far.</p></div>
+ <div class="pg" id="pg"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="ph"><div><div class="over">Members' market</div><h2>Buy from the women <em>you support</em></h2></div><p>Every sale goes straight to the maker, minus a 10% fee that pays for packaging and delivery. <span class="bn">সরাসরি কারিগরের কাছ থেকে।</span></p></div>
+ <div class="mk">
+  <div class="prod"><div class="im" style="background-image:url(img/hoop.jpg)"><span>Hand-embroidered</span></div><h3>Nakshi cushion cover</h3><div class="by">by the Jamalpur kantha group</div><div class="pr"><b>৳850</b><a>Add to bag</a></div></div>
+  <div class="prod"><div class="im" style="background-image:url(img/loom.jpg)"><span>Handloom</span></div><h3>Cotton gamchha, set of 2</h3><div class="by">by M. Akter, Tangail</div><div class="pr"><b>৳620</b><a>Add to bag</a></div></div>
+  <div class="prod"><div class="im" style="background-image:url(img/thread.jpg)"><span>Craft kit</span></div><h3>Kantha starter kit</h3><div class="by">by the Sherpur stitch circle</div><div class="pr"><b>৳1,200</b><a>Add to bag</a></div></div>
+  <div class="prod"><div class="im" style="background-image:url(img/weave3.jpg)"><span>Made to order</span></div><h3>Handwoven table runner</h3><div class="by">by R. Khatun, Sirajganj</div><div class="pr"><b>৳1,450</b><a>Add to bag</a></div></div>
+ </div>
+</div></section>
+
+<section class="sec don"><div class="wrap">
+ <div>
+  <div class="over" style="color:var(--gold)">Donate</div>
+  <h2>One seed grant. <em>Many women.</em></h2>
+  <p style="color:#e6cde0;margin-top:22px;max-width:640px">Because members repay their grant into our revolving fund, a single ৳10,000 gift is used again and again. On average, each grant has now helped 3.2 women start a business.</p>
+  <div class="loop"><div><b>৳10,000</b><span>Your seed grant to a tailor</span></div><div><b>18 mo</b><span>She repays in small instalments</span></div><div><b>3.2×</b><span>Women helped by the same taka</span></div></div>
+ </div>
+ <div class="fm">
+  <h3>Give to Uddipta</h3>
+  <div class="sub">Choose a gift. You will get an SMS receipt and a yearly impact letter.</div>
+  <div class="tg"><span class="on">One-time</span><span>Monthly</span><span>Zakat</span><span>In memory of</span></div>
+  <div class="ams">
+   <div><b>৳1,000</b><span>Training kit</span></div>
+   <div><b>৳3,500</b><span>20 chicks & feed</span></div>
+   <div class="on"><b>৳10,000</b><span>Seed grant</span></div>
+   <div><b>৳18,000</b><span>Sewing machine</span></div>
+  </div>
+  <div class="fl"><div style="color:var(--plum)">Program: Where most needed ▾</div><div>Other amount (৳)</div><div>Full name</div><div>Mobile 01XXX-XXXXXX</div></div>
+  <div class="pm"><span class="on">bKash</span><span>Nagad</span><span>Card</span></div>
+  <a class="btn b-mag">Give ৳10,000</a>
+  <div class="fine">Tax rebate certificate available · Secure payment</div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="ph"><div><div class="over">Active campaigns</div><h2>Open <em>right now</em></h2></div><a class="btn b-plum">See all campaigns</a></div>
+ <div class="cmp">
+  <div class="cm"><div class="im" style="background-image:url(img/factory.jpg);background-position:30% center"></div><div class="bd"><span class="k">ENDS 31 DEC</span><h3>100 sewing machines for Gazipur women</h3><p>For women who left factory work and want to run their own tailoring shop at home.</p><div class="bar"><i style="width:71%"></i></div><div class="row"><div><b>৳12,78,000</b>raised</div><div><b>৳18,00,000</b>goal</div><div><b>612</b>donors</div></div></div></div>
+  <div class="cm"><div class="im" style="background-image:url(img/rice.jpg);background-position:8% center"></div><div class="bd"><span class="k">ENDS 15 FEB</span><h3>Climate-smart farming for 400 women</h3><p>Saline-tolerant seed, raised vegetable beds and training for coastal women farmers.</p><div class="bar"><i style="width:38%"></i></div><div class="row"><div><b>৳9,12,000</b>raised</div><div><b>৳24,00,000</b>goal</div><div><b>301</b>donors</div></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="ph"><div><div class="over">Stories from the field</div><h2>In <em>their</em> words</h2></div><p>Shared with permission. We use initials to protect members' privacy.</p></div>
+ <div class="stw">
+  <div class="sc"><div class="tag">Tailoring · Gazipur</div><div class="qq">“I sewed for a factory for eleven years. Now I have two machines, two girls working with me, and my own sign on the door.”</div><div class="who"><div class="av" style="background:var(--mag)">SB</div><div><b>S. Begum</b><span>Member since 2021</span></div></div><div class="ba"><div><small>Before</small><b>৳3,000/mo</b></div><div><small>Now</small><b>৳14,500/mo</b></div></div></div>
+  <div class="sc"><div class="tag">Poultry · Rangpur</div><div class="qq">“The training taught me to keep accounts in a notebook. That is how I knew which hens made a profit.”</div><div class="who"><div class="av" style="background:var(--sage)">NA</div><div><b>N. Akter</b><span>Member since 2022</span></div></div><div class="ba"><div><small>Before</small><b>৳1,800/mo</b></div><div><small>Now</small><b>৳8,200/mo</b></div></div></div>
+  <div class="sc"><div class="tag">Grocery shop · Bhola</div><div class="qq">“My daughter does the bKash for customers. People now come to my shop because they trust a woman running it.”</div><div class="who"><div class="av" style="background:var(--gold)">FK</div><div><b>F. Khatun</b><span>Member since 2020</span></div></div><div class="ba"><div><small>Before</small><b>৳0</b></div><div><small>Now</small><b>৳11,000/mo</b></div></div></div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:120px"><div class="wrap">
+ <div class="ment">
+  <div class="bd">
+   <div class="over" style="color:var(--plum)">Volunteer as a mentor</div>
+   <h2>Share what you know, <em>one hour a week.</em></h2>
+   <p>Accountants, designers, shop owners and marketers: our members need your advice on pricing, photos, Facebook selling and bookkeeping. Mentoring is done by phone or video. <span class="bn">মেন্টর হিসেবে যুক্ত হোন।</span></p>
+   <div class="skills"><span>Bookkeeping</span><span>Product photos</span><span>Facebook & online selling</span><span>Design & packaging</span><span>Legal & trade licence</span><span>English for export</span></div>
+   <div class="mf"><div>Full name</div><div>Mobile number</div><div>Your skill ▾</div><div>Hours per month ▾</div></div>
+   <a class="btn b-plum" style="margin-top:20px">Apply to mentor →</a>
+  </div>
+  <div class="im"><div style="background-image:url(img/smile.jpg)"></div><div style="background-image:url(img/stall.jpg);margin-top:80px"></div></div>
+ </div>
+</div></section>
+
+<section class="sec progs"><div class="wrap">
+ <div class="ph"><div><div class="over">Events</div><h2>Meet the makers</h2></div><a class="btn b-plum">All events</a></div>
+ <div class="evg">
+  <div class="ev"><div class="dt"><b>19</b><span>December · Fri</span></div><h3>Uddipta Winter Haat 2026</h3><p>Two-day fair with 120 member stalls: kantha, handloom, pitha, pickles and more.</p><div class="lc">Dhanmondi · Free entry</div></div>
+  <div class="ev"><div class="dt"><b>11</b><span>January · Sun</span></div><h3>Mentor orientation</h3><p>Two hours online for new mentors: how our members work and what they need.</p><div class="lc">Online · Zoom</div></div>
+  <div class="ev"><div class="dt"><b>08</b><span>March · Sun</span></div><h3>Women's Day: Her Business Awards</h3><p>Ten members honoured for growth, hiring other women and community leadership.</p><div class="lc">Gulshan · Invitation & tickets ৳1,500</div></div>
+ </div>
+</div></section>
+
+<section style="padding:90px 0"><div class="wrap">
+ <div class="over" style="text-align:center">Partners & buyers</div>
+ <div class="pts">
+  <div style="font-family:Georgia;font-style:italic">Aranya Lane</div>
+  <div style="font-family:Bahnschrift;letter-spacing:4px;font-weight:700">TANTUBAY</div>
+  <div style="font-family:'Arial Black'">sutora</div>
+  <div style="font-family:Cambria;font-weight:700">Padma Mutual</div>
+  <div style="font-family:'Segoe UI';font-weight:300;letter-spacing:6px">KHOLA HAAT</div>
+  <div style="font-family:Impact;letter-spacing:1px">MEGHLA RETAIL</div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:30px"><div class="wrap">
+ <div class="ph"><div><div class="over">Transparency</div><h2>Open books, <em>always</em></h2></div><p>Independent audit every year. Our revolving fund is reported separately so donors can see repayments.</p></div>
+ <div class="tr">
+  <div class="tbox">
+   <h3 style="font-size:34px;color:var(--plum)">How we spent 2025's funds</h3>
+   <div class="ring"><div class="donut"><div>৳8.6<small>crore total</small></div></div>
+    <div class="lg"><div><span><i style="background:var(--plum)"></i>Seed grants & equipment</span><b>62%</b></div><div><span><i style="background:var(--mag)"></i>Training & mentors</span><b>18%</b></div><div><span><i style="background:var(--gold)"></i>Market access</span><b>12%</b></div><div><span><i style="background:var(--sage)"></i>Admin & fundraising</span><b>8%</b></div></div></div>
+   <div class="kpis"><div><b>98.4%</b><span>grant repayment</span></div><div><b>৳3.1 cr</b><span>in revolving fund</span></div><div><b>14</b><span>district offices</span></div></div>
+  </div>
+  <div class="tbox">
+   <h3 style="font-size:34px;color:var(--plum)">Reports & policies</h3>
+   <div class="rep"><div class="ic">PDF</div><div><b>Annual Report 2025</b><span>56 pages · English & Bangla</span></div><a>Download</a></div>
+   <div class="rep"><div class="ic">PDF</div><div><b>Audited Financial Statements 2025</b><span>Independent auditor's report</span></div><a>Download</a></div>
+   <div class="rep"><div class="ic">XLS</div><div><b>Revolving Fund Ledger, Q3 2026</b><span>Grants out, repayments in</span></div><a>Download</a></div>
+   <div class="rep"><div class="ic">PDF</div><div><b>Member Income Study 2026</b><span>Survey of 2,400 members</span></div><a>Download</a></div>
+   <div class="rep" style="border:0"><div class="ic">PDF</div><div><b>Safeguarding & Complaints Policy</b><span>Updated May 2026</span></div><a>Download</a></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="ph"><div><div class="over">News & blog</div><h2>From the trust</h2></div><a class="btn b-plum">All articles</a></div>
+ <div class="nws">
+  <div class="nw"><div class="im" style="background-image:url(img/market.jpg)"></div><div class="m">Market · 30 Nov 2026</div><h3>How 40 members started selling on Facebook in one month</h3><p>Phone photos, clear prices and a shared delivery partner.</p></div>
+  <div class="nw"><div class="im" style="background-image:url(img/rice.jpg)"></div><div class="m">Climate · 12 Nov 2026</div><h3>Saline soil, new seeds: notes from Satkhira</h3><p>What coastal women farmers are changing as the land gets saltier.</p></div>
+  <div class="nw"><div class="im" style="background-image:url(img/loom2.jpg)"></div><div class="m">Research · 28 Oct 2026</div><h3>Our 2026 income study: what grew and what didn't</h3><p>Honest numbers from 2,400 members across 14 districts.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap fq">
+ <div><div class="over">FAQ</div><h2>Good <em>questions</em></h2><p style="color:#5d4359;margin:20px 0 30px">Need help with a donation? Call 09XXX-XXXXXX or email give@uddipta.org.bd</p><a class="btn b-mag">Contact us</a></div>
+ <div>
+  <div class="qa op"><h4>Is a seed grant a loan?</h4><p>It is a grant with a promise: once her business is stable, a member pays it back in small, interest-free instalments into the revolving fund for the next woman. No interest, no penalties.</p></div>
+  <div class="qa"><h4>Can I donate by bKash or Nagad?</h4></div>
+  <div class="qa"><h4>Who decides which women receive grants?</h4></div>
+  <div class="qa"><h4>Do you accept Zakat?</h4></div>
+  <div class="qa"><h4>Can my company buy products in bulk for gifts?</h4></div>
+  <div class="qa"><h4>How do I get a tax rebate certificate?</h4></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fc"><h2>Help her <em>start</em> today.</h2><p class="bn">আজই একজন নারীর স্বপ্নের পাশে দাঁড়ান।</p><a class="btn b-gold" style="font-size:20px;padding:22px 44px">Fund a seed grant</a></div>
+ <div class="fg">
+  <div><div class="logo" style="text-align:left"><b style="color:#fff">Uddip<i>ta</i></b><small>WOMEN'S LIVELIHOOD TRUST</small></div><p style="margin-top:20px;font-size:16px">House 00, Road 00, Lalmatia, Dhaka 1207<br>09XXX-XXXXXX · hello@uddipta.org.bd</p></div>
+  <div><h5>Programs</h5><ul><li>Tailoring</li><li>Handloom & kantha</li><li>Poultry & farming</li><li>Small shops</li><li>Savings groups</li></ul></div>
+  <div><h5>Get involved</h5><ul><li>Donate</li><li>Mentor</li><li>Members' market</li><li>Corporate gifting</li><li>Events</li></ul></div>
+  <div><h5>Trust</h5><ul><li>About us</li><li>Board</li><li>Reports</li><li>Safeguarding</li><li>Careers</li></ul></div>
+  <div><h5>Newsletter</h5><p style="font-size:16px">Stories and numbers, once a month.</p><div style="display:flex;margin-top:14px;background:rgba(255,255,255,.08);border-radius:999px;padding:6px"><span style="flex:1;padding:11px 16px;color:#a88aa2">Email address</span><b style="background:var(--gold);color:var(--plum);border-radius:999px;padding:11px 22px">Join</b></div></div>
+ </div>
+ <div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refunds</span><span>Facebook · Instagram · LinkedIn</span></div>
+</div></footer>
+<script>
+const G=[["tailor","Tailoring","Machines & tailoring skills","Sewing machine, 6-month course and first fabric stock for women in Gazipur and Narayanganj.",71,"৳21,30,000","৳30,00,000"],
+["loom2","Handloom","Revive the family loom","Repairs, yarn and design training for women weavers in Tangail and Sirajganj.",54,"৳8,10,000","৳15,00,000"],
+["farmer","Farming","Women farmers' cooperatives","Seed, tools and shared irrigation for 30 women-led farming groups.",46,"৳11,50,000","৳25,00,000"],
+["embroid","Kantha","Nakshi kantha circles","Thread, fabric and design support for 900 embroiderers in Jamalpur and Sherpur.",82,"৳6,56,000","৳8,00,000"],
+["market","Small shops","Grocery & tea stalls","Starter stock and a weighing scale for women opening shops in their village.",63,"৳9,45,000","৳15,00,000"],
+["hoop","Savings","Savings groups","Ledgers, lockboxes and training for new women's savings groups.",88,"৳3,52,000","৳4,00,000"]];
+document.getElementById('pg').innerHTML=G.map(g=>`<div class="pcard"><div class="arch" style="background-image:url(img/${g[0]}.jpg)"></div><div><div class="k">${g[1]}</div><h3>${g[2]}</h3><p>${g[3]}</p><div class="bar"><i style="width:${g[4]}%"></i></div><div class="nums"><span><b>${g[5]}</b> raised</span><span>${g[4]}% of ${g[6]}</span></div></div></div>`).join('');
+</script>
+</body>
+</html>

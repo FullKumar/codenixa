@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Itkath Studio | Architecture & Interiors, Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#e4e1da;color:#141414;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.o{color:#e5431b}
+section{padding:110px 0}
+.rule{border-top:2px solid #141414}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;padding-top:22px;margin-bottom:60px}
+.sh .no{font-size:16px;font-weight:700;letter-spacing:.08em}
+.sh .no span{color:#e5431b}
+.sh h2{font-size:84px;line-height:.95;letter-spacing:-.045em;font-weight:700}
+.sh h2 i{font-style:normal;color:#8c877d}
+.sh p{max-width:760px;font-size:20px;color:#4a4740;margin-top:20px}
+.btn{display:inline-block;padding:18px 30px;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;border:2px solid #141414}
+.btn.k{background:#141414;color:#e4e1da}
+.btn.r{background:#e5431b;color:#fff;border-color:#e5431b}
+/* nav */
+nav{padding:26px 0;border-bottom:2px solid #141414}
+nav .wrap{display:grid;grid-template-columns:300px 1fr 300px;align-items:center}
+.logo{font-size:30px;font-weight:700;letter-spacing:-.04em;display:flex;align-items:center;gap:12px}
+.logo i{width:30px;height:30px;background:#e5431b;display:block}
+nav ul{display:flex;justify-content:center;gap:44px;list-style:none;font-size:15px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+nav .r2{text-align:right;font-size:15px}
+/* hero */
+.hero{padding:50px 0 0}
+.hero .top{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:end}
+.hero h1{font-size:250px;line-height:.82;letter-spacing:-.07em;font-weight:700}
+.hero h1 span{color:#e5431b}
+.hero .side{padding-bottom:20px;font-size:19px;color:#3a3832}
+.hero .side b{display:block;font-size:24px;color:#141414;margin-bottom:8px}
+.hero .side .bn{font-size:20px;color:#e5431b;margin-top:14px}
+.hero .img{height:780px;margin-top:64px;position:relative}
+.hero .img .cap{position:absolute;left:0;bottom:0;background:#e4e1da;padding:22px 30px 0 0;display:flex;gap:50px;font-size:15px}
+.hero .img .cap b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#8c877d}
+.hero .img .badge{position:absolute;right:30px;top:30px;background:#e5431b;color:#fff;padding:18px 22px;font-weight:700;font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+.figs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:2px solid #141414;margin-top:0}
+.figs div{padding:34px 0 34px 0;border-right:1px solid #b9b4a9;padding-left:30px}
+.figs div:first-child{padding-left:0}
+.figs div:last-child{border:none}
+.figs b{font-size:64px;letter-spacing:-.05em;line-height:1;display:block}
+.figs span{font-size:15px;color:#5d594f}
+/* about */
+.about .grid{display:grid;grid-template-columns:200px 1fr 640px;gap:40px}
+.about .lead{font-size:40px;line-height:1.18;letter-spacing:-.02em;font-weight:700}
+.about .lead i{font-style:normal;color:#e5431b}
+.about .txt{columns:2;column-gap:40px;margin-top:36px;font-size:18px;color:#4a4740}
+.about .pic{height:560px;position:relative}
+.about .pic .who{position:absolute;left:0;right:0;bottom:0;background:#141414;color:#e4e1da;padding:22px 26px;display:flex;align-items:center;gap:18px}
+.about .pic .who i{width:60px;height:60px;border-radius:50%;background:#e5431b;color:#fff;font-style:normal;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.about .pic .who b{display:block;font-size:20px}
+.about .pic .who span{font-size:14px;color:#a8a397}
+.about .bn{font-size:22px;color:#e5431b;margin-top:26px}
+/* skills */
+.skills{background:#141414;color:#e4e1da}
+.skills .rule{border-color:#e4e1da}
+.skills .sh h2 i{color:#6d695f}
+.skills .sh p{color:#a8a397}
+.sk{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #3a3832}
+.sk div{padding:34px 30px 34px 0;border-right:1px solid #3a3832}
+.sk div+div{padding-left:30px}
+.sk div:last-child{border:none}
+.sk h4{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#e5431b;margin-bottom:18px}
+.sk li{list-style:none;padding:9px 0;border-bottom:1px solid #2a2824;font-size:18px;display:flex;justify-content:space-between}
+.sk li span{color:#6d695f;font-size:15px}
+/* works */
+.wgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:30px}
+.wk .im{overflow:hidden;position:relative}
+.wk .im .n{position:absolute;left:0;top:0;background:#e5431b;color:#fff;font-weight:700;padding:10px 14px;font-size:15px}
+.wk .mt{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;border-top:2px solid #141414;margin-top:16px}
+.wk .mt b{font-size:28px;letter-spacing:-.02em}
+.wk .mt span{font-size:15px;color:#5d594f;text-align:right}
+.wk .mt small{display:block;font-size:13px;color:#8c877d;letter-spacing:.1em;text-transform:uppercase}
+.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}
+/* index */
+.idx{margin-top:80px}
+.idx .row{display:grid;grid-template-columns:80px 1fr 260px 220px 160px 120px;padding:18px 0;border-bottom:1px solid #b9b4a9;font-size:17px;align-items:center}
+.idx .row.h{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8c877d;border-bottom:2px solid #141414}
+.idx .row b{font-size:22px;letter-spacing:-.01em}
+.idx .row .st{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* case */
+.case{background:#d6d2c9}
+.cs{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cs .big{height:820px}
+.cs .right{display:grid;grid-template-rows:auto 1fr;gap:30px}
+.cs .stack{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cs .stack div{height:380px}
+.cs .txt h3{font-size:46px;letter-spacing:-.03em;line-height:1.05}
+.cs .txt p{font-size:18px;color:#4a4740;margin-top:16px}
+.plan{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #141414}
+.plan div{padding:18px 18px 0 0}
+.plan b{font-size:40px;letter-spacing:-.04em;display:block;line-height:1}
+.plan span{font-size:14px;color:#5d594f}
+.drawing{margin-top:30px;height:372px;border:2px solid #141414;position:relative;background:repeating-linear-gradient(0deg,transparent 0 39px,#c6c1b6 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,#c6c1b6 39px 40px)}
+.drawing div{position:absolute;border:3px solid #141414;background:rgba(228,225,218,.85);font-size:12px;font-weight:700;letter-spacing:.08em;padding:8px;text-transform:uppercase}
+.drawing .cy{background:#e5431b;border-color:#e5431b;color:#fff}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #141414}
+.sv{padding:40px 40px 44px 0;border-right:1px solid #b9b4a9}
+.sv+.sv{padding-left:40px}
+.sv:last-child{border:none}
+.sv .k{font-size:14px;font-weight:700;letter-spacing:.14em;color:#e5431b}
+.sv h3{font-size:38px;letter-spacing:-.03em;line-height:1.05;margin:12px 0 4px}
+.sv .bn{font-size:18px;color:#5d594f}
+.sv .pr{font-size:62px;letter-spacing:-.05em;font-weight:700;margin:26px 0 0;line-height:1}
+.sv .pr small{font-size:17px;letter-spacing:0;font-weight:400;color:#5d594f}
+.sv .unit{font-size:15px;color:#5d594f;margin-top:6px}
+.sv ul{list-style:none;margin:26px 0 30px}
+.sv li{padding:10px 0;border-bottom:1px solid #c6c1b6;font-size:16px}
+.sv li:before{content:"—";color:#e5431b;margin-right:12px}
+.sv.hl{background:#141414;color:#e4e1da;padding-left:40px}
+.sv.hl .bn,.sv.hl .unit,.sv.hl .pr small{color:#a8a397}
+.sv.hl li{border-color:#3a3832}
+.note{margin-top:30px;font-size:15px;color:#5d594f;display:flex;justify-content:space-between;border-top:1px solid #b9b4a9;padding-top:18px}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:2px solid #141414}
+.pstep{padding:30px 26px 0 0;position:relative}
+.pstep+.pstep{padding-left:26px;border-left:1px solid #b9b4a9}
+.pstep .n{font-size:110px;letter-spacing:-.06em;font-weight:700;line-height:.9;color:#c6c1b6}
+.pstep:nth-child(3) .n{color:#e5431b}
+.pstep h4{font-size:22px;margin:20px 0 8px;letter-spacing:-.01em}
+.pstep p{font-size:15px;color:#5d594f}
+.pstep .bn{font-size:15px;color:#e5431b;margin-top:8px}
+.pstep .wk{display:block;margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+/* exp */
+.exp .grid{display:grid;grid-template-columns:1fr 560px;gap:80px}
+.yr{display:grid;grid-template-columns:180px 1fr 200px;padding:26px 0;border-bottom:1px solid #b9b4a9;align-items:baseline}
+.yr:first-child{border-top:2px solid #141414}
+.yr .y{font-size:34px;letter-spacing:-.04em;font-weight:700}
+.yr h4{font-size:24px;letter-spacing:-.01em}
+.yr p{font-size:16px;color:#5d594f}
+.yr .pl{text-align:right;font-size:14px;color:#8c877d;letter-spacing:.06em;text-transform:uppercase}
+.aw{background:#141414;color:#e4e1da;padding:40px}
+.aw h4{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#e5431b;margin-bottom:20px}
+.aw div{padding:16px 0;border-bottom:1px solid #3a3832;display:grid;grid-template-columns:80px 1fr;font-size:17px}
+.aw div span{color:#a8a397}
+.aw .im{height:260px;margin-top:30px;padding:0;border:none;display:block}
+/* clients */
+.clients{padding:70px 0;border-top:2px solid #141414;border-bottom:2px solid #141414}
+.clients .wrap{display:grid;grid-template-columns:200px repeat(6,1fr);align-items:center;gap:20px}
+.clients .t{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#8c877d;font-weight:700}
+.clients span{font-size:26px;text-align:center;color:#3a3832}
+/* testimonials */
+.tq{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+.q{border-top:2px solid #141414;padding-top:26px}
+.q p{font-size:22px;line-height:1.4;letter-spacing:-.01em}
+.q.big p{font-size:38px;line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.q .who{display:flex;gap:14px;align-items:center;margin-top:28px}
+.q .who i{width:52px;height:52px;background:#141414;color:#e4e1da;font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:17px}
+.q.big .who i{background:#e5431b}
+.q .who b{display:block}
+.q .who span{font-size:14px;color:#5d594f}
+/* journal */
+.jr{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.jr .im{height:300px}
+.jr .d{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#e5431b;font-weight:700;margin:18px 0 8px}
+.jr h4{font-size:24px;letter-spacing:-.02em;line-height:1.15}
+.jr p{font-size:15px;color:#5d594f;margin-top:8px}
+/* contact */
+.contact{background:#e5431b;color:#fff}
+.contact .grid{display:grid;grid-template-columns:1fr 860px;gap:90px}
+.contact h2{font-size:120px;line-height:.88;letter-spacing:-.06em}
+.contact .l{font-size:20px;margin-top:30px;max-width:620px}
+.contact .bn{font-size:24px;margin-top:16px}
+.contact .inf{margin-top:50px;border-top:2px solid #fff}
+.contact .inf div{display:grid;grid-template-columns:160px 1fr;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.45);font-size:18px}
+.contact .inf span{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.8;padding-top:4px}
+.cf{background:#e4e1da;color:#141414;padding:50px}
+.cf h3{font-size:30px;letter-spacing:-.02em;margin-bottom:26px}
+.cf .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cf label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#5d594f;margin-bottom:6px}
+.cf .f{border-bottom:2px solid #141414;padding:10px 0;font-size:18px;color:#8c877d;margin-bottom:24px}
+.cf .f.v{color:#141414}
+.cf .ops{display:flex;gap:10px;margin-bottom:24px;flex-wrap:wrap}
+.cf .ops span{border:2px solid #141414;padding:9px 16px;font-size:14px;font-weight:700}
+.cf .ops span.on{background:#141414;color:#e4e1da}
+/* footer */
+footer{background:#141414;color:#a8a397;padding:90px 0 40px}
+footer .g{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px}
+footer .big{font-size:150px;letter-spacing:-.07em;font-weight:700;line-height:.85;color:#e4e1da}
+footer .big span{color:#e5431b}
+footer h5{color:#e4e1da;font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+footer li{list-style:none;padding:4px 0;font-size:16px}
+footer .bot{display:flex;justify-content:space-between;margin-top:70px;border-top:1px solid #3a3832;padding-top:26px;font-size:15px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><i></i>itkath studio</div>
+  <ul><li>Projects</li><li>Studio</li><li>Services</li><li>Process</li><li>Journal</li><li>Contact</li></ul>
+  <div class="r2">Banani, Dhaka · <b>09XXX-XXXXXX</b></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <h1>Brick,<br>light &amp; <span>air.</span></h1>
+    <div class="side"><b>Farhana Mostafa, Architect</b>Itkath Studio designs homes, small schools and workplaces for Bangladesh's climate: deep shade, cross breeze, local brick and honest concrete.<p class="bn">ইট আর কাঠে, আলো-বাতাসের ঘর।</p></div>
+  </div>
+  <div class="img"><img src="img/h2.jpg" alt=""><div class="badge">Featured · Nirjhor House</div>
+    <div class="cap"><div><b>Project</b>Nirjhor House</div><div><b>Location</b>Purbachal, Dhaka</div><div><b>Area</b>6,200 sq ft</div><div><b>Year</b>2026</div></div>
+  </div>
+  <div class="figs">
+    <div><b>14</b><span>years in practice</span></div>
+    <div><b>86</b><span>projects completed</span></div>
+    <div><b>1.2M</b><span>sq ft designed</span></div>
+    <div><b>9</b><span>districts built in</span></div>
+    <div><b>32%</b><span>avg energy saving vs. typical</span></div>
+  </div>
+</div></header>
+
+<section class="about"><div class="wrap">
+  <div class="rule"></div>
+  <div class="grid" style="padding-top:22px">
+    <div class="sh" style="display:block;padding:0;margin:0"><div class="no"><span>01</span> / Studio</div></div>
+    <div>
+      <p class="lead">We design buildings that stay <i>cool without asking for much</i>: verandas, courtyards and brick screens that work with Dhaka's heat and monsoon instead of fighting them.</p>
+      <div class="txt"><p>Itkath (ইটকাঠ, "brick and timber") was founded in 2012 by architect Farhana Mostafa after eight years in larger firms. The studio is a team of seven architects and one model-maker, working from a converted rooftop in Banani.</p><p style="margin-top:14px">We take on a small number of projects each year and stay involved from the first sketch to the last site visit. Every building starts with a physical model, a sun study and a long conversation with the people who will live or work in it.</p></div>
+      <p class="bn">প্রতিটি নকশা শুরু হয় মানুষের কথা শুনে।</p>
+    </div>
+    <div class="pic"><img src="img/m1.jpg" alt=""><div class="who"><i>FM</i><div><b>Farhana Mostafa</b><span>Principal architect · B.Arch, M.Arch · IAB member</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="skills"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>02</span> / Skills</div><div><h2>Tools &amp; <i>expertise</i></h2><p>From hand sketches and foam models to BIM coordination and site supervision.</p></div></div>
+  <div class="sk">
+    <div><h4>Design</h4><ul><li>Climate-responsive design<span>core</span></li><li>Residential<span>40+</span></li><li>Institutional<span>18</span></li><li>Interior architecture<span>22</span></li><li>Landscape<span>12</span></li></ul></div>
+    <div><h4>Software</h4><ul><li>Revit / BIM<span>daily</span></li><li>Rhino + Grasshopper<span>daily</span></li><li>AutoCAD<span>daily</span></li><li>Enscape renders<span>weekly</span></li><li>Ladybug sun studies<span>weekly</span></li></ul></div>
+    <div><h4>Materials</h4><ul><li>Exposed brick<span>signature</span></li><li>Fair-face concrete<span>●●●</span></li><li>Bamboo &amp; timber<span>●●●</span></li><li>Terracotta jaali<span>●●●</span></li><li>Lime plaster<span>●●</span></li></ul></div>
+    <div><h4>Delivery</h4><ul><li>RAJUK approvals<span>✓</span></li><li>Structural coordination<span>✓</span></li><li>Cost planning<span>✓</span></li><li>Site supervision<span>✓</span></li><li>Hand-over manuals<span>✓</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="works"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>03</span> / Projects</div><div><h2>Selected <i>work</i></h2></div></div>
+  <div class="wgrid">
+    <div class="wk c7"><div class="im" style="height:620px"><img src="img/h3.jpg" alt=""><span class="n">01</span></div><div class="mt"><b>Chhayabithi Residence</b><span><small>Residential</small>Dhanmondi · 2025</span></div></div>
+    <div class="wk c5"><div class="im" style="height:620px"><img src="img/b2.jpg" alt=""><span class="n">02</span></div><div class="mt"><b>Jaali Office</b><span><small>Workplace</small>Tejgaon · 2024</span></div></div>
+    <div class="wk c4"><div class="im" style="height:520px"><img src="img/s4.jpg" alt=""><span class="n">03</span></div><div class="mt"><b>Light-well Stair</b><span><small>Interior</small>Gulshan · 2024</span></div></div>
+    <div class="wk c4"><div class="im" style="height:520px"><img src="img/b5.jpg" alt=""><span class="n">04</span></div><div class="mt"><b>Kolapata Apartments</b><span><small>Multi-family</small>Bashundhara · 2023</span></div></div>
+    <div class="wk c4"><div class="im" style="height:520px"><img src="img/s2.jpg" alt=""><span class="n">05</span></div><div class="mt"><b>Shamuk Library</b><span><small>Institutional</small>Sylhet · 2023</span></div></div>
+    <div class="wk c8"><div class="im" style="height:560px"><img src="img/h1.jpg" alt=""><span class="n">06</span></div><div class="mt"><b>Khamarbari Farmhouse (on site)</b><span><small>Residential</small>Gazipur · 2026</span></div></div>
+    <div class="wk c4"><div class="im" style="height:560px"><img src="img/i1.jpg" alt=""><span class="n">07</span></div><div class="mt"><b>Ivory Flat</b><span><small>Interior</small>Uttara · 2025</span></div></div>
+  </div>
+  <div class="idx">
+    <div class="row h"><span>No.</span><span>Project</span><span>Type</span><span>Location</span><span>Area</span><span>Status</span></div>
+    <div class="row"><span>08</span><b>Shishu Pathshala School</b><span>Institutional</span><span>Kurigram</span><span>14,000 sq ft</span><span class="st o">Built</span></div>
+    <div class="row"><span>09</span><b>Ghatla Riverside Café</b><span>Hospitality</span><span>Narayanganj</span><span>3,400 sq ft</span><span class="st o">Built</span></div>
+    <div class="row"><span>10</span><b>Bokul Courtyard Houses</b><span>Residential</span><span>Rajshahi</span><span>9,800 sq ft</span><span class="st">On site</span></div>
+    <div class="row"><span>11</span><b>Tilottoma Clinic</b><span>Healthcare</span><span>Mymensingh</span><span>11,200 sq ft</span><span class="st">Design</span></div>
+  </div>
+</div></section>
+
+<section class="case"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>04</span> / Case study</div><div><h2>Chhayabithi: a house <i>that breathes</i></h2></div></div>
+  <div class="cs">
+    <div class="big"><img src="img/s3.jpg" alt=""></div>
+    <div class="right">
+      <div class="txt">
+        <h3>Five floors, one family, no AC needed in the day rooms for eight months a year.</h3>
+        <p>The client's old house on the same Dhanmondi plot was dark and hot. We turned the plan inside out: a narrow central light-well pulls hot air up and out, brick jaali screens shade the west face, and every bedroom gets cross ventilation. The concrete stair doubles as a thermal chimney.</p>
+        <div class="plan"><div><b>5</b><span>floors</span></div><div><b>7,400</b><span>sq ft built</span></div><div><b>-4.5°C</b><span>indoor vs. street</span></div><div><b>38%</b><span>lower power bills</span></div></div>
+        <div class="drawing">
+          <div style="left:40px;top:40px;width:240px;height:280px">Living</div>
+          <div class="cy" style="left:280px;top:80px;width:80px;height:200px">Light well</div>
+          <div style="left:360px;top:40px;width:200px;height:120px">Kitchen</div>
+          <div style="left:360px;top:160px;width:200px;height:160px">Stair</div>
+          <div style="left:560px;top:40px;width:200px;height:280px">Veranda</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="services"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>05</span> / Services</div><div><h2>Services &amp; <i>fees</i></h2><p>Fees in Bangladeshi Taka, based on built area. We share a full fee letter after the first site visit. <span class="bn">প্রথম সাইট ভিজিট ও পরামর্শ ফ্রি।</span></p></div></div>
+  <div class="svc">
+    <div class="sv"><div class="k">A</div><h3>Interior Design</h3><div class="bn">ইন্টেরিয়র ডিজাইন</div><div class="pr">৳180<small> / sq ft</small></div><div class="unit">Minimum ৳2,50,000 per project</div><ul><li>Space planning &amp; furniture layout</li><li>Material and lighting palette</li><li>Joinery drawings</li><li>3D views of key rooms</li><li>4 site visits</li></ul><a class="btn">Enquire</a></div>
+    <div class="sv hl"><div class="k">B</div><h3>Full Architecture</h3><div class="bn">সম্পূর্ণ স্থাপত্য নকশা</div><div class="pr">৳95<small> / sq ft</small></div><div class="unit">Concept to completion · most chosen</div><ul><li>Concept, model &amp; sun study</li><li>RAJUK approval drawings</li><li>Structure &amp; MEP coordination</li><li>Working drawings &amp; BOQ</li><li>Monthly site supervision</li></ul><a class="btn r">Start a project</a></div>
+    <div class="sv"><div class="k">C</div><h3>Concept &amp; Consultation</h3><div class="bn">প্রাথমিক নকশা</div><div class="pr">৳75,000<small> / fixed</small></div><div class="unit">For land owners deciding what to build</div><ul><li>Plot and climate analysis</li><li>2 massing options</li><li>Area &amp; budget estimate</li><li>Physical study model</li><li>2 meetings</li></ul><a class="btn">Book consultation</a></div>
+  </div>
+  <div class="note"><span>Fees exclude VAT, structural engineer and approval charges.</span><span>Payment in 6 stages tied to drawings, not dates.</span></div>
+</div></section>
+
+<section class="process" style="background:#d6d2c9"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>06</span> / Process</div><div><h2>From plot <i>to keys</i></h2></div></div>
+  <div class="proc">
+    <div class="pstep"><div class="n">01</div><h4>Brief &amp; site</h4><p>We walk the plot, measure the sun and listen to how you live.</p><p class="bn">সাইট ও চাহিদা</p><span class="wk">Week 1–2</span></div>
+    <div class="pstep"><div class="n">02</div><h4>Concept</h4><p>Sketches, two massing options and a foam model.</p><p class="bn">ধারণা নকশা</p><span class="wk">Week 3–6</span></div>
+    <div class="pstep"><div class="n">03</div><h4>Design development</h4><p>Plans, sections, materials and a first cost check.</p><p class="bn">বিস্তারিত নকশা</p><span class="wk">Month 2–3</span></div>
+    <div class="pstep"><div class="n">04</div><h4>Approvals</h4><p>RAJUK drawings, structure and services coordinated.</p><p class="bn">অনুমোদন</p><span class="wk">Month 3–5</span></div>
+    <div class="pstep"><div class="n">05</div><h4>Construction</h4><p>Working drawings, contractor support, monthly site visits.</p><p class="bn">নির্মাণ</p><span class="wk">12–20 months</span></div>
+    <div class="pstep"><div class="n">06</div><h4>Hand-over</h4><p>Snag list, as-built drawings and a care manual.</p><p class="bn">হস্তান্তর</p><span class="wk">Final month</span></div>
+  </div>
+</div></section>
+
+<section class="exp"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>07</span> / Experience</div><div><h2>Practice <i>timeline</i></h2></div></div>
+  <div class="grid">
+    <div>
+      <div class="yr"><span class="y">2026</span><div><h4>Khamarbari Farmhouse breaks ground</h4><p>First rammed-earth project, with a local mason team.</p></div><span class="pl">Gazipur</span></div>
+      <div class="yr"><span class="y">2023</span><div><h4>Studio moves to Banani rooftop</h4><p>Team grows to seven architects and an in-house model shop.</p></div><span class="pl">Dhaka</span></div>
+      <div class="yr"><span class="y">2019</span><div><h4>Shishu Pathshala School completed</h4><p>Low-cost brick school for 400 children, built in 11 months.</p></div><span class="pl">Kurigram</span></div>
+      <div class="yr"><span class="y">2012</span><div><h4>Itkath Studio founded</h4><p>Started with two house projects and a borrowed drafting table.</p></div><span class="pl">Dhaka</span></div>
+      <div class="yr"><span class="y">2004</span><div><h4>Associate architect, larger practices</h4><p>Eight years on offices, hospitals and housing schemes.</p></div><span class="pl">Dhaka</span></div>
+    </div>
+    <div class="aw"><h4>Recognition</h4>
+      <div><span>2025</span>Best Residence, Dhaka Design Review</div>
+      <div><span>2023</span>Shortlist, South Asia Brick Award</div>
+      <div><span>2021</span>Exhibition: "Ghor", Dhaka Art Week</div>
+      <div><span>2019</span>Public building prize, Rangpur division</div>
+      <div class="im"><img src="img/b3.jpg" alt=""></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="clients"><div class="wrap">
+  <span class="t">Clients &amp; partners</span>
+  <span style="font-family:Georgia;font-style:italic">Meghna Homes</span>
+  <span style="font-family:'Arial Black';font-size:22px">GHORBARI</span>
+  <span style="font-family:Bahnschrift;letter-spacing:.2em;font-size:22px">NODITIR</span>
+  <span class="bn" style="font-weight:700">শিশু ফাউন্ডেশন</span>
+  <span style="font-family:Cambria;font-size:28px">Kashful Trust</span>
+  <span style="font-family:'Segoe UI';font-weight:300;letter-spacing:.18em;font-size:20px">ATAP BUILD</span>
+</div></div>
+
+<section class="tst"><div class="wrap">
+  <div class="sh" style="margin-bottom:40px"><div class="no"><span>08</span> / Voices</div><div><h2>Client <i>words</i></h2></div></div>
+  <div class="tq">
+    <div class="q big"><p>"Our house is cooler than any flat we've lived in, and the light-well is where the whole family ends up in the evening."</p><div class="who"><i>AR</i><div><b>A. Rahim</b><span>Owner, Chhayabithi Residence</span></div></div></div>
+    <div class="q"><p>"They finished the school drawings in time for the monsoon break and visited the site every month, even in Kurigram."</p><div class="who"><i>NJ</i><div><b>N. Jahan</b><span>Director, education trust</span></div></div></div>
+    <div class="q"><p>"বাজেটের মধ্যে থেকে এত সুন্দর অফিস হবে ভাবিনি। Clear fees, clear drawings, no surprises."</p><div class="who"><i>TI</i><div><b>T. Islam</b><span>Founder, Jaali Office tenant</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="journal" style="padding-top:0"><div class="wrap">
+  <div class="rule"></div>
+  <div class="sh"><div class="no"><span>09</span> / Journal</div><div><h2>Notes from <i>the studio</i></h2></div></div>
+  <div class="jr">
+    <div><div class="im"><img src="img/b4.jpg" alt=""></div><div class="d">Materials · Oct 2026</div><h4>Why we still choose exposed brick in 2026</h4><p>Cost, heat and the craft of Bangladeshi masons.</p></div>
+    <div><div class="im"><img src="img/s1.jpg" alt=""></div><div class="d">Climate · Aug 2026</div><h4>Stairs as chimneys: passive cooling in tall houses</h4><p>How a stair core can move air through five floors.</p></div>
+    <div><div class="im"><img src="img/s5.jpg" alt=""></div><div class="d">Guide · Jun 2026</div><h4>RAJUK approval, step by step, for home owners</h4><p>Documents, timelines and common delays.</p></div>
+    <div><div class="im"><img src="img/m1.jpg" alt="" style="object-position:30% 50%"></div><div class="d">Process · Apr 2026</div><h4>The case for building a model before a render</h4><p>Foam, card and a desk lamp as a sun.</p></div>
+  </div>
+</div></section>
+
+<section class="contact"><div class="wrap"><div class="grid">
+  <div>
+    <h2>Have a plot?<br>Let's talk.</h2>
+    <p class="l">Tell us about your land, your family or organisation, and your rough budget. We'll reply within two working days to set up a free first site visit.</p>
+    <p class="bn">আপনার জমি ও স্বপ্নের কথা আমাদের জানান।</p>
+    <div class="inf">
+      <div><span>Studio</span>Rooftop, Road 11, Banani, Dhaka</div>
+      <div><span>Phone</span>09XXX-XXXXXX</div>
+      <div><span>Email</span>studio@itkath.com.bd</div>
+      <div><span>Hours</span>Sun – Thu, 10am – 6pm</div>
+    </div>
+  </div>
+  <div class="cf">
+    <h3>Project enquiry</h3>
+    <div class="two"><div><label>Name</label><div class="f">Your full name</div></div><div><label>Phone</label><div class="f">01X-XXXX-XXXX</div></div></div>
+    <div class="two"><div><label>Plot location</label><div class="f">Area, city</div></div><div><label>Plot size</label><div class="f v">5 katha</div></div></div>
+    <label>Project type</label>
+    <div class="ops"><span class="on">Home</span><span>Apartment building</span><span>Interior</span><span>School / NGO</span><span>Workplace</span></div>
+    <label>Budget (construction)</label>
+    <div class="ops"><span>Under ৳1 crore</span><span class="on">৳1–3 crore</span><span>৳3 crore+</span></div>
+    <label>Tell us more</label><div class="f" style="height:90px">Family size, must-haves, timeline…</div>
+    <a class="btn k">Send enquiry →</a>
+  </div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="g">
+    <div><div class="big">itkath<span>.</span></div><p style="margin-top:24px;max-width:480px">Architecture and interiors for Bangladesh's climate. Principal architect: Farhana Mostafa.</p><p class="bn" style="color:#e5431b;margin-top:10px">ইট আর কাঠে, আলো-বাতাসের ঘর।</p></div>
+    <div><h5>Studio</h5><ul><li>Projects</li><li>About</li><li>Journal</li><li>Careers</li></ul></div>
+    <div><h5>Services</h5><ul><li>Architecture</li><li>Interiors</li><li>Consultation</li><li>Supervision</li></ul></div>
+    <div><h5>Follow</h5><ul><li>Instagram</li><li>Facebook</li><li>LinkedIn</li><li>Behance</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 CodeNixa. All rights reserved.</span><span>Demo website · Banani, Dhaka</span></div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sobujmati Land Development | Residential Plots near Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f1e9da;color:#2e2118;font-family:Arial,Helvetica,sans-serif;font-size:17px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+:root{--soil:#3a2a1e;--soil2:#5a4331;--teal:#1d6f86;--teal2:#14546a;--mus:#d9a441;--sand:#f1e9da;--sand2:#e6dac3;--line:#cdbd9f;--mut:#6f5e4d}
+.h2{font-family:"Arial Black",Arial;font-size:54px;line-height:1.02;text-transform:uppercase;letter-spacing:-1px;color:var(--soil)}
+.h2 span{color:var(--teal)}
+.num{font-family:"Arial Black";font-size:15px;letter-spacing:2px;color:var(--teal);display:flex;align-items:center;gap:14px;margin-bottom:18px;text-transform:uppercase}
+.num:after{content:"";height:3px;width:60px;background:var(--soil)}
+.sh{display:grid;grid-template-columns:1fr 560px;gap:60px;align-items:end;margin-bottom:46px;padding-bottom:30px;border-bottom:3px solid var(--soil)}
+.sh p{color:var(--mut)}
+.btn{display:inline-block;padding:18px 32px;font-family:"Arial Black";font-size:15px;letter-spacing:1px;text-transform:uppercase;background:var(--teal);color:#fff}
+.btn.s{background:var(--soil)}
+.btn.m{background:var(--mus);color:var(--soil)}
+.btn.ol{background:transparent;border:3px solid #fff;padding:15px 29px}
+.sec{padding:80px 0}
+/* top */
+.top{background:var(--soil);color:#e6dac3;font-size:14px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:42px}
+.top b{color:var(--mus)}
+.nav{background:var(--sand)}
+.nav .wrap{display:flex;align-items:center;height:96px;border-bottom:3px solid var(--soil)}
+.lg{display:flex;align-items:center;gap:14px;margin-right:70px}
+.lg .mk{width:50px;height:50px;display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.lg .mk i{background:var(--teal)}.lg .mk i:nth-child(2){background:var(--mus)}.lg .mk i:nth-child(3){background:var(--soil)}.lg .mk i:nth-child(4){background:#7a9a5b}
+.lg b{font-family:"Arial Black";font-size:24px;letter-spacing:-.5px;line-height:1;display:block}
+.lg small{font-size:12px;letter-spacing:3px;color:var(--mut)}
+.nav .m{display:flex;gap:36px;font-weight:700;font-size:16px;flex:1}
+.nav .m span:first-child{color:var(--teal);border-bottom:3px solid var(--teal);padding-bottom:4px}
+.nav .cl{margin-right:24px;text-align:right;font-weight:700;font-size:15px}
+.nav .cl small{display:block;color:var(--mut);font-weight:400;font-size:12px}
+/* hero */
+.hero{position:relative;height:860px;background:url(img/hero.jpg) center 60%/cover}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,26,17,.88) 0,rgba(38,26,17,.55) 45%,rgba(38,26,17,.05) 75%)}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center}
+.hero .tag{display:inline-block;background:var(--mus);color:var(--soil);font-family:"Arial Black";font-size:14px;letter-spacing:2px;padding:8px 16px;margin-bottom:26px;align-self:flex-start}
+.hero h1{font-family:"Arial Black";font-size:100px;line-height:.95;color:#fff;text-transform:uppercase;letter-spacing:-3px;max-width:980px}
+.hero h1 span{color:var(--mus)}
+.hero .bnl{color:#f1e9da;font-size:30px;margin:24px 0 10px}
+.hero p{color:#e6dac3;font-size:20px;max-width:680px}
+.hero .ct{display:flex;gap:16px;margin-top:36px}
+.hero .side{position:absolute;right:0;bottom:60px;width:380px;background:var(--sand);padding:30px;border-top:8px solid var(--mus)}
+.hero .side h4{font-family:"Arial Black";font-size:15px;letter-spacing:2px;color:var(--mut)}
+.hero .side .big{font-family:"Arial Black";font-size:70px;line-height:1;color:var(--teal)}
+.hero .side .bar{height:14px;background:var(--sand2);margin:16px 0 8px;display:flex}
+.hero .side .bar i{background:var(--soil)}.hero .side .bar i+i{background:var(--mus)}
+.hero .side small{color:var(--mut);font-size:14px}
+/* finder */
+.finder{background:var(--soil);color:#fff}
+.finder .wrap{display:grid;grid-template-columns:260px repeat(4,1fr) 240px;align-items:stretch}
+.finder .t{font-family:"Arial Black";font-size:22px;line-height:1.1;padding:30px 0;display:flex;align-items:center;color:var(--mus);text-transform:uppercase}
+.finder .f{border-left:1px solid #5a4331;padding:28px 26px}
+.finder .f label{font-size:12px;letter-spacing:2px;color:#bba98f;font-weight:700;text-transform:uppercase}
+.finder .f div{font-size:19px;font-weight:700;margin-top:6px}
+.finder .f div:after{content:" \25BE";color:var(--mus)}
+.finder .go{background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:"Arial Black";letter-spacing:1px;text-transform:uppercase}
+/* ticker */
+.tick{background:var(--mus);overflow:hidden;white-space:nowrap;font-family:"Arial Black";font-size:20px;text-transform:uppercase;color:var(--soil);padding:18px 0}
+.tick span{margin:0 26px}
+.tick i{font-style:normal;color:var(--teal)}
+/* projects */
+.prj{display:grid;grid-template-columns:780px 1fr;background:#fff;margin-bottom:30px;border:3px solid var(--soil)}
+.prj .im{background-size:cover;background-position:center;position:relative;min-height:420px}
+.prj .im b{position:absolute;left:0;top:30px;background:var(--teal);color:#fff;font-family:"Arial Black";font-size:14px;letter-spacing:2px;padding:10px 18px}
+.prj .bd{padding:44px 50px}
+.prj h3{font-family:"Arial Black";font-size:38px;text-transform:uppercase;line-height:1.05}
+.prj .loc{color:var(--mut);font-size:17px;margin:8px 0 24px}
+.prj .kv{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--soil);border-bottom:2px solid var(--soil)}
+.prj .kv div{padding:18px 0;font-size:14px;color:var(--mut);border-right:1px solid var(--line);padding-left:18px}
+.prj .kv div:first-child{padding-left:0}.prj .kv div:last-child{border-right:0}
+.prj .kv b{display:block;font-family:"Arial Black";font-size:22px;color:var(--soil)}
+.prj .ft{display:flex;justify-content:space-between;align-items:center;margin-top:28px}
+.prj .pr{font-family:"Arial Black";font-size:32px;color:var(--teal)}
+.prj .pr small{display:block;font-family:Arial;font-size:13px;color:var(--mut);letter-spacing:1px}
+.prj .avl{font-size:15px;color:var(--mut)}
+.prj .avl b{color:var(--soil)}
+.prj.rev{grid-template-columns:1fr 780px}
+.prj.rev .im{order:2}
+/* master plan */
+.mp{display:grid;grid-template-columns:1fr 430px;gap:40px}
+.plan{background:#dfe7cf;border:3px solid var(--soil);padding:30px;position:relative}
+.plan .roadh{height:44px;background:#9b8e7c;margin:10px 0;position:relative;color:#fff;font-size:12px;letter-spacing:3px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.plan .roadh:after{content:"";position:absolute;left:0;right:0;top:21px;border-top:2px dashed #fff;opacity:.6}
+.plan .roadh span{background:#9b8e7c;position:relative;z-index:1;padding:0 12px}
+.blk{display:grid;grid-template-columns:repeat(14,1fr);gap:5px}
+.pl{height:72px;font-size:12px;font-weight:700;display:flex;align-items:flex-end;padding:6px;color:#fff}
+.pl.a{background:#5f8f4e}.pl.b{background:var(--mus);color:var(--soil)}.pl.s{background:#a8584a}.pl.x{background:#1d6f86;outline:4px solid var(--soil);outline-offset:-4px}
+.pl.c{background:#9cc27f;color:var(--soil)}
+.plan .amen{display:grid;grid-template-columns:2fr 1fr 1fr;gap:5px;margin-top:10px}
+.plan .amen div{height:90px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;letter-spacing:2px;text-transform:uppercase}
+.legend{display:flex;gap:26px;margin-top:20px;font-size:15px;font-weight:700}
+.legend i{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:8px}
+.pd{background:var(--soil);color:#e6dac3;padding:36px}
+.pd h4{font-family:"Arial Black";color:#fff;font-size:30px;text-transform:uppercase}
+.pd .tg{display:inline-block;background:var(--teal);color:#fff;font-size:13px;padding:5px 12px;letter-spacing:2px;font-weight:700;margin:10px 0 18px}
+.pd .r{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #5a4331;font-size:16px}
+.pd .r b{color:#fff}
+.pd .tot{margin:24px 0;font-family:"Arial Black";font-size:40px;color:var(--mus);line-height:1}
+.pd .tot small{display:block;font-family:Arial;font-size:13px;color:#bba98f;letter-spacing:2px;margin-bottom:8px}
+/* price table */
+.pt{width:100%;border-collapse:collapse;background:#fff;border:3px solid var(--soil)}
+.pt th{background:var(--soil);color:#fff;text-align:left;padding:20px 26px;font-family:"Arial Black";font-size:14px;letter-spacing:1.5px;text-transform:uppercase;font-weight:400}
+.pt td{padding:20px 26px;border-bottom:1px solid var(--line);font-size:17px}
+.pt td:first-child{font-family:"Arial Black";font-size:19px}
+.pt tr.hl td{background:#fbf3df}
+.pt .pill{display:inline-block;padding:4px 12px;font-size:13px;font-weight:700}
+.pill.g{background:#dcebd2;color:#365c27}.pill.y{background:#f6e3b8;color:#7a5410}.pill.r{background:#f1d6d0;color:#8a3b2e}
+/* progress */
+.dev{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.dv{background:#fff;border:3px solid var(--soil)}
+.dv .im{height:280px;background-size:cover;background-position:center;position:relative}
+.dv .im b{position:absolute;right:0;bottom:0;background:var(--mus);font-family:"Arial Black";font-size:34px;padding:10px 18px;color:var(--soil)}
+.dv .bd{padding:26px}
+.dv h4{font-family:"Arial Black";font-size:21px;text-transform:uppercase}
+.dv p{color:var(--mut);font-size:15px;margin:6px 0 14px}
+.seg{display:flex;gap:4px}.seg i{flex:1;height:12px;background:var(--sand2)}.seg i.on{background:var(--teal)}
+/* papers */
+.papers{background:var(--teal);color:#fff}
+.papers .h2{color:#fff}.papers .h2 span{color:var(--mus)}
+.papers .num{color:var(--mus)}.papers .num:after{background:#fff}
+.papers .sh{border-color:#fff}.papers .sh p{color:#cfe3ea}
+.pg{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid rgba(255,255,255,.3)}
+.pp{padding:30px 30px 30px 0;border-bottom:2px solid rgba(255,255,255,.3)}
+.pp .n{font-family:"Arial Black";font-size:48px;color:var(--mus);line-height:1}
+.pp h4{font-size:21px;margin:12px 0 4px}
+.pp .bn{font-size:17px;color:#cfe3ea}
+.pp p{font-size:15px;color:#cfe3ea;margin-top:6px;padding-right:20px}
+/* route */
+.route{background:#fff;border:3px solid var(--soil);padding:50px 50px 40px}
+.line{position:relative;height:150px;margin:20px 0 10px}
+.line:before{content:"";position:absolute;left:0;right:0;top:62px;height:10px;background:var(--soil)}
+.stop{position:absolute;top:44px;transform:translateX(-50%);text-align:center;width:200px}
+.stop i{display:block;width:46px;height:46px;border-radius:50%;background:#fff;border:8px solid var(--soil);margin:0 auto 14px}
+.stop.end i{background:var(--mus);border-color:var(--teal);width:60px;height:60px;margin-top:-7px}
+.stop b{display:block;font-size:17px}
+.stop small{color:var(--mut);font-size:14px}
+.stop .km{position:absolute;top:-44px;left:50%;transform:translateX(-50%);font-family:"Arial Black";color:var(--teal);font-size:17px;white-space:nowrap}
+.rinfo{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:30px;padding-top:30px;border-top:2px dashed var(--line)}
+.rinfo b{font-family:"Arial Black";font-size:30px;color:var(--teal);display:block}
+.rinfo span{color:var(--mut);font-size:15px}
+/* facilities */
+.fac{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:300px 300px;gap:20px}
+.fac div{background-size:cover;background-position:center;position:relative}
+.fac div:first-child{grid-row:span 2}
+.fac div b{position:absolute;left:0;bottom:0;background:var(--sand);padding:12px 20px;font-family:"Arial Black";font-size:16px;text-transform:uppercase;letter-spacing:1px}
+.flist{display:grid;grid-template-columns:repeat(6,1fr);border:3px solid var(--soil);margin-top:20px;background:#fff}
+.flist div{padding:24px;border-right:1px solid var(--line)}
+.flist div:last-child{border:0}
+.flist b{font-family:"Arial Black";font-size:26px;color:var(--teal);display:block}
+.flist span{font-size:15px;color:var(--mut)}
+/* calc */
+.calc{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--soil)}
+.calc .l{background:#fff;padding:50px}
+.calc .r{background:var(--mus);padding:50px;color:var(--soil)}
+.opt{display:flex;gap:0;margin:10px 0 26px;border:2px solid var(--soil)}
+.opt span{flex:1;text-align:center;padding:14px;font-weight:700;border-right:2px solid var(--soil)}
+.opt span:last-child{border:0}
+.opt span.on{background:var(--soil);color:#fff}
+.lab{font-size:13px;font-weight:700;letter-spacing:2px;color:var(--mut);text-transform:uppercase}
+.rng{height:12px;background:var(--sand2);margin:16px 0 8px;position:relative}
+.rng i{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}
+.rng b{position:absolute;top:-8px;width:28px;height:28px;background:var(--soil);margin-left:-14px}
+.rv{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:26px}
+.rv b{color:var(--soil);font-size:18px}
+.calc .r .big{font-family:"Arial Black";font-size:84px;line-height:1;margin:14px 0}
+.calc .r .row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:2px solid rgba(58,42,30,.25);font-size:17px}
+.calc .r .row b{font-family:"Arial Black"}
+/* build */
+.build{display:grid;grid-template-columns:1fr 1fr 520px;gap:24px}
+.build .im{height:480px;background-size:cover;background-position:center}
+.build .tx{background:var(--soil);color:#e6dac3;padding:44px}
+.build .tx h3{font-family:"Arial Black";font-size:34px;color:#fff;text-transform:uppercase;line-height:1.1}
+.build .tx li{list-style:none;padding:12px 0;border-bottom:1px solid #5a4331}
+.build .tx li b{color:var(--mus)}
+/* booking */
+.visit{background:var(--soil2);color:#fff;position:relative}
+.visit .wrap{display:grid;grid-template-columns:1fr 760px;gap:80px;align-items:center}
+.visit .h2{color:#fff}.visit .h2 span{color:var(--mus)}
+.visit p{color:#e6dac3;font-size:18px;margin-top:18px}
+.bus{display:flex;gap:16px;margin-top:30px}
+.bus div{border:2px solid var(--mus);padding:16px 20px;flex:1}
+.bus b{display:block;font-family:"Arial Black";color:var(--mus);font-size:22px}
+.bus span{font-size:14px;color:#e6dac3}
+.fm{background:var(--sand);color:var(--soil);padding:44px;border-top:10px solid var(--teal)}
+.fm h3{font-family:"Arial Black";font-size:28px;text-transform:uppercase;margin-bottom:22px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.ip{background:#fff;border:2px solid var(--soil);padding:12px 16px}
+.ip label{display:block;font-size:12px;letter-spacing:2px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.ip div{font-size:17px;color:#a2927d}
+.ip div.v{color:var(--soil);font-weight:700}
+.ck{display:flex;gap:12px;margin:6px 0 20px;flex-wrap:wrap}
+.ck span{border:2px solid var(--soil);padding:9px 16px;font-weight:700;font-size:15px;background:#fff}
+.ck span.on{background:var(--teal);border-color:var(--teal);color:#fff}
+/* reviews */
+.rv3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--soil);background:#fff}
+.rvc{padding:40px;border-right:2px solid var(--line)}
+.rvc:last-child{border:0}
+.rvc .st{color:var(--mus);font-size:22px;letter-spacing:4px}
+.rvc p{font-size:18px;margin:16px 0 26px}
+.rvc .who{display:flex;gap:14px;align-items:center}
+.ini{width:58px;height:58px;border-radius:50%;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Arial Black";font-size:19px}
+.ini.s{background:var(--soil)}.ini.m{background:var(--mus);color:var(--soil)}
+.rvc .who b{display:block}
+.rvc .who small{color:var(--mut)}
+/* team */
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.tm{border:3px solid var(--soil);background:#fff;padding:30px;display:flex;gap:18px;align-items:center}
+.tm .ini{width:72px;height:72px;font-size:24px;border-radius:0}
+.tm b{display:block;font-size:19px}
+.tm small{color:var(--mut);display:block}
+.tm .ph{font-weight:700;color:var(--teal);margin-top:4px;font-size:15px}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:0 50px}
+.q{padding:26px 0;border-bottom:2px solid var(--soil)}
+.q h4{font-size:20px;display:flex;justify-content:space-between;gap:20px}
+.q h4:after{content:"+";font-family:"Arial Black";color:var(--teal);font-size:24px;line-height:1}
+.q p{color:var(--mut);margin-top:10px}
+/* footer */
+.foot{background:#261a11;color:#bba98f;font-size:15px}
+.foot .big{font-family:"Arial Black";font-size:120px;line-height:1;color:#3a2a1e;text-transform:uppercase;letter-spacing:-4px;padding-top:60px;white-space:nowrap;overflow:hidden}
+.foot .cols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.3fr;gap:50px;padding:50px 0}
+.foot h5{color:#fff;font-family:"Arial Black";font-size:14px;letter-spacing:2px;margin-bottom:16px;font-weight:400}
+.foot li{list-style:none;margin-bottom:9px}
+.foot .lg b{color:#fff}
+.foot .bt{border-top:1px solid #3a2a1e;padding:24px 0;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span><span class="bn">নিষ্কণ্টক জমি, পরিষ্কার কাগজপত্র</span> &nbsp;·&nbsp; Free site visit bus every Friday 9am</span><span>Hotline <b>09XXX-XXXXXX</b> &nbsp;·&nbsp; WhatsApp 01XXX-XXXXXX</span></div></div>
+<div class="nav"><div class="wrap">
+ <div class="lg"><div class="mk"><i></i><i></i><i></i><i></i></div><div><b>SOBUJMATI</b><small>LAND DEVELOPMENT</small></div></div>
+ <div class="m"><span>Home</span><span>Projects</span><span>Plot Map</span><span>Prices</span><span>Documents</span><span>Installments</span><span>Contact</span></div>
+ <div class="cl">09XXX-XXXXXX<small>Sat – Thu, 9am – 7pm</small></div><a class="btn">Book Free Visit</a>
+</div></div>
+
+<div class="hero"><div class="wrap">
+ <span class="tag">NEW PHASE OPEN · 64 PLOTS LEFT</span>
+ <h1>Own your piece of <span>land</span> near Dhaka.</h1>
+ <div class="bnl bn">এক টুকরো জমি, সারা জীবনের নিশ্চয়তা</div>
+ <p>Ready residential plots of 3, 5 and 10 katha with clear title, 30–60 ft roads and monthly installments up to 6 years.</p>
+ <div class="ct"><a class="btn m">See Available Plots</a><a class="btn ol">Download Price List</a></div>
+ <div class="side"><h4>PHASE 3 · PURBACHAL GATE</h4><div class="big">64<span style="font-size:28px;color:var(--soil)"> / 220</span></div><div class="bar"><i style="width:62%"></i><i style="width:9%"></i></div><small>62% sold · 9% booked · 29% available</small></div>
+</div></div>
+
+<div class="finder"><div class="wrap">
+ <div class="t">Find a plot</div>
+ <div class="f"><label>Project</label><div>Purbachal Gate</div></div>
+ <div class="f"><label>Plot size</label><div>5 Katha</div></div>
+ <div class="f"><label>Plot facing</label><div>South</div></div>
+ <div class="f"><label>Budget</label><div>৳ 60 – 90 Lakh</div></div>
+ <div class="go">Search &rarr;</div>
+</div></div>
+<div class="tick"><span>Clear title <i>&#9632;</i></span><span>30–60 ft roads <i>&#9632;</i></span><span>Underground drains <i>&#9632;</i></span><span>Mutation done <i>&#9632;</i></span><span>Installments up to 72 months <i>&#9632;</i></span><span>Mosque, school &amp; park <i>&#9632;</i></span><span>Gated &amp; guarded <i>&#9632;</i></span></div>
+
+<section class="sec"><div class="wrap">
+ <div class="sh"><div><div class="num">01 Our projects</div><h2 class="h2">Three projects,<br><span>one promise.</span></h2></div><p>Each project is on land we bought outright and filled to above flood level. Roads, drains and power lines are built before handover, not after.</p></div>
+ <div class="prj"><div class="im" style="background-image:url(img/aerial.jpg)"><b>SELLING NOW</b></div><div class="bd">
+  <h3>Sobujmati Purbachal Gate</h3><div class="loc">Near 300 ft road, Rupganj, Narayanganj · 14 min to Kuril</div>
+  <div class="kv"><div><b>48 bigha</b>total land</div><div><b>220</b>plots</div><div><b>3–10</b>katha sizes</div><div><b>60 ft</b>main road</div></div>
+  <div class="ft"><div class="pr"><small>PRICE PER KATHA FROM</small>৳ 14.5 Lakh</div><div class="avl"><b>64 plots</b> available</div><a class="btn">View Plot Map</a></div></div></div>
+ <div class="prj rev"><div class="im" style="background-image:url(img/fields.jpg)"><b>FEW PLOTS LEFT</b></div><div class="bd">
+  <h3>Sobujmati Nodir Dhar</h3><div class="loc">Keraniganj, south of Buriganga · 25 min to Gulistan via bridge</div>
+  <div class="kv"><div><b>31 bigha</b>total land</div><div><b>146</b>plots</div><div><b>3–5</b>katha sizes</div><div><b>40 ft</b>main road</div></div>
+  <div class="ft"><div class="pr"><small>PRICE PER KATHA FROM</small>৳ 9.8 Lakh</div><div class="avl"><b>12 plots</b> available</div><a class="btn">View Plot Map</a></div></div></div>
+ <div class="prj"><div class="im" style="background-image:url(img/paddy.jpg)"><b style="background:var(--mus);color:var(--soil)">PRE-LAUNCH</b></div><div class="bd">
+  <h3>Sobujmati Shimul Bon</h3><div class="loc">Savar, off Dhaka–Aricha highway · near EPZ</div>
+  <div class="kv"><div><b>62 bigha</b>total land</div><div><b>310</b>plots</div><div><b>3–10</b>katha sizes</div><div><b>50 ft</b>main road</div></div>
+  <div class="ft"><div class="pr"><small>PRE-LAUNCH PRICE PER KATHA</small>৳ 7.2 Lakh</div><div class="avl"><b>Registration</b> open</div><a class="btn">Register Interest</a></div></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">02 Master plan</div><h2 class="h2">Pick your plot<br><span>on the map.</span></h2></div><p>Live availability for Purbachal Gate, Block C. Click a plot to see its size, facing and price. Corner and park-facing plots carry a small premium.</p></div>
+ <div class="mp">
+  <div><div class="plan">
+   <div class="blk" id="r1"></div>
+   <div class="roadh"><span>60 FT MAIN ROAD</span></div>
+   <div class="blk" id="r2"></div>
+   <div class="blk" id="r3" style="margin-top:5px"></div>
+   <div class="roadh" style="height:32px"><span>30 FT ROAD</span></div>
+   <div class="amen"><div style="background:#9cc27f">Central park &amp; lake</div><div style="background:#e6dac3">Mosque</div><div style="background:#e6dac3">School</div></div>
+  </div>
+  <div class="legend"><span><i style="background:#5f8f4e"></i>Available</span><span><i style="background:#9cc27f"></i>Corner / park facing</span><span><i style="background:#d9a441"></i>Booked</span><span><i style="background:#a8584a"></i>Sold</span><span><i style="background:#1d6f86"></i>Selected</span></div></div>
+  <div class="pd"><h4>Plot C-17</h4><span class="tg">AVAILABLE</span>
+   <div class="r"><span>Size</span><b>5 Katha (3,600 sft)</b></div>
+   <div class="r"><span>Facing</span><b>South, on 60 ft road</b></div>
+   <div class="r"><span>Dimensions</span><b>45' × 80'</b></div>
+   <div class="r"><span>Land level</span><b>Filled, +2.4 m</b></div>
+   <div class="r"><span>Rate per katha</span><b>৳ 15,20,000</b></div>
+   <div class="r"><span>Booking money</span><b>৳ 5,00,000</b></div>
+   <div class="tot"><small>TOTAL PRICE</small>৳ 76,00,000</div>
+   <a class="btn m" style="display:block;text-align:center">Hold This Plot 48 Hrs</a>
+   <p class="bn" style="margin-top:16px;font-size:16px">প্লট হোল্ড করতে কোনো চার্জ নেই</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">03 Price list</div><h2 class="h2">Plot sizes<br><span>&amp; prices.</span></h2></div><p>Prices for December 2026. Registration and mutation fees are paid at government rates, and we handle the paperwork at no extra charge.</p></div>
+ <table class="pt">
+  <tr><th>Plot size</th><th>Area</th><th>Project</th><th>Rate / katha</th><th>Total from</th><th>Monthly (60 mo.)</th><th>Status</th></tr>
+  <tr><td>3 Katha</td><td>2,160 sft</td><td>Nodir Dhar</td><td>৳ 9,80,000</td><td>৳ 29,40,000</td><td>৳ 39,200</td><td><span class="pill r">Last 4</span></td></tr>
+  <tr class="hl"><td>3 Katha</td><td>2,160 sft</td><td>Purbachal Gate</td><td>৳ 14,50,000</td><td>৳ 43,50,000</td><td>৳ 58,000</td><td><span class="pill g">Available</span></td></tr>
+  <tr><td>5 Katha</td><td>3,600 sft</td><td>Purbachal Gate</td><td>৳ 15,20,000</td><td>৳ 76,00,000</td><td>৳ 1,01,300</td><td><span class="pill g">Available</span></td></tr>
+  <tr class="hl"><td>5 Katha corner</td><td>3,600 sft</td><td>Purbachal Gate</td><td>৳ 16,80,000</td><td>৳ 84,00,000</td><td>৳ 1,12,000</td><td><span class="pill y">Few left</span></td></tr>
+  <tr><td>10 Katha</td><td>7,200 sft</td><td>Purbachal Gate</td><td>৳ 14,90,000</td><td>৳ 1,49,00,000</td><td>৳ 1,98,600</td><td><span class="pill g">Available</span></td></tr>
+  <tr class="hl"><td>3 – 10 Katha</td><td>—</td><td>Shimul Bon</td><td>৳ 7,20,000</td><td>৳ 21,60,000</td><td>৳ 28,800</td><td><span class="pill y">Pre-launch</span></td></tr>
+ </table>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">04 Development work</div><h2 class="h2">Roads first.<br><span>Then handover.</span></h2></div><p>Progress at Purbachal Gate as of December 2026. We share drone photos with every plot owner each quarter.</p></div>
+ <div class="dev">
+  <div class="dv"><div class="im" style="background-image:url(img/roadwork.jpg)"><b>85%</b></div><div class="bd"><h4>Roads &amp; land filling</h4><p>60 ft and 30 ft roads with RCC base, filled to +2.4 m.</p><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div></div>
+  <div class="dv"><div class="im" style="background-image:url(img/road.jpg)"><b>60%</b></div><div class="bd"><h4>Drains &amp; boundary</h4><p>Covered drains on both sides and a 9 ft boundary wall.</p><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div></div></div>
+  <div class="dv"><div class="im" style="background-image:url(img/sunset.jpg)"><b>40%</b></div><div class="bd"><h4>Power &amp; street lights</h4><p>Electric poles along all roads, solar street lights at junctions.</p><div class="seg"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec papers"><div class="wrap">
+ <div class="sh"><div><div class="num">05 Legal papers</div><h2 class="h2">Papers you get<br><span>with your plot.</span></h2></div><p>Before you pay booking money, our lawyer sits with you and shows the original documents. You can bring your own lawyer too.</p></div>
+ <div class="pg">
+  <div class="pp"><div class="n">01</div><h4>Registered sale deed</h4><div class="bn">দলিল</div><p>Registered in your name at the sub-registry office.</p></div>
+  <div class="pp"><div class="n">02</div><h4>Mutation (namjari)</h4><div class="bn">নামজারি ও জমাখারিজ</div><p>Land record updated in your name, we follow it up.</p></div>
+  <div class="pp"><div class="n">03</div><h4>Khatian copies</h4><div class="bn">সিএস, এসএ, আরএস, বিএস খতিয়ান</div><p>All survey records showing the chain of ownership.</p></div>
+  <div class="pp"><div class="n">04</div><h4>Land tax receipt</h4><div class="bn">খাজনার রশিদ</div><p>Up-to-date tax paid, receipt handed to you.</p></div>
+  <div class="pp"><div class="n">05</div><h4>Plot layout plan</h4><div class="bn">লে-আউট প্ল্যান</div><p>Approved layout showing your plot number and size.</p></div>
+  <div class="pp"><div class="n">06</div><h4>Non-encumbrance</h4><div class="bn">দায়মুক্ত সনদ</div><p>Proof the land has no loan, case or claim on it.</p></div>
+  <div class="pp"><div class="n">07</div><h4>Possession letter</h4><div class="bn">দখল হস্তান্তর পত্র</div><p>Plot marked with pillars and handed over on site.</p></div>
+  <div class="pp"><div class="n">08</div><h4>Digital survey map</h4><div class="bn">ডিজিটাল নকশা</div><p>GPS coordinates of your plot corners.</p></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sh"><div><div class="num">06 Getting there</div><h2 class="h2">From Kuril to<br><span>your plot.</span></h2></div><p>Purbachal Gate is a straight drive along the 300 ft road. Off-peak travel time from Kuril flyover is about 14 minutes.</p></div>
+ <div class="route">
+  <div class="line">
+   <div class="stop" style="left:8%"><span class="km">0 km</span><i></i><b>Kuril Flyover</b><small>Start</small></div>
+   <div class="stop" style="left:30%"><span class="km">4.5 km</span><i></i><b>Expo Centre</b><small>6 min</small></div>
+   <div class="stop" style="left:52%"><span class="km">8 km</span><i></i><b>Sports Complex</b><small>9 min</small></div>
+   <div class="stop" style="left:72%"><span class="km">11 km</span><i></i><b>Balu River Bridge</b><small>12 min</small></div>
+   <div class="stop end" style="left:92%"><span class="km">12.6 km</span><i></i><b>Sobujmati Gate</b><small>14 min</small></div>
+  </div>
+  <div class="rinfo"><div><b>20 min</b><span>to Hazrat Shahjalal Airport</span></div><div><b>25 min</b><span>to Gulshan &amp; Banani</span></div><div><b>5 min</b><span>to the planned metro rail stop</span></div><div><b>2 km</b><span>to the nearest hospital</span></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">07 Facilities</div><h2 class="h2">A neighbourhood,<br><span>not just plots.</span></h2></div><p class="bn" style="font-size:21px;color:var(--soil)">মসজিদ, স্কুল, পার্ক আর লেক — পরিকল্পিত আবাসনের সব সুবিধা</p></div>
+ <div class="fac">
+  <div style="background-image:url(img/lake.jpg)"><b>3 acre lake &amp; walkway</b></div>
+  <div style="background-image:url(img/walk.jpg)"><b>Central park</b></div>
+  <div style="background-image:url(img/path.jpg)"><b>Tree-lined streets</b></div>
+  <div style="background-image:url(img/pond.jpg)"><b>Green buffers</b></div>
+  <div style="background-image:url(img/mist.jpg)"><b>Open views</b></div>
+ </div>
+ <div class="flist"><div><b>18%</b><span>land kept for roads</span></div><div><b>12%</b><span>parks &amp; open space</span></div><div><b>1</b><span>central mosque</span></div><div><b>1</b><span>school plot</span></div><div><b>24/7</b><span>gate security</span></div><div><b>2</b><span>shopping zones</span></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">08 Installments</div><h2 class="h2">Pay for your plot<br><span>month by month.</span></h2></div><p>No bank loan needed. Our own installment plan runs up to 72 months with a small fixed service charge. Pay full and get 8% off.</p></div>
+ <div class="calc">
+  <div class="l">
+   <div class="lab">Plot size</div><div class="opt"><span>3 Katha</span><span class="on">5 Katha</span><span>10 Katha</span></div>
+   <div class="lab">Plot price</div><div class="rng"><i style="width:45%"></i><b style="left:45%"></b></div><div class="rv"><span>৳ 20 L</span><b>৳ 76,00,000</b><span>৳ 1.5 Cr</span></div>
+   <div class="lab">Down payment</div><div class="rng"><i style="width:25%"></i><b style="left:25%"></b></div><div class="rv"><span>15%</span><b>25% · ৳ 19,00,000</b><span>50%</span></div>
+   <div class="lab">Installment period</div><div class="opt"><span>24 mo.</span><span>36 mo.</span><span class="on">60 mo.</span><span>72 mo.</span></div>
+  </div>
+  <div class="r"><div class="lab" style="color:var(--soil)">Your monthly installment</div><div class="big">৳ 98,800</div><div class="bn" style="font-size:19px">প্রতি মাসে, ৬০ কিস্তিতে</div>
+   <div style="margin-top:26px"><div class="row"><span>Plot price</span><b>৳ 76,00,000</b></div><div class="row"><span>Down payment</span><b>৳ 19,00,000</b></div><div class="row"><span>Balance</span><b>৳ 57,00,000</b></div><div class="row"><span>Service charge (4%)</span><b>৳ 2,28,000</b></div></div>
+   <a class="btn s" style="margin-top:28px">Get This Plan in Writing</a></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">09 Build later</div><h2 class="h2">When you are ready,<br><span>we help you build.</span></h2></div><p>Owners get free access to our design desk: building plans, soil test and approval support. Partner contractors give owners fixed rates.</p></div>
+ <div class="build"><div class="im" style="background-image:url(img/house.jpg)"></div><div class="im" style="background-image:url(img/house2.jpg)"></div>
+  <div class="tx"><h3>Home building support</h3><ul style="margin-top:20px"><li><b>Free</b> 3-storey house design template</li><li><b>৳ 0</b> soil test for plot owners</li><li><b>Approval</b> file prepared for you</li><li><b>Fixed rate</b> partner contractors</li><li><b>Site</b> supervision on request</li></ul></div></div>
+</div></section>
+
+<section class="sec visit"><div class="wrap">
+ <div><div class="num" style="color:var(--mus)">10 Site visit</div><h2 class="h2">Stand on your<br><span>land first.</span></h2><p>Our free bus leaves Kuril every Friday and Saturday at 9am. Walk the roads, see the pillars and check the papers on site.</p><p class="bn" style="color:var(--mus);font-size:22px">শুক্র ও শনিবার ফ্রি বাস সার্ভিস</p>
+  <div class="bus"><div><b>9:00 am</b><span>Pickup, Kuril</span></div><div><b>10:00 am</b><span>Site tour</span></div><div><b>12:30 pm</b><span>Lunch &amp; papers</span></div></div></div>
+ <div class="fm"><h3>Reserve a seat</h3>
+  <div class="fg"><div class="ip"><label>Name</label><div>Your full name</div></div><div class="ip"><label>Mobile</label><div>01XXX-XXXXXX</div></div></div>
+  <div class="fg"><div class="ip"><label>Project</label><div class="v">Purbachal Gate ▾</div></div><div class="ip"><label>Date</label><div class="v">Fri, 18 Dec 2026 ▾</div></div></div>
+  <div class="lab" style="margin-bottom:8px">Plot size interested in</div>
+  <div class="ck"><span>3 Katha</span><span class="on">5 Katha</span><span>10 Katha</span><span>Not sure</span></div>
+  <div class="fg"><div class="ip"><label>Seats needed</label><div class="v">2 people</div></div><div class="ip"><label>Pickup point</label><div class="v">Kuril bus stand</div></div></div>
+  <a class="btn" style="display:block;text-align:center">Confirm My Seat</a>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sh"><div><div class="num">11 Plot owners</div><h2 class="h2">What owners<br><span>tell us.</span></h2></div><p>1,140 plots registered to owners since 2014. Average rating 4.7 from owner surveys.</p></div>
+ <div class="rv3">
+  <div class="rvc"><div class="st">★★★★★</div><p>I checked every khatian with my own lawyer before paying. Everything matched. Mutation was done in four months.</p><div class="who"><div class="ini">JH</div><div><b>Jahid H.</b><small>5 katha, Purbachal Gate</small></div></div></div>
+  <div class="rvc"><div class="st">★★★★★</div><p class="bn">মাসিক কিস্তিতে জমি কিনতে পেরেছি। রাস্তা আর ড্রেনের কাজ নিজের চোখে দেখে এসেছি।</p><div class="who"><div class="ini s">SB</div><div><b>Shirin B.</b><small>3 katha, Nodir Dhar</small></div></div></div>
+  <div class="rvc"><div class="st">★★★★☆</div><p>Bought from Italy without visiting. They sent drone video of my plot with the pillars and GPS points. Very clear process.</p><div class="who"><div class="ini m">RI</div><div><b>Rakib I.</b><small>NRB owner, 10 katha</small></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">12 Land officers</div><h2 class="h2">Your contact<br><span>on site.</span></h2></div><p>Each project has an officer who knows every plot by number.</p></div>
+ <div class="team">
+  <div class="tm"><div class="ini">MA</div><div><b>Monir Ahmed</b><small>Purbachal Gate</small><div class="ph">09XXX-XXXXXX</div></div></div>
+  <div class="tm"><div class="ini s">LP</div><div><b>Laila Parvin</b><small>Nodir Dhar</small><div class="ph">09XXX-XXXXXX</div></div></div>
+  <div class="tm"><div class="ini m">KS</div><div><b>Kamrul Sarkar</b><small>Shimul Bon</small><div class="ph">09XXX-XXXXXX</div></div></div>
+  <div class="tm"><div class="ini">AD</div><div><b>Adv. Afsana Doza</b><small>Legal desk</small><div class="ph">09XXX-XXXXXX</div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sh"><div><div class="num">13 FAQ</div><h2 class="h2">Before you<br><span>buy land.</span></h2></div><p>More questions? Call 09XXX-XXXXXX and ask for the legal desk.</p></div>
+ <div class="fq">
+  <div class="q"><h4>How do I know the land has no dispute?</h4><p>We show all khatians and a non-encumbrance certificate. You may verify at the land office yourself before paying anything.</p></div>
+  <div class="q"><h4>When will the plot be registered in my name?</h4><p>Registration happens after 50% payment. Mutation follows within about 3–6 months.</p></div>
+  <div class="q"><h4>Can I sell my plot before I finish paying?</h4></div>
+  <div class="q"><h4>Is the land above flood level?</h4></div>
+  <div class="q"><h4>What if I miss an installment?</h4></div>
+  <div class="q"><h4>Can I buy from outside Bangladesh?</h4></div>
+ </div>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+ <div class="big">Sobujmati · <span class="bn" style="font-family:'Nirmala UI';letter-spacing:0">সবুজমাটি</span></div>
+ <div class="cols">
+  <div><div class="lg"><div class="mk"><i></i><i></i><i></i><i></i></div><div><b>SOBUJMATI</b><small>LAND DEVELOPMENT</small></div></div><p style="margin-top:20px">Level 5, House 41, Road 11, Banani, Dhaka 1213</p></div>
+  <div><h5>PROJECTS</h5><ul><li>Purbachal Gate</li><li>Nodir Dhar</li><li>Shimul Bon</li></ul></div>
+  <div><h5>BUYING</h5><ul><li>Price list</li><li>Installments</li><li>Legal papers</li><li>NRB buyers</li></ul></div>
+  <div><h5>COMPANY</h5><ul><li>About</li><li>Owner login</li><li>Careers</li><li>Contact</li></ul></div>
+  <div><h5>CONTACT</h5><ul><li>Hotline 09XXX-XXXXXX</li><li>plots@sobujmati.com.bd</li><li>Sat – Thu, 9am – 7pm</li></ul></div>
+ </div>
+ <div class="bt"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refund policy</span></div>
+</div></footer>
+<script>
+function row(id,start,pat){let h='';for(let i=0;i<14;i++){const c=pat[i];h+=`<div class="pl ${c}">C-${start+i}</div>`}document.getElementById(id).innerHTML=h}
+row('r1',1,'csabasssaabsac'.split(''));
+row('r2',15,'caxsbsaasbsssc'.split(''));
+row('r3',29,'cabsaasbssaabc'.split(''));
+</script>
+</body>
+</html>

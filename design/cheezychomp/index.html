@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<title>Cheezy Chomp</title>
+<style>
+  :root {
+    --cream: #fff7e8;
+    --yel: #ffc21a;
+    --red: #e63b2e;
+    --ink: #231815;
+    --green: #2f9e5b;
+    --pink: #ffb4c2;
+    --blue: #7cc6ff;
+    --muted: #6d5f55;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1920px; background: var(--cream); color: var(--ink); font-family: "Segoe UI", "Nirmala UI", Arial, sans-serif; }
+  .bn { font-family: "Nirmala UI", "Segoe UI", sans-serif; }
+  .fat { font-family: "Segoe UI Black", "Arial Black", sans-serif; font-weight: 900; letter-spacing: -1px; }
+  .wrap { width: 1680px; margin: 0 auto; }
+  img { display: block; }
+  .ph { width: 100%; height: 100%; object-fit: cover; }
+  .box { border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; background: var(--red); color: #fff; font-family: "Segoe UI Black", sans-serif; font-weight: 900; font-size: 18px; padding: 16px 28px; border-radius: 40px; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+  .btn.y { background: var(--yel); color: var(--ink); }
+  .btn.w { background: #fff; color: var(--ink); }
+
+  .marq { background: var(--ink); color: var(--yel); overflow: hidden; white-space: nowrap; font-family: "Segoe UI Black", sans-serif; font-size: 17px; padding: 11px 0; }
+  .marq span { margin: 0 22px; } .marq i { color: #fff; font-style: normal; }
+
+  header .wrap { display: flex; align-items: center; height: 108px; gap: 40px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--yel); border: 3px solid var(--ink); display: grid; place-items: center; transform: rotate(-10deg); }
+  .logo b { font-family: "Segoe UI Black", sans-serif; font-size: 34px; line-height: .9; display: block; letter-spacing: -1px; }
+  .logo b span { color: var(--red); }
+  .logo small { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--muted); }
+  .pills { display: flex; gap: 6px; background: #fff; border: 3px solid var(--ink); border-radius: 40px; padding: 6px; }
+  .pills span { padding: 10px 20px; border-radius: 30px; font-weight: 800; font-size: 15px; }
+  .pills .on { background: var(--ink); color: var(--yel); }
+  header .r { margin-left: auto; display: flex; gap: 14px; align-items: center; }
+  .cart { position: relative; width: 58px; height: 58px; border-radius: 50%; background: #fff; border: 3px solid var(--ink); display: grid; place-items: center; }
+  .cart b { position: absolute; top: -6px; right: -6px; background: var(--red); color: #fff; border: 2px solid var(--ink); border-radius: 12px; font-size: 12px; padding: 1px 7px; }
+
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 10px; height: 760px; }
+  .hero .t { position: relative; }
+  .tagline { display: inline-flex; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--ink); border-radius: 30px; padding: 8px 18px; font-weight: 800; font-size: 16px; transform: rotate(-2deg); }
+  .tagline i { width: 12px; height: 12px; border-radius: 50%; background: var(--green); }
+  .hero h1 { font-size: 132px; line-height: .9; margin: 28px 0 24px; }
+  .hero h1 .y { color: var(--yel); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+  .hero h1 .r { color: var(--red); }
+  .hero p { font-size: 22px; color: var(--muted); max-width: 560px; line-height: 1.5; font-weight: 600; }
+  .hero .btns { display: flex; gap: 16px; margin-top: 36px; }
+  .hero .mini { display: flex; gap: 34px; margin-top: 44px; }
+  .hero .mini b { font-family: "Segoe UI Black", sans-serif; font-size: 40px; display: block; line-height: 1; }
+  .hero .mini span { color: var(--muted); font-weight: 700; font-size: 14px; }
+  .hero .art { position: relative; height: 700px; }
+  .blob { position: absolute; inset: 20px 30px 20px 60px; border-radius: 46% 54% 42% 58% / 52% 40% 60% 48%; overflow: hidden; border: 4px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); }
+  .blob img { object-position: center 40%; transform: scale(1.15); }
+  .stick { position: absolute; border: 3px solid var(--ink); font-family: "Segoe UI Black", sans-serif; text-align: center; box-shadow: 4px 4px 0 var(--ink); }
+  .s1 { left: 0; top: 70px; width: 170px; height: 170px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; transform: rotate(-14deg); font-size: 20px; line-height: 1.05; }
+  .s1 b { font-size: 48px; display: block; }
+  .s2 { right: 0; bottom: 70px; background: #fff; border-radius: 22px; padding: 16px 22px; transform: rotate(6deg); text-align: left; display: flex; gap: 14px; align-items: center; }
+  .s2 img { width: 70px; height: 70px; border-radius: 14px; object-fit: cover; border: 2px solid var(--ink); }
+  .s2 b { display: block; font-size: 20px; } .s2 span { font-size: 15px; color: var(--red); }
+  .s3 { left: 70px; bottom: 40px; background: var(--yel); padding: 10px 18px; border-radius: 30px; font-size: 18px; transform: rotate(-6deg); }
+  .s4 { right: 60px; top: 30px; background: var(--blue); padding: 10px 18px; border-radius: 30px; font-size: 18px; transform: rotate(8deg); }
+
+  .wave { height: 60px; background: var(--yel); -webkit-mask: radial-gradient(30px at 50% 0, transparent 97%, #000) 50% / 60px 100%; }
+  .catband { background: var(--yel); padding: 30px 0 70px; }
+  .cats { display: grid; grid-template-columns: repeat(7, 1fr); gap: 20px; }
+  .cat { background: #fff; border-radius: 26px; padding: 18px 14px 20px; text-align: center; }
+  .cat .im { width: 150px; height: 150px; border-radius: 50%; overflow: hidden; margin: 0 auto 14px; border: 3px solid var(--ink); }
+  .cat b { font-family: "Segoe UI Black", sans-serif; font-size: 22px; display: block; }
+  .cat span { color: var(--muted); font-weight: 700; font-size: 14px; }
+  .cat.on { background: var(--ink); color: #fff; } .cat.on span { color: var(--yel); }
+  .catband h2 { font-size: 64px; text-align: center; margin-bottom: 34px; }
+
+  section { margin-top: 110px; }
+  .sh { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 40px; }
+  .sh h2 { font-size: 72px; line-height: .95; }
+  .sh h2 span { color: var(--red); }
+  .sh p { color: var(--muted); font-size: 19px; font-weight: 600; margin-top: 10px; }
+  .hl { background: var(--yel); padding: 0 12px; border-radius: 12px; border: 3px solid var(--ink); display: inline-block; transform: rotate(-2deg); }
+
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .card { background: #fff; border-radius: 28px; overflow: hidden; }
+  .card .im { height: 290px; position: relative; border-bottom: 3px solid var(--ink); }
+  .card .badge { position: absolute; top: 16px; left: 16px; background: var(--red); color: #fff; font-family: "Segoe UI Black", sans-serif; font-size: 15px; padding: 6px 14px; border-radius: 20px; border: 2px solid var(--ink); }
+  .card .badge.g { background: var(--green); } .card .badge.y { background: var(--yel); color: var(--ink); }
+  .card .b { padding: 22px 24px 24px; }
+  .card h3 { font-family: "Segoe UI Black", sans-serif; font-size: 26px; }
+  .card p { color: var(--muted); font-size: 15px; margin: 6px 0 16px; font-weight: 600; }
+  .card .row { display: flex; align-items: center; justify-content: space-between; }
+  .card .pr { font-family: "Segoe UI Black", sans-serif; font-size: 32px; }
+  .card .pr s { font-size: 17px; color: #a89a8e; font-family: "Segoe UI", sans-serif; font-weight: 600; margin-left: 6px; }
+  .card .add { width: 56px; height: 56px; border-radius: 50%; background: var(--yel); border: 3px solid var(--ink); display: grid; place-items: center; font-size: 30px; font-weight: 900; }
+  .card .kcal { font-size: 13px; font-weight: 800; color: var(--green); }
+
+  .build { background: var(--ink); color: #fff; border-radius: 40px; padding: 70px; display: grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items: center; }
+  .build h2 { font-size: 80px; line-height: .92; }
+  .build h2 span { color: var(--yel); }
+  .build p { color: #d8ccc0; font-size: 19px; margin: 20px 0 30px; line-height: 1.6; }
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .step { background: #33251f; border: 2px solid #4d3a30; border-radius: 22px; padding: 22px 24px; }
+  .step b { font-family: "Segoe UI Black", sans-serif; font-size: 22px; display: block; margin-bottom: 10px; }
+  .step b i { font-style: normal; display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--yel); color: var(--ink); margin-right: 10px; font-size: 18px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { background: #fff; color: var(--ink); font-weight: 800; font-size: 13px; padding: 6px 12px; border-radius: 20px; }
+  .chips .on { background: var(--yel); }
+  .build .pic { height: 560px; border-radius: 30px; overflow: hidden; border: 4px solid var(--yel); position: relative; }
+  .build .total { position: absolute; left: 24px; bottom: 24px; right: 24px; background: #fff; color: var(--ink); border-radius: 20px; border: 3px solid var(--ink); padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; }
+  .build .total b { font-family: "Segoe UI Black", sans-serif; font-size: 30px; }
+
+  .pizza { margin-top: 110px; background: var(--red); color: #fff; position: relative; overflow: hidden; }
+  .pizza .wrap { display: grid; grid-template-columns: 1fr 1fr; height: 720px; align-items: center; }
+  .pizza h2 { font-size: 110px; line-height: .86; }
+  .pizza h2 span { color: var(--yel); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+  .pizza p { font-size: 22px; max-width: 520px; margin: 22px 0 32px; color: #ffe2dc; font-weight: 600; }
+  .pizza .sizes { display: flex; gap: 14px; margin-bottom: 30px; }
+  .pizza .sizes span { background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 18px; padding: 10px 18px; font-weight: 800; text-align: center; }
+  .pizza .sizes b { display: block; font-family: "Segoe UI Black", sans-serif; font-size: 24px; color: var(--red); }
+  .pizza .disc { position: absolute; right: 120px; top: 50%; transform: translateY(-50%); width: 640px; height: 640px; border-radius: 50%; overflow: hidden; border: 6px solid var(--ink); }
+  .pizza .disc img { object-position: center 70%; }
+  .pizza .burst { position: absolute; right: 760px; top: 70px; width: 160px; height: 160px; background: var(--yel); color: var(--ink); border: 3px solid var(--ink); display: grid; place-items: center; text-align: center; font-family: "Segoe UI Black", sans-serif; font-size: 18px; clip-path: polygon(50% 0, 61% 12%, 77% 6%, 80% 22%, 96% 25%, 90% 40%, 100% 52%, 88% 62%, 93% 78%, 77% 80%, 72% 96%, 58% 88%, 45% 100%, 37% 86%, 21% 93%, 19% 77%, 3% 72%, 11% 58%, 0 46%, 12% 36%, 6% 20%, 23% 19%, 28% 3%, 41% 12%); z-index: 2; }
+  .pizza .burst b { font-size: 40px; display: block; line-height: 1; }
+
+  .combo { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 30px; }
+  .cb { border-radius: 32px; padding: 36px; position: relative; overflow: hidden; height: 440px; }
+  .cb.a { background: var(--yel); } .cb.b { background: var(--pink); } .cb.c { background: var(--blue); }
+  .cb small { font-family: "Segoe UI Black", sans-serif; font-size: 15px; background: var(--ink); color: #fff; padding: 5px 12px; border-radius: 20px; }
+  .cb h3 { font-family: "Segoe UI Black", sans-serif; font-size: 46px; line-height: 1; margin: 18px 0 12px; max-width: 320px; }
+  .cb p { font-weight: 700; font-size: 16px; max-width: 230px; }
+  .cb .pr { position: absolute; left: 36px; bottom: 36px; font-family: "Segoe UI Black", sans-serif; font-size: 50px; }
+  .cb .pr s { font-size: 20px; opacity: .6; font-family: "Segoe UI", sans-serif; margin-left: 6px; }
+  .cb .pic { position: absolute; right: -50px; bottom: -60px; width: 280px; height: 280px; border-radius: 50%; overflow: hidden; border: 4px solid var(--ink); }
+  .cb.a .pic { width: 380px; height: 380px; right: -50px; bottom: -80px; }
+
+  .why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .w { background: #fff; border-radius: 26px; padding: 30px; }
+  .w i { width: 66px; height: 66px; border-radius: 20px; display: grid; place-items: center; border: 3px solid var(--ink); font-style: normal; font-size: 32px; margin-bottom: 18px; }
+  .w b { font-family: "Segoe UI Black", sans-serif; font-size: 24px; display: block; }
+  .w span { color: var(--muted); font-weight: 600; font-size: 15px; line-height: 1.5; display: block; margin-top: 6px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+  .gallery div { height: 320px; border-radius: 26px; overflow: hidden; }
+  .gallery div:nth-child(odd) { transform: rotate(-2deg); } .gallery div:nth-child(even) { transform: rotate(2deg) translateY(20px); }
+
+  .revs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .rv { background: #fff; border-radius: 28px; padding: 32px; position: relative; }
+  .rv:nth-child(2) { background: var(--yel); transform: translateY(-16px); }
+  .rv .s { color: var(--red); font-size: 24px; letter-spacing: 2px; }
+  .rv p { font-size: 18px; font-weight: 600; line-height: 1.6; margin: 14px 0 22px; }
+  .rv .who { display: flex; align-items: center; gap: 12px; }
+  .rv .who i { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: var(--yel); font-style: normal; font-weight: 900; font-size: 20px; display: grid; place-items: center; }
+  .rv .who b { display: block; font-size: 17px; } .rv .who span { font-size: 14px; color: var(--muted); }
+
+  .app { margin-top: 110px; background: var(--green); color: #fff; border-radius: 40px; display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; height: 460px; }
+  .app .t { padding: 64px 70px; }
+  .app h2 { font-size: 66px; line-height: .95; }
+  .app h2 span { color: var(--yel); }
+  .app p { font-size: 19px; margin: 18px 0 28px; color: #dff3e6; font-weight: 600; max-width: 560px; }
+  .app .codes { display: flex; gap: 14px; }
+  .app .codes span { background: var(--ink); border-radius: 14px; padding: 10px 20px; font-size: 13px; color: #ccc; }
+  .app .codes b { display: block; color: #fff; font-size: 19px; }
+  .app .zones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+  .app .zones span { background: rgba(255,255,255,.18); padding: 6px 14px; border-radius: 20px; font-weight: 700; font-size: 14px; }
+  .app .pic { position: relative; }
+  .app .pic .tk { position: absolute; left: 30px; top: 30px; background: #fff; color: var(--ink); border: 3px solid var(--ink); border-radius: 20px; padding: 14px 20px; box-shadow: 4px 4px 0 var(--ink); }
+  .app .pic .tk b { font-family: "Segoe UI Black", sans-serif; font-size: 22px; display: block; } .app .pic .tk span { color: var(--green); font-weight: 800; font-size: 14px; }
+
+  .visit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+  .vs { background: #fff; border-radius: 28px; padding: 32px; }
+  .vs h4 { font-family: "Segoe UI Black", sans-serif; font-size: 30px; display: flex; align-items: center; gap: 12px; }
+  .vs h4 i { width: 16px; height: 16px; border-radius: 50%; background: var(--green); border: 2px solid var(--ink); }
+  .vs .ln { font-weight: 600; color: var(--muted); margin-top: 10px; font-size: 16px; }
+  .vs .ln b { color: var(--ink); }
+  .vs .tags { display: flex; gap: 8px; margin-top: 18px; }
+  .vs .tags span { background: var(--cream); border: 2px solid var(--ink); border-radius: 20px; padding: 5px 12px; font-weight: 800; font-size: 13px; }
+
+  footer { margin-top: 110px; background: var(--ink); color: #cbbfb3; }
+  .fbig { font-family: "Segoe UI Black", sans-serif; font-size: 220px; color: var(--yel); line-height: .8; letter-spacing: -6px; padding: 80px 0 30px; white-space: nowrap; overflow: hidden; }
+  .fbig span { color: var(--red); }
+  .fcols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr; gap: 50px; padding: 30px 0 60px; border-top: 2px solid #3a2c25; }
+  footer h5 { color: #fff; font-family: "Segoe UI Black", sans-serif; font-size: 20px; margin-bottom: 18px; }
+  footer li { list-style: none; font-weight: 600; margin-bottom: 11px; }
+  footer .ab p { font-weight: 600; line-height: 1.6; margin-bottom: 20px; }
+  .soc { display: flex; gap: 10px; }
+  .soc i { width: 46px; height: 46px; border-radius: 50%; background: var(--yel); color: var(--ink); display: grid; place-items: center; font-style: normal; font-weight: 900; border: 2px solid #000; }
+  .nl { display: flex; background: #fff; border-radius: 40px; padding: 6px; }
+  .nl span { flex: 1; color: #a89a8e; padding: 12px 16px; font-weight: 600; }
+  .nl b { background: var(--red); color: #fff; border-radius: 30px; padding: 12px 20px; }
+  .copy { border-top: 2px solid #3a2c25; }
+  .copy .wrap { display: flex; justify-content: space-between; height: 66px; align-items: center; font-weight: 600; font-size: 15px; }
+</style>
+</head>
+<body>
+
+<div class="marq"><span>🍔 FREE FRIES ON ORDERS ABOVE ৳999</span><i>★</i><span>🍕 2-FOR-1 PIZZA EVERY TUESDAY</span><i>★</i><span>🍗 NEW: KOREAN FIRE WINGS</span><i>★</i><span>🛵 DELIVERY IN 30 MIN OR IT'S ON US</span><i>★</i><span>🍔 FREE FRIES ON ORDERS ABOVE ৳999</span><i>★</i><span>🍕 2-FOR-1 PIZZA EVERY TUESDAY</span></div>
+
+<header><div class="wrap">
+  <div class="logo"><span class="ic"><svg width="38" height="38" viewBox="0 0 40 40"><path d="M6 18c0-7 6-12 14-12s14 5 14 12z" fill="#e63b2e" stroke="#231815" stroke-width="2.5"/><rect x="5" y="20" width="30" height="5" rx="2.5" fill="#2f9e5b" stroke="#231815" stroke-width="2.5"/><path d="M6 28h28c0 4-4 6-14 6S6 32 6 28z" fill="#e63b2e" stroke="#231815" stroke-width="2.5"/><circle cx="15" cy="12" r="1.3" fill="#fff"/><circle cx="22" cy="10" r="1.3" fill="#fff"/><circle cx="27" cy="13" r="1.3" fill="#fff"/></svg></span><div><b>CHEEZY<br><span>CHOMP</span></b></div></div>
+  <div class="pills"><span class="on">Home</span><span>Menu</span><span>Deals</span><span>Build a burger</span><span>Locations</span><span>Catering</span></div>
+  <div class="r">
+    <span class="btn w">📍 Mirpur 10</span>
+    <span class="cart"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#231815" stroke-width="2.4"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 016 0"/></svg><b>3</b></span>
+    <span class="btn">Order now →</span>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="t">
+      <span class="tagline"><i></i>Open now · delivering till 2 AM</span>
+      <h1 class="fat">Big bites.<br><span class="y">Loud</span> <span class="r">flavour.</span></h1>
+      <p class="bn">মোটা জুসি বিফ প্যাটি, গলে পড়া চিজ আর মুচমুচে ফ্রাই। ৩০ মিনিটে গরম গরম আপনার দরজায়।</p>
+      <div class="btns"><span class="btn">Order online →</span><span class="btn y">See the menu</span></div>
+      <div class="mini"><div><b>30 min</b><span>Average delivery</span></div><div><b>4.9★</b><span>9,800+ ratings</span></div><div><b>100%</b><span>Halal beef &amp; chicken</span></div></div>
+    </div>
+    <div class="art">
+      <div class="blob"><img class="ph" src="img/stack.jpg" alt=""></div>
+      <div class="stick s1"><div>ONLY<b>৳349</b>DOUBLE</div></div>
+      <div class="stick s2"><img src="img/wings.jpg" alt=""><div><b>Fire Wings</b><span>NEW · 8 pcs ৳420</span></div></div>
+      <div class="stick s3">🔥 Smash patties</div>
+      <div class="stick s4">🧀 Extra cheese free</div>
+    </div>
+  </div>
+</div>
+
+<div class="wave"></div>
+<div class="catband">
+  <div class="wrap">
+    <h2 class="fat">What are you craving?</h2>
+    <div class="cats" id="cats"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="sh"><div><h2 class="fat">Hot <span>right now</span></h2><p class="bn">এই সপ্তাহে সবচেয়ে বেশি অর্ডার হওয়া খাবার</p></div><span class="btn y">Full menu →</span></div>
+    <div class="grid4" id="hot"></div>
+  </section>
+
+  <section class="build">
+    <div>
+      <h2 class="fat">Build your<br><span>own burger.</span></h2>
+      <p class="bn">বান থেকে সস পর্যন্ত সব কিছু নিজের মতো বেছে নিন। আমরা বানিয়ে দেব ঠিক আপনার পছন্দে।</p>
+      <div class="steps">
+        <div class="step"><b><i>1</i>Pick a bun</b><div class="chips"><span class="on">Brioche</span><span>Sesame</span><span>Whole wheat</span></div></div>
+        <div class="step"><b><i>2</i>Choose a patty</b><div class="chips"><span>Beef</span><span class="on">Double beef</span><span>Crispy chicken</span></div></div>
+        <div class="step"><b><i>3</i>Add cheese</b><div class="chips"><span class="on">Cheddar</span><span>Mozzarella</span><span>Pepper jack</span></div></div>
+        <div class="step"><b><i>4</i>Sauce it up</b><div class="chips"><span>Smoky BBQ</span><span class="on">Chomp sauce</span><span>Naga mayo</span></div></div>
+      </div>
+      <div style="margin-top:30px"><span class="btn y">Start building →</span></div>
+    </div>
+    <div class="pic"><img class="ph" src="img/blettuce.jpg" alt=""><div class="total"><div><span style="font-weight:700;color:#6d5f55">Your burger</span><br><b>৳429</b></div><span class="btn">Add to bag</span></div></div>
+  </section>
+</div>
+
+<div class="pizza">
+  <div class="wrap">
+    <div style="position:relative;z-index:2">
+      <h2 class="fat">Cheese<br><span>pull</span><br>Tuesday.</h2>
+      <p class="bn">প্রতি মঙ্গলবার যেকোনো একটা পিৎজা কিনলে আরেকটা একদম ফ্রি। হাতে বানানো ডো, কাঠের চুলায় বেক করা।</p>
+      <div class="sizes"><span>Small 8"<b>৳490</b></span><span>Medium 10"<b>৳790</b></span><span>Large 12"<b>৳1,090</b></span></div>
+      <span class="btn y">Grab the deal →</span>
+    </div>
+  </div>
+  <div class="disc"><img class="ph" src="img/pizzapull.jpg" alt=""></div>
+  <div class="burst"><div><b>2×1</b>EVERY<br>TUESDAY</div></div>
+</div>
+
+<div class="wrap">
+  <section>
+    <div class="sh"><div><h2 class="fat">Combos that <span class="hl">slap</span></h2><p class="bn">একসাথে নিলে কম দামে বেশি খাবার</p></div></div>
+    <div class="combo">
+      <div class="cb a box"><small>FAMILY · SERVES 4</small><h3>The Big Chomp Box</h3><p>4 burgers, 8 wings, 2 large fries and 4 drinks</p><div class="pr">৳1,899<s>৳2,460</s></div><div class="pic"><img class="ph" src="img/bfries.jpg" alt=""></div></div>
+      <div class="cb b box"><small>FOR 2</small><h3>Date Night Duo</h3><p>Medium pizza, 6 wings and 2 shakes</p><div class="pr">৳1,290</div><div class="pic"><img class="ph" src="img/pizza.jpg" alt=""></div></div>
+      <div class="cb c box"><small>SOLO</small><h3>Lunch Rush</h3><p>Any burger, fries and a drink. 12–4 PM</p><div class="pr">৳399</div><div class="pic"><img class="ph" src="img/bfries2.jpg" alt=""></div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="fat">Crispy <span>corner</span></h2><p class="bn">ফ্রাইড চিকেন, উইংস আর সাইড</p></div><span class="btn y">See all →</span></div>
+    <div class="grid4" id="crispy"></div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="fat">Why people <span>chomp</span> with us</h2></div></div>
+    <div class="why" id="why"></div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="fat">#ChompLife</h2><p class="bn">আপনাদের তোলা ছবি, আমাদের ওয়ালে</p></div><span class="btn w">@cheezychomp</span></div>
+    <div class="gallery" id="gal"></div>
+  </section>
+
+  <section>
+    <div class="sh"><div><h2 class="fat">Fan <span>mail</span></h2></div></div>
+    <div class="revs bn" id="revs"></div>
+  </section>
+
+  <div class="app box">
+    <div class="t">
+      <h2 class="fat">Order faster<br>with the <span>app.</span></h2>
+      <p class="bn">অ্যাপে প্রথম অর্ডারে ফ্রি ফ্রাই, প্রতি অর্ডারে পয়েন্ট আর লাইভ রাইডার ট্র্যাকিং।</p>
+      <div class="codes"><span>Download on the<b>App Store</b></span><span>Get it on<b>Google Play</b></span></div>
+      <div class="zones"><span>Mirpur</span><span>Dhanmondi</span><span>Banani</span><span>Gulshan</span><span>Uttara</span><span>Bashundhara</span><span>Mohammadpur</span></div>
+    </div>
+    <div class="pic"><img class="ph" src="img/bfries3.jpg" alt=""><div class="tk"><b>Rider is 4 min away</b><span>● Order #CC-2418 · Mirpur 10</span></div></div>
+  </div>
+
+  <section>
+    <div class="sh"><div><h2 class="fat">Come <span>hang out</span></h2><p class="bn">৩টা আউটলেট, প্রতিদিন দুপুর ১২টা থেকে রাত ২টা</p></div></div>
+    <div class="visit" id="visit"></div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbig">CHEEZY <span>CHOMP</span></div>
+    <div class="fcols">
+      <div class="ab"><p>Smash burgers, stone-baked pizza and crispy chicken, made fresh in Dhaka since 2022.</p><div class="soc"><i>f</i><i>in</i><i>▶</i><i>◎</i></div></div>
+      <div><h5>Menu</h5><ul><li>Burgers</li><li>Pizza</li><li>Fried chicken</li><li>Sides</li><li>Shakes</li></ul></div>
+      <div><h5>Company</h5><ul><li>About us</li><li>Careers</li><li>Franchise</li><li>Catering</li></ul></div>
+      <div><h5>Help</h5><ul><li>Track order</li><li>Allergens</li><li>Refunds</li><li>Contact</li></ul></div>
+      <div><h5>Get deals first</h5><div class="nl"><span>Your email</span><b>Join</b></div></div>
+    </div>
+  </div>
+  <div class="copy"><div class="wrap"><span>© 2026 CodeNixa. All rights reserved.</span><span>Terms · Privacy · Halal certificate</span></div></div>
+</footer>
+
+<script>
+const pic = (k, pos) => `<img class="ph" src="img/${k}.jpg" alt=""${pos ? ` style="object-position:${pos}"` : ""}>`;
+document.getElementById("cats").innerHTML = [["blettuce","Burgers","24 items",1],["pizza","Pizza","12 items"],["fried","Fried chicken","9 items"],["wings","Wings","6 flavours"],["fries","Fries & sides","10 items"],["sandwich","Wraps & subs","8 items"],["bdips","Meal boxes","7 combos"]]
+  .map(([k,n,s,on]) => `<div class="cat box ${on ? "on" : ""}"><div class="im">${pic(k)}</div><b>${n}</b><span>${s}</span></div>`).join("");
+const card = c => `<div class="card box"><div class="im">${pic(c.k, c.pos)}${c.b ? `<span class="badge ${c.bc || ""}">${c.b}</span>` : ""}</div><div class="b"><div class="kcal">${c.kcal}</div><h3>${c.t}</h3><p>${c.d}</p><div class="row"><span class="pr">৳${c.p}${c.w ? `<s>৳${c.w}</s>` : ""}</span><span class="add">+</span></div></div></div>`;
+document.getElementById("hot").innerHTML = [
+  {k:"bfries3",t:"Double Smash",d:"Two smashed beef patties, double cheddar, pickles, chomp sauce",p:"349",w:"420",b:"BESTSELLER",kcal:"🔥 Spicy level 1"},
+  {k:"bfries2",t:"Garden Crunch",d:"Crispy chicken, lettuce, tomato, garlic mayo on sesame bun",p:"299",b:"NEW",bc:"g",kcal:"🌿 Lighter pick"},
+  {k:"pizzaspat",t:"Mushroom Melt Pizza",d:"Mozzarella, mushroom, caramelised onion, 10 inch",p:"790",kcal:"🧀 Extra cheesy"},
+  {k:"wings",t:"Korean Fire Wings",d:"Gochujang glaze, sesame, spring onion, 8 pieces",p:"420",b:"HOT",kcal:"🔥🔥🔥 Very spicy"},
+].map(card).join("");
+document.getElementById("crispy").innerHTML = [
+  {k:"fried",t:"Crunch Bucket",d:"6 pieces of crispy fried chicken with 2 dips",p:"590",b:"FAMILY",bc:"y",kcal:"🍗 6 pcs"},
+  {k:"friedmilk",t:"Spicy Tenders",d:"Boneless strips, chili flakes and ranch dip",p:"360",kcal:"🔥 Spicy level 2"},
+  {k:"fries",t:"Loaded Cheese Fries",d:"Skin-on fries, cheese sauce, jalapeño, beef bits",p:"240",w:"280",b:"-15%",kcal:"🧀 Shareable"},
+  {k:"sandwich",t:"Club Sub &amp; Shake",d:"Chicken club sub with a cold vanilla shake",p:"450",kcal:"🥤 Combo"},
+].map(card).join("");
+document.getElementById("why").innerHTML = [["#ffc21a","🥩","Fresh, never frozen","Beef ground every morning in our own kitchen."],["#ffb4c2","⏱","30-minute delivery","Late? Your next order is on us."],["#7cc6ff","🧀","Real cheddar","Aged cheese, no processed slices. Ever."],["#a8e6bf","✅","100% halal","Certified halal meat from trusted farms."]]
+  .map(([c,e,b,s]) => `<div class="w box"><i style="background:${c}">${e}</i><b>${b}</b><span>${s}</span></div>`).join("");
+document.getElementById("gal").innerHTML = ["bdips","pizza","bfries","wings","stack"].map(k => `<div class="box">${pic(k)}</div>`).join("");
+document.getElementById("revs").innerHTML = [["ত","তাহমিদ র.","Mirpur","ডাবল স্ম্যাশ বার্গারটা ঢাকার সেরা! প্যাটি একদম জুসি আর সস অসাধারণ।"],["ন","নাফিসা আ.","Dhanmondi","মঙ্গলবারের পিৎজা অফারটা বন্ধুদের সাথে প্রতি সপ্তাহে নেই। চিজ টানলে শেষই হয় না।"],["ই","ইমরান হ.","Uttara","রাত ১টায় অর্ডার করেও ২৫ মিনিটে গরম খাবার পেয়েছি। ফায়ার উইংস মাস্ট ট্রাই।"]]
+  .map(([i,n,a,t]) => `<div class="rv box"><div class="s">★★★★★</div><p>${t}</p><div class="who"><i>${i}</i><div><b>${n}</b><span>${a}</span></div></div></div>`).join("");
+document.getElementById("visit").innerHTML = [["Mirpur 10","Road 3, Mirpur 10 roundabout","12 PM – 2 AM",["Dine-in","Delivery","Parking"]],["Dhanmondi","Satmasjid Road, Dhanmondi 27","12 PM – 1 AM",["Dine-in","Rooftop","Delivery"]],["Uttara","Sector 11, near the park","12 PM – 1 AM",["Takeaway","Delivery","Kids zone"]]]
+  .map(([n,a,h,t]) => `<div class="vs box"><h4><i></i>${n}</h4><div class="ln">${a}, Dhaka</div><div class="ln">Open <b>${h}</b> · 09XXX-XXXXXX</div><div class="tags">${t.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("");
+</script>
+</body>
+</html>

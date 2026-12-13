@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mistribari Auto Care - Car Service &amp; Repair</title>
+<style>
+@font-face{font-family:Taka;src:local("Nirmala UI");unicode-range:U+09F3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f5f7fa;color:#0d1630;font-family:Taka,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+h1,h2,h3,.hv{font-family:Taka,"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.02em}
+.mono{font-family:"Courier New",monospace;font-weight:700}
+.blue{color:#1f4fd6}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:10px;font-weight:700;font-size:17px}
+.btn-b{background:#1f4fd6;color:#fff}
+.btn-y{background:#ffc21a;color:#0d1630}
+.btn-o{border:2px solid #0d1630}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:"Courier New",monospace;font-weight:700;font-size:15px;color:#1f4fd6;text-transform:uppercase;letter-spacing:.08em}
+.eyebrow:before{content:"";width:10px;height:10px;background:#ffc21a;border:2px solid #0d1630}
+.sec{padding:110px 0}
+.sh{display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:end;margin-bottom:50px}
+.sh h2{font-size:62px;line-height:1.04;margin-top:14px}
+.sh p{color:#4d5874;font-size:18px}
+.grid-bg{background-image:linear-gradient(#e3e8f0 1px,transparent 1px),linear-gradient(90deg,#e3e8f0 1px,transparent 1px);background-size:40px 40px}
+/* top */
+.top{background:#0d1630;color:#b8c2da;font-size:15px}
+.top .wrap{display:flex;justify-content:space-between;height:46px;align-items:center}
+.top b{color:#ffc21a}
+.nav{background:#fff;border-bottom:1px solid #e3e8f0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .m{width:52px;height:52px;border-radius:12px;background:#1f4fd6;display:grid;place-items:center}
+.logo b{font-family:"Segoe UI Black";font-size:27px;display:block;line-height:1}
+.logo small{font-size:13px;color:#6b7690;letter-spacing:.12em;text-transform:uppercase}
+.nav ul{list-style:none;display:flex;gap:36px;font-weight:600}
+.nav ul .on{color:#1f4fd6}
+/* hero */
+.hero{padding:70px 0 90px}
+.hg{display:grid;grid-template-columns:780px 1fr;gap:60px}
+.hero h1{font-size:92px;line-height:.98;margin:20px 0 26px}
+.hero h1 em{font-style:normal;color:#1f4fd6;position:relative}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:16px;background:#ffc21a;z-index:-1}
+.hero .lead{font-size:21px;color:#4d5874;max-width:680px}
+.hero .bnl{font-size:22px;margin:14px 0 34px}
+.qb{background:#fff;border:2px solid #0d1630;border-radius:16px;padding:28px;box-shadow:10px 10px 0 #0d1630;margin-top:40px}
+.qb h3{font-size:24px;margin-bottom:16px}
+.qrow{display:grid;grid-template-columns:1fr 1fr 1fr 170px;gap:12px}
+.fld{border:1.5px solid #cdd5e3;border-radius:10px;padding:10px 14px;background:#f7f9fc}
+.fld label{display:block;font-size:12px;color:#6b7690;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.fld div{font-weight:700;font-size:16px}
+.qb .btn{height:auto;justify-content:center}
+.hp{position:relative}
+.hp .img{height:760px;border-radius:20px;overflow:hidden}
+.hp .img img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.job{position:absolute;left:30px;bottom:30px;width:420px;background:#fff;border-radius:16px;padding:24px;box-shadow:0 20px 50px rgba(13,22,48,.25)}
+.job .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.job .hd span{background:#e6f8ef;color:#0f8a52;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px}
+.tl{list-style:none}
+.tl li{display:flex;gap:12px;align-items:center;padding:7px 0;font-size:15px}
+.tl i{width:22px;height:22px;border-radius:50%;border:2px solid #cdd5e3;flex:none}
+.tl .d i{background:#1f4fd6;border-color:#1f4fd6}
+.tl .c i{background:#ffc21a;border-color:#0d1630}
+.tl .c{font-weight:700}
+.tl small{margin-left:auto;color:#6b7690}
+.rate{position:absolute;right:24px;top:24px;background:#0d1630;color:#fff;border-radius:14px;padding:16px 20px}
+.rate b{font-family:"Segoe UI Black";font-size:34px;color:#ffc21a;line-height:1}
+/* strip */
+.strip{background:#0d1630;color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding:44px 0}
+.strip div{padding:0 30px;border-left:1px solid #2a3557}
+.strip div:first-child{border-left:0;padding-left:0}
+.strip b{font-family:"Segoe UI Black";font-size:46px;display:block;line-height:1.1;color:#ffc21a}
+.strip span{color:#b8c2da}
+/* services */
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.sv{background:#fff;border:1px solid #e3e8f0;border-radius:16px;padding:30px}
+.sv .ic{width:62px;height:62px;border-radius:14px;background:#eaf0ff;display:grid;place-items:center;margin-bottom:22px}
+.sv .ic svg{width:34px;height:34px}
+.sv h3{font-size:22px;font-weight:800;font-family:"Segoe UI";letter-spacing:0}
+.sv p{color:#4d5874;font-size:15px;margin:6px 0 14px}
+.sv .fr{font-family:"Courier New";font-weight:700;color:#1f4fd6}
+.sv.ph{padding:0;overflow:hidden;grid-row:span 2;grid-column:span 2;position:relative;min-height:500px}
+.sv.ph img{width:100%;height:100%;object-fit:cover}
+.sv.ph .cap{position:absolute;left:20px;right:20px;bottom:20px;background:#ffc21a;border-radius:12px;padding:18px}
+/* packages */
+.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pc{background:#fff;border:2px solid #0d1630;border-radius:18px;padding:40px;position:relative}
+.pc.hl{background:#1f4fd6;color:#fff;border-color:#1f4fd6;box-shadow:10px 10px 0 #ffc21a}
+.pc .nm{font-family:"Segoe UI Black";font-size:30px}
+.pc .km{font-family:"Courier New";font-weight:700;color:#6b7690}
+.pc.hl .km{color:#c9d6ff}
+.pc .amt{display:flex;align-items:baseline;gap:10px;margin:24px 0}
+.pc .amt b{font-family:Taka,"Segoe UI Black";font-size:68px;line-height:1}
+.pc .amt span{color:#6b7690}
+.pc.hl .amt span{color:#c9d6ff}
+.pc ul{list-style:none;border-top:1px dashed #cdd5e3;padding-top:18px;margin-bottom:30px}
+.pc.hl ul{border-color:#5b7ee6}
+.pc li{padding:7px 0 7px 32px;position:relative}
+.pc li:before{content:"";position:absolute;left:0;top:11px;width:18px;height:18px;border-radius:5px;background:#ffc21a}
+.pc li.x{color:#9aa3b8;text-decoration:line-through}
+.pc li.x:before{background:#e3e8f0}
+.pc .tag{position:absolute;top:-16px;left:40px;background:#ffc21a;color:#0d1630;font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;border:2px solid #0d1630}
+.pc.hl .btn-y{border:0}
+table.cc{width:100%;border-collapse:collapse;margin-top:40px;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e3e8f0}
+table.cc th{background:#0d1630;color:#fff;text-align:left;padding:18px 26px;font-weight:700}
+table.cc td{padding:16px 26px;border-top:1px solid #e3e8f0}
+table.cc td:not(:first-child),table.cc th:not(:first-child){text-align:right}
+table.cc tr:nth-child(even) td{background:#f7f9fc}
+/* price list */
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.pi{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:1px solid #dbe1ec;font-size:18px}
+.pi i{flex:1;border-bottom:2px dotted #b9c2d4;transform:translateY(-5px)}
+.pi b{font-family:"Courier New";font-weight:700;font-size:19px}
+.pi small{color:#6b7690;font-size:14px;display:block}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:#fff;border:2px solid #0d1630;border-radius:18px;overflow:hidden}
+.st{padding:40px 34px;border-right:2px solid #0d1630}
+.st:last-child{border-right:0}
+.st .n{font-family:"Courier New";font-weight:700;font-size:18px;color:#1f4fd6}
+.st h3{font-size:26px;margin:14px 0 8px}
+.st p{color:#4d5874}
+.st .bn{color:#0d1630;margin-top:10px}
+/* tracker */
+.trk{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.card{background:#fff;border-radius:18px;border:1px solid #e3e8f0;padding:36px;box-shadow:0 20px 60px rgba(13,22,48,.08)}
+.card .top2{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px dashed #cdd5e3;padding-bottom:20px}
+.prog{height:14px;background:#e3e8f0;border-radius:99px;margin:24px 0 8px;overflow:hidden}
+.prog i{display:block;height:100%;width:68%;background:repeating-linear-gradient(45deg,#1f4fd6 0 14px,#3a67e8 14px 28px)}
+table.jt{width:100%;border-collapse:collapse;margin-top:20px;font-size:16px}
+table.jt td{padding:12px 0;border-bottom:1px solid #eef1f6}
+table.jt td:nth-child(2){color:#6b7690}
+table.jt td:last-child{text-align:right;font-weight:700}
+.ok{color:#0f8a52!important}.wait{color:#c27b00!important}
+.approve{display:flex;gap:12px;margin-top:22px;background:#fff8e0;border:1.5px solid #ffc21a;border-radius:12px;padding:16px;align-items:center}
+.approve span{flex:1}
+/* booking */
+.bk{background:#1f4fd6;color:#fff;border-radius:24px;display:grid;grid-template-columns:1fr 1.2fr;overflow:hidden}
+.bk .l{padding:60px;position:relative}
+.bk .l h2{font-size:60px;line-height:1.04;margin:14px 0 18px}
+.bk .l p{color:#d7e0ff;font-size:18px}
+.bk .eyebrow{color:#ffc21a}
+.bk .ph{margin-top:40px;height:330px;border-radius:16px;overflow:hidden}
+.bk .ph img{width:100%;height:100%;object-fit:cover}
+.bk .r{background:#fff;color:#0d1630;padding:56px;margin:14px;border-radius:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg .w2{grid-column:1/-1}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 22px}
+.chips span{border:1.5px solid #cdd5e3;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.chips .on{background:#0d1630;color:#fff;border-color:#0d1630}
+.lb{font-weight:800;font-size:18px;margin-top:22px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:22px;border-top:1px dashed #cdd5e3}
+.tot b{font-family:Taka,"Segoe UI Black";font-size:34px}
+/* pickup */
+.pu{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pb{border-radius:20px;overflow:hidden;position:relative;height:560px;color:#fff}
+.pb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pb .sh2{position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,22,48,.95),rgba(13,22,48,.2) 70%)}
+.pb .tx{position:absolute;left:44px;right:44px;bottom:44px}
+.pb h3{font-size:46px;line-height:1.05;margin:12px 0}
+.pb p{color:#d7e0ff;max-width:620px}
+.pb .pr{display:inline-block;margin-top:18px;background:#ffc21a;color:#0d1630;font-weight:800;padding:10px 18px;border-radius:10px}
+/* wash */
+.wash{display:grid;grid-template-columns:620px 1fr;gap:50px;align-items:stretch}
+.wash .pic{border-radius:20px;overflow:hidden}
+.wash .pic img{width:100%;height:100%;object-fit:cover}
+.wl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.wi{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:24px}
+.wi b{font-size:20px;display:block}
+.wi span{color:#6b7690;font-size:15px}
+.wi .p{font-family:Taka,"Segoe UI Black";font-size:30px;color:#1f4fd6;margin-top:10px}
+/* ev */
+.ev{background:#0d1630;color:#fff;border-radius:24px;display:grid;grid-template-columns:1.1fr 1fr;overflow:hidden}
+.ev .tx{padding:64px}
+.ev h2{font-size:58px;line-height:1.04;margin:14px 0 20px}
+.ev p{color:#b8c2da;font-size:18px}
+.ev ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.ev li{background:#16214a;border-radius:12px;padding:16px 18px;font-weight:600}
+.ev li b{color:#ffc21a;font-family:"Courier New";display:block;font-size:14px}
+.ev .pic img{width:100%;height:100%;object-fit:cover}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.wy{background:#fff;border-radius:16px;padding:34px;border:1px solid #e3e8f0;display:flex;gap:22px}
+.wy .k{font-family:"Courier New";font-weight:700;font-size:15px;background:#0d1630;color:#ffc21a;border-radius:10px;height:44px;min-width:56px;display:grid;place-items:center}
+.wy h3{font-size:22px;font-family:"Segoe UI";font-weight:800;letter-spacing:0}
+.wy p{color:#4d5874;margin-top:6px}
+/* reviews */
+.rvs{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.rv{background:#fff;border-radius:18px;padding:36px;border:1px solid #e3e8f0}
+.rv .sc{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.rv .stars{color:#ffb000;letter-spacing:2px;font-size:20px}
+.rv .jobid{font-family:"Courier New";font-weight:700;font-size:14px;color:#6b7690}
+.rv p{font-size:19px}
+.rv .who{display:flex;gap:14px;align-items:center;margin-top:26px}
+.av{width:54px;height:54px;border-radius:14px;background:#1f4fd6;color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.rv .who small{display:block;color:#6b7690}
+/* branches */
+.brs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.br{background:#fff;border-radius:16px;border:1px solid #e3e8f0;overflow:hidden}
+.br .mp{height:150px;background:#e9eef6;position:relative}
+.br .mp:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#d3dbe8 2px,transparent 2px),linear-gradient(90deg,#d3dbe8 2px,transparent 2px);background-size:46px 46px}
+.br .mp:after{content:"";position:absolute;left:46%;top:38%;width:30px;height:30px;border-radius:50%;background:#1f4fd6;border:7px solid #fff;box-shadow:0 0 0 10px rgba(31,79,214,.2)}
+.br .tx{padding:24px}
+.br h3{font-size:22px;font-family:"Segoe UI";font-weight:800;letter-spacing:0}
+.br p{color:#4d5874;font-size:15px;margin:4px 0 12px}
+.br .ln{display:flex;justify-content:space-between;font-size:15px;padding:6px 0;border-top:1px solid #eef1f6}
+/* faq */
+.fq{display:grid;grid-template-columns:480px 1fr;gap:80px}
+.qa{background:#fff;border:1px solid #e3e8f0;border-radius:14px;padding:22px 28px;margin-bottom:12px}
+.qa b{font-size:19px;display:flex;justify-content:space-between}
+.qa b:after{content:"+";color:#1f4fd6;font-size:26px;line-height:1}
+.qa p{color:#4d5874;margin-top:8px}
+.qa.op{border:2px solid #1f4fd6}
+.qa.op b:after{content:"\2212"}
+/* footer */
+footer{background:#0d1630;color:#b8c2da;padding:80px 0 0;margin-top:110px}
+.fc{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.4fr;gap:50px}
+footer h4{color:#fff;font-size:18px;margin-bottom:14px}
+footer ul{list-style:none;line-height:2.1}
+.em{background:#16214a;border-radius:14px;padding:22px}
+.em b{color:#ffc21a;font-family:"Segoe UI Black";font-size:30px;display:block}
+.copy{border-top:1px solid #2a3557;margin-top:60px;padding:26px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>24/7 breakdown &amp; towing: <b>09XXX-XXXXXX</b></span><span class="bn">গাড়ি নষ্ট? রাস্তায় আটকে গেলে এক কলেই আমরা আসছি।</span><span>Sat–Thu 8am–9pm · Fri 2pm–9pm</span></div></div>
+<div class="nav"><div class="wrap">
+  <div class="logo"><div class="m"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffc21a" stroke-width="2.6" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><div><b>Mistribari</b><small>Auto Care · Workshop</small></div></div>
+  <ul><li class="on">Services</li><li>Packages</li><li>Price list</li><li>Track my car</li><li>Car wash</li><li>Hybrid &amp; EV</li><li>Branches</li></ul>
+  <div style="display:flex;gap:12px"><a class="btn btn-o" style="height:48px">Track job</a><a class="btn btn-b" style="height:48px">Book service</a></div>
+</div></div>
+
+<section class="hero grid-bg"><div class="wrap hg">
+  <div>
+    <span class="eyebrow">Multi-brand car workshop · Dhaka</span>
+    <h1>Honest repairs.<br>Clear <em>bills.</em><br>Car back on time.</h1>
+    <p class="lead">Computer diagnosis, genuine parts and a written estimate before any work starts. You approve every taka on your phone.</p>
+    <p class="bn bnl">মিস্ত্রি যা বলবে, ছবি আর ভিডিও দিয়ে দেখাবে।</p>
+    <div style="display:flex;gap:14px"><a class="btn btn-b">Book a service &rarr;</a><a class="btn btn-o">See price list</a></div>
+    <div class="qb">
+      <h3>Quick booking</h3>
+      <div class="qrow">
+        <div class="fld"><label>Car type</label><div>Sedan · 1500cc</div></div>
+        <div class="fld"><label>Service</label><div>Full service</div></div>
+        <div class="fld"><label>Date</label><div>Wed, 16 Dec</div></div>
+        <a class="btn btn-y">Check slot</a>
+      </div>
+    </div>
+  </div>
+  <div class="hp">
+    <div class="img"><img src="img/hero.jpg" alt=""></div>
+    <div class="rate"><b>4.9</b><br><small>2,140 reviews</small></div>
+    <div class="job">
+      <div class="hd"><b class="mono">JOB #MB-4821</b><span>On track</span></div>
+      <ul class="tl">
+        <li class="d"><i></i>Car received<small>9:05 am</small></li>
+        <li class="d"><i></i>Diagnosis done<small>9:40 am</small></li>
+        <li class="d"><i></i>Estimate approved<small>9:52 am</small></li>
+        <li class="c"><i></i>Brake pads replacing<small>now</small></li>
+        <li><i></i>Wash &amp; road test<small>~1:00 pm</small></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="strip"><div class="wrap">
+  <div><b>38,000+</b><span>cars serviced since 2013</span></div>
+  <div><b>22</b><span>service bays in 4 branches</span></div>
+  <div><b>6 months</b><span>warranty on parts &amp; labour</span></div>
+  <div><b>3 hrs</b><span>average full service time</span></div>
+  <div><b>All makes</b><span>Japanese, Korean, Indian &amp; European</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">What we fix</span><h2>Everything your car needs, under one roof</h2></div><p>From a quick oil change to engine overhaul. Each job gets a job card, photos and a 6-month warranty.</p></div>
+  <div class="svcs" id="svcs"></div>
+</div></section>
+
+<section class="sec grid-bg" style="background-color:#eef2f8"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Service packages</span><h2>Fixed-price packages. Parts included.</h2></div><p>Prices for cars up to 1500cc. See the table below for bigger engines. <span class="bn" style="color:#0d1630">দাম আগেই জানুন, পরে কোনো চমক নেই।</span></p></div>
+  <div class="pk">
+    <div class="pc"><div class="nm">Basic Care</div><div class="km">Every 5,000 km</div><div class="amt"><b>৳ 3,900</b><span>/ visit</span></div><ul><li>Engine oil (semi-synthetic, 4L)</li><li>Oil filter</li><li>Fluid top-up</li><li>25-point safety check</li><li class="x">Air &amp; cabin filter</li><li class="x">Computer scan</li></ul><a class="btn btn-o">Choose Basic</a></div>
+    <div class="pc hl"><span class="tag">Most popular</span><div class="nm">Full Service</div><div class="km">Every 10,000 km</div><div class="amt"><b>৳ 7,500</b><span>/ visit</span></div><ul><li>Fully synthetic oil + filter</li><li>Air &amp; cabin filter</li><li>Brake clean &amp; adjust</li><li>Computer scan (OBD)</li><li>60-point check + report</li><li>Free foam wash</li></ul><a class="btn btn-y">Choose Full</a></div>
+    <div class="pc"><div class="nm">Major Service</div><div class="km">Every 40,000 km</div><div class="amt"><b>৳ 15,900</b><span>/ visit</span></div><ul><li>Everything in Full Service</li><li>Spark plugs (iridium)</li><li>Gearbox oil (ATF / CVT)</li><li>Brake fluid &amp; coolant change</li><li>Throttle body clean</li><li>Wheel alignment</li></ul><a class="btn btn-o">Choose Major</a></div>
+  </div>
+  <table class="cc">
+    <tr><th>Engine size</th><th>Basic Care</th><th>Full Service</th><th>Major Service</th><th>Hybrid add-on</th></tr>
+    <tr><td>Up to 1,500cc (hatchback, small sedan)</td><td>৳ 3,900</td><td>৳ 7,500</td><td>৳ 15,900</td><td>+ ৳ 1,200</td></tr>
+    <tr><td>1,501 – 2,000cc (sedan, crossover)</td><td>৳ 4,600</td><td>৳ 8,900</td><td>৳ 18,500</td><td>+ ৳ 1,500</td></tr>
+    <tr><td>2,001 – 3,000cc (SUV, microbus)</td><td>৳ 5,800</td><td>৳ 11,200</td><td>৳ 23,900</td><td>+ ৳ 1,800</td></tr>
+    <tr><td>Diesel (any size)</td><td>৳ 6,200</td><td>৳ 12,400</td><td>৳ 26,500</td><td>—</td></tr>
+  </table>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Price list</span><h2>Common repairs, labour + parts</h2></div><p>Prices for a typical 1500cc Japanese sedan. Final price confirmed after inspection, before work starts.</p></div>
+  <div class="pl">
+    <div class="pi"><span>Front brake pads<small>genuine pads, labour included</small></span><i></i><b>৳ 4,200</b></div>
+    <div class="pi"><span>AC gas refill + leak test<small>R134a, up to 600g</small></span><i></i><b>৳ 3,500</b></div>
+    <div class="pi"><span>Battery replacement<small>55Ah, 18-month warranty</small></span><i></i><b>৳ 9,800</b></div>
+    <div class="pi"><span>Wheel alignment + balancing<small>4 wheels, computerised</small></span><i></i><b>৳ 1,800</b></div>
+    <div class="pi"><span>Engine diagnostic scan<small>OBD-II, printed report</small></span><i></i><b>৳ 1,000</b></div>
+    <div class="pi"><span>Suspension bushes (front)<small>both sides</small></span><i></i><b>৳ 6,900</b></div>
+    <div class="pi"><span>CVT / ATF fluid change<small>machine flush</small></span><i></i><b>৳ 8,500</b></div>
+    <div class="pi"><span>Denting &amp; painting<small>per panel, colour matched</small></span><i></i><b>৳ 5,500</b></div>
+    <div class="pi"><span>Headlight restoration<small>pair, UV coat</small></span><i></i><b>৳ 2,200</b></div>
+    <div class="pi"><span>CNG kit service<small>reducer, filter, leak test</small></span><i></i><b>৳ 2,800</b></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">How it works</span><h2>Four steps, no surprises</h2></div><p>You are kept in the loop from drop-off to pick-up.</p></div>
+  <div class="steps">
+    <div class="st"><div class="n">STEP 01</div><h3>Book online</h3><p>Pick a package, branch and time. Or call us.</p><div class="bn">অনলাইনে বুক করুন</div></div>
+    <div class="st"><div class="n">STEP 02</div><h3>Free diagnosis</h3><p>We scan and inspect the car, then send photos and an estimate.</p><div class="bn">ফ্রি চেকআপ</div></div>
+    <div class="st"><div class="n">STEP 03</div><h3>You approve</h3><p>Approve or skip each item from your phone. Nothing extra is done.</p><div class="bn">আপনার অনুমতি</div></div>
+    <div class="st"><div class="n">STEP 04</div><h3>Drive away</h3><p>Pay by bKash, card or cash. Get the job card and old parts.</p><div class="bn">গাড়ি ফেরত</div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap trk">
+  <div>
+    <span class="eyebrow">Live job tracking</span>
+    <h2 style="font-size:62px;line-height:1.04;margin:14px 0 20px">See what the mechanic sees.</h2>
+    <p style="color:#4d5874;font-size:19px">Every job has a live page with status, photos, videos and a line-by-line bill. Share it with family or your company's fleet manager.</p>
+    <p class="bn" style="font-size:20px;margin-top:12px">কোন পার্টস বদলানো হলো, কেন — সব লেখা থাকবে।</p>
+    <div style="display:flex;gap:14px;margin-top:30px"><a class="btn btn-b">Track with job number</a></div>
+  </div>
+  <div class="card">
+    <div class="top2"><div><div class="mono" style="color:#6b7690">JOB #MB-4821 · Banani bay 3</div><h3 style="font-size:28px;margin-top:4px">1500cc hybrid sedan · DM-GA 27-XXXX</h3></div><span style="background:#e6f8ef;color:#0f8a52;font-weight:700;padding:6px 12px;border-radius:999px;font-size:14px">68% done</span></div>
+    <div class="prog"><i></i></div>
+    <div style="display:flex;justify-content:space-between;color:#6b7690;font-size:14px"><span>Received 9:05 am</span><span>Ready by ~1:00 pm</span></div>
+    <table class="jt">
+      <tr><td>Full Service package</td><td>Done</td><td class="ok">৳ 7,500</td></tr>
+      <tr><td>Front brake pads</td><td>In progress</td><td>৳ 4,200</td></tr>
+      <tr><td>Wiper blades (pair)</td><td>Approved</td><td>৳ 1,100</td></tr>
+      <tr><td>Hybrid battery health check</td><td>Done · 94%</td><td class="ok">৳ 1,200</td></tr>
+      <tr><td>Rear shock absorbers</td><td>Waiting for you</td><td class="wait">৳ 12,800</td></tr>
+    </table>
+    <div class="approve"><span><b>Rear shocks are leaking.</b> 2 photos + 1 video attached.</span><a class="btn btn-b" style="height:44px">Approve</a><a class="btn btn-o" style="height:44px">Later</a></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="bk">
+    <div class="l">
+      <span class="eyebrow">Book a service</span>
+      <h2>Reserve a bay in under a minute</h2>
+      <p>Free diagnosis with every booking. Free waiting lounge with Wi-Fi and tea. Pick-up and drop available.</p>
+      <p class="bn" style="color:#fff;font-size:19px;margin-top:10px">বুকিং কনফার্ম হলে এসএমএস পাবেন।</p>
+      <div class="ph"><img src="img/mech.jpg" alt="" style="object-position:30% 30%"></div>
+    </div>
+    <div class="r">
+      <div class="lb" style="margin-top:0">Your car</div>
+      <div class="fg" style="margin-top:12px">
+        <div class="fld"><label>Make &amp; model</label><div>Japanese sedan · Kazeo 1500</div></div>
+        <div class="fld"><label>Year</label><div>2018</div></div>
+        <div class="fld"><label>Odometer</label><div>64,200 km</div></div>
+        <div class="fld"><label>Fuel</label><div>Petrol + Hybrid</div></div>
+      </div>
+      <div class="lb">Service needed</div>
+      <div class="chips"><span>Basic Care</span><span class="on">Full Service</span><span>Major Service</span><span class="on">AC check</span><span>Brakes</span><span>Alignment</span><span>Not sure — diagnose</span></div>
+      <div class="lb" style="margin-top:0">When &amp; where</div>
+      <div class="fg" style="margin-top:12px">
+        <div class="fld"><label>Branch</label><div>Banani</div></div>
+        <div class="fld"><label>Date &amp; time</label><div>Wed 16 Dec · 9:00 am</div></div>
+        <div class="fld"><label>Name</label><div>Shafiq U.</div></div>
+        <div class="fld"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+        <div class="fld w2"><label>Pick-up from home?</label><div>Yes — House 12, Road 5, Banani (+ ৳ 800)</div></div>
+      </div>
+      <div class="tot"><div><small style="color:#6b7690">Estimated total</small><br><b>৳ 9,300</b></div><a class="btn btn-b">Confirm booking &rarr;</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Pick-up &amp; emergency</span><h2>We come to you</h2></div><p>Inside Dhaka city corporation areas. Outside Dhaka on request.</p></div>
+  <div class="pu">
+    <div class="pb"><img src="img/under.jpg" alt=""><div class="sh2"></div><div class="tx"><span class="eyebrow" style="color:#ffc21a">Pick-up &amp; drop</span><h3>Busy day? Our driver collects the car.</h3><p>Insured driver, photos of the car at pick-up and drop, GPS tracking during the trip.</p><span class="pr">From ৳ 800 both ways</span></div></div>
+    <div class="pb"><img src="img/tyre.jpg" alt="" style="object-position:50% 40%"><div class="sh2"></div><div class="tx"><span class="eyebrow" style="color:#ffc21a">24/7 roadside help</span><h3>Flat tyre, dead battery or breakdown.</h3><p>Mobile mechanic van in 45 minutes on average. Towing truck available round the clock.</p><span class="pr">Call 09XXX-XXXXXX · from ৳ 1,500</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap wash">
+  <div class="pic"><img src="img/wash.jpg" alt="" style="object-position:40% 50%"></div>
+  <div>
+    <span class="eyebrow">Wash &amp; detailing</span>
+    <h2 style="font-size:62px;line-height:1.04;margin-top:14px">Make it look new again</h2>
+    <p style="color:#4d5874;font-size:18px;margin-top:14px">pH-neutral foam, microfibre only, no harsh brushes. Ceramic coating done in a dust-free booth.</p>
+    <div class="wl">
+      <div class="wi"><b>Foam wash</b><span>Exterior, tyres, glass · 40 min</span><div class="p">৳ 600</div></div>
+      <div class="wi"><b>Interior deep clean</b><span>Seats, carpet, AC vents · 3 hrs</span><div class="p">৳ 3,500</div></div>
+      <div class="wi"><b>Polish &amp; wax</b><span>Machine polish, swirl removal</span><div class="p">৳ 6,500</div></div>
+      <div class="wi"><b>Ceramic coating</b><span>3-year coating, 2 days</span><div class="p">৳ 28,000</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="ev">
+    <div class="tx">
+      <span class="eyebrow" style="color:#ffc21a">Hybrid &amp; EV care</span>
+      <h2>Trained for hybrids and electric cars</h2>
+      <p>Most reconditioned cars in Bangladesh are hybrids. Our technicians are trained to test and repair high-voltage systems safely.</p>
+      <p class="bn" style="color:#fff;font-size:19px;margin-top:12px">হাইব্রিড ব্যাটারি বদলানোর আগে আমরা রিপেয়ারের চেষ্টা করি।</p>
+      <ul>
+        <li><b>৳ 1,800</b>Hybrid battery health test</li>
+        <li><b>৳ 2,500</b>Inverter coolant service</li>
+        <li><b>from ৳ 45,000</b>Battery cell rebuild</li>
+        <li><b>৳ 3,000</b>EV charger installation check</li>
+      </ul>
+    </div>
+    <div class="pic"><img src="img/ev.jpg" alt=""></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Why Mistribari</span><h2>Why drivers switch to us</h2></div><p class="bn" style="font-size:20px;color:#0d1630">বিশ্বস্ত মিস্ত্রি, পরিষ্কার হিসাব।</p></div>
+  <div class="why">
+    <div class="wy"><div class="k">01</div><div><h3>Written estimate first</h3><p>No work starts until you approve the price.</p></div></div>
+    <div class="wy"><div class="k">02</div><div><h3>Genuine parts</h3><p>OEM or approved parts with bill. Old parts returned.</p></div></div>
+    <div class="wy"><div class="k">03</div><div><h3>6-month warranty</h3><p>On both parts and labour, at any of our branches.</p></div></div>
+    <div class="wy"><div class="k">04</div><div><h3>Trained technicians</h3><p>Certified for hybrid, diesel and European cars.</p></div></div>
+    <div class="wy"><div class="k">05</div><div><h3>Same-day service</h3><p>Most services done in 3–4 hours.</p></div></div>
+    <div class="wy"><div class="k">06</div><div><h3>Fleet accounts</h3><p>Monthly billing for companies with 5+ cars.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Reviews</span><h2>Customers on record</h2></div><p>Every review is linked to a real job number in our system.</p></div>
+  <div class="rvs">
+    <div class="rv"><div class="sc"><span class="stars">★★★★★</span><span class="jobid">JOB #MB-3977</span></div><p>Another garage told me the gearbox was finished. Mistribari found a ৳ 900 sensor problem. Saved me a lot of money.</p><div class="who"><div class="av">KA</div><div><b>K. Ahmed</b><small>Hybrid sedan · Dhanmondi</small></div></div></div>
+    <div class="rv"><div class="sc"><span class="stars">★★★★★</span><span class="jobid">JOB #MB-4102</span></div><p class="bn">ফোনে ছবি পাঠিয়ে জিজ্ঞেস করে তারপর কাজ করেছে। বিল একদম আগের হিসাবের মতোই।</p><div class="who"><div class="av">NP</div><div><b>N. Parvin</b><small>Hatchback owner · Mohammadpur</small></div></div></div>
+    <div class="rv"><div class="sc"><span class="stars">★★★★☆</span><span class="jobid">JOB #MB-4390</span></div><p>We run 14 company cars through their fleet account. One monthly bill and a clear history for every car.</p><div class="who"><div class="av">JR</div><div><b>J. Rahman</b><small>Fleet manager · Tejgaon</small></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sh"><div><span class="eyebrow">Branches</span><h2>Four workshops in Dhaka &amp; Gazipur</h2></div><p>All branches have a lounge, prayer room and free Wi-Fi.</p></div>
+  <div class="brs">
+    <div class="br"><div class="mp"></div><div class="tx"><h3>Banani</h3><p>Road 11, Block G, Banani, Dhaka</p><div class="ln"><span>Bays</span><b>7</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div></div>
+    <div class="br"><div class="mp"></div><div class="tx"><h3>Tejgaon I/A</h3><p>Tejgaon Link Road, Dhaka 1208</p><div class="ln"><span>Bays</span><b>8</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div></div>
+    <div class="br"><div class="mp"></div><div class="tx"><h3>Uttara</h3><p>Sector 7, Uttara, Dhaka 1230</p><div class="ln"><span>Bays</span><b>4</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div></div>
+    <div class="br"><div class="mp"></div><div class="tx"><h3>Gazipur Chowrasta</h3><p>Dhaka–Mymensingh Hwy, Gazipur</p><div class="ln"><span>Bays</span><b>3</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap fq">
+  <div><span class="eyebrow">FAQ</span><h2 style="font-size:62px;line-height:1.04;margin:14px 0 18px">Before you book</h2><p style="color:#4d5874">Can't find your answer? WhatsApp us at <b>09XXX-XXXXXX</b>.</p><div class="em" style="margin-top:30px;background:#0d1630;color:#b8c2da"><span>Emergency line</span><b>09XXX-XXXXXX</b><span class="bn">২৪ ঘণ্টা খোলা</span></div></div>
+  <div>
+    <div class="qa op"><b>Is the diagnosis really free?</b><p>Yes, when you book any service. A diagnosis on its own costs ৳ 1,000, which is adjusted if you do the repair with us.</p></div>
+    <div class="qa"><b>Can I bring my own parts?</b></div>
+    <div class="qa"><b>Do you work on European and diesel cars?</b></div>
+    <div class="qa"><b>What does the 6-month warranty cover?</b></div>
+    <div class="qa"><b>How do I pay?</b></div>
+    <div class="qa"><b>Do you offer fleet or corporate accounts?</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fc">
+    <div><div class="logo"><div class="m"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffc21a" stroke-width="2.6" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></div><div><b style="color:#fff">Mistribari</b><small>Auto Care</small></div></div><p style="margin-top:18px;max-width:360px">Multi-brand car service and repair with clear estimates, genuine parts and a 6-month warranty.</p></div>
+    <div><h4>Services</h4><ul><li>Periodic service</li><li>Repairs</li><li>AC &amp; electrical</li><li>Denting &amp; paint</li><li>Hybrid &amp; EV</li></ul></div>
+    <div><h4>Customers</h4><ul><li>Book service</li><li>Track my car</li><li>Price list</li><li>Fleet accounts</li></ul></div>
+    <div><h4>Company</h4><ul><li>About</li><li>Branches</li><li>Careers</li><li>Contact</li></ul></div>
+    <div class="em"><span>24/7 breakdown &amp; towing</span><b>09XXX-XXXXXX</b><span>hello@mistribari.com.bd</span></div>
+  </div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Warranty policy</span></div>
+</div></footer>
+
+<script>
+const I={
+oil:'<path d="M3 15h12l4-6 2 1-4 7H3z"/><path d="M7 15V9h6"/><path d="M19 3c0 2 2 3 2 5a2 2 0 0 1-4 0c0-2 2-3 2-5z"/>',
+brake:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M4 8a9 9 0 0 1 4-4"/>',
+ac:'<path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/>',
+batt:'<rect x="3" y="7" width="18" height="12" rx="2"/><path d="M7 7V5h3v2M14 7V5h3v2M8 13h3M14 13h3M15.5 11.5v3"/>',
+scan:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20h10M12 16v4M7 11l2-2 2 3 2-4 2 3h2"/>',
+susp:'<path d="M12 2v4M12 18v4"/><path d="M8 6h8l-8 3h8l-8 3h8l-8 3h8"/>',
+paint:'<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
+tyre:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5M3 12h5M16 12h5"/>'};
+const S=[["ph","light.jpg"],["oil","Oil & filter change","Synthetic and semi-synthetic oils for petrol, diesel and hybrid engines.","from ৳ 2,900"],["brake","Brakes","Pads, discs, drums and brake fluid. Free brake check with any service.","from ৳ 1,500"],["ac","AC repair","Gas refill, compressor, cooling coil and cabin filter.","from ৳ 2,000"],["batt","Battery & electrical","Battery test, alternator, starter, wiring and lights.","from ৳ 800"],["scan","Computer diagnosis","OBD scan for warning lights, sensors and ECU faults.","৳ 1,000"],["susp","Suspension & steering","Shocks, bushes, ball joints, power steering.","from ৳ 2,500"],["paint","Denting & painting","Panel repair, colour-matched paint in a closed booth.","from ৳ 5,500"],["tyre","Tyres & alignment","New tyres, balancing, 3D wheel alignment.","from ৳ 1,800"]];
+document.getElementById('svcs').innerHTML=S.map(s=>s[0]=='ph'?`<div class="sv ph"><img src="img/${s[1]}" alt=""><div class="cap"><b style="font-size:20px">Headlight &amp; electrical bay</b><br><span>Restoration, LED upgrades and wiring</span></div></div>`:`<div class="sv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#1f4fd6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${I[s[0]]}</svg></div><h3>${s[1]}</h3><p>${s[2]}</p><div class="fr">${s[3]}</div></div>`).join('');
+</script>
+</body>
+</html>

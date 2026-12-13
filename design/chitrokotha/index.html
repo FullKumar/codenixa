@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chitrokotha — Wedding photography &amp; films, Dhaka</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; background: #F1EFEA; color: #141414; font-family: Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+.bn { font-family: "Nirmala UI", sans-serif; }
+.wrap { width: 1680px; margin: 0 auto; }
+.serif, h1, h2, h3 { font-family: "Times New Roman", Times, serif; font-weight: 400; line-height: 1; letter-spacing: -1px; }
+h2 { font-size: 110px; }
+h2 em, h1 em { font-style: italic; color: #2340FF; }
+.cap { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; }
+.blue { color: #2340FF; }
+.sec { padding: 120px 0; }
+.rule { border-top: 1px solid #141414; }
+.idx { display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #141414; padding-top: 18px; margin-bottom: 60px; }
+.idx .cap span { color: #2340FF; margin-right: 18px; }
+.btn { display: inline-block; padding: 18px 34px; border-radius: 40px; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+.btn-b { background: #141414; color: #F1EFEA; }
+.btn-c { background: #2340FF; color: #fff; }
+.btn-o { border: 1px solid #141414; }
+
+nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 30px 0; }
+nav ul { list-style: none; display: flex; gap: 34px; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+nav ul.r { justify-content: flex-end; align-items: center; }
+.logo { text-align: center; }
+.logo b { font-family: "Times New Roman"; font-style: italic; font-weight: 400; font-size: 46px; letter-spacing: -1px; display: block; line-height: 1; }
+.logo small { font-family: "Nirmala UI"; font-size: 14px; color: #2340FF; }
+
+.hero { padding: 30px 0 100px; }
+.hero h1 { font-size: 250px; line-height: .86; letter-spacing: -8px; }
+.hero h1 .r { display: block; text-align: right; }
+.hgrid { display: grid; grid-template-columns: 420px 1fr 520px; gap: 40px; margin-top: 50px; align-items: end; }
+.hgrid .p1 { height: 600px; overflow: hidden; }
+.hgrid .p2 { height: 420px; overflow: hidden; align-self: start; margin-top: 200px; }
+.hgrid .p3 { height: 720px; position: relative; }
+.hgrid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hgrid .mid { display: flex; flex-direction: column; justify-content: flex-end; height: 720px; }
+.hgrid .mid p { font-size: 22px; width: 560px; }
+.hgrid .mid .bnl { font-size: 26px; color: #2340FF; margin-bottom: 16px; }
+.sticker { position: absolute; left: -80px; top: 60px; width: 170px; height: 170px; border-radius: 50%; background: #2340FF; color: #fff; display: grid; place-items: center; text-align: center; font-family: "Times New Roman"; font-style: italic; font-size: 26px; line-height: 1.1; transform: rotate(-12deg); }
+.hstats { display: flex; gap: 60px; border-top: 1px solid #141414; padding-top: 22px; }
+.hstats b { font-family: "Times New Roman"; font-size: 56px; font-weight: 400; display: block; line-height: 1; }
+.hstats span { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
+
+/* services */
+.svlist .row { display: grid; grid-template-columns: 120px 1fr 1fr 260px; align-items: center; padding: 34px 0; border-top: 1px solid #C9C5BB; }
+.svlist .row:last-child { border-bottom: 1px solid #C9C5BB; }
+.svlist .n { font-family: "Times New Roman"; font-style: italic; font-size: 30px; color: #2340FF; }
+.svlist h3 { font-size: 64px; }
+.svlist p { color: #555; font-size: 18px; width: 520px; }
+.svlist .th { height: 150px; overflow: hidden; border-radius: 4px; }
+.svlist .th img { width: 100%; height: 100%; object-fit: cover; }
+
+/* packages */
+.pk { background: #141414; color: #F1EFEA; }
+.pk h2 { color: #F1EFEA; }
+.pk .idx { border-color: #444; }
+.ptable { display: grid; grid-template-columns: 1.1fr 1fr 1fr 1fr; }
+.ptable > div { padding: 26px 30px; border-bottom: 1px solid #333; font-size: 17px; }
+.ptable .hd { padding: 40px 30px 34px; }
+.ptable .hd h3 { font-size: 62px; font-style: italic; }
+.ptable .hd .bnt { font-family: "Nirmala UI"; color: #8FA0FF; font-size: 17px; margin: 8px 0 22px; }
+.ptable .hd .pr { font-family: "Times New Roman"; font-size: 58px; line-height: 1; }
+.ptable .hd small { display: block; color: #999; font-size: 14px; margin-top: 8px; }
+.ptable .col2 { background: #2340FF; }
+.ptable .col2.hd .bnt { color: #D6DCFF; }
+.ptable .col2.hd small { color: #D6DCFF; }
+.ptable .lab { color: #999; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; display: flex; align-items: center; }
+.ptable .yes::before { content: "●  "; color: #8FA0FF; }
+.ptable .col2.yes::before { color: #fff; }
+.ptable .no { color: #555; }
+.ptable .ft { border: 0; padding-top: 34px; }
+
+/* films */
+.films .fg { display: grid; grid-template-columns: 1.6fr 1fr; gap: 30px; }
+.film { position: relative; overflow: hidden; background: #000; }
+.film img { width: 100%; height: 100%; object-fit: cover; opacity: .85; display: block; }
+.film .play { position: absolute; left: 50%; top: 50%; width: 110px; height: 110px; margin: -55px 0 0 -55px; border-radius: 50%; background: rgba(241,239,234,.92); }
+.film .play::after { content: ""; position: absolute; left: 44px; top: 34px; border-left: 34px solid #141414; border-top: 21px solid transparent; border-bottom: 21px solid transparent; }
+.film .meta { position: absolute; left: 34px; bottom: 30px; right: 34px; color: #fff; display: flex; justify-content: space-between; align-items: flex-end; }
+.film .meta h3 { font-size: 54px; font-style: italic; }
+.film .meta span { font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+.film .strip { position: absolute; left: 0; right: 0; top: 0; height: 28px; background: repeating-linear-gradient(90deg, #000 0 14px, #F1EFEA 14px 30px, #000 30px 44px); background-size: 44px 12px; background-repeat: repeat-x; background-position: 0 8px; opacity: .8; }
+.films .side { display: grid; grid-template-rows: 365px 365px; gap: 30px; }
+
+/* gallery */
+.filters { display: flex; gap: 28px; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #777; }
+.filters span.on { color: #141414; border-bottom: 2px solid #2340FF; padding-bottom: 4px; }
+.mas { column-count: 4; column-gap: 24px; }
+.mas figure { break-inside: avoid; margin-bottom: 24px; }
+.mas img { width: 100%; display: block; }
+.mas figcaption { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; padding-top: 10px; display: flex; justify-content: space-between; color: #555; }
+
+/* calendar */
+.cal { background: #E6E3DB; }
+.cal .wrap { display: grid; grid-template-columns: 540px 1fr; gap: 90px; }
+.cal .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.mo h3 { font-size: 46px; font-style: italic; margin-bottom: 20px; }
+.mo .g { display: grid; grid-template-columns: repeat(7, 1fr); border-left: 1px solid #B9B4A8; border-top: 1px solid #B9B4A8; }
+.mo .g div { height: 74px; border-right: 1px solid #B9B4A8; border-bottom: 1px solid #B9B4A8; padding: 6px 9px; font-family: "Times New Roman"; font-size: 21px; position: relative; background: #F1EFEA; }
+.mo .g .w { height: 36px; font-family: Arial; font-size: 11px; letter-spacing: 2px; font-weight: 700; background: transparent; text-align: center; padding-top: 10px; }
+.mo .g .e { background: transparent; }
+.mo .g .bk { background: #141414; color: #777; text-decoration: line-through; }
+.mo .g .one { background: #F1EFEA; }
+.mo .g .one::after { content: "1 team"; position: absolute; left: 9px; bottom: 6px; font-family: Arial; font-size: 10px; letter-spacing: 1px; font-weight: 700; color: #2340FF; text-transform: uppercase; }
+.mo .g .pick { background: #2340FF; color: #fff; }
+.lg { display: flex; gap: 30px; margin-top: 24px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 700; }
+.lg i { display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -3px; border: 1px solid #B9B4A8; }
+
+/* builder */
+.bld .wrap { display: grid; grid-template-columns: 1fr 520px; gap: 0; border: 1px solid #141414; }
+.bld .l { padding: 60px; }
+.bld .r { background: #141414; color: #F1EFEA; padding: 60px; display: flex; flex-direction: column; }
+.q { padding: 26px 0; border-top: 1px solid #C9C5BB; display: grid; grid-template-columns: 300px 1fr; gap: 30px; align-items: center; }
+.q .ql { font-family: "Times New Roman"; font-size: 30px; font-style: italic; }
+.opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.opts span { border: 1px solid #141414; border-radius: 30px; padding: 10px 20px; font-size: 15px; }
+.opts span.on { background: #141414; color: #F1EFEA; }
+.opts span.c { background: #2340FF; border-color: #2340FF; color: #fff; }
+.bld .r h3 { font-size: 54px; font-style: italic; }
+.bld .r .ln { display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #333; font-size: 16px; }
+.bld .r .tot { font-family: "Times New Roman"; font-size: 84px; line-height: 1; margin-top: auto; padding-top: 30px; }
+.bld .r .btn { margin-top: 24px; text-align: center; }
+
+/* process */
+.proc .steps { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #141414; }
+.proc .st { padding: 34px 30px 0 0; position: relative; }
+.proc .st::before { content: ""; position: absolute; left: 0; top: -8px; width: 15px; height: 15px; border-radius: 50%; background: #2340FF; }
+.proc .st .d { font-family: "Times New Roman"; font-size: 72px; line-height: 1; }
+.proc .st .d small { font-size: 26px; font-style: italic; color: #2340FF; }
+.proc .st h4 { font-size: 15px; letter-spacing: 2px; text-transform: uppercase; margin: 16px 0 8px; }
+.proc .st p { color: #555; font-size: 16px; }
+
+/* bts */
+.bts { background: #141414; color: #F1EFEA; }
+.bts h2 { color: #F1EFEA; }
+.bts .idx { border-color: #444; }
+.btsg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+.btsg div.im { height: 460px; overflow: hidden; }
+.btsg img { width: 100%; height: 100%; object-fit: cover; }
+.gear { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 50px; border-top: 1px solid #444; }
+.gear div { padding: 26px 30px 0 0; }
+.gear b { font-family: "Times New Roman"; font-size: 44px; font-weight: 400; display: block; line-height: 1; }
+.gear span { color: #999; font-size: 15px; }
+
+/* team */
+.tg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+.tm .a { height: 300px; background: #E6E3DB; display: grid; place-items: center; font-family: "Times New Roman"; font-style: italic; font-size: 140px; color: #141414; border: 1px solid #C9C5BB; }
+.tm .a.c { background: #2340FF; color: #fff; border: 0; }
+.tm h4 { font-family: "Times New Roman"; font-weight: 400; font-size: 34px; margin-top: 18px; }
+.tm span { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; color: #555; }
+
+/* testimonials */
+.tst .big { font-family: "Times New Roman"; font-size: 64px; line-height: 1.1; letter-spacing: -1px; width: 1400px; }
+.tst .big em { color: #2340FF; }
+.tst .who { display: flex; gap: 18px; align-items: center; margin-top: 40px; }
+.tst .who i { width: 64px; height: 64px; border-radius: 50%; background: #141414; color: #F1EFEA; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+.tst .who span { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #555; display: block; }
+.tst .small { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 80px; padding-top: 50px; border-top: 1px solid #C9C5BB; }
+.tst .small p { font-family: "Times New Roman"; font-size: 30px; line-height: 1.3; }
+.tst .small .who i { background: #2340FF; color: #fff; }
+
+/* faq + form */
+.ff .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; }
+.fq { border-top: 1px solid #141414; padding: 24px 0; }
+.fq h4 { font-family: "Times New Roman"; font-weight: 400; font-size: 32px; display: flex; justify-content: space-between; }
+.fq h4 span { font-family: Arial; color: #2340FF; }
+.fq p { color: #555; margin-top: 10px; }
+.form { background: #fff; padding: 60px; }
+.form h3 { font-size: 68px; font-style: italic; }
+.fl { border-bottom: 1px solid #141414; padding: 18px 0 12px; display: flex; justify-content: space-between; }
+.fl label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; }
+.fl div { font-family: "Times New Roman"; font-size: 22px; color: #888; }
+
+footer { background: #2340FF; color: #fff; padding-top: 90px; }
+footer .big { font-family: "Times New Roman"; font-style: italic; font-size: 270px; line-height: .8; letter-spacing: -10px; }
+footer .cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 50px; margin-top: 80px; padding-bottom: 60px; }
+footer h5 { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 18px; }
+footer ul { list-style: none; line-height: 2.2; color: #D6DCFF; }
+footer .cp { border-top: 1px solid rgba(255,255,255,.35); padding: 26px 0; display: flex; justify-content: space-between; font-size: 14px; color: #D6DCFF; }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <ul><li>Films</li><li>Photographs</li><li>Packages</li><li>Journal</li></ul>
+  <div class="logo"><b>Chitrokotha</b><small>চিত্রকথা · wedding stories</small></div>
+  <ul class="r"><li>Studio</li><li>09XXX-XXXXXX</li><li><a class="btn btn-b" style="padding:13px 24px">Check your date</a></li></ul>
+</div></nav>
+
+<section class="hero"><div class="wrap">
+  <h1>Stories,<span class="r">not <em>just</em> photos.</span></h1>
+  <div class="hgrid">
+    <div class="p1"><img src="img/bride_red3.jpg" style="object-position:50% 25%"></div>
+    <div class="mid">
+            <div>
+        <div class="bnl bn">আপনার বিয়ের গল্প, ছবিতে আর ফিল্মে।</div>
+        <p>A Dhaka studio of eight photographers and filmmakers. We cover holud, biye and bou-bhat quietly, then hand you a film your grandchildren will want to watch.</p>
+        <div style="display:flex;gap:16px;margin:34px 0 46px"><a class="btn btn-c">See packages</a><a class="btn btn-o">Watch films</a></div>
+        <div class="hstats"><div><b>420</b><span>Weddings</span></div><div><b>11</b><span>Years</span></div><div><b>21 days</b><span>Full gallery</span></div></div>
+      </div>
+    </div>
+    <div class="p3"><img src="img/couple_trad.jpg" style="object-position:50% 30%"><div class="sticker">Now<br>booking<br>2027</div></div>
+  </div>
+</div></section>
+
+<section class="sec svlist" style="padding-top:40px"><div class="wrap">
+  <div class="idx"><div class="cap"><span>01</span>What we do</div><div class="cap">Photo · Film · Drone · Print</div></div>
+  <div class="row"><span class="n">i.</span><h3>Photography</h3><p>Two to four photographers per day. Candid first, a few family portraits, never a long queue at the stage.</p><div class="th"><img src="img/bride_hijab.jpg" style="object-position:50% 25%"></div></div>
+  <div class="row"><span class="n">ii.</span><h3>Cinematography</h3><p>Cinema cameras, gimbals and clean audio. A 4–6 minute highlight film plus the full ceremony edit.</p><div class="th"><img src="img/video_wedding.jpg"></div></div>
+  <div class="row"><span class="n">iii.</span><h3>Pre-wedding shoot</h3><p>Half a day in old Dhaka, a tea garden or by the river. Great for invitation cards and getting comfortable with us.</p><div class="th"><img src="img/couple_grass.jpg" style="object-position:50% 30%"></div></div>
+  <div class="row"><span class="n">iv.</span><h3>Albums &amp; prints</h3><p>Hand-bound lay-flat albums printed in Dhaka, plus framed prints for both families.</p><div class="th"><img src="img/hands_ring2.jpg" style="object-position:50% 50%"></div></div>
+</div></section>
+
+<section class="sec pk"><div class="wrap">
+  <div class="idx"><div class="cap"><span>02</span>Packages</div><div class="cap">Prices for Dhaka · travel extra outside</div></div>
+  <h2 style="margin-bottom:60px">Three ways to tell<br>your <em style="color:#8FA0FF">story</em></h2>
+  <div class="ptable">
+    <div class="hd"></div>
+    <div class="hd"><h3>Golpo</h3><div class="bnt">গল্প · one day</div><div class="pr">৳45,000</div><small>Akdh, holud or a small biye</small></div>
+    <div class="hd col2"><h3>Kobita</h3><div class="bnt">কবিতা · two days</div><div class="pr">৳95,000</div><small>Most couples choose this</small></div>
+    <div class="hd"><h3>Uponyas</h3><div class="bnt">উপন্যাস · three days</div><div class="pr">৳1,85,000</div><small>Holud, biye &amp; bou-bhat</small></div>
+    <div class="lab">Photographers</div><div>2 per day</div><div class="col2">3 per day</div><div>4 per day</div>
+    <div class="lab">Cinematographers</div><div class="no">—</div><div class="col2">2 per day</div><div>3 per day + drone</div>
+    <div class="lab">Edited photos</div><div class="yes">350+</div><div class="col2 yes">800+</div><div class="yes">1,400+</div>
+    <div class="lab">Highlight film</div><div class="no">—</div><div class="col2 yes">4–6 min</div><div class="yes">8–10 min + teaser</div>
+    <div class="lab">Full ceremony film</div><div class="no">—</div><div class="col2 yes">Yes</div><div class="yes">Yes, multi-cam</div>
+    <div class="lab">Album</div><div class="no">—</div><div class="col2 yes">12×36 in, 40 pages</div><div class="yes">2 albums, 60 pages</div>
+    <div class="lab">Pre-wedding shoot</div><div class="no">—</div><div class="col2 no" style="color:#B9C3FF">Add ৳18,000</div><div class="yes">Included</div>
+    <div class="ft"></div><div class="ft"><a class="btn" style="border:1px solid #F1EFEA">Book Golpo</a></div><div class="ft col2"><a class="btn" style="background:#F1EFEA;color:#2340FF">Book Kobita</a></div><div class="ft"><a class="btn" style="border:1px solid #F1EFEA">Book Uponyas</a></div>
+  </div>
+</div></section>
+
+<section class="sec films"><div class="wrap">
+  <div class="idx"><div class="cap"><span>03</span>Featured films</div><div class="cap">All films shot &amp; edited in-house</div></div>
+  <div class="fg">
+    <div class="film" style="height:760px"><div class="strip"></div><img src="img/newlyweds_green.jpg" style="object-position:50% 30%"><div class="play"></div><div class="meta"><div><span>Highlight film · 6:12</span><h3>Rumana &amp; Tahsin</h3></div><span>Gulshan · Jan 2026</span></div></div>
+    <div class="side">
+      <div class="film"><div class="strip"></div><img src="img/fairy_lights.jpg"><div class="play" style="width:80px;height:80px;margin:-40px 0 0 -40px"></div><div class="meta"><div><span>Teaser · 1:30</span><h3 style="font-size:40px">A winter holud</h3></div></div></div>
+      <div class="film"><div class="strip"></div><img src="img/bride_gold2.jpg" style="object-position:50% 25%"><div class="play" style="width:80px;height:80px;margin:-40px 0 0 -40px"></div><div class="meta"><div><span>Highlight · 4:48</span><h3 style="font-size:40px">Lal benarosi</h3></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:20px"><div class="wrap">
+  <div class="idx"><div class="cap"><span>04</span>Photographs</div><div class="filters"><span class="on">All</span><span>Holud</span><span>Biye</span><span>Bou-bhat</span><span>Portraits</span><span>Details</span></div></div>
+  <div class="mas">
+    <figure><img src="img/bride_red1.jpg"><figcaption><span>Biye · Dhanmondi</span><span>2025</span></figcaption></figure>
+    <figure><img src="img/henna_hands3.jpg"><figcaption><span>Mehedi · Mirpur</span><span>2026</span></figcaption></figure>
+    <figure><img src="img/rings_touch.jpg"><figcaption><span>Details · Banani</span><span>2025</span></figcaption></figure>
+    <figure><img src="img/bride_gold1.jpg"><figcaption><span>Portrait · Uttara</span><span>2026</span></figcaption></figure>
+    <figure><img src="img/bride_sari.jpg"><figcaption><span>Pre-wedding · Ramna</span><span>2025</span></figcaption></figure>
+    <figure><img src="img/sherwani_white.jpg"><figcaption><span>Groom prep · Sylhet</span><span>2026</span></figcaption></figure>
+    <figure><img src="img/couple_room.jpg"><figcaption><span>Akdh · Gulshan</span><span>2026</span></figcaption></figure>
+    <figure><img src="img/henna_hands2.jpg"><figcaption><span>Holud · Chattogram</span><span>2025</span></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="sec cal"><div class="wrap">
+  <div>
+    <div class="idx" style="margin-bottom:40px"><div class="cap"><span>05</span>Availability</div></div>
+    <h2 style="font-size:96px">Is your date <em>still</em> open?</h2>
+    <p style="font-size:19px;color:#444;margin-top:30px">We run two teams. A date shows as booked only when both are taken. Fridays in winter go first — most couples book 5–8 months ahead.</p>
+    <p class="bn" style="color:#2340FF;font-size:20px;margin-top:16px">তারিখ নিশ্চিত করতে ৩০% অগ্রিম দিন।</p>
+    <a class="btn btn-b" style="margin-top:34px">Hold my date</a>
+  </div>
+  <div>
+    <div class="two" id="cals"></div>
+    <div class="lg"><span><i style="background:#F1EFEA"></i>Open</span><span><i style="background:#F1EFEA;border-color:#2340FF"></i>1 team left</span><span><i style="background:#141414"></i>Booked</span><span><i style="background:#2340FF;border-color:#2340FF"></i>Your pick</span></div>
+  </div>
+</div></section>
+
+<section class="sec bld"><div class="wrap">
+  <div class="l">
+    <div class="cap blue" style="margin-bottom:14px">Build your own</div>
+    <h2 style="font-size:84px;margin-bottom:40px">Make a <em>custom</em> quote</h2>
+    <div class="q"><div class="ql">Which events?</div><div class="opts"><span class="on">Gaye holud</span><span class="on">Biye</span><span>Bou-bhat</span><span>Akdh</span><span>Engagement</span></div></div>
+    <div class="q"><div class="ql">Coverage</div><div class="opts"><span>Photo only</span><span>Film only</span><span class="on">Photo + film</span></div></div>
+    <div class="q"><div class="ql">Hours per day</div><div class="opts"><span>4 hours</span><span class="on">6 hours</span><span>8 hours</span><span>Full day</span></div></div>
+    <div class="q"><div class="ql">Add-ons</div><div class="opts"><span class="c">Drone</span><span>Same-day edit</span><span class="c">Album 40 pages</span><span>Pre-wedding shoot</span><span>Live stream</span></div></div>
+    <div class="q" style="border-bottom:1px solid #C9C5BB"><div class="ql">Location</div><div class="opts"><span class="on">Dhaka</span><span>Chattogram</span><span>Sylhet</span><span>Outside BD</span></div></div>
+  </div>
+  <div class="r">
+    <h3>Your quote</h3>
+    <div style="margin-top:26px">
+      <div class="ln"><span>Holud · photo + film, 6 hrs</span><b>৳38,000</b></div>
+      <div class="ln"><span>Biye · photo + film, 6 hrs</span><b>৳52,000</b></div>
+      <div class="ln"><span>Drone (biye day)</span><b>৳12,000</b></div>
+      <div class="ln"><span>Lay-flat album, 40 pages</span><b>৳16,000</b></div>
+      <div class="ln"><span>Two-day booking discount</span><b class="blue" style="color:#8FA0FF">– ৳8,000</b></div>
+    </div>
+    <div class="tot">৳1,10,000</div>
+    <div style="color:#999;font-size:14px;margin-top:6px">30% to book · rest after delivery</div>
+    <a class="btn btn-c">Email me this quote</a>
+  </div>
+</div></section>
+
+<section class="sec proc"><div class="wrap">
+  <div class="idx"><div class="cap"><span>06</span>After the wedding</div><div class="cap">What you get, and when</div></div>
+  <h2 style="margin-bottom:80px">From the <em>shutter</em> to your shelf</h2>
+  <div class="steps">
+    <div class="st"><div class="d">48 <small>hours</small></div><h4>Sneak peek</h4><p>30 edited photos on WhatsApp for the family to share.</p></div>
+    <div class="st"><div class="d">10 <small>days</small></div><h4>Teaser film</h4><p>A 60–90 second teaser for Facebook and Instagram.</p></div>
+    <div class="st"><div class="d">21 <small>days</small></div><h4>Full gallery</h4><p>Private online gallery with downloads for everyone.</p></div>
+    <div class="st"><div class="d">45 <small>days</small></div><h4>Highlight film</h4><p>Colour-graded, licensed music, delivered in 4K.</p></div>
+    <div class="st"><div class="d">60 <small>days</small></div><h4>Album at home</h4><p>You pick the photos, we design, print and deliver.</p></div>
+  </div>
+</div></section>
+
+<section class="sec bts"><div class="wrap">
+  <div class="idx"><div class="cap"><span>07</span>Behind the camera</div><div class="cap">Our kit</div></div>
+  <div class="btsg">
+    <div class="im"><img src="img/gimbal1.jpg" style="object-position:55% 40%"></div>
+    <div class="im"><img src="img/cam_black.jpg"></div>
+    <div class="im"><img src="img/photog_bride.jpg"></div>
+  </div>
+  <div class="gear">
+    <div><b>Full-frame</b><span>Mirrorless bodies, two per shooter</span></div>
+    <div><b>Cinema 4K</b><span>Cameras with gimbals &amp; sliders</span></div>
+    <div><b>Wireless audio</b><span>Clean vows, speeches &amp; qabool</span></div>
+    <div><b>Licensed drone</b><span>Flown only where it is allowed</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="idx"><div class="cap"><span>08</span>The studio</div><div class="cap">8 photographers · 4 editors</div></div>
+  <div class="tg">
+    <div class="tm"><div class="a c">S</div><h4>Sabrina Mahmud</h4><span>Founder · Lead photographer</span></div>
+    <div class="tm"><div class="a">N</div><h4>Nayeem Hossain</h4><span>Lead cinematographer</span></div>
+    <div class="tm"><div class="a">P</div><h4>Proma Chowdhury</h4><span>Photo editor · Colour</span></div>
+    <div class="tm"><div class="a c">J</div><h4>Jubayer Alam</h4><span>Film editor · Sound</span></div>
+  </div>
+</div></section>
+
+<section class="sec tst" style="background:#E6E3DB"><div class="wrap">
+  <div class="idx"><div class="cap"><span>09</span>Kind words</div><div class="cap">4.9 / 5 from 260 couples</div></div>
+  <div class="big">“We forgot they were there — and then the film made my father cry. <em>Every</em> small moment we missed on the day, they had caught it.”</div>
+  <div class="who"><i>RT</i><div><b>R. &amp; T.</b><span>Biye &amp; bou-bhat · Gulshan · Jan 2026</span></div></div>
+  <div class="small">
+    <div><p>“Sneak peek arrived the next evening. My whole family had new profile pictures by breakfast.”</p><div class="who"><i>NF</i><div><b>N. Farhana</b><span>Holud · Mirpur</span></div></div></div>
+    <div><p>“Very calm team. They never blocked the guests and still got every family photo my mother asked for.”</p><div class="who"><i>MS</i><div><b>M. Siddiqui</b><span>Akdh · Banani</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec ff"><div class="wrap">
+  <div>
+    <div class="idx" style="margin-bottom:40px"><div class="cap"><span>10</span>Questions</div></div>
+    <div class="fq"><h4>Do you travel outside Dhaka? <span>–</span></h4><p>Yes, anywhere in Bangladesh and abroad. We charge travel and stay at cost, no markup.</p></div>
+    <div class="fq"><h4>Can we choose our own music? <span>+</span></h4></div>
+    <div class="fq"><h4>Do you shoot female-only events? <span>+</span></h4></div>
+    <div class="fq"><h4>How do we get the raw files? <span>+</span></h4></div>
+    <div class="fq" style="border-bottom:1px solid #141414"><h4>What if it rains on the holud? <span>+</span></h4></div>
+  </div>
+  <div class="form">
+    <div class="cap blue">Booking enquiry</div>
+    <h3 style="margin:14px 0 30px">Tell us your story</h3>
+    <div class="fl"><label>Your names</label><div>Rumana &amp; Tahsin</div></div>
+    <div class="fl"><label>Phone</label><div>01XXX-XXXXXX</div></div>
+    <div class="fl"><label>Wedding dates</label><div>22 – 23 Jan 2027</div></div>
+    <div class="fl"><label>Venue / city</label><div>Uttara, Dhaka</div></div>
+    <div class="fl"><label>Package</label><div>Kobita · ৳95,000</div></div>
+    <div class="fl"><label>How did you find us?</label><div>A friend’s wedding</div></div>
+    <a class="btn btn-c" style="margin-top:34px">Send enquiry</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Chitrokotha.</div>
+  <div class="cols">
+    <div><p style="width:420px;color:#D6DCFF">Wedding photography and films from a small studio in Dhanmondi. Visits by appointment.</p><p class="bn" style="margin-top:14px;font-size:20px">চিত্রকথা — ছবির ভেতর গল্প</p></div>
+    <div><h5>Work</h5><ul><li>Films</li><li>Photographs</li><li>Journal</li></ul></div>
+    <div><h5>Book</h5><ul><li>Packages</li><li>Availability</li><li>FAQ</li></ul></div>
+    <div><h5>Studio</h5><ul><li>Road 8A, Dhanmondi, Dhaka</li><li>09XXX-XXXXXX</li><li>hello@chitrokotha.com.bd</li></ul></div>
+  </div>
+  <div class="cp"><span>© 2026 CodeNixa. All rights reserved.</span><span>Dhaka, Bangladesh</span></div>
+</div></footer>
+
+<script>
+// Week starts Saturday. Dec 2026: Dec 1 is Tue (col 3). Jan 2027: Jan 1 is Fri (col 6).
+const cal=[["December 2026",31,3,[4,5,11,12,18,19,25,26],[3,10,17,24,31],0],["January 2027",31,6,[1,2,8,9,15,16,29,30],[7,14,21,23,28],22]];
+let h='';
+cal.forEach(c=>{let s=`<div class="mo"><h3>${c[0]}</h3><div class="g">`;['SAT','SUN','MON','TUE','WED','THU','FRI'].forEach(w=>s+=`<div class="w">${w}</div>`);
+s+='<div class="e"></div>'.repeat(c[2]);
+for(let d=1;d<=c[1];d++){let k=c[3].includes(d)?'bk':c[4].includes(d)?'one':'';if(d==c[5])k='pick';s+=`<div class="${k}">${d}</div>`;}
+const tot=c[2]+c[1];s+='<div class="e"></div>'.repeat((7-tot%7)%7);
+h+=s+'</div></div>';});
+document.getElementById('cals').innerHTML=h;
+</script>
+</body>
+</html>

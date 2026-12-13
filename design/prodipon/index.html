@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prodipon Shishu Foundation — Every child, a lamp</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#fffaf0;color:#1e2a4a;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+h1,h2,h3,.blk{font-family:"Segoe UI Black","Segoe UI",sans-serif;font-weight:900;letter-spacing:-.5px}
+a{color:inherit;text-decoration:none}
+:root{--blue:#2443a6;--navy:#16245c;--sun:#ffc63d;--coral:#ff6b57;--mint:#3cc6a0;--cream:#fffaf0;--sky:#e6efff}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 34px;border-radius:999px;font-weight:700;font-size:18px}
+.btn-sun{background:var(--sun);color:var(--navy);box-shadow:0 6px 0 #d9a21a}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 6px 0 var(--navy)}
+.btn-line{border:3px solid var(--navy);color:var(--navy)}
+.tag{display:inline-block;padding:6px 16px;border-radius:999px;font-size:14px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.eyebrow{color:var(--coral);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px;margin-bottom:12px}
+.sec{padding:110px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:56px}
+.sec-h h2{font-size:58px;line-height:1.05;max-width:900px}
+.sec-h p{max-width:520px;color:#56607d}
+
+/* top bar */
+.topbar{background:var(--navy);color:#cfd8ff;font-size:15px}
+.topbar .wrap{display:flex;justify-content:space-between;padding:11px 0}
+.topbar b{color:var(--sun)}
+/* nav */
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{width:58px;height:58px;border-radius:18px;background:var(--sun);display:grid;place-items:center;position:relative}
+.logo .mark:after{content:"";width:18px;height:26px;background:var(--coral);border-radius:50% 50% 50% 50%/60% 60% 40% 40%}
+.logo .mark:before{content:"";position:absolute;bottom:12px;width:30px;height:8px;background:var(--navy);border-radius:0 0 12px 12px}
+.logo .t{font-family:"Segoe UI Black";font-size:28px;line-height:1;color:var(--navy)}
+.logo .t small{display:block;font-family:"Segoe UI";font-weight:600;font-size:13px;letter-spacing:3px;color:#7a84a3;margin-top:5px}
+.menu{display:flex;gap:38px;font-weight:600;font-size:17px}
+.menu a.on{color:var(--coral)}
+.nav-r{display:flex;gap:14px;align-items:center}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1fr 820px;gap:60px;align-items:center;padding:30px 0 90px}
+.hero h1{font-size:96px;line-height:.98;color:var(--navy);margin:18px 0 26px}
+.hero h1 em{font-style:normal;color:var(--blue);position:relative}
+.hero h1 em:after{content:"";position:absolute;left:0;right:0;bottom:6px;height:18px;background:var(--sun);z-index:-1;border-radius:6px}
+.hero .lead{font-size:22px;color:#4a5578;max-width:640px}
+.hero .bnline{font-size:26px;color:var(--coral);margin-top:18px;font-weight:700}
+.hero .ctas{display:flex;gap:18px;margin-top:40px}
+.hero .trust{display:flex;gap:30px;margin-top:46px;font-size:15px;color:#68718f}
+.hero .trust b{display:block;font-size:30px;color:var(--navy);font-family:"Segoe UI Black"}
+.blob{position:relative;height:760px}
+.blob .img{position:absolute;inset:0 0 0 40px;border-radius:48% 52% 44% 56%/52% 42% 58% 48%;background:url(img/hero.jpg) center/cover;border:14px solid #fff;box-shadow:0 30px 60px rgba(22,36,92,.18)}
+.blob .dot{position:absolute;border-radius:50%}
+.chip{position:absolute;background:#fff;border-radius:22px;padding:18px 22px;box-shadow:0 18px 40px rgba(22,36,92,.16);display:flex;gap:14px;align-items:center;font-size:15px}
+.chip .ic{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-family:"Segoe UI Black";font-size:20px}
+.chip b{display:block;font-size:20px;color:var(--navy)}
+/* impact */
+.impact{background:var(--blue);color:#fff;border-radius:40px;padding:60px 70px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative;overflow:hidden}
+.impact div{position:relative}
+.impact b{font-family:"Segoe UI Black";font-size:60px;line-height:1;color:var(--sun);display:block}
+.impact span{color:#d3dcff;font-size:17px}
+.impact div+div:before{content:"";position:absolute;left:-12px;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.16)}
+/* about */
+.about .wrap{display:grid;grid-template-columns:760px 1fr;gap:100px;align-items:center}
+.collage{position:relative;height:640px}
+.collage .a{position:absolute;left:0;top:0;width:470px;height:560px;border-radius:30px;background:url(img/class.jpg) center 30%/cover}
+.collage .b{position:absolute;right:0;bottom:0;width:380px;height:380px;border-radius:50%;background:url(img/girls.jpg) 40% center/cover;border:12px solid var(--cream)}
+.collage .c{position:absolute;right:40px;top:40px;background:var(--sun);border-radius:24px;padding:26px 30px;width:250px}
+.collage .c b{font-family:"Segoe UI Black";font-size:48px;line-height:1;color:var(--navy)}
+.about h2{font-size:58px;line-height:1.05;margin-bottom:24px}
+.about p{color:#56607d;margin-bottom:18px}
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.pillar{background:#fff;border-radius:20px;padding:22px 24px;border:2px solid #eee3cc}
+.pillar b{display:block;font-size:19px;color:var(--navy);margin-bottom:4px}
+.pillar span{font-size:15px;color:#68718f}
+.pillar i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px}
+/* programs */
+.programs{background:var(--sky)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.pc{background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 34px rgba(36,67,166,.08)}
+.pc .ph{height:300px;background-size:cover;background-position:center;position:relative}
+.pc .ph .tag{position:absolute;left:20px;top:20px;background:#fff;color:var(--navy)}
+.pc .bd{padding:30px 32px 34px}
+.pc h3{font-size:28px;line-height:1.15;color:var(--navy);margin-bottom:10px}
+.pc p{font-size:16px;color:#5d6785;margin-bottom:22px}
+.bar{height:14px;border-radius:999px;background:#edf0f8;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px}
+.prog{display:flex;justify-content:space-between;font-size:15px;margin-top:10px;color:#68718f}
+.prog b{color:var(--navy)}
+.pc .ft{display:flex;justify-content:space-between;align-items:center;margin-top:24px}
+.pc .ft a{font-weight:800;color:var(--blue)}
+/* ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.rung{border-radius:30px;padding:36px 34px;min-height:300px;position:relative}
+.rung .amt{font-family:"Segoe UI Black";font-size:54px;line-height:1}
+.rung h3{font-size:24px;margin:18px 0 10px}
+.rung p{font-size:16px;opacity:.85}
+.rung .bn{position:absolute;bottom:28px;left:34px;font-size:18px;font-weight:700}
+/* donate */
+.donate{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.donate .wrap{display:grid;grid-template-columns:1fr 760px;gap:90px;align-items:center}
+.donate h2{font-size:66px;line-height:1.02;margin:10px 0 24px}
+.donate .side p{color:#c3cbec;font-size:19px;max-width:620px}
+.donate .side ul{list-style:none;margin-top:34px}
+.donate .side li{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);display:flex;gap:16px;font-size:18px;color:#e3e8ff}
+.donate .side li b{color:var(--sun);width:30px}
+.form{background:#fff;color:var(--navy);border-radius:36px;padding:50px}
+.form h3{font-size:32px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#f1f3fa;border-radius:999px;padding:6px;margin:24px 0}
+.seg span{text-align:center;padding:13px;border-radius:999px;font-weight:700;color:#68718f}
+.seg span.on{background:var(--blue);color:#fff}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.amts span{border:2px solid #dde2f1;border-radius:18px;padding:18px 0;text-align:center;font-family:"Segoe UI Black";font-size:24px}
+.amts span.on{border-color:var(--coral);background:#fff1ee;color:var(--coral)}
+.field{margin-top:18px}
+.field label{display:block;font-size:14px;font-weight:700;color:#68718f;margin-bottom:6px}
+.field .in{border:2px solid #dde2f1;border-radius:14px;padding:15px 18px;color:#9aa1b8}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+.pay span{border:2px solid #dde2f1;border-radius:14px;padding:14px;text-align:center;font-weight:800;font-size:16px}
+.pay span.on{border-color:var(--navy);background:#f1f3fa}
+.form .btn{width:100%;justify-content:center;margin-top:28px;font-size:20px}
+.form .note{font-size:13px;color:#8a92ac;text-align:center;margin-top:16px}
+/* campaigns */
+.camps{display:grid;grid-template-columns:1.2fr 1fr;gap:34px}
+.camp{border-radius:34px;overflow:hidden;position:relative;color:#fff;min-height:660px;display:flex;flex-direction:column;justify-content:flex-end;padding:44px;background-size:cover;background-position:center}
+.camp:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,36,92,0) 30%,rgba(22,36,92,.92))}
+.camp>*{position:relative}
+.camp{align-items:flex-start}
+.camp>.days{position:absolute}
+.camp h3{font-size:42px;line-height:1.08;margin:14px 0 12px;max-width:640px}
+.camp p{color:#dfe5ff;max-width:600px}
+.camp .meta{display:flex;gap:40px;margin-top:22px;font-size:15px;color:#c8d1f5}
+.camp .meta b{display:block;color:#fff;font-size:24px;font-family:"Segoe UI Black"}
+.stack{display:grid;gap:34px}
+.stack .camp{min-height:313px;padding:34px}
+.stack .camp .bar,.camp .bar{width:100%}
+.stack .camp h3{font-size:30px}
+.days{position:absolute;top:30px;right:30px;background:var(--coral);color:#fff;border-radius:16px;padding:10px 16px;font-weight:800;font-size:15px;text-align:center}
+/* stories */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.st{background:#fff;border-radius:30px;padding:40px;border:2px solid #eee3cc;position:relative}
+.st .q{font-family:Georgia;font-size:90px;line-height:.6;color:var(--sun);height:40px}
+.st p{font-size:18px;color:#3c4566;margin:10px 0 28px}
+.who{display:flex;gap:14px;align-items:center}
+.av{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-family:"Segoe UI Black";font-size:20px;color:#fff;flex:none}
+.who b{display:block;color:var(--navy)}
+.who span{font-size:14px;color:#7a84a3}
+.st .pl{position:absolute;top:36px;right:36px;font-size:13px;font-weight:700;color:var(--mint);background:#e5f8f2;padding:5px 12px;border-radius:999px}
+/* where */
+.where .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.map{background:var(--sky);border-radius:40px;height:560px;position:relative;overflow:hidden}
+.pin{position:absolute;display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--navy)}
+.pin i{width:22px;height:22px;border-radius:50%;background:var(--coral);border:5px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.dlist{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+.dlist div{background:#fff;border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;border:2px solid #eee3cc}
+.dlist b{color:var(--navy)}
+.dlist span{color:var(--blue);font-weight:800}
+/* volunteer */
+.vol{background:var(--sun);border-radius:44px;display:grid;grid-template-columns:1fr 640px;overflow:hidden}
+.vol .l{padding:80px}
+.vol h2{font-size:62px;line-height:1.02;color:var(--navy)}
+.vol p{color:#4b4320;margin:20px 0 30px;font-size:19px;max-width:640px}
+.roles{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.roles span{background:#fff;border-radius:999px;padding:10px 20px;font-weight:700;font-size:15px;color:var(--navy)}
+.vform{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px}
+.vform .in{background:#fff;border-radius:14px;padding:17px 18px;color:#9aa1b8;font-size:16px}
+.vol .r{background:url(img/outdoor.jpg) center/cover}
+/* events */
+.evs{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.ev{background:#fff;border-radius:28px;padding:32px;border:2px solid #eee3cc}
+.ev .d{display:flex;gap:14px;align-items:center;margin-bottom:22px}
+.ev .d b{font-family:"Segoe UI Black";font-size:52px;line-height:1;color:var(--blue)}
+.ev .d span{font-size:15px;font-weight:700;color:#7a84a3;line-height:1.2}
+.ev h3{font-size:23px;line-height:1.2;color:var(--navy);margin-bottom:10px}
+.ev p{font-size:15px;color:#68718f}
+.ev .k{margin-top:20px;font-size:14px;font-weight:800;color:var(--coral)}
+/* partners */
+.partners{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.pt{height:120px;border-radius:22px;background:#fff;border:2px solid #eee3cc;display:grid;place-items:center;color:#7d86a3;font-size:24px}
+/* transparency */
+.trans{background:#fff;border-radius:44px;padding:70px;display:grid;grid-template-columns:1fr 1fr;gap:80px;border:2px solid #eee3cc}
+.trans h2{font-size:52px;line-height:1.05;color:var(--navy)}
+.split{display:flex;height:60px;border-radius:18px;overflow:hidden;margin:34px 0 26px}
+.legend{display:grid;gap:14px}
+.legend div{display:flex;justify-content:space-between;font-size:17px;padding-bottom:12px;border-bottom:1px dashed #e2e5ef}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:10px;vertical-align:-2px}
+.reports{display:grid;gap:18px}
+.rep{display:flex;align-items:center;gap:22px;background:var(--cream);border-radius:22px;padding:22px 26px}
+.rep .f{width:64px;height:78px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px;position:relative}
+.rep b{display:block;font-size:20px;color:var(--navy)}
+.rep span{font-size:15px;color:#7a84a3}
+.rep a{margin-left:auto;font-weight:800;color:var(--blue)}
+.badges{display:flex;gap:14px;margin-top:30px}
+.badges span{border:2px solid #dde2f1;border-radius:14px;padding:12px 16px;font-size:14px;font-weight:700;color:#4a5578}
+/* news */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.nw .ph{height:290px;border-radius:28px;background-size:cover;background-position:center;margin-bottom:22px}
+.nw .m{font-size:14px;font-weight:700;color:var(--coral);letter-spacing:1px;text-transform:uppercase}
+.nw h3{font-size:27px;line-height:1.2;color:var(--navy);margin:10px 0}
+.nw p{color:#68718f;font-size:16px}
+/* faq */
+.faq .wrap{display:grid;grid-template-columns:560px 1fr;gap:90px}
+.faq h2{font-size:58px;line-height:1.05;color:var(--navy)}
+.qa{border-bottom:2px solid #eee3cc;padding:26px 0}
+.qa h4{font-size:21px;color:var(--navy);display:flex;justify-content:space-between}
+.qa h4:after{content:"+";font-size:30px;color:var(--coral);line-height:1}
+.qa.open h4:after{content:"–"}
+.qa p{color:#5d6785;margin-top:12px;max-width:900px}
+/* footer */
+.cta-band{background:var(--coral);border-radius:44px;padding:70px 80px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.cta-band h2{font-size:56px;line-height:1.05;max-width:900px}
+footer{background:var(--navy);color:#b7c1e8;margin-top:110px;padding:90px 0 40px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.3fr;gap:60px}
+footer h5{color:#fff;font-size:18px;margin-bottom:20px}
+footer li{list-style:none;margin-bottom:10px;font-size:16px}
+footer .logo .t{color:#fff}
+.nl{display:flex;background:rgba(255,255,255,.08);border-radius:999px;padding:6px;margin-top:14px}
+.nl span{flex:1;padding:12px 18px;color:#8e99c4}
+.nl b{background:var(--sun);color:var(--navy);border-radius:999px;padding:12px 24px}
+.fbot{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);margin-top:70px;padding-top:30px;font-size:15px}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Registered with NGO Affairs Bureau · Reg. No. DEMO-2417 · <span class="bn">প্রতিটি শিশুর হাতে বই</span></span><span>Hotline 09XXX-XXXXXX · hello@prodipon.org.bd · <b>৳500 sends one child to school for a month</b></span></div></div>
+<nav class="nav"><div class="wrap">
+ <div class="logo"><div class="mark"></div><div class="t">Prodipon<small>SHISHU FOUNDATION</small></div></div>
+ <div class="menu"><a class="on">Home</a><a>About</a><a>Programs</a><a>Campaigns</a><a>Stories</a><a>Volunteer</a><a>Reports</a><a>News</a></div>
+ <div class="nav-r"><a class="btn btn-line" style="padding:14px 26px">বাংলা</a><a class="btn btn-sun" style="padding:14px 28px">Donate now</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div>
+  <span class="tag" style="background:#ffe6e1;color:var(--coral)">Since 2011 · 38 learning centres</span>
+  <h1>Light a lamp.<br>Send a child<br>to <em>school.</em></h1>
+  <p class="lead">Prodipon runs free pre-schools, after-school learning centres and scholarships for children in Dhaka's low-income neighbourhoods and the river char villages of Kurigram.</p>
+  <p class="bnline bn">একটি প্রদীপ, একটি শিশুর ভবিষ্যৎ।</p>
+  <div class="ctas"><a class="btn btn-sun">Donate ৳1,000 →</a><a class="btn btn-blue">Sponsor a child monthly</a></div>
+  <div class="trust"><div><b>92%</b>goes straight to programs</div><div><b>4.9/5</b>donor rating</div><div><b>Audited</b>every year since 2013</div></div>
+ </div>
+ <div class="blob">
+  <div class="dot" style="width:150px;height:150px;background:var(--sun);left:0;top:40px"></div>
+  <div class="dot" style="width:70px;height:70px;background:var(--mint);right:10px;bottom:60px"></div>
+  <div class="img"></div>
+  <div class="chip" style="left:-10px;bottom:120px"><div class="ic" style="background:#ffe6e1;color:var(--coral)">A+</div><div><b>11,480 children</b>in class this year</div></div>
+  <div class="chip" style="right:-10px;top:110px"><div class="ic" style="background:#e5f8f2;color:var(--mint)">৳</div><div><b>৳2.4 crore</b>raised in 2025</div></div>
+ </div>
+</div></header>
+
+<section><div class="wrap">
+ <div class="impact">
+  <div><b>11,480</b><span>children learning today</span></div>
+  <div><b>38</b><span>learning centres in 6 districts</span></div>
+  <div><b>96%</b><span>pass rate in PSC-level exams</span></div>
+  <div><b>2,150</b><span>scholarships awarded</span></div>
+  <div><b>640</b><span>active volunteers & tutors</span></div>
+ </div>
+</div></section>
+
+<section class="sec about"><div class="wrap">
+ <div class="collage"><div class="a"></div><div class="b"></div><div class="c"><b>15</b><br><span style="font-weight:700">years helping children stay in school</span></div></div>
+ <div>
+  <div class="eyebrow">Who we are</div>
+  <h2>We keep children learning, <span style="color:var(--blue)">from first letter to final exam.</span></h2>
+  <p>Prodipon began in 2011 as a single tin-roofed classroom in Korail with 24 children and one volunteer teacher. Today our teachers, tutors and community mothers run 38 centres where children get lessons, a daily meal, books and a safe place to play.</p>
+  <p>We work closely with parents and government primary schools so that no child drops out because of fees, work or distance.</p>
+  <div class="pillars">
+   <div class="pillar"><b><i style="background:var(--sun)"></i>Early learning</b><span>Play-based pre-school for ages 4–6</span></div>
+   <div class="pillar"><b><i style="background:var(--coral)"></i>Stay in school</b><span>Tutoring, uniforms & exam fees</span></div>
+   <div class="pillar"><b><i style="background:var(--mint)"></i>Food for learning</b><span>A hot tiffin every school day</span></div>
+   <div class="pillar"><b><i style="background:var(--blue)"></i>Girls first</b><span>Scholarships for girls in grades 6–10</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec programs"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">Programs & causes</div><h2>Choose where your taka goes</h2></div><p>Every program publishes its budget. Bars update weekly from our donation records.</p></div>
+ <div class="cards" id="pcards"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">What your gift does</div><h2>Small amounts, <span style="color:var(--coral)">big changes</span></h2></div><p class="bn" style="font-size:22px;color:var(--navy);font-weight:700">আপনার ছোট দান, একটি শিশুর বড় স্বপ্ন।</p></div>
+ <div class="ladder">
+  <div class="rung" style="background:#fff1c9"><div class="amt" style="color:var(--navy)">৳300</div><h3>A full book kit</h3><p>Textbooks, 6 notebooks, pencils and a geometry box for one child for one term.</p><div class="bn" style="color:#a57a06">বই ও খাতা</div></div>
+  <div class="rung" style="background:#ffe1db"><div class="amt" style="color:var(--coral)">৳500</div><h3>One month of school</h3><p>Covers teaching, tiffin and learning materials for a child in our centres.</p><div class="bn" style="color:var(--coral)">এক মাসের পড়াশোনা</div></div>
+  <div class="rung" style="background:#d9f4ec"><div class="amt" style="color:#178b6b">৳1,500</div><h3>Uniform & shoes</h3><p>Two sets of uniform, school shoes and a waterproof bag for the monsoon.</p><div class="bn" style="color:#178b6b">স্কুল ড্রেস</div></div>
+  <div class="rung" style="background:var(--blue);color:#fff"><div class="amt" style="color:var(--sun)">৳6,000</div><h3>A year for one child</h3><p>Sponsor a full year. You get two progress letters and a drawing from your child.</p><div class="bn" style="color:var(--sun)">পুরো এক বছর</div></div>
+ </div>
+</div></section>
+
+<section class="sec donate"><div class="wrap">
+ <div class="side">
+  <div class="eyebrow" style="color:var(--sun)">Donate</div>
+  <h2>Give once, or stay with a child all year.</h2>
+  <p>Monthly donors keep our centres open through the whole school year. You can pause or cancel any time with one SMS.</p>
+  <ul>
+   <li><b>01</b>Instant receipt by SMS and email</li>
+   <li><b>02</b>Tax rebate certificate for donations above ৳5,000</li>
+   <li><b>03</b>Quarterly photo report from your chosen centre</li>
+   <li><b>04</b>Zakat-eligible scholarship fund kept separately</li>
+  </ul>
+ </div>
+ <div class="form">
+  <h3>Make a donation</h3>
+  <div class="seg"><span>One-time</span><span class="on">Monthly</span></div>
+  <div class="amts"><span>৳500</span><span class="on">৳1,000</span><span>৳2,500</span><span>৳5,000</span><span>৳10,000</span><span style="font-size:18px;font-family:'Segoe UI';font-weight:700;color:#7a84a3">Other ৳</span></div>
+  <div class="field"><label>Fund</label><div class="in" style="color:var(--navy)">Where most needed ▾</div></div>
+  <div class="row2"><div class="field"><label>Full name</label><div class="in">Your name</div></div><div class="field"><label>Mobile</label><div class="in">01XXX-XXXXXX</div></div></div>
+  <div class="field"><label>Pay with</label><div class="pay"><span class="on">bKash</span><span>Nagad</span><span>Card</span></div></div>
+  <a class="btn btn-sun">Donate ৳1,000 monthly →</a>
+  <div class="note">Secure payment · Receipts sent instantly · No hidden charges</div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">Active campaigns</div><h2>Happening right now</h2></div><a class="btn btn-line">All campaigns</a></div>
+ <div class="camps">
+  <div class="camp" style="background-image:url(img/boys.jpg)"><div class="days">12<br>days left</div>
+   <span class="tag" style="background:var(--sun);color:var(--navy)">Back to school 2027</span>
+   <h3>Book kits for 3,000 children before January</h3>
+   <p>New school year starts in four weeks. Help us pack textbooks, notebooks and bags for every child in our centres.</p>
+   <div class="bar" style="margin-top:24px;background:rgba(255,255,255,.2)"><i style="width:68%;background:var(--sun)"></i></div>
+   <div class="meta"><div><b>৳6,12,000</b>raised of ৳9,00,000</div><div><b>1,284</b>donors</div><div><b>68%</b>funded</div></div>
+  </div>
+  <div class="stack">
+   <div class="camp" style="background-image:url(img/kids3.jpg);background-position:center 20%"><div class="days">21<br>days left</div>
+    <span class="tag" style="background:var(--coral)">Winter</span><h3>Warm sweaters for char schools</h3>
+    <div class="bar" style="margin-top:14px;background:rgba(255,255,255,.2)"><i style="width:44%;background:var(--coral)"></i></div>
+    <div class="meta"><div><b>৳1,76,000</b>of ৳4,00,000</div></div></div>
+   <div class="camp" style="background-image:url(img/read1.jpg);background-position:center 30%"><div class="days">30<br>days left</div>
+    <span class="tag" style="background:var(--mint)">Library</span><h3>1,000 storybooks in Bangla</h3>
+    <div class="bar" style="margin-top:14px;background:rgba(255,255,255,.2)"><i style="width:81%;background:var(--mint)"></i></div>
+    <div class="meta"><div><b>৳2,43,000</b>of ৳3,00,000</div></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="background:var(--sky)"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">Stories from the field</div><h2>Voices from our centres</h2></div><p>Names are shortened to initials to protect children and families.</p></div>
+ <div class="stories">
+  <div class="st"><span class="pl">Korail centre</span><div class="q">“</div><p>My daughter used to sort plastic after school. Now she sits in the front row and wants to be a doctor. The teachers call me every month.</p><div class="who"><div class="av" style="background:var(--coral)">RB</div><div><b>R. Begum</b><span>Mother of a Class 4 student</span></div></div></div>
+  <div class="st"><span class="pl">Kurigram char</span><div class="q">“</div><p>When the river floods, the boat school comes to us. I did not miss a single month of lessons last year and I passed with GPA 5.</p><div class="who"><div class="av" style="background:var(--blue)">MH</div><div><b>M. Hossain</b><span>Scholarship student, Class 8</span></div></div></div>
+  <div class="st"><span class="pl">Mirpur centre</span><div class="q">“</div><p>I came as a volunteer for two weekends. Four years later I still teach maths every Friday. The children teach me patience.</p><div class="who"><div class="av" style="background:var(--mint)">TA</div><div><b>T. Ahmed</b><span>Volunteer tutor since 2022</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec where"><div class="wrap">
+ <div>
+  <div class="eyebrow">Where we work</div>
+  <h2 style="font-size:58px;line-height:1.05">38 centres, <span style="color:var(--blue)">6 districts</span></h2>
+  <p style="color:#5d6785;margin-top:18px;max-width:640px">We open centres where government schools are far away or overcrowded, and close them when local schools can take children in.</p>
+  <div class="dlist">
+   <div><b>Dhaka city</b><span>14</span></div>
+   <div><b>Kurigram chars</b><span>8</span></div>
+   <div><b>Gaibandha</b><span>5</span></div>
+   <div><b>Sirajganj</b><span>4</span></div>
+   <div><b>Sunamganj haor</b><span>4</span></div>
+   <div><b>Bhola</b><span>3</span></div>
+  </div>
+ </div>
+ <div class="map">
+  <svg width="100%" height="100%" viewBox="0 0 800 560" style="position:absolute;inset:0"><path d="M300 40 C380 20 470 60 520 50 C590 40 640 90 620 160 C610 210 660 230 690 280 C720 340 670 380 640 420 C600 470 560 520 500 510 C450 500 430 450 400 470 C350 500 300 520 270 470 C240 420 200 400 190 340 C180 280 140 250 160 190 C180 130 230 60 300 40Z" fill="#fff" stroke="#c9d6f5" stroke-width="4"/><path d="M420 60 C410 160 440 220 400 300 C370 360 420 420 390 500" stroke="#9fb7ee" stroke-width="10" fill="none" stroke-linecap="round" opacity=".6"/></svg>
+  <div class="pin" style="left:330px;top:120px"><i></i>Kurigram</div>
+  <div class="pin" style="left:300px;top:180px"><i></i>Gaibandha</div>
+  <div class="pin" style="left:440px;top:240px"><i></i>Sunamganj</div>
+  <div class="pin" style="left:260px;top:270px"><i></i>Sirajganj</div>
+  <div class="pin" style="left:360px;top:330px"><i style="width:30px;height:30px;background:var(--blue)"></i>Dhaka</div>
+  <div class="pin" style="left:380px;top:430px"><i></i>Bhola</div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="vol">
+  <div class="l">
+   <div class="eyebrow" style="color:var(--navy)">Volunteer</div>
+   <h2>Give two hours a week. Change a child's year.</h2>
+   <p>We train every volunteer before the first class. Students, office workers and retired teachers all welcome. <span class="bn">স্বেচ্ছাসেবক হিসেবে যোগ দিন।</span></p>
+   <div class="roles"><span>Weekend tutor</span><span>Reading buddy</span><span>Art & sports</span><span>Event crew</span><span>Photo & video</span><span>Remote: design / data</span></div>
+   <div class="vform"><div class="in">Full name</div><div class="in">Mobile number</div><div class="in">Area (e.g. Mirpur) ▾</div><a class="btn btn-blue">Sign up</a></div>
+  </div>
+  <div class="r"></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">Events</div><h2>Come and meet the children</h2></div><a class="btn btn-line">Full calendar</a></div>
+ <div class="evs">
+  <div class="ev"><div class="d"><b>20</b><span>DEC<br>Saturday</span></div><h3>Winter Art Mela at Korail centre</h3><p>Children's drawings on sale. Every sale funds paints for next term.</p><div class="k">10 AM · Free entry</div></div>
+  <div class="ev"><div class="d"><b>03</b><span>JAN<br>Saturday</span></div><h3>Book kit packing day</h3><p>Join 200 volunteers packing 3,000 kits at our Mohammadpur warehouse.</p><div class="k">9 AM · Register to join</div></div>
+  <div class="ev"><div class="d"><b>21</b><span>FEB<br>Saturday</span></div><h3>Ekushey reading marathon</h3><p>Children read Bangla poems aloud for 12 hours on Mother Language Day.</p><div class="k">All centres · Open to public</div></div>
+  <div class="ev"><div class="d"><b>14</b><span>MAR<br>Saturday</span></div><h3>Run for Prodipon 5K</h3><p>Fun run around Hatirjheel. Registration fee ৳800 covers a child's book kit.</p><div class="k">6:30 AM · ৳800</div></div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:110px"><div class="wrap">
+ <div class="sec-h" style="margin-bottom:36px"><div><div class="eyebrow">Partners</div><h2 style="font-size:44px">Schools, companies and friends who stand with us</h2></div></div>
+ <div class="partners">
+  <div class="pt" style="font-family:Georgia;font-style:italic">Meghna Paper</div>
+  <div class="pt" style="font-family:'Segoe UI Black';letter-spacing:2px">KHATA&amp;CO</div>
+  <div class="pt" style="font-family:Bahnschrift;font-weight:700">SHAPLA BANK</div>
+  <div class="pt" style="font-family:Cambria;font-weight:700">Rupali Trust</div>
+  <div class="pt" style="font-family:'Arial Black'">aloteck</div>
+  <div class="pt" style="font-family:'Segoe UI';font-weight:300;letter-spacing:4px">NIRJHOR</div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:110px"><div class="wrap">
+ <div class="trans">
+  <div>
+   <div class="eyebrow">Transparency</div>
+   <h2>Where every ৳100 went in 2025</h2>
+   <div class="split"><i style="width:64%;background:var(--blue)"></i><i style="width:18%;background:var(--sun)"></i><i style="width:10%;background:var(--mint)"></i><i style="width:8%;background:var(--coral)"></i></div>
+   <div class="legend">
+    <div><span><i style="background:var(--blue)"></i>Teaching & learning centres</span><b>৳64</b></div>
+    <div><span><i style="background:var(--sun)"></i>Meals, books & uniforms</span><b>৳18</b></div>
+    <div><span><i style="background:var(--mint)"></i>Scholarships</span><b>৳10</b></div>
+    <div><span><i style="background:var(--coral)"></i>Admin & fundraising</span><b>৳8</b></div>
+   </div>
+  </div>
+  <div>
+   <div class="reports">
+    <div class="rep"><div class="f">PDF</div><div><b>Annual Report 2025</b><span>48 pages · 6.2 MB</span></div><a>Download ↓</a></div>
+    <div class="rep"><div class="f" style="background:var(--coral)">PDF</div><div><b>Audited Accounts 2025</b><span>Independent audit · 2.1 MB</span></div><a>Download ↓</a></div>
+    <div class="rep"><div class="f" style="background:var(--mint)">XLS</div><div><b>Program Budgets 2026</b><span>Line by line · 340 KB</span></div><a>Download ↓</a></div>
+    <div class="rep"><div class="f" style="background:var(--navy)">PDF</div><div><b>Child Safeguarding Policy</b><span>Updated Jun 2026 · 900 KB</span></div><a>Download ↓</a></div>
+   </div>
+   <div class="badges"><span>NGO Affairs Bureau registered</span><span>Annual external audit</span><span>Safeguarding trained staff</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="sec-h"><div><div class="eyebrow">News & blog</div><h2>From our classrooms</h2></div><a class="btn btn-line">Read the blog</a></div>
+ <div class="news">
+  <div class="nw"><div class="ph" style="background-image:url(img/teach.jpg)"></div><div class="m">Teaching · 28 Nov 2026</div><h3>How our teachers use songs to teach phonics in Bangla</h3><p>Rhymes, clapping and a lot of noise: a look inside our pre-school method.</p></div>
+  <div class="nw"><div class="ph" style="background-image:url(img/write.jpg)"></div><div class="m">Results · 10 Nov 2026</div><h3>212 of our students sat the Class 8 exam. Here is how they did.</h3><p>Pass rate, GPA breakdown and what we will change next year.</p></div>
+  <div class="nw"><div class="ph" style="background-image:url(img/read2.jpg)"></div><div class="m">Library · 22 Oct 2026</div><h3>Why every centre now has a "silent reading" corner</h3><p>Fifteen minutes of free reading a day doubled library borrowing.</p></div>
+ </div>
+</div></section>
+
+<section class="sec faq" style="padding-top:0"><div class="wrap">
+ <div><div class="eyebrow">FAQ</div><h2>Questions donors ask us</h2><p style="color:#5d6785;margin:20px 0 30px">Can't find your answer? Call 09XXX-XXXXXX (10am–6pm) or email donors@prodipon.org.bd</p><a class="btn btn-blue">Contact donor care</a></div>
+ <div>
+  <div class="qa open"><h4>Can I pay with bKash or Nagad?</h4><p>Yes. Choose bKash, Nagad or card on the donation form. Monthly donations can be set up on all three, and you get an SMS receipt each time.</p></div>
+  <div class="qa"><h4>Can I sponsor one specific child?</h4></div>
+  <div class="qa"><h4>Is my donation eligible for a tax rebate?</h4></div>
+  <div class="qa"><h4>Do you accept Zakat?</h4></div>
+  <div class="qa"><h4>Can I visit a learning centre?</h4></div>
+  <div class="qa"><h4>How do you protect children's privacy?</h4></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="cta-band"><h2>Every child deserves a lamp to study by. <span class="bn" style="font-size:40px;display:block;margin-top:10px">আজই পাশে দাঁড়ান।</span></h2><a class="btn btn-sun" style="font-size:22px;padding:22px 40px">Donate now →</a></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fgrid">
+  <div><div class="logo"><div class="mark"></div><div class="t">Prodipon<small style="color:#8e99c4">SHISHU FOUNDATION</small></div></div><p style="margin-top:22px;font-size:16px">House 00, Road 00, Mohammadpur, Dhaka 1207<br>09XXX-XXXXXX · hello@prodipon.org.bd</p></div>
+  <div><h5>Programs</h5><ul><li>Early learning</li><li>Learning centres</li><li>Boat schools</li><li>Scholarships</li><li>School meals</li></ul></div>
+  <div><h5>Get involved</h5><ul><li>Donate</li><li>Sponsor a child</li><li>Volunteer</li><li>Corporate partners</li><li>Events</li></ul></div>
+  <div><h5>About</h5><ul><li>Our story</li><li>Team & board</li><li>Annual reports</li><li>Safeguarding</li><li>Careers</li></ul></div>
+  <div><h5>Monthly newsletter</h5><p style="font-size:16px">One email a month with photos and numbers from our centres.</p><div class="nl"><span>Your email</span><b>Subscribe</b></div></div>
+ </div>
+ <div class="fbot"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refund policy</span><span>Facebook · YouTube · Instagram</span></div>
+</div></footer>
+
+<script>
+const P=[
+ ["notebook","Early learning","Play-based pre-school","Ages 4–6 learn letters, numbers and songs in a bright, safe room before they join primary school.",72,"৳7,20,000","৳10,00,000","var(--sun)"],
+ ["class","Learning centres","After-school tutoring","Daily support in Bangla, English and maths for children in grades 1–8 in 24 neighbourhood centres.",58,"৳17,40,000","৳30,00,000","var(--blue)"],
+ ["girls","Girls first","Scholarships for girls","Monthly stipend, uniforms and exam fees so girls in grades 6–10 can finish secondary school.",83,"৳12,45,000","৳15,00,000","var(--coral)"],
+ ["outdoor","Boat schools","Classrooms on the river","Six boat schools travel the chars of Kurigram so children keep learning in the flood season.",41,"৳4,10,000","৳10,00,000","var(--mint)"],
+ ["hero","Food for learning","A hot tiffin every day","Khichuri, eggs and fruit for 11,000 children. A full stomach means better attention in class.",66,"৳13,20,000","৳20,00,000","var(--sun)"],
+ ["read2","Library","Books in every centre","Bangla storybooks, picture books and a librarian volunteer for every learning centre.",90,"৳2,70,000","৳3,00,000","var(--blue)"]];
+document.getElementById('pcards').innerHTML=P.map(p=>`<div class="pc"><div class="ph" style="background-image:url(img/${p[0]}.jpg)"><span class="tag">${p[1]}</span></div><div class="bd"><h3>${p[2]}</h3><p>${p[3]}</p><div class="bar"><i style="width:${p[4]}%;background:${p[7]}"></i></div><div class="prog"><span><b>${p[5]}</b> raised</span><span>Goal ${p[6]}</span></div><div class="ft"><span style="font-weight:800;color:var(--navy);font-size:20px">${p[4]}%</span><a>Donate to this →</a></div></div></div>`).join('');
+</script>
+</body>
+</html>

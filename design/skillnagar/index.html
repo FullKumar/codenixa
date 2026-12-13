@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Skillnagar — Learn job-ready skills online</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f3f1ec;color:#141414;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.mono{font-family:Consolas,"Courier New",monospace}
+h1,h2{font-family:"Segoe UI Light","Segoe UI",sans-serif;font-weight:300;letter-spacing:-3px;line-height:1.02}
+h2{font-size:80px}
+h2 b{font-weight:600;color:#2541ff}
+h3{font-weight:600;letter-spacing:-.5px}
+.blue{color:#2541ff}
+section{padding:84px 0;border-top:1px solid #141414}
+.idx{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:48px}
+.idx .no{font-family:Consolas,monospace;font-size:16px;padding-top:18px}
+.idx .no b{display:block;font-size:15px;color:#6a6a6a;font-weight:400}
+.idx p{font-size:20px;color:#4a4a4a;max-width:720px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:20px 32px;font-weight:600;font-size:18px;text-decoration:none;border-radius:0}
+.btn.b{background:#2541ff;color:#fff}
+.btn.k{background:#141414;color:#fff}
+.btn.o{border:1px solid #141414;color:#141414}
+/* bar */
+.bar{background:#2541ff;color:#fff;font-size:15px}
+.bar .wrap{display:flex;justify-content:space-between;height:46px;align-items:center}
+.bar .mono{letter-spacing:1px}
+/* nav */
+nav .wrap{display:grid;grid-template-columns:280px 1fr auto;align-items:center;height:96px}
+.logo{font-size:30px;font-weight:700;letter-spacing:-1.5px;display:flex;align-items:center;gap:12px}
+.logo i{width:34px;height:34px;background:#2541ff;display:inline-block;position:relative}
+.logo i:after{content:"";position:absolute;right:0;bottom:0;width:17px;height:17px;background:#f3f1ec}
+nav ul{display:flex;gap:40px;list-style:none;font-size:17px}
+nav ul li span{font-family:Consolas;color:#6a6a6a;font-size:13px;margin-right:4px}
+nav .r{display:flex;gap:26px;align-items:center;font-size:17px}
+/* hero */
+.hero{padding:70px 0 0;border-top:1px solid #141414}
+.hero h1{font-size:168px;letter-spacing:-8px;line-height:.92}
+.hero h1 b{font-weight:600;color:#2541ff}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:60px;padding-bottom:70px}
+.hero .lead{font-size:24px;color:#333;max-width:700px}
+.hero .bnl{font-size:24px;margin-top:16px;color:#2541ff}
+.search{display:flex;margin-top:40px;border:1px solid #141414;background:#fff;height:76px}
+.search div{flex:1;display:flex;align-items:center;padding:0 26px;color:#888;font-size:19px}
+.search a{background:#2541ff;color:#fff;display:flex;align-items:center;padding:0 40px;font-weight:600}
+.pop{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;font-size:15px;align-items:center}
+.pop span{border:1px solid #c9c5bb;padding:6px 14px}
+.himgs{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;height:520px}
+.himgs figure{position:relative;overflow:hidden}
+.himgs img{width:100%;height:100%;object-fit:cover}
+.himgs figcaption{position:absolute;left:0;bottom:0;background:#f3f1ec;font-family:Consolas;font-size:14px;padding:8px 14px}
+.himgs .live{position:absolute;right:16px;top:16px;background:#2541ff;color:#fff;font-family:Consolas;font-size:13px;padding:6px 12px}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #141414}
+.hstats div{padding:34px 30px 40px 0;border-right:1px solid #141414;margin-right:30px}
+.hstats div:last-child{border:0}
+.hstats b{font-family:"Segoe UI Light";font-weight:300;font-size:76px;letter-spacing:-3px;line-height:1;display:block}
+.hstats span{font-family:Consolas;font-size:15px;color:#555}
+/* hiring */
+.hire{padding:46px 0;background:#141414;color:#f3f1ec;border:0}
+.hire .wrap{display:flex;align-items:center;justify-content:space-between}
+.hire .mono{font-size:14px;color:#9a9a9a;width:260px}
+.hire span.c{font-size:26px;font-weight:600;letter-spacing:-1px;opacity:.85}
+/* categories */
+.cats{display:grid;grid-template-columns:1fr 1fr;column-gap:80px}
+.cat{display:grid;grid-template-columns:70px 1fr 160px 40px;align-items:center;padding:26px 0;border-bottom:1px solid #c9c5bb}
+.cat .n{font-family:Consolas;color:#6a6a6a;font-size:15px}
+.cat h3{font-size:32px;font-weight:400;letter-spacing:-1px}
+.cat h3 small{font-family:"Nirmala UI";font-size:16px;color:#6a6a6a;margin-left:12px;letter-spacing:0}
+.cat .c{font-family:Consolas;font-size:15px;color:#555}
+.cat .a{font-size:24px;color:#2541ff}
+.cat.on{background:#2541ff;color:#fff;padding-left:20px;padding-right:20px;margin:0 -20px}
+.cat.on .n,.cat.on .c,.cat.on small,.cat.on .a{color:#fff}
+/* courses */
+.filters{display:flex;gap:10px;margin-bottom:40px;align-items:center}
+.filters span{border:1px solid #141414;padding:10px 20px;font-size:15px}
+.filters span.on{background:#141414;color:#fff}
+.filters .sort{margin-left:auto;font-family:Consolas;font-size:15px;color:#555}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #141414;border-left:1px solid #141414}
+.cc{border-right:1px solid #141414;border-bottom:1px solid #141414;background:#f3f1ec}
+.cc .im{height:210px;overflow:hidden;position:relative;display:flex;align-items:flex-end;justify-content:space-between;padding:20px 22px}
+.cc .im .cv{font-family:"Segoe UI Light";font-weight:300;font-size:120px;letter-spacing:-6px;line-height:.8}
+.cc .im .sub{font-family:Consolas;font-size:13px;text-align:right;opacity:.8}
+.cv0{background:#141414;color:#f3f1ec}.cv1{background:#2541ff;color:#fff}.cv2{background:#e2ded4;color:#141414}
+.cc img{width:100%;height:100%;object-fit:cover}
+.cc .lvl{position:absolute;left:0;top:0;background:#141414;color:#fff;font-family:Consolas;font-size:13px;padding:6px 12px}
+.cc .bd{padding:26px 26px 28px}
+.cc .meta{font-family:Consolas;font-size:14px;color:#555;display:flex;gap:16px}
+.cc h3{font-size:24px;margin:12px 0 6px;line-height:1.2}
+.cc .by{font-size:15px;color:#555}
+.cc .ft{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;padding-top:18px;border-top:1px dashed #b5b1a6}
+.cc .pr{font-size:28px;font-weight:600;letter-spacing:-1px}
+.cc .pr s{font-size:16px;color:#888;font-weight:400;margin-left:6px;letter-spacing:0}
+.cc .rt{font-family:Consolas;font-size:14px}
+.cc .rt b{color:#2541ff}
+.cc.txt{background:#2541ff;color:#fff;padding:36px;display:flex;flex-direction:column;justify-content:space-between}
+.cc.txt h3{font-size:40px;font-weight:300;letter-spacing:-2px;line-height:1.05}
+/* path */
+.path{background:#141414;color:#f3f1ec;border:0}
+.path .idx .no b{color:#9a9a9a}
+.path .idx p{color:#bdbdbd}
+.track{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid #444}
+.mod{padding:30px 26px 0 0;border-right:1px solid #444;margin-right:26px;position:relative}
+.mod:last-child{border:0}
+.mod:before{content:"";position:absolute;top:-7px;left:0;width:13px;height:13px;background:#2541ff}
+.mod .w{font-family:Consolas;font-size:14px;color:#8a8aff}
+.mod h3{font-size:24px;margin:12px 0 10px}
+.mod p{font-size:15px;color:#bdbdbd}
+.mod ul{list-style:none;margin-top:16px;font-family:Consolas;font-size:13px;color:#9a9a9a}
+.mod li{padding:3px 0}
+.pathfoot{display:flex;justify-content:space-between;align-items:center;margin-top:70px;padding-top:40px;border-top:1px solid #444}
+.pathfoot .p{font-size:44px;font-weight:300;letter-spacing:-2px}
+.pathfoot .p span{font-family:Consolas;font-size:16px;color:#9a9a9a;letter-spacing:0;margin-left:10px}
+/* schedule */
+.week{display:grid;grid-template-columns:repeat(6,1fr);border-left:1px solid #141414;border-top:1px solid #141414}
+.day{border-right:1px solid #141414;border-bottom:1px solid #141414;min-height:250px}
+.day .h{padding:16px 18px;border-bottom:1px solid #141414;font-family:Consolas;font-size:15px;display:flex;justify-content:space-between}
+.day .h b{font-weight:400;color:#6a6a6a}
+.day.today .h{background:#2541ff;color:#fff}
+.day.today .h b{color:#cfd6ff}
+.slot{margin:14px;padding:14px 16px;background:#fff;border-left:4px solid #2541ff}
+.slot .t{font-family:Consolas;font-size:13px;color:#555}
+.slot b{display:block;font-size:16px;margin:4px 0 2px;line-height:1.3}
+.slot span{font-size:13px;color:#555}
+.slot.g{border-color:#141414}
+.slot.y{border-color:#f0b400}
+/* how */
+.how .wrap>.g{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.how img{width:100%;height:600px;object-fit:cover}
+.steps{border-top:1px solid #141414}
+.stp{display:grid;grid-template-columns:90px 1fr;padding:30px 0;border-bottom:1px solid #141414}
+.stp .n{font-family:"Segoe UI Light";font-size:48px;line-height:1;color:#2541ff}
+.stp h3{font-size:28px}
+.stp p{font-size:17px;color:#4a4a4a;margin-top:6px}
+/* mentors */
+.mgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border-top:1px solid #141414;border-left:1px solid #141414}
+.mt{border-right:1px solid #141414;border-bottom:1px solid #141414;padding:30px 26px}
+.mt .av{width:86px;height:86px;background:#141414;color:#fff;font-size:30px;font-weight:300;display:grid;place-items:center;letter-spacing:-1px}
+.mt:nth-child(even) .av{background:#2541ff}
+.mt b{display:block;font-size:20px;margin-top:22px}
+.mt span{font-family:Consolas;font-size:14px;color:#555;display:block}
+.mt p{font-size:14px;color:#4a4a4a;margin-top:12px}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:340px 340px;gap:16px}
+.pj{position:relative;overflow:hidden;background:#ddd}
+.pj img{width:100%;height:100%;object-fit:cover}
+.pj.w2{grid-column:span 2}
+.pj .cap{position:absolute;left:0;right:0;bottom:0;background:#f3f1ec;padding:14px 18px;display:flex;justify-content:space-between;font-size:15px}
+.pj .cap b{font-weight:600}
+.pj .cap span{font-family:Consolas;color:#555}
+.pj.note{background:#2541ff;color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.pj.note p{font-size:30px;font-weight:300;letter-spacing:-1px;line-height:1.2}
+/* cert */
+.cert .wrap>.g{display:grid;grid-template-columns:1fr 900px;gap:80px;align-items:center}
+.paper{background:#fff;border:1px solid #141414;padding:60px;position:relative;box-shadow:24px 24px 0 #2541ff}
+.paper .mono{font-size:14px;color:#555}
+.paper h4{font-family:"Segoe UI Light";font-weight:300;font-size:58px;letter-spacing:-2px;margin:30px 0 4px;line-height:1}
+.paper .t{font-size:20px;color:#333}
+.paper .t b{color:#2541ff}
+.paper .sig{display:flex;justify-content:space-between;margin-top:60px;border-top:1px solid #141414;padding-top:20px;font-size:15px}
+.paper .seal{position:absolute;right:56px;top:56px;width:110px;height:110px;border:2px solid #2541ff;border-radius:50%;display:grid;place-items:center;font-family:Consolas;font-size:12px;color:#2541ff;text-align:center;line-height:1.3}
+.verify{display:flex;margin-top:30px;border:1px solid #141414;height:66px;background:#fff;max-width:620px}
+.verify div{flex:1;display:flex;align-items:center;padding:0 20px;font-family:Consolas;color:#888}
+.verify a{background:#141414;color:#fff;display:flex;align-items:center;padding:0 28px;font-weight:600}
+.cert ul{list-style:none;margin-top:30px;font-size:18px}
+.cert li{padding:12px 0;border-bottom:1px solid #c9c5bb}
+.cert li:before{content:"→ ";color:#2541ff}
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #141414;border-left:1px solid #141414}
+.plan{border-right:1px solid #141414;border-bottom:1px solid #141414;padding:44px 40px}
+.plan.hl{background:#2541ff;color:#fff}
+.plan .mono{font-size:15px}
+.plan .p{font-family:"Segoe UI Light";font-weight:300;font-size:88px;letter-spacing:-4px;line-height:1;margin:26px 0 6px}
+.plan .p small{font-family:"Segoe UI";font-size:18px;letter-spacing:0;margin-left:6px}
+.plan .d{font-size:17px;opacity:.8}
+.plan ul{list-style:none;margin:30px 0 36px;border-top:1px solid currentColor}
+.plan li{padding:12px 0;border-bottom:1px solid rgba(128,128,128,.4);font-size:17px}
+.plan.hl .btn{background:#fff;color:#2541ff}
+/* reviews */
+.rgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:0;border-top:1px solid #141414;border-left:1px solid #141414}
+.rv{border-right:1px solid #141414;border-bottom:1px solid #141414;padding:40px}
+.rv p{font-size:22px;font-weight:300;line-height:1.4;letter-spacing:-.3px}
+.rv.big p{font-size:36px;letter-spacing:-1px;line-height:1.25}
+.rv .who{display:flex;gap:14px;align-items:center;margin-top:30px}
+.rv .av{width:54px;height:54px;border-radius:50%;background:#2541ff;color:#fff;display:grid;place-items:center;font-weight:600}
+.rv .who b{display:block}
+.rv .who span{font-family:Consolas;font-size:14px;color:#555}
+/* women in tech */
+.wit{background:#2541ff;color:#fff;border:0}
+.wit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.wit h2 b{color:#fff;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:10px}
+.wit p{font-size:21px;margin-top:24px;color:#dfe4ff}
+.wit .bn{font-size:24px;color:#fff}
+.wit img{width:100%;height:560px;object-fit:cover}
+.wit .nums{display:flex;gap:50px;margin:36px 0}
+.wit .nums b{font-family:"Segoe UI Light";font-weight:300;font-size:64px;letter-spacing:-2px;display:block;line-height:1}
+.wit .nums span{font-family:Consolas;font-size:14px}
+/* app */
+.app .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.phone{width:360px;height:640px;border:12px solid #141414;border-radius:44px;background:#fff;margin:0 auto;padding:30px 22px;position:relative}
+.phone .tt{font-family:Consolas;font-size:12px;color:#555}
+.phone h5{font-size:24px;font-weight:600;letter-spacing:-.5px;margin:6px 0 16px}
+.phone .card{border:1px solid #141414;padding:14px;margin-bottom:12px}
+.phone .card b{font-size:15px;display:block}
+.phone .card span{font-family:Consolas;font-size:12px;color:#555}
+.phone .prog{height:6px;background:#e5e2da;margin-top:8px}
+.phone .prog i{display:block;height:100%;background:#2541ff}
+.apps{display:flex;gap:14px;margin-top:36px}
+.apps span{background:#141414;color:#fff;padding:14px 24px;font-weight:600}
+.apps span small{display:block;font-weight:400;font-size:12px;opacity:.7}
+/* faq */
+.faq .wrap>.g{display:grid;grid-template-columns:1fr 1fr;column-gap:80px}
+.q{border-bottom:1px solid #141414;padding:26px 0}
+.q h4{font-size:22px;font-weight:600;display:flex;justify-content:space-between}
+.q h4:after{content:"+";font-weight:300;font-size:30px;line-height:.8;color:#2541ff}
+.q.o h4:after{content:"−"}
+.q p{font-size:17px;color:#4a4a4a;margin-top:10px}
+/* footer */
+footer{background:#141414;color:#f3f1ec;padding:100px 0 0}
+footer .big{font-family:"Segoe UI Light";font-weight:300;font-size:120px;letter-spacing:-6px;line-height:1;padding-bottom:60px;border-bottom:1px solid #444}
+footer .big b{font-weight:600;color:#2541ff}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:60px;padding:60px 0}
+footer h5{font-family:Consolas;font-size:14px;color:#9a9a9a;font-weight:400;margin-bottom:16px}
+footer li{list-style:none;padding:5px 0;font-size:16px}
+footer p{font-size:16px;color:#bdbdbd}
+.nl{display:flex;border:1px solid #f3f1ec;height:60px;margin-top:20px}
+.nl div{flex:1;display:flex;align-items:center;padding:0 18px;color:#888;font-size:15px}
+.nl a{background:#2541ff;color:#fff;display:flex;align-items:center;padding:0 22px;font-weight:600}
+footer .copy{border-top:1px solid #444;padding:26px 0;display:flex;justify-content:space-between;font-family:Consolas;font-size:14px;color:#9a9a9a}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap"><span class="mono">NEW ▸ Data Analytics with Python — cohort 04 starts 10 January</span><span>Winter offer: 30% off all Pro plans until 31 December · <span class="bn">সীমিত সময়</span></span></div></div>
+
+<nav><div class="wrap">
+  <div class="logo"><i></i>skillnagar</div>
+  <ul><li><span>01</span>Courses</li><li><span>02</span>Career Tracks</li><li><span>03</span>Live Classes</li><li><span>04</span>For Teams</li><li><span>05</span>Pricing</li><li><span>06</span>Blog</li></ul>
+  <div class="r"><span>Log in</span><a class="btn b" style="padding:14px 26px">Start free</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>Learn skills<br>that <b>pay</b> the bills.</h1>
+  <div class="row">
+    <div>
+      <p class="lead">Online courses in Bangla and English, taught by people who do the work every day. Live classes, real projects, mentor feedback and a certificate employers can verify.</p>
+      <p class="bn bnl">ঘরে বসেই শিখুন — ক্যারিয়ার গড়ুন নিজের হাতে।</p>
+      <div class="search"><div>What do you want to learn? e.g. "React", "Figma", "Excel"</div><a>Search</a></div>
+      <div class="pop"><span class="mono" style="border:0;padding-left:0;color:#555">Popular:</span><span>Web Development</span><span>UI/UX Design</span><span>Digital Marketing</span><span>Spoken English</span><span>Freelancing</span></div>
+    </div>
+    <div class="himgs">
+      <figure><img src="img/headwindow.jpg" alt=""><span class="live">● LIVE NOW · 412 watching</span><figcaption>UI/UX Design · Class 14</figcaption></figure>
+      <figure><img src="img/codelaptop.jpg" alt=""><figcaption>Web Dev · Project week</figcaption></figure>
+    </div>
+  </div>
+  <div class="hstats">
+    <div><b>86,000+</b><span>learners across 64 districts</span></div>
+    <div><b>140</b><span>courses in Bangla &amp; English</span></div>
+    <div><b>4.8<small style="font-size:36px">/5</small></b><span>average course rating</span></div>
+    <div><b>3,900+</b><span>graduates hired or freelancing</span></div>
+  </div>
+</div></header>
+
+<div class="hire"><div class="wrap">
+  <span class="mono">OUR GRADUATES NOW WORK AT →</span>
+  <span class="c">Pixelpond</span><span class="c">Nodekart</span><span class="c">Boithok Labs</span><span class="c">Tarabyte</span><span class="c">Gridwave</span><span class="c">Shonar Studio</span><span class="c">Kolpo Tech</span>
+</div></div>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(01)<b>Categories</b></div><div><h2>Pick a field. <b>Go deep.</b></h2><p>Eight schools, each with a beginner path, an advanced path and live cohorts every month.</p></div></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(02)<b>Course catalogue</b></div><div><h2>Most enrolled <b>this month</b></h2><p>Every course includes recorded lessons, live Q&amp;A, assignments with feedback and lifetime access.</p></div></div>
+  <div class="filters"><span class="on">All</span><span>Beginner</span><span>Intermediate</span><span>Advanced</span><span>Bangla</span><span>English</span><span>With live class</span><span class="sort">Sort: Most popular ▾</span></div>
+  <div class="cgrid" id="cgrid"></div>
+</div></section>
+
+<section class="path"><div class="wrap">
+  <div class="idx"><div class="no">(03)<b>Career track</b></div><div><h2>Full-Stack Web Developer, <b style="color:#8a8aff">in 6 months</b></h2><p>Our most complete track. Six modules, 180+ lessons, 12 projects and a final capstone reviewed by a senior engineer.</p></div></div>
+  <div class="track" id="track"></div>
+  <div class="pathfoot">
+    <div class="p">৳24,000 <span>or ৳4,500 / month × 6</span></div>
+    <div style="display:flex;gap:16px"><a class="btn o" style="border-color:#f3f1ec;color:#f3f1ec">Download syllabus (PDF)</a><a class="btn b">Join cohort 09 →</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(04)<b>Live schedule</b></div><div><h2>This week, <b>live</b></h2><p>All times are Bangladesh time. Classes are recorded and posted within two hours.</p></div></div>
+  <div class="week" id="week"></div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div class="idx"><div class="no">(05)<b>How it works</b></div><div><h2>Learn by <b>building</b>, not watching</h2></div></div>
+  <div class="g">
+    <img src="img/womanglass.jpg" alt="">
+    <div class="steps">
+      <div class="stp"><span class="n">01</span><div><h3>Short video lessons</h3><p>Ten to fifteen minute lessons you can watch on mobile data. Download for offline viewing.</p></div></div>
+      <div class="stp"><span class="n">02</span><div><h3>Weekly live class</h3><p>Ask questions, see code reviewed live and meet others in your cohort.</p></div></div>
+      <div class="stp"><span class="n">03</span><div><h3>Projects with feedback</h3><p>Submit real projects. A mentor reviews each one within 48 hours with line-by-line notes.</p></div></div>
+      <div class="stp"><span class="n">04</span><div><h3>Support group</h3><p class="bn">২৪/৭ কমিউনিটি গ্রুপ — প্রশ্ন করুন, উত্তর পান।</p></div></div>
+      <div class="stp"><span class="n">05</span><div><h3>Certificate &amp; job help</h3><p>Verified certificate, CV review, mock interviews and a jobs board for graduates.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(06)<b>Mentors</b></div><div><h2>Taught by people <b>who ship</b></h2><p>Our mentors are working designers, developers and marketers. They teach part-time and review your work.</p></div></div>
+  <div class="mgrid" id="mgrid"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(07)<b>Student work</b></div><div><h2>Made by <b>our learners</b></h2><p>A few capstone projects from the last cohort. Each one was built from a blank file.</p></div></div>
+  <div class="pgrid">
+    <div class="pj w2"><img src="img/designtab.jpg" alt=""><div class="cap"><b>Brand kit for a Sylhet tea shop</b><span>Graphic Design · Tania K.</span></div></div>
+    <div class="pj"><img src="img/drawtab.jpg" alt=""><div class="cap"><b>Children's book art</b><span>Illustration</span></div></div>
+    <div class="pj note"><span class="mono">1,240 PROJECTS</span><p>submitted for review last month. Average review time: 31 hours.</p></div>
+    <div class="pj"><img src="img/codetyping.jpg" alt=""><div class="cap"><b>Bus ticket booking app</b><span>Web Dev</span></div></div>
+    <div class="pj"><img src="img/tabletart.jpg" alt="" style="object-position:center 30%"><div class="cap"><b>Fashion e-shop UI</b><span>UI/UX</span></div></div>
+    <div class="pj w2"><img src="img/studlaptop2.jpg" alt=""><div class="cap"><b>Sales dashboard for a pharmacy chain</b><span>Data Analytics · Team of 4</span></div></div>
+  </div>
+</div></section>
+
+<section class="cert"><div class="wrap">
+  <div class="idx"><div class="no">(08)<b>Certificate</b></div><div><h2>A certificate that <b>means something</b></h2></div></div>
+  <div class="g">
+    <div>
+      <p style="font-size:21px;color:#333">You only get it after passing every project and a final assessment. Each certificate has a unique ID that employers can check on our site in seconds.</p>
+      <ul><li>Shareable on LinkedIn with one click</li><li>Lists the projects you completed</li><li>Signed by your course mentor</li><li class="bn">বাংলা ও ইংরেজি — দুই ভাষাতেই</li></ul>
+      <div class="verify"><div>Enter certificate ID e.g. SN-2026-48213</div><a>Verify</a></div>
+    </div>
+    <div class="paper">
+      <div class="seal">SKILLNAGAR<br>VERIFIED<br>2026</div>
+      <div class="mono">CERTIFICATE OF COMPLETION · ID SN-2026-48213</div>
+      <h4>Mehjabin Sultana</h4>
+      <p class="t">has completed the career track <b>Full-Stack Web Developer</b><br>with 12 projects and a final score of 91%.</p>
+      <div class="sig"><span>Rafsan Chowdhury<br><span class="mono" style="font-size:13px;color:#555">Lead Mentor</span></span><span>14 December 2026<br><span class="mono" style="font-size:13px;color:#555">Date issued</span></span><span>skillnagar.com.bd/verify<br><span class="mono" style="font-size:13px;color:#555">Verify online</span></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(09)<b>Pricing</b></div><div><h2>Pay per course, or <b>go Pro</b></h2><p>All prices in Taka. Pay with bKash, Nagad, Rocket or any local card. 7-day refund, no questions asked.</p></div></div>
+  <div class="plans">
+    <div class="plan"><div class="mono">SINGLE COURSE</div><div class="p">৳1,500<small>– ৳6,500</small></div><div class="d">Buy any one course and keep it for life.</div><ul><li>Lifetime access</li><li>Assignments &amp; quizzes</li><li>Certificate of completion</li><li>Community group</li></ul><a class="btn o">Browse courses</a></div>
+    <div class="plan hl"><div class="mono">PRO · YEARLY — MOST POPULAR</div><div class="p">৳9,900<small>/ year</small></div><div class="d">Every course, every live class, for 12 months.</div><ul><li>All 140 courses</li><li>All live classes &amp; recordings</li><li>Mentor review on projects</li><li>CV review &amp; mock interview</li></ul><a class="btn">Go Pro →</a></div>
+    <div class="plan"><div class="mono">TEAMS · 5+ SEATS</div><div class="p">৳750<small>/ seat / month</small></div><div class="d">Train your staff with progress reports.</div><ul><li>Everything in Pro</li><li>Admin dashboard</li><li>Custom learning paths</li><li>Invoice &amp; VAT receipt</li></ul><a class="btn o">Talk to sales</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="idx"><div class="no">(10)<b>Reviews</b></div><div><h2>What learners <b>say</b></h2></div></div>
+  <div class="rgrid">
+    <div class="rv big"><p>"I learned React on my phone during my commute from Gazipur. Six months later I got my first remote job. The project reviews were tough but fair."</p><div class="who"><div class="av">SH</div><div><b>Shafayet H.</b><span>Full-Stack track · Cohort 06</span></div></div></div>
+    <div class="rv"><p class="bn">"বাংলায় এত পরিষ্কারভাবে ফিগমা শেখানো হয়, আগে কোথাও পাইনি।"</p><div class="who"><div class="av" style="background:#141414">LA</div><div><b>Lamia A.</b><span>UI/UX Design</span></div></div></div>
+    <div class="rv"><p>"The Excel and data course paid for itself in the first month. My manager noticed my reports right away."</p><div class="who"><div class="av">MR</div><div><b>Mostofa R.</b><span>Data Analytics</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="wit"><div class="wrap">
+  <div>
+    <div class="mono" style="font-size:16px">(11) SCHOLARSHIP</div>
+    <h2 style="margin-top:20px">Women in Tech: <b>50% off</b> every career track.</h2>
+    <p>For women learners anywhere in Bangladesh. 500 seats per year, with a dedicated mentor circle and laptop-loan support for 40 learners.</p>
+    <p class="bn">মেয়েদের জন্য বিশেষ বৃত্তি — আবেদন চলছে।</p>
+    <div class="nums"><div><b>500</b><span>seats / year</span></div><div><b>50%</b><span>fee waiver</span></div><div><b>40</b><span>laptops on loan</span></div></div>
+    <a class="btn" style="background:#fff;color:#2541ff">Apply by 20 January →</a>
+  </div>
+  <img src="img/womanlaptop.jpg" alt="">
+</div></section>
+
+<section class="app"><div class="wrap">
+  <div>
+    <div class="idx" style="grid-template-columns:1fr;margin-bottom:0"><div class="no">(12)<b>Mobile app</b></div></div>
+    <h2>Learn on the bus. <b>Offline.</b></h2>
+    <p style="font-size:21px;color:#333;margin-top:24px;max-width:640px">Download lessons on Wi-Fi and watch them later without data. Your progress syncs when you're back online.</p>
+    <div class="apps"><span><small>Get it on</small>Google Play</span><span><small>Download on the</small>App Store</span></div>
+  </div>
+  <div class="phone">
+    <div class="tt">GOOD EVENING, NADIA</div>
+    <h5>Continue learning</h5>
+    <div class="card"><b>React — Hooks in depth</b><span>Lesson 18 of 42</span><div class="prog"><i style="width:43%"></i></div></div>
+    <div class="card"><b>Figma Auto Layout</b><span>Lesson 7 of 20</span><div class="prog"><i style="width:35%"></i></div></div>
+    <div class="card"><b>Spoken English for Interviews</b><span>Lesson 11 of 12</span><div class="prog"><i style="width:92%"></i></div></div>
+    <div class="card" style="background:#2541ff;color:#fff;border-color:#2541ff"><b>Live tonight · 9:00 pm</b><span style="color:#dfe4ff">JavaScript Q&amp;A with Rafsan</span></div>
+    <div class="card"><b>Downloaded</b><span>14 lessons · 820 MB</span></div>
+  </div>
+</div></section>
+
+<section class="faq"><div class="wrap">
+  <div class="idx"><div class="no">(13)<b>FAQ</b></div><div><h2>Good <b>questions</b></h2></div></div>
+  <div class="g">
+    <div>
+      <div class="q o"><h4>Do I need any experience to start?</h4><p>No. Every school has a beginner path that starts from zero. You only need a laptop or a phone and an internet connection.</p></div>
+      <div class="q"><h4>Are courses in Bangla or English?</h4></div>
+      <div class="q"><h4>How do live classes work?</h4></div>
+    </div>
+    <div>
+      <div class="q"><h4>Can I pay in instalments?</h4></div>
+      <div class="q"><h4>Do you help with jobs after the course?</h4></div>
+      <div class="q"><h4>What if I miss a live class?</h4></div>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="big">Start today. <b>Get hired</b> next year.</div>
+  <div class="cols">
+    <div><div class="logo" style="margin-bottom:18px"><i style="background:#2541ff"></i>skillnagar</div><p>Level 6, 21 Kemal Ataturk Avenue, Banani, Dhaka 1213<br>Support: 09XXX-XXXXXX · support@skillnagar.com.bd</p><div class="nl"><div>Your email for new course alerts</div><a>Subscribe</a></div></div>
+    <div><h5>LEARN</h5><ul><li>All courses</li><li>Career tracks</li><li>Live classes</li><li>Free lessons</li></ul></div>
+    <div><h5>COMPANY</h5><ul><li>About</li><li>Become a mentor</li><li>Skillnagar for Teams</li><li>Careers</li></ul></div>
+    <div><h5>HELP</h5><ul><li>Help centre</li><li>Refund policy</li><li>Verify certificate</li><li class="bn">যোগাযোগ</li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Facebook · YouTube · LinkedIn</span></div>
+</div></footer>
+
+<script>
+const C=[["Web Development","ওয়েব ডেভেলপমেন্ট",28],["UI/UX & Product Design","ডিজাইন",19],["Graphic Design","গ্রাফিক্স",17],["Digital Marketing","মার্কেটিং",16],["Data & Excel","ডেটা",14],["Spoken English & IELTS","ইংরেজি",12],["Freelancing","ফ্রিল্যান্সিং",18],["Video Editing","ভিডিও",16]];
+cats.innerHTML=C.map((c,i)=>`<div class="cat ${i==0?'on':''}"><span class="n">${String(i+1).padStart(2,'0')}</span><h3>${c[0]}<small>${c[1]}</small></h3><span class="c">${c[2]} courses</span><span class="a">→</span></div>`).join('');
+const K=[["Js","BEGINNER","JavaScript from Zero","Rafsan Chowdhury","32 h","48 lessons","2,500","3,500","4.9","5.2k",0,"WEB / 01"],
+["Ai","BEGINNER","Graphic Design with Illustrator","Tania Kabir","24 h","36 lessons","2,000","3,000","4.8","3.9k",2,"GRAPHIC / 03"],
+["Ux","INTERMEDIATE","UI/UX Design in Figma","Nadia Islam","28 h","40 lessons","3,500","5,000","4.9","4.1k",0,"DESIGN / 02"],
+null,
+["Fr","BEGINNER","Freelancing on Global Marketplaces","Arif Mahmud","14 h","22 lessons","1,500","2,500","4.7","8.4k",1,"FREELANCE / 07"],
+["Bi","INTERMEDIATE","Data Analytics with Excel & Power BI","Mostafizur Rahman","26 h","38 lessons","3,000","4,500","4.8","2.7k",2,"DATA / 05"],
+["Rx","ADVANCED","React & Next.js Projects","Rafsan Chowdhury","36 h","52 lessons","4,500","6,500","4.9","1.9k",0,"WEB / 01"],
+["Il","BEGINNER","Digital Illustration on Tablet","Sabrina Haque","18 h","26 lessons","2,000","3,000","4.8","1.2k",1,"GRAPHIC / 03"]];
+cgrid.innerHTML=K.map(k=>k?`<div class="cc"><div class="im cv${k[10]}"><span class="lvl">${k[1]}</span><span class="cv">${k[0]}</span><span class="sub">${k[11]}</span></div><div class="bd"><div class="meta"><span>${k[4]}</span><span>${k[5]}</span><span>Bangla</span></div><h3>${k[2]}</h3><div class="by">by ${k[3]}</div><div class="ft"><span class="pr">৳${k[6]}<s>৳${k[7]}</s></span><span class="rt"><b>★ ${k[8]}</b> (${k[9]})</span></div></div></div>`:`<div class="cc txt"><span class="mono">NEW THIS MONTH</span><h3>Digital Marketing &amp; Facebook Ads — cohort 03</h3><div><p style="font-size:16px;margin-bottom:20px;color:#dfe4ff">8 weeks · live every Saturday · real ad budget for practice</p><span style="font-size:34px;font-weight:600">৳4,000 →</span></div></div>`).join('');
+const T=[["Week 1–4","HTML & CSS","Layouts, Flexbox, Grid, responsive pages.",["2 projects","Portfolio site"]],["Week 5–9","JavaScript","DOM, events, fetch, async and ES6+.",["3 projects","Quiz app"]],["Week 10–13","React","Components, hooks, routing, state.",["2 projects","Shop UI"]],["Week 14–17","Node & Express","REST APIs, auth, file uploads.",["2 projects","Blog API"]],["Week 18–21","Databases","MongoDB, SQL basics, deployment.",["2 projects","Booking system"]],["Week 22–26","Capstone","Plan, build and launch a full product.",["1 capstone","Mock interviews"]]];
+track.innerHTML=T.map(t=>`<div class="mod"><div class="w">${t[0]}</div><h3>${t[1]}</h3><p>${t[2]}</p><ul>${t[3].map(x=>`<li>— ${x}</li>`).join('')}</ul></div>`).join('');
+const D=[["SAT","19 Dec",[["10:00 am","Digital Marketing: Ads Manager","Live · Arif M.","y"],["8:00 pm","Spoken English Club","Live · Open to all","g"]]],["SUN","20 Dec",[["9:00 pm","React Hooks Q&A","Live · Rafsan C.",""]]],["MON","21 Dec",[["8:30 pm","Figma Auto Layout","Live · Nadia I.",""],["10:00 pm","Portfolio review","Mentor hours","g"]]],["TUE","22 Dec",[["9:00 pm","Excel Pivot Tables","Live · Mostafizur R.",""]]],["WED","23 Dec",[["8:00 pm","Freelance profile clinic","Live · Arif M.","y"],["9:30 pm","Node.js APIs","Live · Imtiaz H.",""]]],["THU","24 Dec",[["9:00 pm","Illustrator: Logo design","Live · Tania K.",""]]]];
+week.innerHTML=D.map((d,i)=>`<div class="day ${i==2?'today':''}"><div class="h"><span>${d[0]}</span><b>${d[1]}${i==2?' · today':''}</b></div>${d[2].map(s=>`<div class="slot ${s[3]}"><div class="t">${s[0]}</div><b>${s[1]}</b><span>${s[2]}</span></div>`).join('')}</div>`).join('');
+const M=[["RC","Rafsan Chowdhury","JavaScript & React","Senior engineer, 9 yrs. Built apps used by 2M people."],["NI","Nadia Islam","UI/UX Design","Product designer for fintech and health apps."],["TK","Tania Kabir","Graphic Design","Brand designer, ran her own studio since 2017."],["MR","Mostafizur Rahman","Data Analytics","Analyst at a large retail group, Power BI expert."],["AM","Arif Mahmud","Freelancing & Ads","Top-rated freelancer, 600+ client projects."],["SH","Sabrina Haque","Illustration","Children's book illustrator and art teacher."]];
+mgrid.innerHTML=M.map(m=>`<div class="mt"><div class="av">${m[0]}</div><b>${m[1]}</b><span>${m[2]}</span><p>${m[3]}</p></div>`).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pothsathi Animal Rescue — Dhaka</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--lime:#c8f04a;--forest:#17231b;--moss:#2e4a36;--cream:#f5f1e6;--lilac:#cbb8ff;--peach:#ffc9a8;--ink:#17231b}
+body{width:1920px;background:var(--cream);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.h{font-family:"Arial Black",Arial,sans-serif;letter-spacing:-2px;text-transform:lowercase;line-height:.95}
+a{color:inherit;text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:18px 32px;border-radius:16px;font-weight:700;font-size:18px}
+.b-lime{background:var(--lime);color:var(--forest)}
+.b-dark{background:var(--forest);color:#fff}
+.b-line{border:2px solid var(--forest)}
+.pill{display:inline-block;padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px}
+.lab{font-weight:700;font-size:15px;letter-spacing:2px;text-transform:uppercase;color:var(--moss);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.lab:before{content:"";width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--forest)}
+.sec{padding:110px 0}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px}
+.hd h2{font-size:84px}
+.hd p{max-width:500px;color:#4d5a50}
+.paw{position:absolute;width:70px;height:70px}
+/* nav */
+.ann{background:var(--lime);font-weight:600;font-size:15px}
+.ann .wrap{display:flex;justify-content:space-between;padding:10px 0}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:24px 0}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .m{width:56px;height:56px;border-radius:16px;background:var(--forest);display:grid;place-items:center}
+.logo b{font-family:"Arial Black";font-size:30px;letter-spacing:-1px;line-height:1}
+.logo small{display:block;font-size:12px;letter-spacing:3px;color:#5e6b61;font-weight:600}
+.mn{display:flex;gap:34px;font-weight:600;font-size:17px}
+.mn a.on{background:var(--forest);color:var(--lime);padding:6px 16px;border-radius:999px;margin:-6px 0}
+.nr{display:flex;gap:12px;align-items:center}
+.sos{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:10px 18px;font-size:14px;line-height:1.2}
+.sos i{width:12px;height:12px;border-radius:50%;background:#ff4f3a;box-shadow:0 0 0 5px #ffd9d3}
+.sos b{display:block;font-size:17px}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:30px 0 90px}
+.hero .l{background:var(--forest);color:#fff;border-radius:40px;padding:80px 70px;position:relative;overflow:hidden}
+.hero h1{font-size:132px;color:#fff;margin:24px 0 30px}
+.hero h1 span{color:var(--lime)}
+.hero p{font-size:21px;color:#c8d3ca;max-width:640px}
+.hero .bnl{color:var(--lilac);font-size:28px;margin-top:16px;font-weight:700}
+.hero .cta{display:flex;gap:14px;margin-top:40px}
+.hero .r{display:grid;grid-template-rows:1fr 250px;gap:40px}
+.hero .ph{border-radius:40px;background:url(img/hero.jpg) center 35%/cover;position:relative}
+.hero .ph .st{position:absolute;right:30px;top:30px;background:var(--lilac);border-radius:24px;padding:18px 22px;font-weight:700;transform:rotate(4deg);font-size:15px}
+.hero .ph .st b{display:block;font-family:"Arial Black";font-size:34px;line-height:1}
+.hero .row{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.hero .row .a{border-radius:40px;background:url(img/kitten.jpg) center/cover}
+.hero .row .b{border-radius:40px;background:var(--lime);padding:34px;display:flex;flex-direction:column;justify-content:space-between}
+.hero .row .b b{font-family:"Arial Black";font-size:68px;line-height:1;letter-spacing:-2px}
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.nums div{background:#fff;border-radius:28px;padding:34px 30px}
+.nums b{font-family:"Arial Black";font-size:56px;letter-spacing:-2px;line-height:1;display:block}
+.nums span{color:#4d5a50;font-size:16px}
+.nums div:nth-child(2){background:var(--lilac)}
+.nums div:nth-child(4){background:var(--peach)}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:#fff;border-radius:40px;overflow:hidden}
+.pr{padding:44px 34px;border-right:2px dashed #e1ddd0;position:relative}
+.pr:last-child{border:0}
+.pr .n{width:60px;height:60px;border-radius:18px;background:var(--forest);color:var(--lime);font-family:"Arial Black";font-size:24px;display:grid;place-items:center}
+.pr h3{font-size:34px;margin:26px 0 6px}
+.pr .bn{color:#7a5cd6;font-weight:700}
+.pr p{font-size:16px;color:#4d5a50;margin-top:8px}
+/* causes */
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.c{background:#fff;border-radius:34px;padding:16px 16px 30px}
+.c .im{height:280px;border-radius:24px;background-size:cover;background-position:center;position:relative}
+.c .im .pill{position:absolute;left:16px;bottom:16px;background:var(--lime)}
+.c .bd{padding:24px 16px 0}
+.c h3{font-size:36px}
+.c p{font-size:16px;color:#4d5a50;margin:12px 0 22px}
+.bar{height:22px;border-radius:999px;background:#eeeadf;padding:4px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--forest)}
+.br{display:flex;justify-content:space-between;margin-top:12px;font-size:15px;color:#4d5a50}
+.br b{color:var(--ink);font-size:18px}
+.c .go{display:flex;justify-content:space-between;align-items:center;margin-top:20px}
+.c .go .btn{padding:12px 22px;font-size:16px}
+/* adopt */
+.adopt{background:var(--forest);color:#fff}
+.adopt .hd p{color:#b7c4ba}
+.pets{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.pet{background:#22312a;border-radius:32px;overflow:hidden}
+.pet .im{height:340px;background-size:cover;background-position:center;position:relative}
+.pet .im .pill{position:absolute;right:16px;top:16px;background:var(--lilac);color:var(--forest)}
+.pet .bd{padding:26px 28px 30px}
+.pet h3{font-size:44px;color:var(--lime)}
+.pet .meta{color:#b7c4ba;font-size:15px;margin:6px 0 16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{border:1.5px solid #3e5446;border-radius:999px;padding:4px 12px;font-size:13px;color:#dfe8e1}
+.pet .btn{width:100%;justify-content:center;margin-top:20px;padding:14px}
+/* kennel */
+.kn{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.k{border-radius:32px;padding:36px;min-height:320px;display:flex;flex-direction:column}
+.k b{font-family:"Arial Black";font-size:64px;letter-spacing:-2px;line-height:1}
+.k h3{font-size:26px;margin:16px 0 8px;font-family:"Segoe UI";font-weight:800;letter-spacing:0;text-transform:none}
+.k p{font-size:16px;flex:1}
+.k .bn{font-weight:700;margin-top:14px}
+/* donate */
+.dn{display:grid;grid-template-columns:1fr 820px;gap:40px}
+.dn .l{background:var(--lilac);border-radius:40px;padding:70px;position:relative;overflow:hidden}
+.dn .l h2{font-size:96px}
+.dn .l p{font-size:19px;margin:24px 0;max-width:600px}
+.dn .l .im{position:absolute;right:-40px;bottom:-40px;width:420px;height:420px;border-radius:50%;background:url(img/hug2.jpg) center 30%/cover;border:12px solid var(--cream)}
+.dn ul{list-style:none;max-width:460px}
+.dn li{padding:12px 0;border-bottom:2px solid rgba(23,35,27,.12);font-weight:600}
+.fm{background:#fff;border-radius:40px;padding:56px}
+.fm h3{font-size:46px}
+.sw{display:grid;grid-template-columns:1fr 1fr;background:var(--cream);border-radius:16px;padding:6px;margin:26px 0 20px}
+.sw span{text-align:center;padding:13px;border-radius:12px;font-weight:700;color:#5e6b61}
+.sw span.on{background:var(--forest);color:var(--lime)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ag div{border:2px solid #e6e1d3;border-radius:18px;padding:16px 18px}
+.ag div b{font-family:"Arial Black";font-size:28px;display:block;letter-spacing:-1px}
+.ag div span{font-size:13px;color:#5e6b61}
+.ag div.on{background:var(--lime);border-color:var(--forest)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.f2 div{border:2px solid #e6e1d3;border-radius:14px;padding:15px 18px;color:#8b948d}
+.ttl{font-size:14px;font-weight:700;letter-spacing:1px;color:#5e6b61;margin:20px 0 8px;text-transform:uppercase}
+.py{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.py span{border:2px solid #e6e1d3;border-radius:14px;padding:15px;text-align:center;font-weight:800}
+.py span.on{border-color:var(--forest);background:var(--cream)}
+.fm .btn{width:100%;justify-content:center;margin-top:24px;font-size:20px;padding:22px}
+.fm .fine{font-size:13px;color:#6b766d;text-align:center;margin-top:12px}
+/* campaign */
+.cg{display:grid;grid-template-columns:1.25fr 1fr;gap:30px}
+.cg .stk{display:grid;gap:30px}
+.cp{border-radius:36px;overflow:hidden;background:#fff}
+.cp.big{display:flex;flex-direction:column}
+.cp .im{height:300px;background-size:cover;background-position:center;position:relative}
+.cp.big .im{flex:1;min-height:420px}
+.cp .tm{position:absolute;left:20px;top:20px;background:#ff4f3a;color:#fff}
+.cp .bd{padding:30px}
+.cp h3{font-size:40px}
+.cp.big h3{font-size:56px}
+.cp p{font-size:16px;color:#4d5a50;margin:10px 0 18px}
+/* stories */
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.sy{background:#fff;border-radius:34px;padding:16px}
+.sy .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sy .ba div{height:220px;border-radius:22px;background-size:cover;background-position:center;position:relative}
+.sy .ba span{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:800}
+.sy .ba div:last-child span{background:var(--lime)}
+.sy .bd{padding:24px 16px 14px}
+.sy h3{font-size:34px}
+.sy p{color:#4d5a50;font-size:16px;margin:10px 0 20px}
+.wh{display:flex;gap:12px;align-items:center;border-top:2px dashed #e6e1d3;padding-top:18px}
+.av{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-family:"Arial Black";font-size:18px;flex:none}
+.wh b{display:block;font-size:16px}
+.wh span{font-size:14px;color:#5e6b61}
+/* volunteer */
+.vl{background:var(--lime);border-radius:44px;padding:80px;display:grid;grid-template-columns:1fr 760px;gap:70px;align-items:center}
+.vl h2{font-size:96px}
+.vl p{font-size:19px;margin:22px 0 0;max-width:640px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ro{background:#fff;border-radius:22px;padding:22px 24px}
+.ro b{display:block;font-size:20px}
+.ro span{font-size:15px;color:#4d5a50}
+.ro.on{background:var(--forest);color:#fff}
+.ro.on span{color:#c8d3ca}
+.vf{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:12px;margin-top:40px;grid-column:span 2}
+.vf div{background:#fff;border-radius:14px;padding:17px 18px;color:#8b948d}
+/* events */
+.evs{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.ev{background:#fff;border-radius:34px;padding:34px;display:grid;grid-template-columns:120px 1fr;gap:26px}
+.ev .d{background:var(--forest);color:var(--lime);border-radius:24px;text-align:center;padding:16px 0;height:fit-content}
+.ev .d b{font-family:"Arial Black";font-size:48px;line-height:1;display:block}
+.ev .d span{font-weight:700;font-size:14px;letter-spacing:2px;color:#fff}
+.ev h3{font-size:32px}
+.ev p{font-size:15px;color:#4d5a50;margin:8px 0 12px}
+.ev .w{font-size:14px;font-weight:700;color:#7a5cd6}
+/* partners */
+.pts{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.pts div{background:#fff;border-radius:22px;height:110px;display:grid;place-items:center;font-size:23px;color:#4d5a50}
+/* trans */
+.tr{display:grid;grid-template-columns:1.1fr 1fr;gap:30px}
+.tb{background:#fff;border-radius:40px;padding:56px}
+.tb h3{font-size:52px}
+.sp{margin:30px 0}
+.sp div{display:grid;grid-template-columns:240px 1fr 70px;gap:20px;align-items:center;margin-bottom:16px;font-weight:600;font-size:16px}
+.sp div i{display:block;height:28px;border-radius:10px;background:var(--forest)}
+.sp div em{font-style:normal;font-family:"Arial Black";text-align:right}
+.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini div{background:var(--cream);border-radius:20px;padding:20px}
+.mini b{font-family:"Arial Black";font-size:32px;display:block;letter-spacing:-1px}
+.mini span{font-size:14px;color:#4d5a50}
+.rp{display:flex;gap:18px;align-items:center;padding:20px 22px;border-radius:22px;background:var(--cream);margin-bottom:14px}
+.rp .ic{width:58px;height:58px;border-radius:16px;background:var(--lilac);display:grid;place-items:center;font-weight:900;font-size:13px}
+.rp b{display:block;font-size:19px}
+.rp span{font-size:14px;color:#5e6b61}
+.rp a{margin-left:auto;font-weight:800;border-bottom:3px solid var(--lime)}
+/* news */
+.nw{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.n .im{height:300px;border-radius:30px;background-size:cover;background-position:center}
+.n .m{display:flex;gap:10px;margin:20px 0 10px}
+.n .m span{background:#fff;border-radius:999px;padding:4px 14px;font-size:13px;font-weight:700}
+.n h3{font-size:36px}
+.n p{color:#4d5a50;font-size:16px;margin-top:10px}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.q{background:#fff;border-radius:26px;padding:30px 34px}
+.q h4{font-size:21px;display:flex;justify-content:space-between;gap:20px}
+.q h4:after{content:"+";width:36px;height:36px;border-radius:12px;background:var(--lime);display:grid;place-items:center;flex:none;font-size:22px;line-height:36px;text-align:center}
+.q p{color:#4d5a50;font-size:16px;margin-top:10px}
+/* footer */
+footer{background:var(--forest);color:#b7c4ba;margin-top:110px;border-radius:50px 50px 0 0;padding:100px 0 40px}
+.fbig{display:flex;justify-content:space-between;align-items:center;padding-bottom:70px;border-bottom:1px solid #2f4236}
+.fbig h2{font-size:120px;color:#fff}
+.fbig h2 span{color:var(--lime)}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.3fr;gap:50px;padding-top:70px}
+footer h5{color:#fff;font-size:18px;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:9px;font-size:16px}
+.fb{display:flex;justify-content:space-between;border-top:1px solid #2f4236;margin-top:60px;padding-top:28px;font-size:15px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><g id="pw"><ellipse cx="35" cy="46" rx="16" ry="13"/><ellipse cx="17" cy="27" rx="7" ry="9"/><ellipse cx="29" cy="17" rx="7" ry="9"/><ellipse cx="43" cy="17" rx="7" ry="9"/><ellipse cx="54" cy="28" rx="7" ry="9"/></g></defs></svg>
+<div class="ann"><div class="wrap"><span>🐾 Winter blanket drive: ৳350 keeps one street dog warm all season · <span class="bn">শীতে পথের প্রাণীদের পাশে</span></span><span>Shelter visits: Fri & Sat, 10am–4pm · Mohammadpur</span></div></div>
+<nav><div class="wrap">
+ <div class="logo"><div class="m"><svg width="36" height="36" viewBox="0 0 70 70" fill="#c8f04a"><use href="#pw"/></svg></div><div><b>pothsathi</b><small>ANIMAL RESCUE · পথসাথী</small></div></div>
+ <div class="mn"><a class="on">Home</a><a>Rescue</a><a>Adopt</a><a>Causes</a><a>Volunteer</a><a>Clinic</a><a>Reports</a><a>Blog</a></div>
+ <div class="nr"><div class="sos"><i></i><div>Injured animal? 24/7<b>09XXX-XXXXXX</b></div></div><a class="btn b-dark">Donate</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+ <div class="l">
+  <svg class="paw" style="right:60px;top:60px;width:120px;height:120px;opacity:.12;transform:rotate(20deg)" viewBox="0 0 70 70" fill="#c8f04a"><use href="#pw"/></svg>
+  <svg class="paw" style="right:60px;bottom:200px;width:80px;height:80px;opacity:.1;transform:rotate(-15deg)" viewBox="0 0 70 70" fill="#c8f04a"><use href="#pw"/></svg>
+  <span class="pill" style="background:var(--lime);color:var(--forest)">Dhaka's street animals, since 2014</span>
+  <h1 class="h">every street<br>needs a <span>friend.</span></h1>
+  <p>Pothsathi rescues injured dogs and cats, runs a free street-animal clinic, and vaccinates and sterilises community animals so people and animals can share the city safely.</p>
+  <p class="bnl bn">পথের বন্ধু, আমাদের বন্ধু।</p>
+  <div class="cta"><a class="btn b-lime">Donate ৳500 →</a><a class="btn" style="border:2px solid #fff;color:#fff">Report an injured animal</a></div>
+ </div>
+ <div class="r">
+  <div class="ph"><div class="st"><b>2,960</b>rescues in 2026</div></div>
+  <div class="row"><div class="a"></div><div class="b"><span style="font-weight:700">Animals waiting for a home</span><b>48</b><a style="font-weight:800">Meet them →</a></div></div>
+ </div>
+</div></header>
+
+<section><div class="wrap nums">
+ <div><b>21,400</b><span>dogs & cats vaccinated against rabies</span></div>
+ <div><b>9,850</b><span>sterilised in our ABC program</span></div>
+ <div><b>2,960</b><span>emergency rescues this year</span></div>
+ <div><b>1,120</b><span>animals adopted into homes</span></div>
+ <div><b>740</b><span>volunteer feeders in 32 wards</span></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="hd"><div><div class="lab">How a rescue works</div><h2 class="h">from the roadside<br>to recovery</h2></div><p>Our ambulance team answers calls from 8 am to midnight. Night emergencies are handled by on-call volunteers.</p></div>
+ <div class="proc">
+  <div class="pr"><div class="n">1</div><h3 class="h">report</h3><div class="bn">খবর দিন</div><p>Call the hotline or send a photo and location on WhatsApp.</p></div>
+  <div class="pr"><div class="n">2</div><h3 class="h">rescue</h3><div class="bn">উদ্ধার</div><p>Our ambulance reaches most Dhaka wards within 90 minutes.</p></div>
+  <div class="pr"><div class="n">3</div><h3 class="h">treat</h3><div class="bn">চিকিৎসা</div><p>Free surgery, X-ray and medicine at the Pothsathi clinic.</p></div>
+  <div class="pr"><div class="n">4</div><h3 class="h">vaccinate</h3><div class="bn">টিকা ও বন্ধ্যাকরণ</div><p>Rabies shot and sterilisation before the animal leaves.</p></div>
+  <div class="pr"><div class="n">5</div><h3 class="h">home</h3><div class="bn">ফিরে যাওয়া</div><p>Back to its own street, or adopted by a loving family.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="hd"><div><div class="lab">Causes</div><h2 class="h">pick a cause</h2></div><p>All causes have a public budget. Bars update every Sunday.</p></div>
+ <div class="cs" id="cs"></div>
+</div></section>
+
+<section class="sec adopt"><div class="wrap">
+ <div class="hd"><div><div class="lab" style="color:var(--lime)">Adopt, don't shop</div><h2 class="h" style="color:#fff">waiting for you</h2></div><p>All animals are vaccinated, dewormed and sterilised. Adoption is free; we visit your home first. <span class="bn" style="color:var(--lilac)">কিনবেন না, দত্তক নিন।</span></p></div>
+ <div class="pets">
+  <div class="pet"><div class="im" style="background-image:url(img/white.jpg);background-position:50% center"><span class="pill">Calm</span></div><div class="bd"><h3 class="h">dhola</h3><div class="meta">Female · 2 years · Desi dog</div><div class="tags"><span>Vaccinated</span><span>Sterilised</span><span>Good with kids</span></div><a class="btn b-lime">Meet Dhola</a></div></div>
+  <div class="pet"><div class="im" style="background-image:url(img/cat1.jpg);background-position:center 30%"><span class="pill">Playful</span></div><div class="bd"><h3 class="h">mishti</h3><div class="meta">Female · 1 year · Tabby cat</div><div class="tags"><span>Vaccinated</span><span>Litter trained</span><span>Indoor</span></div><a class="btn b-lime">Meet Mishti</a></div></div>
+  <div class="pet"><div class="im" style="background-image:url(img/black.jpg);background-position:center 30%"><span class="pill">Loyal</span></div><div class="bd"><h3 class="h">kalu</h3><div class="meta">Male · 5 years · Desi dog</div><div class="tags"><span>Vaccinated</span><span>Sterilised</span><span>Guard dog</span></div><a class="btn b-lime">Meet Kalu</a></div></div>
+  <div class="pet"><div class="im" style="background-image:url(img/pet.jpg)"><span class="pill">Puppy</span></div><div class="bd"><h3 class="h">tuntuni</h3><div class="meta">Male · 4 months · Desi pup</div><div class="tags"><span>First vaccine</span><span>Dewormed</span><span>Very social</span></div><a class="btn b-lime">Meet Tuntuni</a></div></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="hd"><div><div class="lab">What your gift does</div><h2 class="h">small gifts, full bellies</h2></div><p class="bn" style="font-size:24px;font-weight:700">আপনার ৳৩০০ = একটি জীবন রক্ষাকারী টিকা।</p></div>
+ <div class="kn">
+  <div class="k" style="background:#fff"><b>৳300</b><h3>One rabies vaccine</h3><p>Protects one street dog and everyone on its street for a full year.</p><div class="bn" style="color:#7a5cd6">টিকা</div></div>
+  <div class="k" style="background:var(--peach)"><b>৳1,200</b><h3>A month of meals</h3><p>Rice, chicken scraps and eggs for 10 street dogs through our feeders.</p><div class="bn">খাবার</div></div>
+  <div class="k" style="background:var(--lilac)"><b>৳3,500</b><h3>One sterilisation</h3><p>Surgery, medicine and 3 days of post-op care at our clinic.</p><div class="bn">বন্ধ্যাকরণ</div></div>
+  <div class="k" style="background:var(--forest);color:#fff"><b style="color:var(--lime)">৳12,000</b><h3>Emergency surgery</h3><p>Fracture repair or wound surgery for a dog hit by a vehicle.</p><div class="bn" style="color:var(--lime)">জরুরি অস্ত্রোপচার</div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap dn">
+ <div class="l">
+  <div class="lab">Donate</div>
+  <h2 class="h">be their<br>pothsathi.</h2>
+  <p>Monthly donors keep our ambulance fuelled and our clinic open every day. Cancel any time by SMS.</p>
+  <ul><li>✓ SMS receipt for every gift</li><li>✓ Monthly photo update from the clinic</li><li>✓ Name a kennel for gifts above ৳25,000</li></ul>
+  <div class="im"></div>
+ </div>
+ <div class="fm">
+  <h3 class="h">make a gift</h3>
+  <div class="sw"><span>Give once</span><span class="on">Give monthly</span></div>
+  <div class="ag">
+   <div><b>৳300</b><span>1 vaccine</span></div>
+   <div class="on"><b>৳500</b><span>Food + vaccine</span></div>
+   <div><b>৳1,200</b><span>Feed 10 dogs</span></div>
+   <div><b>৳3,500</b><span>1 sterilisation</span></div>
+   <div><b>৳12,000</b><span>1 surgery</span></div>
+   <div><b style="font-family:'Segoe UI';font-size:20px;letter-spacing:0;padding:6px 0">Other ৳</b><span>Your amount</span></div>
+  </div>
+  <div class="f2"><div style="color:var(--ink)">Use for: Most urgent need ▾</div><div>Gift in honour of (optional)</div><div>Full name</div><div>Mobile 01XXX-XXXXXX</div></div>
+  <div class="ttl">Payment</div>
+  <div class="py"><span class="on">bKash</span><span>Nagad</span><span>Card</span></div>
+  <a class="btn b-lime">Give ৳500 every month →</a>
+  <div class="fine">Secure payment · Tax rebate certificate on request</div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="hd"><div><div class="lab">Active campaigns</div><h2 class="h">urgent right now</h2></div><a class="btn b-line">All campaigns</a></div>
+ <div class="cg">
+  <div class="cp big"><div class="im" style="background-image:url(img/pups.jpg)"><span class="pill tm">7 days left</span></div><div class="bd"><span class="pill" style="background:var(--lilac)">Winter</span><h3 class="h" style="margin-top:14px">5,000 blankets & shelters for winter</h3><p>Old jute sacks, straw beds and rooftop shelters for puppies and old dogs during the January cold wave.</p><div class="bar"><i style="width:73%"></i></div><div class="br"><span><b>৳12,77,500</b> raised</span><span>Goal ৳17,50,000 · 2,140 donors</span></div></div></div>
+  <div class="stk"><div class="cp"><div class="im" style="background-image:url(img/feed.jpg);background-position:center 30%"><span class="pill tm">22 days left</span></div><div class="bd"><h3 class="h">a second ambulance</h3><div class="bar" style="margin-top:16px"><i style="width:41%"></i></div><div class="br"><span><b>৳9,02,000</b> raised</span><span>of ৳22,00,000</span></div></div></div>
+  <div class="cp"><div class="im" style="background-image:url(img/alley.jpg);background-position:center 70%"><span class="pill tm">30 days left</span></div><div class="bd"><h3 class="h">old dhaka cat clinic</h3><div class="bar" style="margin-top:16px"><i style="width:58%"></i></div><div class="br"><span><b>৳4,64,000</b> raised</span><span>of ৳8,00,000</span></div></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="hd"><div><div class="lab">Rescue stories</div><h2 class="h">before & after</h2></div><p>Told by the people who found them. Rescuers are named by initials.</p></div>
+ <div class="sts">
+  <div class="sy"><div class="ba"><div style="background-image:url(img/pups.jpg);filter:saturate(.6)"><span>Day 1</span></div><div style="background-image:url(img/chi.jpg)"><span>Day 60</span></div></div><div class="bd"><h3 class="h">lali's new life</h3><p>“Found under a rickshaw garage in Mirpur 10 with her siblings. Lali is now sleeping on a sofa in Uttara.”</p><div class="wh"><div class="av" style="background:var(--lime)">TR</div><div><b>T. Rahman</b><span>Rescuer & foster, Mirpur</span></div></div></div></div>
+  <div class="sy"><div class="ba"><div style="background-image:url(img/cat2.jpg);filter:saturate(.6)"><span>Day 1</span></div><div style="background-image:url(img/cat1.jpg)"><span>Day 45</span></div></div><div class="bd"><h3 class="h">bagha walks again</h3><p>“A street cat with a broken leg near Lalbagh fort. After surgery and six weeks of rest, he is back to chasing pigeons.”</p><div class="wh"><div class="av" style="background:var(--lilac)">SJ</div><div><b>S. Jahan</b><span>Clinic volunteer</span></div></div></div></div>
+  <div class="sy"><div class="ba"><div style="background-image:url(img/black.jpg);filter:saturate(.6)"><span>Day 1</span></div><div style="background-image:url(img/two.jpg)"><span>Day 30</span></div></div><div class="bd"><h3 class="h">the dhanmondi five</h3><p>“Five dogs on our road were vaccinated and sterilised in one weekend. Now the whole lane feeds them together.”</p><div class="wh"><div class="av" style="background:var(--peach)">MK</div><div><b>M. Kabir</b><span>Neighbourhood feeder</span></div></div></div></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="vl">
+  <div><div class="lab">Volunteer</div><h2 class="h">join the pack.</h2><p>No experience needed. We train you in safe handling and first aid for animals. <span class="bn">পথসাথী পরিবারে যোগ দিন।</span></p></div>
+  <div class="roles">
+   <div class="ro on"><b>Street feeder</b><span>Feed dogs on your own street, we supply food</span></div>
+   <div class="ro"><b>Foster home</b><span>Care for a pup or kitten for 2–6 weeks</span></div>
+   <div class="ro"><b>Rescue driver</b><span>Weekend ambulance shifts</span></div>
+   <div class="ro"><b>Clinic helper</b><span>Vet students & animal lovers</span></div>
+  </div>
+  <div class="vf"><div>Full name</div><div>Mobile number</div><div>Your area (e.g. Dhanmondi) ▾</div><a class="btn b-dark">Sign me up</a></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="hd"><div><div class="lab">Events</div><h2 class="h">come say hi</h2></div><a class="btn b-line">Event calendar</a></div>
+ <div class="evs">
+  <div class="ev"><div class="d"><b>21</b><span>DEC</span></div><div><h3 class="h">adoption camp</h3><p>Meet 30 dogs and cats looking for homes. Bring your family.</p><div class="w">Gulshan 2 park · 10am–5pm</div></div></div>
+  <div class="ev"><div class="d"><b>04</b><span>JAN</span></div><div><h3 class="h">free rabies drive</h3><p>Our team vaccinates every street dog in Old Dhaka in one day.</p><div class="w">Puran Dhaka · Volunteers needed</div></div></div>
+  <div class="ev"><div class="d"><b>25</b><span>JAN</span></div><div><h3 class="h">pet first-aid class</h3><p>Two hours on wounds, heatstroke and poisoning. Fee ৳600.</p><div class="w">Pothsathi clinic · 30 seats</div></div></div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:110px"><div class="wrap">
+ <div class="lab">Friends of Pothsathi</div>
+ <div class="pts">
+  <div style="font-family:Georgia;font-style:italic">Lejkata Petfood</div>
+  <div style="font-family:Bahnschrift;font-weight:700;letter-spacing:3px">VETPOINT</div>
+  <div style="font-family:'Arial Black'">kukurbari</div>
+  <div style="font-family:Cambria;font-weight:700">Shishir Pharma</div>
+  <div style="font-family:'Segoe UI';font-weight:300;letter-spacing:5px">PAWNEST</div>
+  <div style="font-family:Impact;letter-spacing:1px">DHAKA RIDERS</div>
+ </div>
+</div></section>
+
+<section style="padding-bottom:110px"><div class="wrap tr">
+ <div class="tb">
+  <div class="lab">Transparency</div>
+  <h3 class="h">where the money went in 2025</h3>
+  <div class="sp">
+   <div><span>Clinic & surgery</span><i style="width:100%"></i><em>41%</em></div>
+   <div><span>Vaccination & ABC</span><i style="width:68%;background:#7a5cd6"></i><em>28%</em></div>
+   <div><span>Food & feeders</span><i style="width:41%;background:#f29a63"></i><em>17%</em></div>
+   <div><span>Ambulance & rescue</span><i style="width:20%;background:#8fb000"></i><em>8%</em></div>
+   <div><span>Admin & fundraising</span><i style="width:15%;background:#9aa39c"></i><em>6%</em></div>
+  </div>
+  <div class="mini"><div><b>৳1.9 cr</b><span>total spent in 2025</span></div><div><b>৳643</b><span>average cost per rescue</span></div><div><b>A+</b><span>clean audit, 5 years</span></div></div>
+ </div>
+ <div class="tb">
+  <h3 class="h" style="font-size:44px;margin-bottom:26px">reports</h3>
+  <div class="rp"><div class="ic">PDF</div><div><b>Annual Report 2025</b><span>40 pages · with case data</span></div><a>Download</a></div>
+  <div class="rp"><div class="ic">PDF</div><div><b>Audited Accounts 2025</b><span>Independent audit</span></div><a>Download</a></div>
+  <div class="rp"><div class="ic">XLS</div><div><b>Clinic Case Log 2026</b><span>Every treatment, anonymised</span></div><a>Download</a></div>
+  <div class="rp"><div class="ic">PDF</div><div><b>Animal Welfare Policy</b><span>Handling, euthanasia & adoption rules</span></div><a>Download</a></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="hd"><div><div class="lab">Blog</div><h2 class="h">from the clinic</h2></div><a class="btn b-line">Read the blog</a></div>
+ <div class="nw">
+  <div class="n"><div class="im" style="background-image:url(img/treat.jpg)"></div><div class="m"><span>Care</span><span>6 Dec 2026</span></div><h3 class="h">what to feed a street dog (and what not to)</h3><p>Rice and eggs: yes. Chocolate, onion, sweets: never.</p></div>
+  <div class="n"><div class="im" style="background-image:url(img/bowl.jpg)"></div><div class="m"><span>Winter</span><span>28 Nov 2026</span></div><h3 class="h">keeping street animals warm this winter</h3><p>Five cheap things you can do for the dogs on your street.</p></div>
+  <div class="n"><div class="im" style="background-image:url(img/hug.jpg)"></div><div class="m"><span>Adoption</span><span>15 Nov 2026</span></div><h3 class="h">your first week with an adopted dog</h3><p>A simple checklist from our adoption team.</p></div>
+ </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+ <div class="hd"><div><div class="lab">FAQ</div><h2 class="h">good questions</h2></div><p>Anything else? WhatsApp us on 09XXX-XXXXXX.</p></div>
+ <div class="fq">
+  <div class="q"><h4>Is treatment really free for street animals?</h4><p>Yes. Street and community animals are treated free. Pet owners pay a low fee that helps fund street cases.</p></div>
+  <div class="q"><h4>Can I pay with bKash or Nagad?</h4><p>Yes. Choose bKash, Nagad or card on the donation form. Monthly giving works with all three.</p></div>
+  <div class="q"><h4>Do you take animals off the street permanently?</h4><p>Only if they cannot survive outside. Healthy dogs go back to their own street after treatment.</p></div>
+  <div class="q"><h4>How does adoption work?</h4><p>Fill in a short form, meet the animal, and we do one home visit. Adoption is free.</p></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div class="fbig"><h2 class="h">be a <span>pothsathi.</span></h2><div style="text-align:right"><div class="bn" style="color:var(--lilac);font-size:24px;font-weight:700">আজই দান করুন</div><a class="btn b-lime" style="margin-top:16px;font-size:20px;padding:20px 36px">Donate now →</a></div></div>
+ <div class="fg">
+  <div><div class="logo"><div class="m" style="background:var(--lime)"><svg width="36" height="36" viewBox="0 0 70 70" fill="#17231b"><use href="#pw"/></svg></div><div><b style="color:#fff">pothsathi</b><small style="color:#8d9b90">ANIMAL RESCUE</small></div></div><p style="margin-top:20px;font-size:16px">Clinic: House 00, Road 00, Mohammadpur, Dhaka 1207<br>Rescue hotline 09XXX-XXXXXX<br>hello@pothsathi.org.bd</p></div>
+  <div><h5>Help</h5><ul><li>Report an animal</li><li>Clinic hours</li><li>Lost & found</li><li>Animal first aid</li></ul></div>
+  <div><h5>Get involved</h5><ul><li>Donate</li><li>Adopt</li><li>Foster</li><li>Volunteer</li><li>Corporate partners</li></ul></div>
+  <div><h5>About</h5><ul><li>Our story</li><li>Team & vets</li><li>Reports</li><li>Welfare policy</li></ul></div>
+  <div><h5>Paw-some news</h5><p style="font-size:16px">Rescue stories, once a month.</p><div style="display:flex;margin-top:14px;background:#22312a;border-radius:16px;padding:6px"><span style="flex:1;padding:11px 14px;color:#7d8b80">Email</span><b style="background:var(--lime);color:var(--forest);border-radius:12px;padding:11px 20px">Join</b></div></div>
+ </div>
+ <div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Adoption policy</span><span>Facebook · Instagram · TikTok</span></div>
+</div></footer>
+<script>
+const C=[["feed","Feeding","Daily meals for 3,000 street dogs","Our feeders cook rice and chicken every evening across 32 city wards.",64,"৳6,40,000","৳10,00,000"],
+["hand","ABC program","Sterilise 2,000 animals","Humane population control so fewer puppies are born on the street.",47,"৳32,90,000","৳70,00,000"],
+["treat","Vaccination","Rabies-free neighbourhoods","Vaccinate every dog in 10 wards to protect animals and people alike.",81,"৳8,10,000","৳10,00,000"]];
+document.getElementById('cs').innerHTML=C.map(c=>`<div class="c"><div class="im" style="background-image:url(img/${c[0]}.jpg)"><span class="pill">${c[1]}</span></div><div class="bd"><h3 class="h">${c[2]}</h3><p>${c[3]}</p><div class="bar"><i style="width:${c[4]}%"></i></div><div class="br"><span><b>${c[5]}</b> raised</span><span>goal ${c[6]}</span></div><div class="go"><b style="font-family:'Arial Black';font-size:26px">${c[4]}%</b><a class="btn b-lime">Donate</a></div></div></div>`).join('');
+</script>
+</body>
+</html>

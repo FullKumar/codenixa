@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LabNagar Diagnostics</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;font-family:Arial,sans-serif;color:#2a1838;background:#fff;font-size:17px;line-height:1.55}
+.bn{font-family:"Nirmala UI",sans-serif}
+.wrap{width:1680px;margin:0 auto}
+h1,h2,h3,h4{font-family:Cambria,Georgia,serif}
+h2{font-size:54px;line-height:1.08;color:#2a1838;font-weight:700}
+h2 i{color:#f0523f}
+.kick{font-size:14px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#f0523f;display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.kick:before{content:"";width:34px;height:3px;background:#f0523f}
+.sec{padding:120px 0}
+.head{display:grid;grid-template-columns:1fr 520px;gap:60px;align-items:end;margin-bottom:56px}
+.head p{color:#6d5c7a;font-size:18px}
+.b{display:inline-block;padding:17px 32px;border-radius:40px;font-weight:700;font-size:16px}
+.b-co{background:#f0523f;color:#fff}
+.b-pl{background:#2a1838;color:#fff}
+.b-ln{border:2px solid #2a1838;color:#2a1838}
+.ann{background:#f0523f;color:#fff;font-size:15px;text-align:center;padding:12px 0;font-weight:700}
+.ann .bn{font-weight:400;margin-left:10px}
+.nav .wrap{display:flex;align-items:center;height:100px;gap:46px;border-bottom:1px solid #eee5f0}
+.lg{display:flex;align-items:center;gap:12px;font-family:Cambria,serif;font-size:32px;font-weight:700;color:#2a1838}
+.lg .flask{width:46px;height:46px;border-radius:50%;background:#2a1838;position:relative;overflow:hidden}
+.lg .flask:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:#f0523f}
+.lg .flask:before{content:"";position:absolute;left:14px;top:9px;width:8px;height:8px;border-radius:50%;background:#fff;z-index:2}
+.lg span{color:#f0523f}
+.nav .m{display:flex;gap:34px;flex:1;font-weight:700;font-size:16px;color:#4b3a59}
+.cart{display:flex;align-items:center;gap:10px;font-weight:700}
+.cart b{background:#f0523f;color:#fff;border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font-size:14px}
+/* hero */
+.hero{padding:70px 0 100px;background:radial-gradient(circle at 85% 30%,#ffe3dc 0,#fff 45%)}
+.hero .wrap{display:grid;grid-template-columns:1fr 720px;gap:70px;align-items:center}
+.hero h1{font-size:88px;line-height:1;color:#2a1838;letter-spacing:-1px}
+.hero h1 i{color:#f0523f;font-style:italic}
+.hero .bn{font-size:26px;color:#7a4f8f;margin:20px 0}
+.hero p{font-size:20px;color:#6d5c7a;max-width:700px}
+.srch{margin-top:36px;background:#fff;border:2px solid #2a1838;border-radius:60px;display:flex;align-items:center;padding:8px 8px 8px 30px;box-shadow:8px 8px 0 #ffd3c8}
+.srch span{flex:1;color:#9a8aa6;font-size:18px}
+.chips{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.chips span{background:#f6eef8;border-radius:30px;padding:8px 18px;font-size:15px;font-weight:700;color:#4b3a59}
+.hpic{position:relative;height:720px}
+.hpic img{width:100%;height:100%;object-fit:cover;border-radius:360px 360px 30px 30px}
+.flt{position:absolute;background:#fff;border-radius:20px;padding:20px 24px;box-shadow:0 20px 50px rgba(42,24,56,.18);font-size:15px}
+.flt b{display:block;font-size:18px;font-family:Cambria,serif}
+.f1{left:-70px;top:180px}
+.f2{right:-30px;bottom:110px;background:#2a1838;color:#fff}
+.f2 b{color:#ffb4a6}
+.bar{height:8px;background:#f3e9f5;border-radius:8px;margin-top:10px;width:220px;overflow:hidden}
+.bar i{display:block;height:100%;width:72%;background:#f0523f}
+/* stats */
+.stats{background:#2a1838;color:#fff;padding:60px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(5,1fr)}
+.stats div div{border-left:1px solid #4b3560;padding-left:30px}
+.stats b{display:block;font-family:Cambria,serif;font-size:56px;color:#ffb4a6;line-height:1.1}
+.stats span{color:#c9b8d6}
+/* home collection */
+.hc .wrap{display:grid;grid-template-columns:640px 1fr;gap:90px;align-items:center}
+.hc img{width:100%;height:720px;object-fit:cover;border-radius:30px}
+.hsteps{counter-reset:s;margin-top:36px}
+.hs{display:grid;grid-template-columns:80px 1fr;gap:20px;padding:24px 0;border-top:1px solid #eee5f0}
+.hs:before{counter-increment:s;content:"0" counter(s);font-family:Cambria,serif;font-size:44px;color:#f0523f;font-weight:700;line-height:1}
+.hs h4{font-size:24px}
+.hs p{color:#6d5c7a}
+/* price list */
+.pl{background:#fbf6fc}
+.filt{display:flex;gap:12px;margin-bottom:26px}
+.filt span{padding:11px 22px;border-radius:30px;border:1.5px solid #dccde4;font-weight:700;font-size:15px;color:#4b3a59;background:#fff}
+.filt span.on{background:#2a1838;color:#fff;border-color:#2a1838}
+.plgrid{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:start}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 1px 0 #eee5f0}
+th{background:#2a1838;color:#fff;text-align:left;padding:20px 26px;font-size:14px;letter-spacing:1.5px;text-transform:uppercase}
+td{padding:18px 26px;border-bottom:1px solid #f1e8f3;font-size:16px}
+td .bn{display:block;color:#9a7aac;font-size:14px}
+td.p{font-weight:700;font-size:19px;font-family:Cambria,serif}
+td.p s{color:#b9a9c4;font-weight:400;font-size:14px;margin-left:6px}
+.add{display:inline-block;border:1.5px solid #f0523f;color:#f0523f;border-radius:30px;padding:7px 18px;font-weight:700;font-size:14px}
+.add.on{background:#f0523f;color:#fff}
+.tat{display:inline-block;background:#e9f7ef;color:#16794a;border-radius:6px;padding:3px 10px;font-size:14px;font-weight:700}
+.sum{background:#fff;border-radius:22px;padding:32px;border:2px solid #2a1838;box-shadow:10px 10px 0 #ffd3c8}
+.sum h3{font-size:28px;margin-bottom:16px}
+.sum .ln{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed #dccde4;font-size:16px}
+.sum .tot{font-size:26px;font-family:Cambria,serif;font-weight:700;border:none;padding-top:18px}
+.sum .opt{background:#f6eef8;border-radius:14px;padding:16px;margin:18px 0;font-size:15px}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid #eee5f0;border-left:1px solid #eee5f0}
+.cat{padding:40px 36px;border-right:1px solid #eee5f0;border-bottom:1px solid #eee5f0}
+.cat .ic{width:64px;height:64px;border-radius:20px;background:#ffece8;display:grid;place-items:center;font-size:28px;color:#f0523f;margin-bottom:22px}
+.cat h4{font-size:25px}
+.cat .bn{color:#9a7aac;font-size:15px}
+.cat p{color:#6d5c7a;font-size:15px;margin-top:8px}
+.cat .ct{margin-top:16px;font-weight:700;color:#2a1838;font-size:15px}
+/* imaging */
+.img-sec{background:#2a1838;color:#fff}
+.img-sec h2{color:#fff}
+.img-sec .head p{color:#c9b8d6}
+.imgg{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.imgg .ph{border-radius:30px;overflow:hidden;position:relative}
+.imgg .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.imgg .ph span{position:absolute;left:30px;bottom:30px;background:#f0523f;padding:10px 20px;border-radius:30px;font-weight:700}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.mod{background:#3a2550;border-radius:22px;padding:30px}
+.mod h4{font-size:26px}
+.mod .bn{color:#ffb4a6;font-size:15px}
+.mod p{color:#c9b8d6;font-size:15px;margin:8px 0 16px}
+.mod b{font-family:Cambria,serif;font-size:24px;color:#fff}
+.mod small{color:#c9b8d6}
+/* packages */
+.pk3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.pkc{border-radius:30px;padding:44px;border:2px solid #2a1838;position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.pkc ul{flex:1;width:100%}
+.pkc.hot{background:#f0523f;border-color:#f0523f;color:#fff}
+.pkc .num{font-family:Cambria,serif;font-size:20px;color:#f0523f;font-weight:700}
+.pkc.hot .num{color:#ffe1da}
+.pkc h3{font-size:36px;margin:6px 0}
+.pkc .bn{color:#7a4f8f;font-size:16px}
+.pkc.hot .bn{color:#ffe1da}
+.pkc .cnt{display:inline-block;margin:20px 0;background:#2a1838;color:#fff;padding:6px 16px;border-radius:20px;font-size:14px;font-weight:700}
+.pkc ul{columns:2;list-style:none;font-size:15px;margin-bottom:28px}
+.pkc li{padding:5px 0;break-inside:avoid}
+.pkc li:before{content:"● ";color:#f0523f;font-size:11px}
+.pkc.hot li:before{color:#fff}
+.pkc .pr{display:flex;align-items:baseline;gap:12px;margin-bottom:24px}
+.pkc .pr b{font-family:Cambria,serif;font-size:52px}
+.pkc .pr s{opacity:.6}
+.pkc.hot .b{background:#2a1838}
+/* report + track */
+.rt .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.rbox{border-radius:30px;padding:56px;background:#fbf6fc}
+.rbox .in{background:#fff;border:1.5px solid #dccde4;border-radius:14px;padding:18px 20px;margin:12px 0;color:#9a8aa6}
+.rbox label{font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#4b3a59;display:block;margin-top:20px}
+.track{border-radius:30px;padding:56px;background:#fff1ee}
+.tl{margin-top:30px;position:relative;padding-left:44px}
+.tl:before{content:"";position:absolute;left:13px;top:10px;bottom:10px;width:3px;background:#f6c9bf}
+.tli{position:relative;padding:0 0 30px}
+.tli:before{content:"";position:absolute;left:-44px;top:2px;width:28px;height:28px;border-radius:50%;background:#f0523f;border:5px solid #fff1ee;box-shadow:0 0 0 2px #f0523f}
+.tli.wait:before{background:#fff;box-shadow:0 0 0 2px #dccde4}
+.tli b{font-size:19px;font-family:Cambria,serif}
+.tli p{color:#6d5c7a;font-size:15px}
+/* quality */
+.q .wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px}
+.q .big{grid-row:span 2;border-radius:30px;overflow:hidden}
+.q .big img{width:100%;height:100%;object-fit:cover}
+.qc{border-radius:30px;padding:40px;background:#fbf6fc}
+.qc h4{font-size:28px;margin-bottom:10px}
+.qc p{color:#6d5c7a}
+.qc .n{font-family:Cambria,serif;font-size:60px;color:#f0523f;font-weight:700;line-height:1}
+.qc.dk{background:#2a1838;color:#fff}.qc.dk p{color:#c9b8d6}
+/* pathologists */
+.pth{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.pc{text-align:center;padding:40px 30px;border-radius:30px;border:1px solid #eee5f0}
+.pc .av{width:120px;height:120px;border-radius:50%;margin:0 auto 20px;display:grid;place-items:center;font-family:Cambria,serif;font-size:40px;font-weight:700;color:#2a1838;background:repeating-linear-gradient(45deg,#ffe3dc 0 10px,#ffd3c8 10px 20px)}
+.pc h4{font-size:23px}
+.pc .r{color:#f0523f;font-weight:700;font-size:15px}
+.pc p{color:#6d5c7a;font-size:14px;margin-top:6px}
+/* partners */
+.part{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.part div{border:1.5px dashed #dccde4;border-radius:20px;height:120px;display:grid;place-items:center;font-family:Cambria,serif;font-size:26px;font-weight:700;color:#8a7898}
+.corp2{margin-top:30px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:30px;background:#2a1838;color:#fff;border-radius:30px;padding:44px 56px}
+.corp2 h3{font-size:34px}
+.corp2 p{color:#c9b8d6}
+/* points */
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pt{border-radius:24px;padding:30px;background:#fff;border:1px solid #eee5f0}
+.pt h4{font-size:24px}
+.pt .bn{color:#9a7aac;font-size:15px}
+.pt p{font-size:15px;color:#6d5c7a;margin:10px 0}
+.pt .h{font-size:14px;font-weight:700;color:#16794a}
+.pt.m{background:#f0523f;color:#fff}.pt.m .bn,.pt.m p{color:#ffe1da}.pt.m .h{color:#fff}
+/* testimonials */
+.ts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tq{border-radius:30px;padding:44px;border:1px solid #eee5f0;position:relative}
+.tq:before{content:"\201C";font-family:Cambria,serif;font-size:120px;color:#ffd3c8;position:absolute;top:-10px;right:30px;line-height:1}
+.tq p{font-size:19px;font-family:Cambria,serif;margin-bottom:26px}
+.tq .w{display:flex;gap:14px;align-items:center}
+.tq .i{width:56px;height:56px;border-radius:50%;background:#f0523f;color:#fff;display:grid;place-items:center;font-weight:700}
+.tq small{display:block;color:#9a8aa6}
+/* faq */
+.fa .wrap{display:grid;grid-template-columns:1fr 1fr;gap:26px 60px}
+.fi{border-bottom:2px solid #2a1838;padding:26px 0}
+.fi h4{font-size:24px;display:flex;justify-content:space-between}
+.fi h4:after{content:"\2192";color:#f0523f}
+.fi p{color:#6d5c7a;margin-top:10px}
+/* cta */
+.cta{background:#f0523f;color:#fff;padding:80px 0}
+.cta .wrap{display:grid;grid-template-columns:1fr auto auto;gap:30px;align-items:center}
+.cta h2{color:#fff}
+.cta .bn{font-size:24px;margin-top:10px}
+.cta .ph{font-family:Cambria,serif;font-size:44px;font-weight:700;background:#2a1838;padding:20px 40px;border-radius:60px}
+footer{background:#1d1028;color:#bda9cc;padding:90px 0 0}
+footer .c{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px}
+footer h5{color:#fff;font-size:18px;margin-bottom:16px;font-family:Cambria,serif}
+footer li{list-style:none;padding:5px 0;font-size:15px}
+footer .lg{color:#fff}
+footer .bt{border-top:1px solid #3a2550;padding:26px 0;display:flex;justify-content:space-between;font-size:14px}
+</style>
+</head>
+<body>
+<div class="ann">Free home sample collection on orders above ৳1,500 in Dhaka city <span class="bn">· ঢাকায় ঘরে বসে স্যাম্পল কালেকশন</span></div>
+<div class="nav"><div class="wrap">
+  <div class="lg"><div class="flask"></div><div>Lab<span>Nagar</span></div></div>
+  <div class="m"><a>All Tests</a><a>Packages</a><a>Imaging</a><a>Home Collection</a><a>Reports</a><a>Corporate</a></div>
+  <div class="cart">Test cart <b>3</b></div>
+  <a class="b b-pl">Download Report</a>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <div class="kick">Diagnostic &amp; imaging centre · Mirpur</div>
+    <h1>Accurate tests.<br><i>Clear</i> reports.<br>No long queues.</h1>
+    <div class="bn">সঠিক পরীক্ষা, সময়মতো রিপোর্ট।</div>
+    <p>Book 1,200+ lab tests and scans online. A trained phlebotomist comes to your home, and most reports reach your phone within 24 hours.</p>
+    <div class="srch"><span>Search a test, e.g. CBC, HbA1c, Thyroid, USG…</span><a class="b b-co">Find Test</a></div>
+    <div class="chips"><span>CBC</span><span>Lipid Profile</span><span>HbA1c</span><span>TSH</span><span>Vitamin D</span><span>USG Abdomen</span><span>ECG</span></div>
+  </div>
+  <div class="hpic"><img src="img/lab.jpg" alt="">
+    <div class="flt f1"><b>Sample received</b>Lab ID LN-48213 · processing<div class="bar"><i></i></div></div>
+    <div class="flt f2"><b>Report ready</b>Lipid Profile · sent by SMS</div>
+  </div>
+</div></section>
+
+<section class="stats"><div class="wrap">
+  <div><div><b>1,200+</b><span>Tests &amp; scans</span></div></div>
+  <div><div><b>24 hr</b><span>Most routine reports</span></div></div>
+  <div><div><b>8</b><span>Collection points</span></div></div>
+  <div><div><b>40+</b><span>Home collection staff</span></div></div>
+  <div><div><b>7 AM</b><span>Lab opens daily</span></div></div>
+</div></section>
+
+<section class="sec hc"><div class="wrap">
+  <img src="img/sample.jpg" alt="">
+  <div>
+    <div class="kick">Home sample collection</div>
+    <h2>We come to you,<br><i>before breakfast.</i></h2>
+    <p class="bn" style="font-size:20px;color:#7a4f8f;margin-top:14px">খালি পেটের টেস্ট? সকালেই আমরা বাসায় পৌঁছে যাই।</p>
+    <div class="hsteps">
+      <div class="hs"><div><h4>Pick your tests</h4><p>Search the list or upload your doctor's prescription.</p></div></div>
+      <div class="hs"><div><h4>Choose a time slot</h4><p>Slots from 7 AM. You get the collector's name and phone by SMS.</p></div></div>
+      <div class="hs"><div><h4>Sample collected at home</h4><p>Sealed, barcoded kits. Pay by cash, card or mobile wallet.</p></div></div>
+      <div class="hs"><div><h4>Report on your phone</h4><p>Download the PDF or collect a printed copy from any branch.</p></div></div>
+    </div>
+    <a class="b b-co" style="margin-top:20px">Book Home Collection</a>
+  </div>
+</div></section>
+
+<section class="sec pl"><div class="wrap">
+  <div class="head"><div><div class="kick">Test price list</div><h2>Know the price <i>before</i><br>you book</h2></div><p>Prices include sample collection at a branch. Home collection is ৳200, free above ৳1,500. <span class="bn">সব মূল্য টাকায়।</span></p></div>
+  <div class="filt"><span class="on">Popular</span><span>Blood</span><span>Hormone</span><span>Diabetes</span><span>Liver &amp; Kidney</span><span>Urine &amp; Stool</span><span>Imaging</span><span>Cardiac</span></div>
+  <div class="plgrid">
+    <table><thead><tr><th>Test name</th><th>Sample</th><th>Report</th><th>Price</th><th></th></tr></thead><tbody id="tbl"></tbody></table>
+    <div class="sum">
+      <h3>Your test cart</h3>
+      <div class="ln"><span>Complete Blood Count</span><b>৳400</b></div>
+      <div class="ln"><span>Lipid Profile</span><b>৳900</b></div>
+      <div class="ln"><span>HbA1c</span><b>৳1,000</b></div>
+      <div class="ln"><span>Home collection</span><b style="color:#16794a">Free</b></div>
+      <div class="ln tot"><span>Total</span><span>৳2,300</span></div>
+      <div class="opt"><b>Fasting needed:</b> 10–12 hours for Lipid Profile. Water is fine.<br><span class="bn">লিপিড প্রোফাইলের জন্য ১০–১২ ঘণ্টা খালি পেটে থাকুন।</span></div>
+      <a class="b b-co" style="display:block;text-align:center">Choose Time Slot</a>
+      <p style="text-align:center;margin-top:14px;font-size:14px;color:#9a8aa6">or upload a prescription and we will call you</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Browse by category</div><h2>Every routine test,<br>under one roof</h2></div><p>From a simple blood count to hormone panels, all processed in our own lab in Mirpur.</p></div>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="sec img-sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Imaging &amp; radiology</div><h2>Scans read by<br><i style="color:#ffb4a6">specialist</i> radiologists</h2></div><p>Book a time slot and skip the waiting room. Preparation notes are sent with your booking SMS.</p></div>
+  <div class="imgg">
+    <div class="ph"><img src="img/screens.jpg" alt=""><span>Digital reporting</span></div>
+    <div class="mods" id="mods"></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Health packages</div><h2>Bundled tests,<br><i>better</i> prices</h2></div><p>Each package is one visit, one sample and one combined report, reviewed by a pathologist.</p></div>
+  <div class="pk3" id="pk3"></div>
+</div></section>
+
+<section class="sec rt" style="padding-top:0"><div class="wrap">
+  <div class="rbox">
+    <div class="kick">Report download</div>
+    <h2 style="font-size:46px">Get your report in<br>two steps</h2>
+    <p class="bn" style="color:#7a4f8f;margin-top:10px;font-size:18px">রিপোর্ট ডাউনলোড করুন</p>
+    <label>Lab ID (on your receipt)</label><div class="in">LN-</div>
+    <label>Registered mobile</label><div class="in">01XXX-XXXXXX</div>
+    <a class="b b-pl" style="margin-top:20px">Download PDF</a>
+  </div>
+  <div class="track">
+    <div class="kick">Track your sample</div>
+    <h2 style="font-size:46px">LN-48213</h2>
+    <div class="tl">
+      <div class="tli"><b>Booked online</b><p>14 Dec, 9:12 PM · 3 tests</p></div>
+      <div class="tli"><b>Sample collected at home</b><p>15 Dec, 7:40 AM · Mirpur 2</p></div>
+      <div class="tli"><b>Received at lab</b><p>15 Dec, 9:05 AM</p></div>
+      <div class="tli wait"><b>Pathologist review</b><p>Expected by 6:00 PM</p></div>
+      <div class="tli wait" style="padding-bottom:0"><b>Report sent by SMS</b><p>You will get a download link</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec q" style="background:#fff;padding-top:0"><div class="wrap">
+  <div class="big"><img src="img/micro.jpg" alt=""></div>
+  <div class="qc dk"><div class="n">01</div><h4 style="margin-top:16px">Daily quality checks</h4><p>Analysers are calibrated every morning and control samples are run before patient samples.</p></div>
+  <div class="qc"><div class="n">02</div><h4 style="margin-top:16px">Barcoded samples</h4><p>Every tube is barcoded at collection, so it is tracked from your arm to your report.</p></div>
+  <div class="qc"><div class="n">03</div><h4 style="margin-top:16px">Doctor-reviewed</h4><p>Abnormal results are rechecked and signed by a pathologist before release.</p></div>
+  <div class="qc"><div class="n">04</div><h4 style="margin-top:16px">Clean, calm rooms</h4><p>Separate collection rooms for women and children. <span class="bn">মহিলা ও শিশুদের জন্য আলাদা কক্ষ।</span></p></div>
+</div></section>
+
+<section class="sec" style="background:#fbf6fc"><div class="wrap">
+  <div class="head"><div><div class="kick">Our consultants</div><h2>The doctors behind<br>your reports</h2></div><p>Pathologists and radiologists who review and sign every LabNagar report.</p></div>
+  <div class="pth" id="pth"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Corporate &amp; insurance</div><h2>Trusted by teams<br>across Dhaka</h2></div><p>Cashless testing with partner insurers and monthly billing for companies.</p></div>
+  <div class="part"><div>Banyan Life</div><div>Sonali Shield</div><div>Kashful Care</div><div>Nodi Insurance</div><div>Brick &amp; Co.</div><div>Jatra Garments</div><div>Bitan Telecom</div><div>Shapla Textiles</div></div>
+  <div class="corp2"><div><h3>Staff health camp at your office</h3><p>We set up a collection desk on-site and share results through a private company dashboard.</p></div><a class="b b-co">Request a Proposal</a></div>
+</div></section>
+
+<section class="sec" style="background:#fbf6fc"><div class="wrap">
+  <div class="head"><div><div class="kick">Collection points</div><h2>8 branches,<br>open from 7 AM</h2></div><p>Walk in any day. Reports can be collected from any branch, not only the one you visited.</p></div>
+  <div class="pts" id="pts"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Reviews</div><h2>Patients <i>say</i></h2></div><p>Initials used to protect privacy.</p></div>
+  <div class="ts">
+    <div class="tq"><p>The collector came at 7:15 as promised. Reports were on my phone the same evening.</p><div class="w"><div class="i">TH</div><div><b>T. Hasan</b><small>Mirpur 10</small></div></div></div>
+    <div class="tq"><p>Prices were shown upfront, no surprises at the counter. The staff were patient with my mother.</p><div class="w"><div class="i">NJ</div><div><b>N. Jahan</b><small>Pallabi</small></div></div></div>
+    <div class="tq"><p>Our office health camp was handled smoothly. Everyone got their own login for reports.</p><div class="w"><div class="i">KR</div><div><b>K. Rahman</b><small>HR lead, Banani</small></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec fa" style="padding-top:0"><div class="wrap">
+  <div style="grid-column:span 2"><div class="kick">FAQ</div><h2>Before your test</h2></div>
+  <div class="fi"><h4>Do I need to fast before a blood test?</h4><p>Only for some tests such as lipid profile and fasting sugar. We tell you when you book.</p></div>
+  <div class="fi"><h4>Is home collection available on Fridays?</h4><p>Yes, from 7 AM to 12 PM in most Dhaka areas.</p></div>
+  <div class="fi"><h4>Can I book without a prescription?</h4></div>
+  <div class="fi"><h4>How will I receive my report?</h4></div>
+  <div class="fi"><h4>Which payment methods do you accept?</h4></div>
+  <div class="fi"><h4>Can I get a printed copy later?</h4></div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div><h2>Need a test today?</h2><div class="bn">আজই টেস্ট বুক করুন — হটলাইনে কল দিন।</div></div>
+  <div class="ph">09XXX-XXXXXX</div>
+  <a class="b b-pl">Book Online</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="c">
+    <div><div class="lg"><div class="flask"></div><div>Lab<span>Nagar</span></div></div><p style="margin-top:18px;font-size:15px">Diagnostic and imaging centre in Mirpur, Dhaka, with home sample collection across the city.</p></div>
+    <div><h5>Tests</h5><ul><li>Blood tests</li><li>Hormone tests</li><li>Imaging</li><li>Cardiac tests</li><li>Packages</li></ul></div>
+    <div><h5>Services</h5><ul><li>Home collection</li><li>Report download</li><li>Corporate care</li><li>Insurance</li></ul></div>
+    <div><h5>Company</h5><ul><li>About</li><li>Our doctors</li><li>Careers</li><li>Contact</li></ul></div>
+    <div><h5>Reach us</h5><ul><li>Hotline: 09XXX-XXXXXX</li><li>hello@labnagar.com.bd</li><li>Mirpur 10, Dhaka</li><li class="bn">প্রতিদিন সকাল ৭টা – রাত ১০টা</li></ul></div>
+  </div>
+  <div class="bt"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Refund policy</span></div>
+</div></footer>
+<script>
+const T=[["Complete Blood Count (CBC)","সিবিসি","Blood","Same day","400","550",1],["Lipid Profile","লিপিড প্রোফাইল","Blood (fasting)","24 hours","900","1,200",1],["HbA1c","এইচবিএ১সি","Blood","24 hours","1,000","1,300",1],["Fasting Blood Sugar","খালি পেটে সুগার","Blood","Same day","150","",0],["Thyroid Profile (TSH, FT4)","থাইরয়েড","Blood","24 hours","1,400","1,800",0],["Serum Creatinine","ক্রিয়েটিনিন","Blood","Same day","350","",0],["SGPT (ALT)","লিভার ফাংশন","Blood","Same day","350","",0],["Vitamin D (25-OH)","ভিটামিন ডি","Blood","48 hours","2,800","3,500",0],["Urine Routine Examination","প্রস্রাব পরীক্ষা","Urine","Same day","250","",0],["Dengue NS1 Antigen","ডেঙ্গু","Blood","6 hours","500","",0],["ECG (12 lead)","ইসিজি","At centre","1 hour","400","",0],["USG Whole Abdomen","আল্ট্রাসনোগ্রাম","At centre","2 hours","1,800","2,200",0]];
+document.getElementById('tbl').innerHTML=T.map(t=>`<tr><td><b>${t[0]}</b><span class="bn">${t[1]}</span></td><td>${t[2]}</td><td><span class="tat">${t[3]}</span></td><td class="p">৳${t[4]}${t[5]?`<s>৳${t[5]}</s>`:''}</td><td><span class="add${t[6]?' on':''}">${t[6]?'Added ✓':'+ Add'}</span></td></tr>`).join('');
+const C=[["◉","Blood Tests","রক্ত পরীক্ষা","CBC, ESR, blood group, platelet count","180+ tests"],["◇","Diabetes","ডায়াবেটিস","Sugar, HbA1c, OGTT, insulin","24 tests"],["☾","Hormones","হরমোন","Thyroid, fertility, cortisol","60+ tests"],["▲","Liver & Kidney","লিভার ও কিডনি","LFT, creatinine, electrolytes","45 tests"],["♥","Cardiac","হৃদরোগ","ECG, echo, troponin, lipid","30 tests"],["✿","Allergy","অ্যালার্জি","IgE and food allergy panels","20 tests"],["☀","Vitamins","ভিটামিন","Vitamin D, B12, iron studies","18 tests"],["✚","Infection","সংক্রমণ","Dengue, typhoid, culture tests","70+ tests"]];
+document.getElementById('cats').innerHTML=C.map(c=>`<div class="cat"><div class="ic">${c[0]}</div><h4>${c[1]}</h4><div class="bn">${c[2]}</div><p>${c[3]}</p><div class="ct">${c[4]} →</div></div>`).join('');
+const M=[["Digital X-ray","ডিজিটাল এক্স-রে","Chest, spine and joints. Report in 2 hours.","600"],["Ultrasound","আল্ট্রাসনোগ্রাম","Abdomen, pregnancy and thyroid scans.","1,800"],["CT Scan","সিটি স্ক্যান","Head, chest and abdomen, with or without contrast.","5,500"],["MRI","এমআরআই","Brain, spine and joints on booked slots.","9,000"],["Echocardiogram","ইকোকার্ডিওগ্রাম","Heart ultrasound with cardiologist report.","2,500"],["Mammography","ম্যামোগ্রাফি","Female technologist, private room.","3,200"]];
+document.getElementById('mods').innerHTML=M.map(m=>`<div class="mod"><h4>${m[0]}</h4><div class="bn">${m[1]}</div><p>${m[2]}</p><small>from</small> <b>৳${m[3]}</b></div>`).join('');
+const P=[["01","Essential","বেসিক প্যাকেজ","22 tests","1,990","2,800",["CBC","Blood sugar","Creatinine","SGPT","Urine routine","Lipid profile"]],["02","Full Body Plus","ফুল বডি চেকআপ","64 tests","4,490","6,900",["CBC & ESR","HbA1c","Thyroid profile","Liver panel","Kidney panel","Vitamin D","Lipid profile","Urine routine"]],["03","Heart Care","হার্ট কেয়ার","28 tests","3,990","5,200",["ECG","Lipid profile","Troponin I","Echo screening","Blood sugar","Creatinine"]]];
+document.getElementById('pk3').innerHTML=P.map((p,i)=>`<div class="pkc${i==1?' hot':''}"><div class="num">${p[0]} ${i==1?'· Most booked':''}</div><h3>${p[1]}</h3><div class="bn">${p[2]}</div><span class="cnt">${p[3]}</span><ul>${p[6].map(x=>`<li>${x}</li>`).join('')}</ul><div class="pr"><b>৳${p[4]}</b><s>৳${p[5]}</s></div><a class="b ${i==1?'':'b-pl'}" style="${i==1?'color:#fff':''}">Book Package</a></div>`).join('');
+const D=[["SK","Dr. Shirin Kabir","Consultant Pathologist","MBBS, M.Phil (Pathology)"],["AM","Dr. Anwar Mollah","Consultant Radiologist","MBBS, MD (Radiology)"],["RT","Dr. Rumana Tasnim","Microbiologist","MBBS, M.Phil (Microbiology)"],["FB","Dr. Fahim Bari","Sonologist","MBBS, DMUD"]];
+document.getElementById('pth').innerHTML=D.map(d=>`<div class="pc"><div class="av">${d[0]}</div><h4>${d[1]}</h4><div class="r">${d[2]}</div><p>${d[3]}</p></div>`).join('');
+const B=[["Mirpur 10","মিরপুর ১০","Main lab · imaging · 24/7 emergency tests","Open 24 hours",1],["Pallabi","পল্লবী","Collection · ECG · X-ray","7 AM – 10 PM"],["Shyamoli","শ্যামলী","Collection · USG","7 AM – 10 PM"],["Mohammadpur","মোহাম্মদপুর","Collection · ECG","7 AM – 9 PM"],["Uttara","উত্তরা","Collection · USG · X-ray","7 AM – 10 PM"],["Banani","বনানী","Collection · corporate desk","8 AM – 9 PM"],["Dhanmondi","ধানমন্ডি","Collection · Echo","7 AM – 10 PM"],["Badda","বাড্ডা","Collection point","7 AM – 8 PM"]];
+document.getElementById('pts').innerHTML=B.map(b=>`<div class="pt${b[4]?' m':''}"><h4>${b[0]}</h4><div class="bn">${b[1]}</div><p>${b[2]}</p><div class="h">● ${b[3]}</div></div>`).join('');
+</script>
+</body>
+</html>

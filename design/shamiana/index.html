@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shamiana Convention Centre — Halls for weddings &amp; events, Mirpur</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; background: #FBF6F2; color: #2E1A2B; font-family: "Segoe UI", Arial, sans-serif; font-size: 17px; line-height: 1.6; }
+.bn { font-family: "Nirmala UI", sans-serif; }
+.wrap { width: 1680px; margin: 0 auto; }
+h1, h2, h3, h4 { font-family: Georgia, serif; font-weight: 400; line-height: 1.12; color: #4A1942; }
+h2 { font-size: 60px; letter-spacing: -.5px; }
+h2 i { color: #B8892A; }
+.kick { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #B8892A; font-weight: 700; margin-bottom: 18px; display: flex; align-items: center; gap: 14px; }
+.kick::after { content: ""; width: 70px; height: 1px; background: #B8892A; }
+.sec { padding: 100px 0; }
+.center { text-align: center; }
+.center .kick { justify-content: center; }
+.center .kick::before { content: ""; width: 70px; height: 1px; background: #B8892A; }
+.lead { color: #6E5468; font-size: 19px; }
+.btn { display: inline-block; padding: 18px 36px; font-weight: 600; font-size: 16px; letter-spacing: 1px; text-transform: uppercase; text-decoration: none; border-radius: 4px; }
+.btn-g { background: #B8892A; color: #fff; }
+.btn-p { background: #4A1942; color: #fff; }
+.btn-l { border: 1px solid #4A1942; color: #4A1942; }
+
+.topbar { background: #4A1942; color: #E9D7E4; font-size: 14px; letter-spacing: .5px; }
+.topbar .wrap { display: flex; justify-content: space-between; padding: 12px 0; }
+.topbar b { color: #E8C36A; }
+nav { background: #fff; border-bottom: 1px solid #EEDFE6; }
+nav .wrap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 22px 0; }
+nav ul { list-style: none; display: flex; gap: 38px; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; color: #4A1942; }
+nav ul.r { justify-content: flex-end; align-items: center; }
+.logo { text-align: center; }
+.logo .tent { width: 64px; height: 30px; margin: 0 auto 4px; background: linear-gradient(135deg, transparent 49%, #B8892A 50% 54%, transparent 55%), linear-gradient(225deg, transparent 49%, #B8892A 50% 54%, transparent 55%); background-size: 50% 100%; background-repeat: no-repeat; background-position: left, right; }
+.logo b { font-family: Georgia; font-size: 34px; letter-spacing: 8px; color: #4A1942; font-weight: 400; display: block; line-height: 1; }
+.logo small { font-size: 12px; letter-spacing: 3px; color: #B8892A; text-transform: uppercase; }
+
+.hero { position: relative; height: 900px; color: #fff; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(46,12,42,.88) 0%, rgba(46,12,42,.55) 50%, rgba(46,12,42,.15) 100%); }
+.hero .wrap { position: relative; z-index: 2; padding-top: 150px; }
+.hero .kick { color: #E8C36A; }
+.hero .kick::after { background: #E8C36A; }
+.hero h1 { color: #fff; font-size: 100px; width: 980px; letter-spacing: -1px; }
+.hero h1 i { color: #E8C36A; }
+.hero .bnl { font-size: 30px; color: #F3D9E8; margin: 24px 0 12px; }
+.hero p { width: 700px; font-size: 20px; color: #EADCE6; }
+.search { position: absolute; z-index: 3; left: 120px; right: 120px; bottom: -80px; background: #fff; border-radius: 6px; box-shadow: 0 30px 70px rgba(46,12,42,.25); display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr 300px; }
+.search .f { padding: 32px 34px; border-right: 1px solid #EEDFE6; }
+.search .f label { font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #B8892A; font-weight: 700; display: block; }
+.search .f div { font-family: Georgia; font-size: 25px; color: #2E1A2B; margin-top: 6px; }
+.search .f small { color: #8F7889; font-size: 14px; }
+.search .go { background: #4A1942; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: 16px; border-radius: 0 6px 6px 0; }
+
+.facts { padding: 170px 0 90px; }
+.facts .wrap { display: grid; grid-template-columns: repeat(5, 1fr); }
+.facts div.ft { text-align: center; border-right: 1px solid #E6D3DC; padding: 0 20px; }
+.facts div.ft:last-child { border: 0; }
+.facts b { font-family: Georgia; font-size: 58px; color: #4A1942; font-weight: 400; display: block; line-height: 1; }
+.facts span { color: #6E5468; font-size: 16px; }
+
+/* halls */
+.halls { background: #fff; }
+.halls .head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 60px; }
+.halls .head p { width: 580px; }
+.hallgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.hall { display: flex; flex-direction: column; background: #FBF6F2; border-radius: 6px; overflow: hidden; }
+.hall .ph { height: 420px; position: relative; }
+.hall .ph img { width: 100%; height: 100%; object-fit: cover; }
+.hall .ph .no { position: absolute; left: 30px; top: 30px; background: rgba(46,12,42,.85); color: #E8C36A; font-family: Georgia; font-size: 20px; padding: 10px 18px; border-radius: 3px; }
+.hall .tx { flex: 1; padding: 44px 50px; display: flex; flex-direction: column; }
+.hall h3 { font-size: 46px; }
+.hall .bnt { color: #B8892A; font-size: 20px; margin: 4px 0 16px; }
+.hall p { color: #6E5468; }
+.caps { display: grid; grid-template-columns: repeat(3, 1fr); margin: 30px 0; border-top: 1px solid #E6D3DC; border-bottom: 1px solid #E6D3DC; }
+.caps div { padding: 20px 0; }
+.caps div + div { border-left: 1px solid #E6D3DC; padding-left: 24px; }
+.caps b { font-family: Georgia; font-size: 38px; font-weight: 400; color: #4A1942; display: block; line-height: 1.1; }
+.caps span { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: #8F7889; }
+.hall .rent { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+.hall .rent small { display: block; font-size: 13px; color: #8F7889; letter-spacing: 1.5px; text-transform: uppercase; }
+.hall .rent b { font-family: Georgia; font-size: 34px; font-weight: 400; color: #2E1A2B; }
+.hall .feat { display: flex; gap: 10px; flex-wrap: wrap; }
+.hall .feat span { font-size: 14px; border: 1px solid #DCC6D2; padding: 5px 14px; border-radius: 30px; color: #6E5468; }
+
+/* calendar */
+.avail { background: #4A1942; color: #EADCE6; }
+.avail h2, .avail h3 { color: #fff; }
+.avail .lead { color: #D9C2D2; }
+.avail .wrap { display: grid; grid-template-columns: 480px 1fr; gap: 80px; }
+.avail .hold { margin-top: 40px; border: 1px solid rgba(232,195,106,.4); padding: 34px; border-radius: 6px; }
+.avail .hold b { font-family: Georgia; font-size: 26px; font-weight: 400; color: #E8C36A; display: block; margin-bottom: 8px; }
+.avail .tabs { display: flex; gap: 0; margin-top: 34px; }
+.avail .tabs span { padding: 12px 22px; border: 1px solid rgba(255,255,255,.25); font-size: 14px; letter-spacing: 1px; }
+.avail .tabs span.on { background: #E8C36A; color: #4A1942; border-color: #E8C36A; font-weight: 700; }
+.months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+.mon { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 6px; padding: 30px 26px; }
+.mon h3 { font-size: 28px; margin-bottom: 18px; display: flex; justify-content: space-between; align-items: baseline; }
+.mon h3 small { font-family: "Segoe UI"; font-size: 13px; color: #E8C36A; letter-spacing: 1px; }
+.mg { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.mg .w { font-size: 11px; text-align: center; color: #B89DB1; letter-spacing: 1px; }
+.mg .d { height: 54px; border-radius: 4px; background: rgba(255,255,255,.08); font-size: 15px; padding: 4px 6px; position: relative; color: #fff; }
+.mg .d.e { background: transparent; }
+.mg .d i { position: absolute; bottom: 6px; width: 9px; height: 9px; border-radius: 50%; }
+.mg .d i.a { left: 7px; } .mg .d i.b { left: 20px; }
+.free { background: #7ED6A3; } .taken { background: #E36D8A; } .hl { background: #E8C36A; }
+.mg .d.today { outline: 2px solid #E8C36A; }
+.legend2 { display: flex; gap: 30px; margin-top: 26px; font-size: 14px; color: #D9C2D2; }
+.legend2 i { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 8px; }
+
+/* packages */
+.pk3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 64px; border: 1px solid #E6D3DC; background: #fff; }
+.pkc { padding: 56px 50px; position: relative; }
+.pkc + .pkc { border-left: 1px solid #E6D3DC; }
+.pkc.mid { background: #FBEFF2; }
+.pkc .tier { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #B8892A; font-weight: 700; }
+.pkc h3 { font-size: 42px; margin: 8px 0 2px; }
+.pkc .bnt { color: #8F7889; font-size: 18px; }
+.pkc .pp { font-family: Georgia; font-size: 70px; color: #4A1942; margin: 26px 0 0; line-height: 1; }
+.pkc .pp small { font-family: "Segoe UI"; font-size: 17px; color: #8F7889; }
+.pkc .min { font-size: 14px; color: #8F7889; margin: 8px 0 26px; }
+.pkc ul { list-style: none; }
+.pkc li { padding: 11px 0; border-bottom: 1px dashed #E6D3DC; font-size: 16px; display: flex; gap: 14px; }
+.pkc li::before { content: "◆"; color: #B8892A; font-size: 12px; padding-top: 4px; }
+.pkc .btn { margin-top: 34px; display: block; text-align: center; }
+.pkc .star { position: absolute; top: -1px; right: 40px; background: #B8892A; color: #fff; font-size: 12px; letter-spacing: 2px; padding: 8px 16px; text-transform: uppercase; font-weight: 700; }
+
+/* menus */
+.menus { background: #fff; }
+.menus .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+.mpics { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 380px 300px; gap: 18px; }
+.mpics div { border-radius: 6px; overflow: hidden; }
+.mpics div:first-child { grid-column: span 2; }
+.mpics img { width: 100%; height: 100%; object-fit: cover; }
+.mtabs { display: flex; border-bottom: 1px solid #E6D3DC; margin: 34px 0 10px; }
+.mtabs span { padding: 14px 26px; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600; color: #8F7889; }
+.mtabs span.on { color: #4A1942; border-bottom: 3px solid #B8892A; }
+.dish { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 0; border-bottom: 1px solid #F1E6EB; }
+.dish b { font-family: Georgia; font-weight: 400; font-size: 24px; color: #2E1A2B; }
+.dish small { display: block; color: #8F7889; font-size: 15px; }
+.dish .dots { flex: 1; border-bottom: 2px dotted #DCC6D2; margin: 0 18px; transform: translateY(-6px); }
+.dish em { font-style: normal; font-family: Georgia; font-size: 22px; color: #B8892A; }
+.addon { margin-top: 30px; background: #FBEFF2; padding: 26px 30px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }
+
+/* decor addons */
+.decor .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 60px; }
+.dc { background: #fff; border-radius: 6px; overflow: hidden; }
+.dc .im { height: 360px; }
+.dc .im img { width: 100%; height: 100%; object-fit: cover; }
+.dc .t { padding: 34px; }
+.dc h3 { font-size: 32px; }
+.dc p { color: #6E5468; margin: 10px 0 20px; }
+.dc .pr { display: flex; justify-content: space-between; border-top: 1px solid #E6D3DC; padding-top: 18px; }
+.dc .pr b { font-family: Georgia; font-weight: 400; font-size: 28px; color: #4A1942; }
+.dc .pr span { color: #B8892A; font-weight: 700; font-size: 15px; letter-spacing: 1px; text-transform: uppercase; align-self: center; }
+
+/* facilities + floor plan */
+.fac { background: #F4E7EC; }
+.fac .wrap { display: grid; grid-template-columns: 1fr 820px; gap: 80px; }
+.figrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; margin-top: 44px; background: #fff; border-radius: 6px; }
+.fi { padding: 28px 30px; border-bottom: 1px solid #F1E6EB; display: flex; gap: 20px; align-items: flex-start; }
+.fi:nth-child(odd) { border-right: 1px solid #F1E6EB; }
+.fi .ic { width: 54px; height: 54px; border-radius: 50%; background: #4A1942; color: #E8C36A; display: grid; place-items: center; font-family: Georgia; font-size: 22px; flex: none; }
+.fi b { font-size: 18px; display: block; color: #2E1A2B; }
+.fi span { font-size: 15px; color: #8F7889; }
+.plan { background: #fff; border-radius: 6px; padding: 40px; }
+.plan h3 { font-size: 30px; margin-bottom: 6px; }
+.fp { position: relative; height: 620px; margin-top: 26px; border: 3px solid #4A1942; background: repeating-linear-gradient(0deg, #FBF6F2 0 39px, #F1E6EB 39px 40px), repeating-linear-gradient(90deg, transparent 0 39px, #F1E6EB 39px 40px); background-blend-mode: multiply; }
+.rm { position: absolute; border: 2px solid #4A1942; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: Georgia; color: #4A1942; font-size: 20px; }
+.rm small { font-family: "Segoe UI"; font-size: 13px; color: #8F7889; }
+.rm.big { background: #F3DCE5; }
+.rm.gold { background: #F6E9C8; }
+.rm.dark { background: #4A1942; color: #fff; }
+.rm.dark small { color: #E8C36A; }
+.pin { position: absolute; width: 34px; height: 34px; border-radius: 50%; background: #B8892A; color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 15px; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,.2); }
+
+/* gallery */
+.gal .g { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 300px; gap: 16px; margin-top: 60px; }
+.gal .g div { position: relative; overflow: hidden; border-radius: 4px; }
+.gal .g img { width: 100%; height: 100%; object-fit: cover; }
+.gal .g .w2 { grid-column: span 2; } .gal .g .h2 { grid-row: span 2; }
+.gal .g span { position: absolute; left: 18px; bottom: 16px; color: #fff; font-family: Georgia; font-size: 20px; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
+.gal .g span small { display: block; font-family: "Segoe UI"; font-size: 13px; letter-spacing: 1px; }
+
+/* process */
+.proc { background: #fff; }
+.proc .wrap { display: grid; grid-template-columns: 560px 1fr; gap: 100px; }
+.tl { position: relative; padding-left: 60px; }
+.tl::before { content: ""; position: absolute; left: 21px; top: 10px; bottom: 10px; width: 2px; background: #E6D3DC; }
+.tli { position: relative; padding-bottom: 44px; display: grid; grid-template-columns: 1fr 200px; gap: 30px; }
+.tli::before { content: attr(data-n); position: absolute; left: -60px; top: 0; width: 44px; height: 44px; border-radius: 50%; background: #4A1942; color: #E8C36A; display: grid; place-items: center; font-family: Georgia; font-size: 20px; }
+.tli h4 { font-size: 30px; }
+.tli p { color: #6E5468; margin-top: 6px; }
+.tli .pay { text-align: right; }
+.tli .pay b { font-family: Georgia; font-weight: 400; font-size: 34px; color: #B8892A; display: block; line-height: 1.1; }
+.tli .pay small { color: #8F7889; font-size: 14px; }
+.mgrs { margin-top: 50px; }
+.mgr { display: flex; gap: 20px; align-items: center; padding: 20px 0; border-top: 1px solid #F1E6EB; }
+.mgr .av { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; font-family: Georgia; font-size: 24px; color: #fff; flex: none; }
+.mgr b { font-size: 19px; display: block; }
+.mgr span { color: #8F7889; font-size: 15px; }
+
+/* testimonials */
+.tst { background: #FBF6F2; }
+.tgrid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 30px; margin-top: 60px; }
+.tc { background: #fff; padding: 46px; border-radius: 6px; border-top: 4px solid #B8892A; }
+.tc.big { background: #4A1942; color: #EADCE6; border-top-color: #E8C36A; }
+.tc p { font-family: Georgia; font-size: 22px; line-height: 1.5; color: #2E1A2B; }
+.tc.big p { color: #fff; font-size: 30px; }
+.tc .who { display: flex; gap: 16px; align-items: center; margin-top: 30px; }
+.tc .who i { width: 56px; height: 56px; border-radius: 50%; background: #B8892A; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 700; }
+.tc .who b { display: block; }
+.tc .who span { font-size: 14px; color: #8F7889; }
+.tc.big .who span { color: #D9C2D2; }
+
+/* faq */
+.faqs { display: grid; grid-template-columns: 1fr 1fr; gap: 0 80px; margin-top: 60px; }
+.fq { padding: 28px 0; border-top: 1px solid #E6D3DC; }
+.fq h4 { font-size: 24px; display: flex; justify-content: space-between; gap: 20px; }
+.fq h4 span { color: #B8892A; font-family: "Segoe UI"; }
+.fq p { color: #6E5468; margin-top: 10px; font-size: 16px; }
+
+/* book */
+.book { background: #fff; }
+.book .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #E6D3DC; }
+.map { position: relative; background: #EFE6E9; min-height: 760px; overflow: hidden; }
+.map .rd { position: absolute; background: #fff; }
+.map .blk { position: absolute; background: #E2D5DA; border-radius: 3px; }
+.map .park { position: absolute; background: #CFE3CF; border-radius: 40px; }
+.map .lake { position: absolute; background: #C9DDEA; border-radius: 50%; }
+.map .lbl { position: absolute; font-size: 13px; color: #8F7889; letter-spacing: 1px; text-transform: uppercase; }
+.map .mk { position: absolute; left: 420px; top: 300px; }
+.map .mk i { display: block; width: 64px; height: 64px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: #4A1942; border: 5px solid #E8C36A; }
+.map .card { position: absolute; left: 40px; bottom: 40px; right: 40px; background: #fff; padding: 30px 34px; border-radius: 6px; box-shadow: 0 20px 40px rgba(46,12,42,.15); display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.map .card b { font-family: Georgia; font-weight: 400; font-size: 22px; color: #4A1942; display: block; }
+.map .card span { font-size: 15px; color: #6E5468; }
+.bform { padding: 70px; }
+.bform h2 { font-size: 50px; }
+.fg { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 36px; }
+.fl label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: #B8892A; font-weight: 700; display: block; margin-bottom: 8px; }
+.fl div { border-bottom: 1px solid #CDB5C4; padding: 12px 0; font-family: Georgia; font-size: 20px; color: #9C8596; }
+.fl.full { grid-column: span 2; }
+.radios { display: flex; gap: 12px; padding-top: 6px; }
+.radios span { border: 1px solid #CDB5C4; padding: 9px 18px; border-radius: 30px; font-size: 15px; color: #6E5468; }
+.radios span.on { background: #4A1942; color: #fff; border-color: #4A1942; }
+.bform .btn { margin-top: 36px; }
+
+footer { background: #2E0F2A; color: #C9B1C2; padding: 100px 0 0; }
+footer .top { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr 1.2fr; gap: 50px; padding-bottom: 70px; }
+footer .logo { text-align: left; }
+footer .logo .tent { margin: 0 0 4px; }
+footer .logo b { color: #fff; }
+footer h5 { font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: #E8C36A; margin-bottom: 22px; }
+footer ul { list-style: none; line-height: 2.2; }
+footer .bot { border-top: 1px solid #4B2546; padding: 28px 0; display: flex; justify-content: space-between; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><span>Plot 7, Section 12, Mirpur, Dhaka · Open daily 9am – 10pm for hall visits</span><span>Booking desk <b>09XXX-XXXXXX</b> · <span class="bn">হল বুকিং চলছে ২০২৭</span></span></div></div>
+<nav><div class="wrap">
+  <ul><li>Halls</li><li>Availability</li><li>Packages</li><li>Catering</li></ul>
+  <div class="logo"><div class="tent"></div><b>SHAMIANA</b><small>Convention Centre · <span class="bn">শামিয়ানা</span></small></div>
+  <ul class="r"><li>Gallery</li><li>Visit us</li><li><a class="btn btn-p" style="padding:14px 26px">Book a hall</a></li></ul>
+</div></nav>
+
+<section class="hero">
+  <img src="img/banquet2.jpg" style="object-position:50% 40%">
+  <div class="wrap">
+    <div class="kick">Weddings · Receptions · Corporate dinners</div>
+    <h1>Four halls. One address for your <i>biggest</i> day.</h1>
+    <div class="bnl bn">বিয়ে, বৌভাত, জন্মদিন — সব অনুষ্ঠানের জন্য একটাই ঠিকানা।</div>
+    <p>From a 120-guest akdh to a 1,200-guest reception — central AC, full generator backup, in-house catering and parking for 180 cars.</p>
+  </div>
+  <div class="search">
+    <div class="f"><label>Event date</label><div>Fri, 12 Feb 2027</div><small>Change date</small></div>
+    <div class="f"><label>Shift</label><div>Night</div><small>6pm – 11pm</small></div>
+    <div class="f"><label>Guests</label><div>700</div><small>Seated, banquet</small></div>
+    <div class="f"><label>Hall</label><div>Darbar Hall</div><small>Best fit for 700</small></div>
+    <div class="go">Check availability →</div>
+  </div>
+</section>
+
+<section class="facts"><div class="wrap">
+  <div class="ft"><b>4</b><span>halls under one roof</span></div>
+  <div class="ft"><b>3,050</b><span>guests across all halls</span></div>
+  <div class="ft"><b>180</b><span>car parking spaces</span></div>
+  <div class="ft"><b>100%</b><span>generator backup</span></div>
+  <div class="ft"><b>2,900+</b><span>events hosted since 2011</span></div>
+</div></section>
+
+<section class="sec halls"><div class="wrap">
+  <div class="head"><div><div class="kick">Our halls</div><h2>Choose the hall that <i>fits</i></h2></div><p class="lead">Every hall has its own entrance, bridal room and service kitchen, so two events can run at the same time without guests crossing paths.</p></div>
+  <div class="hallgrid"><div class="hall"><div class="ph"><img src="img/banquet1.jpg"><span class="no">Hall 01 · Ground floor</span></div><div class="tx">
+    <h3>Darbar Hall</h3><div class="bnt bn">দরবার হল</div><p>Our largest pillar-free hall with a 40 ft stage wall, crystal chandeliers and a separate ladies’ dining zone.</p>
+    <div class="caps"><div><b>1,200</b><span>Banquet seated</span></div><div><b>1,800</b><span>Theatre</span></div><div><b>14,500</b><span>Sq ft</span></div></div>
+    <div class="feat"><span>Bridal suite</span><span>LED wall</span><span>2 entrances</span><span>Lift access</span></div>
+    <div class="rent" style="margin-top:30px"><div><small>Hall rent per shift</small><b>৳2,20,000</b></div><a class="btn btn-l">View hall</a></div>
+  </div></div>
+  <div class="hall"><div class="ph"><img src="img/reception_arch.jpg"><span class="no">Hall 02 · First floor</span></div><div class="tx">
+    <h3>Jomuna Hall</h3><div class="bnt bn">যমুনা হল</div><p>Bright, high-ceiling hall that suits holud, bou-bhat and mid-size receptions. Draped ceiling included.</p>
+    <div class="caps"><div><b>650</b><span>Banquet seated</span></div><div><b>900</b><span>Theatre</span></div><div><b>8,200</b><span>Sq ft</span></div></div>
+    <div class="feat"><span>Bridal room</span><span>Draped ceiling</span><span>Prayer room</span></div>
+    <div class="rent" style="margin-top:30px"><div><small>Hall rent per shift</small><b>৳1,30,000</b></div><a class="btn btn-l">View hall</a></div>
+  </div></div>
+  <div class="hall"><div class="ph"><img src="img/dining_light.jpg" style="object-position:50% 60%"><span class="no">Hall 03 · Second floor</span></div><div class="tx">
+    <h3>Shimul Hall</h3><div class="bnt bn">শিমুল হল</div><p>A warm, wood-panelled room for akdh, birthdays, seminars and company dinners.</p>
+    <div class="caps"><div><b>300</b><span>Banquet seated</span></div><div><b>400</b><span>Theatre</span></div><div><b>4,100</b><span>Sq ft</span></div></div>
+    <div class="feat"><span>Projector</span><span>Sound system</span><span>Green room</span></div>
+    <div class="rent" style="margin-top:30px"><div><small>Hall rent per shift</small><b>৳65,000</b></div><a class="btn btn-l">View hall</a></div>
+  </div></div>
+  <div class="hall"><div class="ph"><img src="img/string_lights.jpg"><span class="no">Rooftop · Open air</span></div><div class="tx">
+    <h3>Akash Rooftop</h3><div class="bnt bn">আকাশ ছাদ</div><p>Open-air rooftop with string lights and a covered stage, made for holud nights and winter dinners.</p>
+    <div class="caps"><div><b>250</b><span>Banquet seated</span></div><div><b>400</b><span>Standing</span></div><div><b>6,000</b><span>Sq ft</span></div></div>
+    <div class="feat"><span>Rain cover</span><span>Live BBQ</span><span>Nov – Mar only</span></div>
+    <div class="rent" style="margin-top:30px"><div><small>Rent per evening</small><b>৳85,000</b></div><a class="btn btn-l">View rooftop</a></div>
+  </div></div></div>
+</div></section>
+
+<section class="sec avail"><div class="wrap">
+  <div>
+    <div class="kick">Live availability</div><h2>Find your <i style="color:#E8C36A">date</i></h2>
+    <p class="lead" style="margin-top:20px">Each day has a day shift (11am – 4pm) and a night shift (6pm – 11pm). Green dots are free, red are booked.</p>
+    <div class="tabs"><span class="on">Darbar Hall</span><span>Jomuna</span><span>Shimul</span><span>Rooftop</span></div>
+    <div class="hold"><b>Hold a date for 72 hours</b><p>Not sure yet? Pay ৳10,000 (adjustable) and we keep the date for you for three days while you talk to family.</p><a class="btn btn-g" style="margin-top:22px">Hold a date</a></div>
+  </div>
+  <div>
+    <div class="months" id="months"></div>
+    <div class="legend2"><span><i class="free"></i>Shift free</span><span><i class="taken"></i>Shift booked</span><span><i class="hl"></i>On hold</span><span style="margin-left:auto">● left = day shift · ● right = night shift</span></div>
+  </div>
+</div></section>
+
+<section class="sec pkgs center"><div class="wrap">
+  <div class="kick">All-inclusive packages</div><h2>Hall, food &amp; decor — <i>per guest</i></h2>
+  <p class="lead" style="width:760px;margin:20px auto 0">Choose a package and we take care of the rest. Prices are per guest, minimum guests apply, VAT &amp; service charge extra.</p>
+  <div class="pk3" style="text-align:left">
+    <div class="pkc"><div class="tier">Package 01</div><h3>Rupali</h3><div class="bnt bn">রূপালী</div><div class="pp">৳850 <small>/ guest</small></div><div class="min">Minimum 250 guests · any hall</div>
+      <ul><li>Hall rent for one shift</li><li>Polao, chicken roast, beef rezala, jorda</li><li>Basic stage with fabric &amp; flowers</li><li>Standard lighting &amp; sound</li><li>Welcome drinks</li></ul><a class="btn btn-l">Choose Rupali</a></div>
+    <div class="pkc mid"><span class="star">Most chosen</span><div class="tier">Package 02</div><h3>Sonali</h3><div class="bnt bn">সোনালী</div><div class="pp">৳1,150 <small>/ guest</small></div><div class="min">Minimum 400 guests · Darbar or Jomuna</div>
+      <ul><li>Everything in Rupali</li><li>Kacchi biryani menu with borhani</li><li>Fresh-flower stage &amp; entry gate</li><li>Bridal room decor</li><li>Valet parking for 2 hours</li><li>Event manager on the day</li></ul><a class="btn btn-p">Choose Sonali</a></div>
+    <div class="pkc"><div class="tier">Package 03</div><h3>Hirok</h3><div class="bnt bn">হীরক</div><div class="pp">৳1,550 <small>/ guest</small></div><div class="min">Minimum 600 guests · Darbar Hall</div>
+      <ul><li>Everything in Sonali</li><li>Two main dishes + live kabab station</li><li>Premium stage with LED wall</li><li>Glass walkway &amp; photo corner</li><li>Free rooftop for holud (Nov – Mar)</li></ul><a class="btn btn-l">Choose Hirok</a></div>
+  </div>
+</div></section>
+
+<section class="sec menus"><div class="wrap">
+  <div class="mpics"><div><img src="img/food_bowls.jpg"></div><div><img src="img/biryani1.jpg"></div><div><img src="img/sweets_pista.jpg"></div></div>
+  <div>
+    <div class="kick">In-house catering</div><h2>Menus from our <i>own kitchen</i></h2>
+    <p class="lead" style="margin-top:18px">Cooked fresh in the Shamiana kitchen on the day. Outside catering is not allowed, so we can stand behind every plate.</p>
+    <div class="mtabs"><span class="on">Wedding menu</span><span>Holud menu</span><span>Corporate lunch</span><span>Sweets</span></div>
+    <div class="dish"><div><b>Mutton kacchi biryani</b><small>Basmati, aloo, saffron — Old Dhaka style</small></div><span class="dots"></span><em>৳520</em></div>
+    <div class="dish"><div><b>Chicken roast</b><small>Quarter piece, slow cooked in ghee</small></div><span class="dots"></span><em>৳180</em></div>
+    <div class="dish"><div><b>Beef rezala</b><small>Yogurt &amp; poppy seed gravy</small></div><span class="dots"></span><em>৳210</em></div>
+    <div class="dish"><div><b>Jali kabab</b><small>Two pieces, with salad</small></div><span class="dots"></span><em>৳90</em></div>
+    <div class="dish"><div><b>Shahi firni</b><small>Served in clay pots</small></div><span class="dots"></span><em>৳70</em></div>
+    <div class="dish"><div><b>Borhani &amp; soft drinks</b><small>Unlimited, per guest</small></div><span class="dots"></span><em>৳60</em></div>
+    <div class="addon"><div><b style="font-family:Georgia;font-size:22px;font-weight:400;color:#4A1942">Free food tasting</b><div style="color:#6E5468;font-size:15px">For 4 people once your booking is confirmed</div></div><a class="btn btn-p">Book tasting</a></div>
+  </div>
+</div></section>
+
+<section class="sec decor"><div class="wrap">
+  <div class="kick">Decor add-ons</div><h2>Stage &amp; decor, <i>ready to go</i></h2>
+  <div class="grid">
+    <div class="dc"><div class="im"><img src="img/stage_white.jpg"></div><div class="t"><h3>Shada Bagan</h3><p>All-white floral stage with hanging greenery and truss lighting.</p><div class="pr"><b>৳1,40,000</b><span>Biye · Reception</span></div></div></div>
+    <div class="dc"><div class="im"><img src="img/stage_elegant.jpg"></div><div class="t"><h3>Golapi Shondhya</h3><p>Soft pink drapes, rose arches and a lounge sofa for the couple.</p><div class="pr"><b>৳1,10,000</b><span>Bou-bhat · Akdh</span></div></div></div>
+    <div class="dc"><div class="im"><img src="img/table_floral.jpg" style="object-position:50% 70%"></div><div class="t"><h3>Table Bouquet Set</h3><p>Floral centrepieces, gold cutlery and chair covers for 50 tables.</p><div class="pr"><b>৳48,000</b><span>Any event</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec fac"><div class="wrap">
+  <div>
+    <div class="kick">Facilities</div><h2>Everything a big <i>day</i> needs</h2>
+    <div class="figrid">
+      <div class="fi"><div class="ic">P</div><div><b>180-car parking</b><span>Basement + open lot, valet available</span></div></div>
+      <div class="fi"><div class="ic">⚡</div><div><b>Full generator backup</b><span>2 × 500 kVA, auto switch</span></div></div>
+      <div class="fi"><div class="ic">❄</div><div><b>Central AC</b><span>All indoor halls &amp; bridal rooms</span></div></div>
+      <div class="fi"><div class="ic">♥</div><div><b>Bridal suites</b><span>Private, with washroom &amp; mirror lights</span></div></div>
+      <div class="fi"><div class="ic">☾</div><div><b>Prayer rooms</b><span>Separate for men and women</span></div></div>
+      <div class="fi"><div class="ic">↑</div><div><b>3 guest lifts</b><span>Wheelchair friendly ramps</span></div></div>
+      <div class="fi" style="border-bottom:0"><div class="ic">◉</div><div><b>CCTV &amp; security</b><span>24 cameras, 12 guards per event</span></div></div>
+      <div class="fi" style="border-bottom:0"><div class="ic">☺</div><div><b>Kids’ corner</b><span>Supervised play room in Darbar</span></div></div>
+    </div>
+  </div>
+  <div class="plan">
+    <div class="kick" style="margin-bottom:8px">Floor plan</div><h3>Ground &amp; first floor</h3><p style="color:#8F7889;font-size:15px">Tap a hall to see photos and capacity.</p>
+    <div class="fp">
+      <div class="rm big" style="left:30px;top:30px;width:430px;height:330px">Darbar Hall<small>1,200 seated</small></div>
+      <div class="rm dark" style="left:30px;top:380px;width:200px;height:110px">Stage<small>40 ft wall</small></div>
+      <div class="rm" style="left:250px;top:380px;width:210px;height:110px">Bridal suite<small>Darbar</small></div>
+      <div class="rm gold" style="left:480px;top:30px;width:240px;height:200px">Jomuna Hall<small>650 seated</small></div>
+      <div class="rm" style="left:480px;top:250px;width:240px;height:110px">Shimul Hall<small>300 seated</small></div>
+      <div class="rm" style="left:480px;top:380px;width:115px;height:110px">Kitchen</div>
+      <div class="rm" style="left:605px;top:380px;width:115px;height:110px">Prayer</div>
+      <div class="rm" style="left:30px;top:510px;width:690px;height:70px;background:#E7F0E5">Main entrance · drop-off · parking ramp</div>
+      <div class="pin" style="left:44px;top:44px">1</div>
+      <div class="pin" style="left:494px;top:44px">2</div>
+      <div class="pin" style="left:494px;top:264px">3</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec gal"><div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="kick">Gallery</div><h2>Recent events at <i>Shamiana</i></h2></div><a class="btn btn-l">Full gallery</a></div>
+  <div class="g">
+    <div class="w2 h2"><img src="img/confetti_couple.jpg"><span>Reception · Darbar Hall<small>950 guests · Dec 2025</small></span></div>
+    <div class="h2"><img src="img/couple_white.jpg" style="object-position:50% 30%"><span>Akdh · Shimul Hall<small>180 guests</small></span></div>
+    <div><img src="img/long_table.jpg"><span>Company dinner<small>Jomuna Hall</small></span></div>
+    <div><img src="img/table_candles.jpg" style="object-position:50% 60%"><span>Engagement<small>Rooftop</small></span></div>
+    <div style="grid-column:span 4"><img src="img/table_formal.jpg" style="object-position:50% 45%"><span>Bou-bhat · Jomuna Hall<small>540 guests · Jan 2026</small></span></div>
+  </div>
+</div></section>
+
+<section class="sec proc"><div class="wrap">
+  <div>
+    <div class="kick">How booking works</div><h2>Simple steps, <i>clear</i> payments</h2>
+    <p class="lead" style="margin-top:20px">You get a written booking letter after the advance. No hidden charges added later.</p>
+    <div class="mgrs">
+      <div class="kick" style="margin-bottom:6px">Your event managers</div>
+      <div class="mgr"><div class="av" style="background:#4A1942">SI</div><div><b>Shahriar Islam</b><span>Booking &amp; hall manager · 14 years</span></div></div>
+      <div class="mgr"><div class="av" style="background:#B8892A">NP</div><div><b>Nasrin Parvin</b><span>Catering &amp; menu planner</span></div></div>
+      <div class="mgr"><div class="av" style="background:#7A4A6E">RA</div><div><b>Rakib Ahmed</b><span>Event-day floor manager</span></div></div>
+    </div>
+  </div>
+  <div class="tl">
+    <div class="tli" data-n="1"><div><h4>Visit &amp; choose</h4><p>Walk through the halls, see the stage options and check dates with our booking desk.</p></div><div class="pay"><b>Free</b><small>Any day, 9am – 10pm</small></div></div>
+    <div class="tli" data-n="2"><div><h4>Confirm your date</h4><p>Pay the advance and receive your signed booking letter with hall, shift and package.</p></div><div class="pay"><b>25%</b><small>advance to book</small></div></div>
+    <div class="tli" data-n="3"><div><h4>Menu &amp; decor meeting</h4><p>Food tasting, stage choice and final guest estimate, about 4 weeks before.</p></div><div class="pay"><b>50%</b><small>4 weeks before</small></div></div>
+    <div class="tli" data-n="4"><div><h4>Final count</h4><p>Tell us the final guest number 7 days before. We plan tables and staff to match.</p></div><div class="pay"><b>25%</b><small>7 days before</small></div></div>
+    <div class="tli" data-n="5" style="padding-bottom:0"><div><h4>Your event</h4><p>Floor manager, security and kitchen team on duty from setup to the last guest.</p></div><div class="pay"><b>৳0</b><small>on the day</small></div></div>
+  </div>
+</div></section>
+
+<section class="sec tst"><div class="wrap">
+  <div class="kick">Guest reviews</div><h2>Families who <i>celebrated</i> here</h2>
+  <div class="tgrid">
+    <div class="tc big"><p>“Nine hundred guests and not one complaint about the food or the AC. The bridal room was ready an hour early, which my sister still talks about.”</p><div class="who"><i>MR</i><div><b>M. Rahman</b><span>Reception, Darbar Hall · Dec 2025</span></div></div></div>
+    <div class="tc"><p>“Booking was clear from day one. The payment plan was written down and they stuck to it.”</p><div class="who"><i style="background:#4A1942">TK</i><div><b>T. Karim</b><span>Bou-bhat, Jomuna Hall</span></div></div></div>
+    <div class="tc"><p>“We held our annual company dinner here. Parking for everyone and a proper projector — rare in Mirpur.”</p><div class="who"><i style="background:#7A4A6E">FS</i><div><b>F. Sultana</b><span>HR lead · Shimul Hall</span></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:40px"><div class="wrap">
+  <div class="kick">FAQ</div><h2>Before you <i>book</i></h2>
+  <div class="faqs">
+    <div><div class="fq"><h4>Can we bring outside food or a caterer? <span>–</span></h4><p>No. All food is cooked in our kitchen. You can bring sweets and the wedding cake from outside.</p></div>
+      <div class="fq"><h4>How long is one shift? <span>+</span></h4></div>
+      <div class="fq"><h4>Is there a cancellation refund? <span>+</span></h4></div></div>
+    <div><div class="fq"><h4>Can we use our own decorator? <span>–</span></h4><p>Yes, with a ৳15,000 setup fee. They must finish setup 2 hours before the shift starts.</p></div>
+      <div class="fq"><h4>Do you allow fireworks or sky lanterns? <span>+</span></h4></div>
+      <div class="fq"><h4>Is music allowed late at night? <span>+</span></h4></div></div>
+  </div>
+</div></section>
+
+<section class="sec book" style="padding-top:20px"><div class="wrap">
+  <div class="map">
+    <div class="park" style="left:-40px;top:60px;width:300px;height:200px"></div>
+    <div class="lake" style="left:560px;top:420px;width:320px;height:200px"></div>
+    <div class="rd" style="left:0;right:0;top:250px;height:34px"></div>
+    <div class="rd" style="left:360px;top:0;bottom:0;width:30px"></div>
+    <div class="rd" style="left:0;right:0;top:470px;height:22px"></div>
+    <div class="rd" style="left:640px;top:0;bottom:0;width:22px"></div>
+    <div class="blk" style="left:30px;top:300px;width:140px;height:150px"></div><div class="blk" style="left:190px;top:300px;width:150px;height:70px"></div>
+    <div class="blk" style="left:410px;top:20px;width:210px;height:210px"></div><div class="blk" style="left:690px;top:20px;width:150px;height:110px"></div>
+    <div class="blk" style="left:690px;top:150px;width:150px;height:80px"></div><div class="blk" style="left:690px;top:300px;width:150px;height:150px"></div>
+    <div class="lbl" style="left:40px;top:258px">Mirpur Road</div><div class="lbl" style="left:40px;top:120px">Botanic park</div><div class="lbl" style="left:670px;top:510px">Lake</div>
+    <div class="mk" style="left:470px;top:310px"><i></i></div>
+    <div class="card"><div><b>Shamiana Convention Centre</b><span>Plot 7, Section 12, Mirpur, Dhaka</span></div><div><b>09XXX-XXXXXX</b><span>Hall visits daily, 9am – 10pm</span></div></div>
+  </div>
+  <div class="bform">
+    <div class="kick">Booking request</div><h2>Ask for a date</h2>
+    <p class="bn" style="color:#B8892A;font-size:19px;margin-top:6px">ফর্ম পূরণ করুন, ৩০ মিনিটের মধ্যে কল পাবেন</p>
+    <div class="fg">
+      <div class="fl"><label>Full name</label><div>Your name</div></div>
+      <div class="fl"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+      <div class="fl"><label>Event type</label><div>Wedding reception</div></div>
+      <div class="fl"><label>Preferred date</label><div>12 Feb 2027</div></div>
+      <div class="fl full"><label>Shift</label><div class="radios" style="border:0;padding:6px 0"><span>Day shift</span><span class="on">Night shift</span><span>Full day</span></div></div>
+      <div class="fl"><label>Guests</label><div>700</div></div>
+      <div class="fl"><label>Package</label><div>Sonali · ৳1,150 / guest</div></div>
+      <div class="fl full"><label>Message</label><div>Anything we should know</div></div>
+    </div>
+    <a class="btn btn-p">Send booking request</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="top">
+    <div><div class="logo"><div class="tent"></div><b>SHAMIANA</b><small>Convention Centre</small></div><p style="margin-top:22px;width:380px">Four halls for weddings, receptions and company events in Mirpur, Dhaka. Hosting families since 2011.</p></div>
+    <div><h5>Halls</h5><ul><li>Darbar Hall</li><li>Jomuna Hall</li><li>Shimul Hall</li><li>Akash Rooftop</li></ul></div>
+    <div><h5>Plan</h5><ul><li>Availability</li><li>Packages</li><li>Catering</li><li>Decor add-ons</li></ul></div>
+    <div><h5>Info</h5><ul><li>Booking policy</li><li>Parking</li><li>FAQ</li><li>Careers</li></ul></div>
+    <div><h5>Visit</h5><ul><li>Plot 7, Section 12, Mirpur</li><li>09XXX-XXXXXX</li><li>book@shamiana.com.bd</li></ul></div>
+  </div>
+  <div class="bot"><span>© 2026 CodeNixa. All rights reserved.</span><span class="bn">শামিয়ানা কনভেনশন সেন্টার, মিরপুর</span></div>
+</div></footer>
+
+<script>
+// Months: Jan 2027 starts Fri, Feb 2027 starts Mon, Mar 2027 starts Mon. Week starts Sat.
+const M=[["January",31,6],["February",28,2],["March",31,2]];
+let rnd=7;function r(){rnd=(rnd*9301+49297)%233280;return rnd/233280;}
+let h='';
+M.forEach((m,mi)=>{
+  let s=`<div class="mon"><h3>${m[0]} 2027<small>${mi==0?'Few left':mi==1?'Filling fast':'Open'}</small></h3><div class="mg">`;
+  ['S','S','M','T','W','T','F'].forEach(w=>s+=`<div class="w">${w}</div>`);
+  s+='<div class="d e"></div>'.repeat(m[2]);
+  for(let d=1;d<=m[1];d++){
+    const col=(m[2]+d-1)%7; const weekend=(col==0||col==6);
+    const p=mi==0?0.75:mi==1?0.55:0.3;
+    let a=r()<(weekend?p+.2:p-.3)?'taken':'free', b=r()<(weekend?p+.25:p-.2)?'taken':'free';
+    if(mi==1&&d==12){a='free';b='hl';}
+    s+=`<div class="d${mi==1&&d==12?' today':''}">${d}<i class="a ${a}"></i><i class="b ${b}"></i></div>`;
+  }
+  h+=s+'</div></div>';
+});
+document.getElementById('months').innerHTML=h;
+</script>
+</body>
+</html>

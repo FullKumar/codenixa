@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --y: #fac044; --d: #1c1f24; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1100px; background: #fff; font-family: "Segoe UI", "Nirmala UI", sans-serif; position: relative; height: 1900px; }
+  .bn { position: absolute; left: 0; border-radius: 8px; overflow: hidden; color: #fff; background-size: cover; background-position: center; }
+  .bn-b { font-family: "Nirmala UI", "Segoe UI", sans-serif; }
+  .chip { display: inline-block; background: var(--y); color: var(--d); font-weight: 800; border-radius: 30px; }
+  .star { color: var(--y); }
+
+  /* 1. hiring 360x248 */
+  #hire { top: 0; width: 360px; height: 248px; padding: 22px 22px; background-image: linear-gradient(90deg, rgba(28,31,36,.96) 48%, rgba(28,31,36,.35)), url(img/team.jpg); }
+  #hire .chip { font-size: 11px; padding: 4px 10px; letter-spacing: 1px; }
+  #hire h3 { font-size: 30px; font-weight: 900; line-height: 1; margin: 12px 0 10px; }
+  #hire h3 span { color: var(--y); }
+  #hire ul { list-style: none; font-size: 12px; line-height: 1.7; color: #d7dbe2; }
+  #hire li::before { content: "★ "; color: var(--y); }
+  #hire .mail { position: absolute; left: 22px; bottom: 18px; font-size: 12px; color: #fff; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25); padding: 6px 10px; border-radius: 6px; }
+
+  /* 2. emi 360x248 */
+  #emi { top: 270px; width: 360px; height: 248px; padding: 22px; background-image: linear-gradient(90deg, rgba(13,52,120,.97) 50%, rgba(13,52,120,.2)), url(img/card.jpg); background-position: 70% center; }
+  #emi .big { font-size: 64px; font-weight: 900; line-height: .95; color: var(--y); letter-spacing: -2px; }
+  #emi .big small { font-size: 30px; color: #fff; letter-spacing: 0; }
+  #emi p { font-size: 15px; margin-top: 8px; line-height: 1.4; max-width: 190px; }
+  #emi .chip { position: absolute; left: 22px; bottom: 20px; font-size: 13px; padding: 7px 14px; }
+
+  /* 3. main 1010x505 */
+  #main { top: 540px; width: 1010px; height: 505px; padding: 50px 56px; background-image: linear-gradient(90deg, rgba(20,16,40,.95) 0%, rgba(20,16,40,.82) 42%, rgba(20,16,40,.1) 75%), url(img/setup.jpg); }
+  #main .chip { font-size: 14px; padding: 6px 16px; letter-spacing: 1px; }
+  #main h1 { font-size: 66px; line-height: 1.12; font-weight: 800; margin: 20px 0 6px; }
+  #main h1 span { color: var(--y); }
+  #main .off { font-size: 30px; font-weight: 700; }
+  #main .off b { color: var(--y); font-size: 40px; }
+  #main p { font-size: 18px; color: #d9d6ee; margin-top: 8px; }
+  #main .cta { display: inline-block; margin-top: 26px; background: var(--y); color: var(--d); font-weight: 800; font-size: 18px; padding: 13px 28px; border-radius: 10px; font-family: "Segoe UI"; }
+  #main .date { display: inline-block; margin-left: 14px; font-size: 16px; border: 1px solid rgba(255,255,255,.4); padding: 12px 18px; border-radius: 10px; }
+  #main .dots { position: absolute; left: 50%; bottom: 22px; display: flex; gap: 8px; translate: -50% 0; }
+  #main .dots i { width: 10px; height: 10px; border-radius: 5px; background: rgba(255,255,255,.5); }
+  #main .dots i:first-child { width: 26px; background: var(--y); }
+
+  /* 4. delivery 360x248 */
+  #deliv { top: 1070px; width: 360px; height: 248px; padding: 22px; color: var(--d); background-image: linear-gradient(90deg, rgba(250,192,68,1) 44%, rgba(250,192,68,0) 58%), url(img/deliv.jpg); background-size: auto 122%; background-position: 0px 30%; }
+  #deliv h3 { font-size: 27px; font-weight: 800; line-height: 1.2; max-width: 190px; }
+  #deliv p { font-size: 14px; margin-top: 8px; font-weight: 600; max-width: 180px; }
+  #deliv .chip { position: absolute; left: 22px; bottom: 20px; background: var(--d); color: #fff; font-size: 13px; padding: 7px 14px; }
+
+  /* 5. home service 360x248 */
+  #svc { top: 1340px; width: 360px; height: 248px; padding: 22px; background-image: linear-gradient(90deg, rgba(28,31,36,.97) 45%, rgba(28,31,36,.3)), url(img/tech.jpg); background-position: 75% center; }
+  #svc .chip { font-size: 11px; padding: 4px 10px; letter-spacing: 1px; }
+  #svc h3 { font-size: 34px; font-weight: 900; line-height: 1; margin: 12px 0 8px; font-family: "Segoe UI"; }
+  #svc h3 span { color: var(--y); }
+  #svc p { font-size: 14px; color: #d7dbe2; max-width: 180px; line-height: 1.45; }
+  #svc .cta { position: absolute; left: 22px; bottom: 20px; font-size: 13px; font-weight: 800; color: var(--y); font-family: "Segoe UI"; }
+
+  /* 6. talk 863x343 */
+  #talk { top: 1610px; width: 863px; height: 343px; padding: 38px 50px; color: var(--d); background: #fff6dc; }
+  #talk .photo { position: absolute; right: 0; top: 0; bottom: 0; width: 58%; background: url(img/support.jpg) 40% center / cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); }
+  #talk .chip { font-size: 13px; padding: 5px 14px; }
+  #talk h3 { font-size: 33px; font-weight: 800; line-height: 1.25; margin: 14px 0 8px; position: relative; max-width: 400px; }
+  #talk p { font-size: 16px; position: relative; max-width: 380px; color: #4a4f57; }
+  #talk .call { position: relative; display: inline-flex; align-items: center; gap: 10px; margin-top: 18px; background: var(--d); color: #fff; font-weight: 800; font-size: 18px; padding: 12px 22px; border-radius: 10px; font-family: "Segoe UI"; }
+  #talk .call span { color: var(--y); }
+</style>
+</head>
+<body>
+
+<div class="bn" id="hire">
+  <span class="chip">NOW HIRING</span>
+  <h3>Join the<br><span>StarIT</span> team</h3>
+  <ul><li>Sales Executive</li><li>Hardware Technician</li><li>Content Creator</li></ul>
+  <div class="mail">careers@starit.com.bd</div>
+</div>
+
+<div class="bn bn-b" id="emi">
+  <div class="big">0% <small>EMI</small></div>
+  <p>২০+ ব্যাংকের কার্ডে ১২ মাস পর্যন্ত কিস্তি সুবিধা</p>
+  <span class="chip">বিস্তারিত দেখুন →</span>
+</div>
+
+<div class="bn bn-b" id="main">
+  <span class="chip">★ STARIT YEAR END SALE</span>
+  <h1>বছর শেষের<br><span>মেগা সেল ২০২৬</span></h1>
+  <div class="off">গেমিং পিসি ও ল্যাপটপে <b>৫০,০০০৳</b> পর্যন্ত ছাড়</div>
+  <p>প্রতিটি কেনাকাটায় নিশ্চিত গিফট · অফিশিয়াল ওয়ারেন্টি</p>
+  <span class="cta">Shop now →</span><span class="date">১০ – ৩১ ডিসেম্বর</span>
+  <div class="dots"><i></i><i></i><i></i></div>
+</div>
+
+<div class="bn bn-b" id="deliv">
+  <h3>সারা দেশে দ্রুত ডেলিভারি</h3>
+  <p>ঢাকায় ২৪ ঘণ্টা, ঢাকার বাইরে ৩ দিনে</p>
+  <span class="chip">ট্র্যাক অর্ডার →</span>
+</div>
+
+<div class="bn bn-b" id="svc">
+  <span class="chip">HOME SERVICE</span>
+  <h3>Book a<br><span>technician</span></h3>
+  <p>ঘরে বসেই পিসি ও ল্যাপটপ সার্ভিসিং</p>
+  <span class="cta">Book now →</span>
+</div>
+
+<div class="bn bn-b" id="talk">
+  <div class="photo"></div>
+  <span class="chip">★ এক্সপার্ট হেল্পলাইন</span>
+  <h3>কোন ল্যাপটপ কিনবেন? আমাদের জিজ্ঞেস করুন</h3>
+  <p>বাজেট আর কাজ অনুযায়ী ফ্রি পরামর্শ দিচ্ছে আমাদের টেক এক্সপার্টরা</p>
+  <span class="call">📞 কল করুন <span>16XXX</span></span>
+</div>
+
+</body>
+</html>

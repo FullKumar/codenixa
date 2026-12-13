@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chakaghor Motors - Reconditioned Cars, Dhaka</title>
+<style>
+@font-face{font-family:Taka;src:local("Nirmala UI");unicode-range:U+09F3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f2efe8;color:#14171b;font-family:Taka,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+h1,h2,h3,h4,.disp{font-family:Taka,Bahnschrift,"Segoe UI",sans-serif;font-weight:700;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+.lime{color:#9cc21b}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font-weight:700;font-size:17px;font-family:Taka,Bahnschrift,"Segoe UI";letter-spacing:.02em}
+.btn-dark{background:#14171b;color:#fff}
+.btn-lime{background:#c8f03c;color:#14171b}
+.btn-line{border:2px solid #14171b;color:#14171b}
+.tag{display:inline-block;font-family:Taka,Bahnschrift;font-size:14px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.sec{padding:110px 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:50px}
+.sec-h h2{font-size:64px;line-height:1.02;max-width:900px}
+.sec-h p{max-width:520px;color:#555c66;font-size:18px}
+/* top */
+.topbar{background:#14171b;color:#c9ccd1;font-size:15px}
+.topbar .wrap{display:flex;justify-content:space-between;height:44px;align-items:center}
+.topbar b{color:#c8f03c;font-weight:600}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:50px;height:50px;border-radius:50%;background:#14171b;display:grid;place-items:center}
+.logo-mark i{width:30px;height:30px;border-radius:50%;border:6px solid #c8f03c;border-right-color:transparent;display:block;transform:rotate(-30deg)}
+.logo b{font-family:Taka,Bahnschrift;font-size:28px;letter-spacing:.01em;display:block;line-height:1}
+.logo small{font-size:13px;color:#6b7280;letter-spacing:.2em;text-transform:uppercase}
+.nav ul{display:flex;gap:40px;list-style:none;font-weight:600;font-size:16px}
+.nav ul li.on{border-bottom:3px solid #c8f03c}
+.nav .r{display:flex;gap:14px;align-items:center}
+/* hero */
+.hero{padding:30px 0 0}
+.hero-grid{display:grid;grid-template-columns:760px 1fr;gap:40px;align-items:center}
+.hero h1{font-size:104px;line-height:.95;letter-spacing:-.03em}
+.hero h1 span{background:#c8f03c;padding:0 14px;border-radius:14px}
+.hero .lead{font-size:21px;color:#454b54;margin:30px 0 14px;max-width:640px}
+.hero .bnl{font-size:22px;color:#14171b;margin-bottom:34px}
+.hero-img{position:relative;height:600px;border-radius:36px;overflow:hidden;background:#d9d6cf}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:55% 60%}
+.hero-img .chip{position:absolute;background:#fff;border-radius:18px;padding:16px 22px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.chip small{display:block;color:#6b7280;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.chip b{font-family:Taka,Bahnschrift;font-size:26px}
+.c1{left:30px;top:30px}.c2{right:30px;bottom:30px;background:#14171b!important;color:#fff}
+.c2 small{color:#aab}
+.search{margin-top:44px;position:relative;z-index:2;background:#14171b;border-radius:28px;padding:30px;display:grid;grid-template-columns:repeat(5,1fr) 230px;gap:16px;color:#fff}
+.field{background:#23272d;border-radius:16px;padding:14px 20px}
+.field label{display:block;font-size:13px;color:#9aa1ab;text-transform:uppercase;letter-spacing:.12em}
+.field div{font-size:19px;font-weight:600;display:flex;justify-content:space-between;margin-top:4px}
+.field div:after{content:"\25BE";color:#c8f03c}
+.search .btn{height:auto;justify-content:center;border-radius:16px;font-size:20px}
+.quick{display:flex;gap:12px;margin-top:22px;align-items:center;color:#555c66;font-size:15px}
+.quick span{background:#fff;border:1px solid #ddd8ce;border-radius:999px;padding:8px 16px;color:#14171b;font-weight:600}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:80px;border-top:2px solid #14171b}
+.stats div{padding:34px 0 0}
+.stats b{font-family:Taka,Bahnschrift;font-size:64px;display:block;line-height:1}
+.stats span{color:#555c66}
+/* body types */
+.types{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.type{background:#fff;border-radius:24px;padding:30px 26px;border:1px solid #e4e0d7}
+.type svg{width:120px;height:50px;display:block;margin-bottom:24px}
+.type b{font-family:Taka,Bahnschrift;font-size:24px;display:block}
+.type span{color:#6b7280;font-size:15px}
+.type.on{background:#c8f03c;border-color:#c8f03c}
+.type.on span{color:#14171b}
+/* inventory */
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.car{background:#fff;border-radius:28px;overflow:hidden;border:1px solid #e4e0d7}
+.car .ph{height:330px;position:relative;background:#ddd}
+.car .ph img{width:100%;height:100%;object-fit:cover}
+.car .badge{position:absolute;left:18px;top:18px;background:#14171b;color:#fff;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;letter-spacing:.06em}
+.car .grade{position:absolute;right:18px;top:18px;background:#c8f03c;color:#14171b;font-family:Taka,Bahnschrift;font-weight:700;padding:7px 14px;border-radius:999px;font-size:14px}
+.car .body{padding:26px 28px 28px}
+.car h3{font-size:28px}
+.car .sub{color:#6b7280;font-size:15px;margin-top:2px}
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0;padding:16px 0;border-top:1px dashed #d8d3c8;border-bottom:1px dashed #d8d3c8}
+.specs div small{display:block;font-size:12px;color:#8a8f98;text-transform:uppercase;letter-spacing:.1em}
+.specs div b{font-size:16px}
+.car .pr{display:flex;justify-content:space-between;align-items:flex-end}
+.car .pr b{font-family:Taka,Bahnschrift;font-size:32px}
+.car .pr small{display:block;color:#6b7280;font-size:14px}
+.car .pr .go{width:54px;height:54px;border-radius:50%;background:#14171b;color:#c8f03c;display:grid;place-items:center;font-size:24px}
+.center{text-align:center;margin-top:50px}
+/* detail */
+.detail{background:#14171b;color:#fff}
+.detail .sec-h p{color:#9aa1ab}
+.dgrid{display:grid;grid-template-columns:1000px 1fr;gap:50px}
+.gal .main{height:560px;border-radius:28px;overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:cover}
+.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+.thumbs div{height:140px;border-radius:16px;overflow:hidden;position:relative}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs .more{background:#23272d;display:grid;place-items:center;font-family:Taka,Bahnschrift;font-size:22px;color:#c8f03c}
+.dinfo h3{font-size:46px;line-height:1.05}
+.dinfo .loc{color:#9aa1ab;margin:8px 0 22px}
+.dprice{display:flex;gap:30px;align-items:flex-end;padding:22px 0;border-top:1px solid #333a42;border-bottom:1px solid #333a42}
+.dprice b{font-family:Taka,Bahnschrift;font-size:52px;color:#c8f03c;line-height:1}
+.dprice small{display:block;color:#9aa1ab;font-size:14px}
+table.spec{width:100%;border-collapse:collapse;margin:22px 0 28px;font-size:16px}
+table.spec td{padding:11px 0;border-bottom:1px solid #2b3138}
+table.spec td:first-child{color:#9aa1ab;width:46%}
+table.spec td:last-child{font-weight:600;text-align:right}
+.dbtns{display:flex;gap:14px}
+.detail .btn-line{border-color:#fff;color:#fff}
+.feat-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.feat-chips span{border:1px solid #3a4149;border-radius:999px;padding:7px 15px;font-size:14px;color:#d5d8dc}
+/* inspection */
+.insp{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.sheet{background:#fff;border-radius:28px;padding:40px;border:1px solid #e4e0d7}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.sheet-h b{font-family:Taka,Bahnschrift;font-size:26px}
+.score{width:110px;height:110px;border-radius:50%;background:conic-gradient(#9cc21b 0 92%,#e9e6df 92% 100%);display:grid;place-items:center}
+.score i{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center;font-style:normal;font-family:Taka,Bahnschrift;font-size:28px;font-weight:700}
+.bar{margin-bottom:18px}
+.bar div{display:flex;justify-content:space-between;font-weight:600;font-size:16px;margin-bottom:6px}
+.bar s{display:block;height:10px;border-radius:99px;background:#ece9e2;position:relative;text-decoration:none}
+.bar s:after{content:"";position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:#14171b;width:var(--w)}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px}
+.grades div{background:#fff;border:1px solid #e4e0d7;border-radius:18px;padding:18px}
+.grades b{font-family:Taka,Bahnschrift;font-size:34px;display:block}
+.grades span{font-size:14px;color:#6b7280}
+.insp h2{font-size:64px;line-height:1.02;margin:16px 0 22px}
+.insp p{color:#454b54;font-size:19px}
+/* emi */
+.emi{display:grid;grid-template-columns:1.1fr .9fr;border-radius:36px;overflow:hidden;background:#c8f03c}
+.emi-l{padding:60px}
+.emi-l h2{font-size:60px;line-height:1.02;margin:14px 0 36px}
+.slider{margin-bottom:34px}
+.slider .t{display:flex;justify-content:space-between;font-weight:700;font-size:18px}
+.slider .t b{font-family:Taka,Bahnschrift;font-size:24px}
+.track{height:12px;background:rgba(20,23,27,.18);border-radius:99px;margin-top:14px;position:relative}
+.track i{position:absolute;left:0;top:0;bottom:0;background:#14171b;border-radius:99px}
+.track u{position:absolute;top:50%;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid #14171b;transform:translate(-50%,-50%)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;margin-top:8px;color:#3a4a0a}
+.emi-r{background:#14171b;color:#fff;padding:60px}
+.emi-r small{color:#9aa1ab;text-transform:uppercase;letter-spacing:.14em;font-size:13px}
+.emi-r .big{font-family:Taka,Bahnschrift;font-size:96px;color:#c8f03c;line-height:1;margin:10px 0 4px}
+.emi-r table{width:100%;border-collapse:collapse;margin:30px 0}
+.emi-r td{padding:13px 0;border-bottom:1px solid #2b3138}
+.emi-r td:last-child{text-align:right;font-weight:600}
+.banks{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.banks span{background:#23272d;padding:8px 14px;border-radius:10px;font-size:14px;color:#c9ccd1}
+/* sell */
+.sell{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:36px;overflow:hidden;background:#fff;border:1px solid #e4e0d7}
+.sell-img{position:relative}
+.sell-img img{width:100%;height:100%;object-fit:cover}
+.sell-img .ov{position:absolute;left:40px;bottom:40px;right:40px;background:rgba(20,23,27,.86);color:#fff;border-radius:22px;padding:28px}
+.sell-img .ov b{font-family:Taka,Bahnschrift;font-size:30px;display:block}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.steps3 div{font-size:14px;color:#c9ccd1}
+.steps3 i{display:block;font-style:normal;font-family:Taka,Bahnschrift;color:#c8f03c;font-size:22px}
+.form{padding:56px}
+.form h2{font-size:54px;line-height:1.02;margin:12px 0 10px}
+.form p.s{color:#555c66;margin-bottom:30px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.in{border:1.5px solid #d8d3c8;border-radius:14px;padding:12px 18px;background:#faf8f4}
+.in label{display:block;font-size:12px;color:#8a8f98;text-transform:uppercase;letter-spacing:.12em}
+.in div{font-size:17px;font-weight:600;margin-top:2px}
+.in.full{grid-column:1/-1}
+.upl{grid-column:1/-1;border:2px dashed #c9c3b6;border-radius:16px;padding:22px;text-align:center;color:#6b7280}
+.upl b{color:#14171b}
+.form .btn{margin-top:24px}
+/* why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid #14171b}
+.why div{padding:44px 40px 44px 0;border-bottom:1px solid #d8d3c8}
+.why div:nth-child(3n+2),.why div:nth-child(3n+3){padding-left:40px;border-left:1px solid #d8d3c8}
+.why i{font-style:normal;font-family:Taka,Bahnschrift;font-size:18px;color:#9cc21b;font-weight:700}
+.why b{display:block;font-family:Taka,Bahnschrift;font-size:30px;margin:14px 0 10px}
+.why p{color:#555c66}
+/* test drive */
+.td{display:grid;grid-template-columns:620px 1fr;gap:40px}
+.td-card{background:#14171b;color:#fff;border-radius:32px;padding:46px;position:relative;overflow:hidden}
+.td-card h2{font-size:56px;line-height:1.02;margin:14px 0 18px}
+.td-card p{color:#9aa1ab}
+.td-card .road{margin-top:40px;height:230px;border-radius:22px;overflow:hidden}
+.td-card .road img{width:100%;height:100%;object-fit:cover}
+.td-form{background:#fff;border-radius:32px;padding:46px;border:1px solid #e4e0d7}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin:18px 0 26px}
+.cal div{border:1.5px solid #e4e0d7;border-radius:14px;padding:12px 0;text-align:center}
+.cal small{display:block;font-size:12px;color:#8a8f98;text-transform:uppercase}
+.cal b{font-family:Taka,Bahnschrift;font-size:26px}
+.cal .on{background:#14171b;color:#fff;border-color:#14171b}
+.cal .on small{color:#c8f03c}
+.cal .off{opacity:.35}
+.slots{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.slots span{border:1.5px solid #d8d3c8;border-radius:999px;padding:9px 18px;font-weight:600;font-size:15px}
+.slots .on{background:#c8f03c;border-color:#c8f03c}
+.slots .off{text-decoration:line-through;color:#aaa}
+.lab{font-family:Taka,Bahnschrift;font-size:20px;font-weight:700}
+/* process */
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;counter-reset:p}
+.proc div{background:#fff;border-radius:24px;padding:30px;border:1px solid #e4e0d7;position:relative}
+.proc div:before{counter-increment:p;content:"0" counter(p);font-family:Taka,Bahnschrift;font-size:54px;font-weight:700;color:#e4e0d7;display:block;line-height:1;margin-bottom:20px}
+.proc b{font-family:Taka,Bahnschrift;font-size:22px;display:block;margin-bottom:6px}
+.proc span{color:#6b7280;font-size:15px}
+.proc .bn{display:block;margin-top:12px;color:#14171b;font-size:15px}
+/* testimonials */
+.tests{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.tcard{background:#fff;border-radius:28px;padding:36px;border:1px solid #e4e0d7;display:flex;flex-direction:column;justify-content:space-between}
+.tcard.big{background:#c8f03c;border-color:#c8f03c}
+.tcard q{font-size:20px;line-height:1.5;quotes:none;display:block}
+.tcard.big q{font-family:Taka,Bahnschrift;font-size:32px;line-height:1.25;font-weight:600}
+.who{display:flex;align-items:center;gap:14px;margin-top:30px}
+.av{width:56px;height:56px;border-radius:50%;background:#14171b;color:#c8f03c;display:grid;place-items:center;font-family:Taka,Bahnschrift;font-weight:700;font-size:20px;flex:none}
+.who b{display:block}
+.who small{color:#6b7280}
+.stars{color:#9cc21b;letter-spacing:3px;margin-bottom:16px}
+.tcard.big .stars{color:#14171b}
+/* branches */
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.bcard{background:#fff;border-radius:28px;overflow:hidden;border:1px solid #e4e0d7}
+.map{height:220px;background:#e7e3da;position:relative;overflow:hidden}
+.map:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#d8d3c8 2px,transparent 2px),linear-gradient(90deg,#d8d3c8 2px,transparent 2px);background-size:70px 70px;transform:rotate(-12deg) scale(1.4)}
+.map:after{content:"";position:absolute;left:-10%;right:-10%;top:55%;height:18px;background:#fff;transform:rotate(8deg)}
+.pin{position:absolute;left:50%;top:40%;z-index:2;width:46px;height:46px;border-radius:50% 50% 50% 0;background:#14171b;transform:rotate(-45deg);display:grid;place-items:center}
+.pin i{width:16px;height:16px;border-radius:50%;background:#c8f03c}
+.bcard .b{padding:28px}
+.bcard h3{font-size:28px}
+.bcard p{color:#555c66;margin:6px 0 14px}
+.bcard ul{list-style:none;font-size:15px}
+.bcard li{padding:6px 0;border-top:1px dashed #e0dbd0;display:flex;justify-content:space-between}
+/* faq */
+.faq{display:grid;grid-template-columns:520px 1fr;gap:80px}
+.faq h2{font-size:64px;line-height:1.02;margin:14px 0 20px}
+.q{border-bottom:1.5px solid #d8d3c8;padding:26px 0}
+.q b{font-family:Taka,Bahnschrift;font-size:24px;display:flex;justify-content:space-between}
+.q b:after{content:"+";font-size:30px;line-height:1}
+.q.open b:after{content:"\2013"}
+.q p{color:#555c66;margin-top:12px;max-width:880px}
+/* cta */
+.cta{background:#14171b;color:#fff;border-radius:36px;padding:70px;display:flex;justify-content:space-between;align-items:center;position:relative;overflow:hidden}
+.cta h2{font-size:72px;line-height:1;max-width:1000px}
+.cta h2 em{font-style:normal;color:#c8f03c}
+.cta .bn{color:#9aa1ab;font-size:20px;margin-top:16px}
+/* footer */
+footer{background:#0c0e10;color:#9aa1ab;margin-top:110px;padding:80px 0 0}
+.fgrid4{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr 1.3fr;gap:50px}
+footer h4{color:#fff;font-size:19px;margin-bottom:18px}
+footer ul{list-style:none;line-height:2.1;font-size:16px}
+footer .logo b{color:#fff}
+.nl{display:flex;margin-top:14px;background:#1b1f24;border-radius:999px;padding:6px}
+.nl span{flex:1;padding:12px 18px;color:#6b7280}
+.nl b{background:#c8f03c;color:#14171b;border-radius:999px;padding:12px 22px;font-family:Taka,Bahnschrift}
+.copy{border-top:1px solid #23272d;margin-top:70px;padding:28px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <div>Hotline <b>09XXX-XXXXXX</b> &nbsp;·&nbsp; Sat–Thu 10am–8pm &nbsp;·&nbsp; Fri 3pm–8pm</div>
+  <div class="bn">রিকন্ডিশন গাড়ি — ১৫২ পয়েন্ট চেক করে তবেই বিক্রি</div>
+  <div>Tejgaon · Bashundhara · Agrabad</div>
+</div></div>
+
+<div class="nav"><div class="wrap">
+  <div class="logo"><div class="logo-mark"><i></i></div><div><b>CHAKAGHOR</b><small>Motors · since 2011</small></div></div>
+  <ul><li class="on">Buy a car</li><li>Sell / Trade-in</li><li>Car loan</li><li>Inspection</li><li>Branches</li><li>About</li></ul>
+  <div class="r"><a class="btn btn-line" style="height:48px">Saved (3)</a><a class="btn btn-dark" style="height:48px">Book a test drive</a></div>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+    <div>
+      <span class="tag">Reconditioned &amp; used cars · Dhaka</span>
+      <h1 style="margin-top:20px">Clean cars.<br>Honest <span>grades.</span><br>Fair prices.</h1>
+      <p class="lead">Every car on our floor has an auction sheet you can read, a 152-point check you can see, and a price we will explain line by line.</p>
+      <p class="bn bnl">পছন্দের গাড়ি খুঁজুন বাজেট, বডি টাইপ আর সাল দিয়ে।</p>
+      <div style="display:flex;gap:14px"><a class="btn btn-dark">Browse 214 cars &rarr;</a><a class="btn btn-line">Get my car valued</a></div>
+    </div>
+    <div class="hero-img">
+      <img src="img/hero.jpg" alt="">
+      <div class="chip c1"><small>Just arrived</small><b>Kazeo X 2.0 Hybrid · 2019</b></div>
+      <div class="chip c2"><small>Auction grade</small><b>4.5 / B</b></div>
+    </div>
+  </div>
+  <div class="search">
+    <div class="field"><label>Budget</label><div>৳ 20 – 35 lakh</div></div>
+    <div class="field"><label>Body type</label><div>SUV / Crossover</div></div>
+    <div class="field"><label>Model year</label><div>2018 – 2021</div></div>
+    <div class="field"><label>Fuel</label><div>Hybrid</div></div>
+    <div class="field"><label>Branch</label><div>Any branch</div></div>
+    <a class="btn btn-lime">Search &rarr;</a>
+  </div>
+  <div class="quick">Popular: <span>Under ৳15 lakh</span><span>7-seaters</span><span>Hybrid sedans</span><span>Low mileage &lt; 30,000 km</span><span>Registered cars</span></div>
+  <div class="stats">
+    <div><b>4,800+</b><span>cars handed over since 2011</span></div>
+    <div><b>152</b><span>point inspection on every car</span></div>
+    <div><b>48 hrs</b><span>loan approval with partner banks</span></div>
+    <div><b>7 days</b><span>money-back if the grade is wrong</span></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="sec-h"><h2>Shop by body type</h2><p>From city hatchbacks to 8-seat family vans. Counts update every morning at 9am.</p></div>
+  <div class="types" id="types"></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><span class="tag">Inventory</span><h2 style="margin-top:12px">Fresh on the floor this week</h2></div><p>Prices include import duty and first-year registration support. No hidden "processing fee".</p></div>
+  <div class="inv" id="inv"></div>
+  <div class="center"><a class="btn btn-dark">See all 214 cars &rarr;</a></div>
+</div></section>
+
+<section class="sec detail"><div class="wrap">
+  <div class="sec-h"><div><span class="tag lime">Car of the week</span><h2 style="margin-top:12px">Kazeo X 2.0 Hybrid, 2019</h2></div><p>Unregistered, 28,400 km, one owner in Japan. Auction sheet and inspection report available to download.</p></div>
+  <div class="dgrid">
+    <div class="gal">
+      <div class="main"><img src="img/hero.jpg" alt="" style="object-position:50% 62%"></div>
+      <div class="thumbs">
+        <div><img src="img/dash.jpg" alt="" style="object-position:50% 40%"></div>
+        <div><img src="img/door.jpg" alt=""></div>
+        <div><img src="img/white.jpg" alt=""></div>
+        <div class="more">+ 24 photos</div>
+      </div>
+    </div>
+    <div class="dinfo">
+      <h3>Kazeo X 2.0 Hybrid<br>Premium Package</h3>
+      <div class="loc">Stock #CG-2291 · Bashundhara showroom</div>
+      <div class="dprice"><div><small>Cash price</small><b>৳ 48,50,000</b></div><div><small>EMI from</small><b style="font-size:34px;color:#fff">৳ 78,900/mo</b></div></div>
+      <table class="spec">
+        <tr><td>Model year / Reg. year</td><td>2019 / Unregistered</td></tr>
+        <tr><td>Mileage</td><td>28,400 km</td></tr>
+        <tr><td>Engine</td><td>1,990 cc hybrid</td></tr>
+        <tr><td>Fuel</td><td>Petrol + Hybrid</td></tr>
+        <tr><td>Transmission</td><td>CVT automatic</td></tr>
+        <tr><td>Drive</td><td>2WD (front)</td></tr>
+        <tr><td>Colour</td><td>Sonic silver</td></tr>
+        <tr><td>Seats</td><td>5</td></tr>
+        <tr><td>Auction grade</td><td>4.5 / Interior B</td></tr>
+      </table>
+      <div class="dbtns"><a class="btn btn-lime">Book test drive</a><a class="btn btn-line">Download report (PDF)</a></div>
+      <div class="feat-chips"><span>Sunroof</span><span>360° camera</span><span>Push start</span><span>Lane assist</span><span>Power tailgate</span><span>Leather seats</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap insp">
+  <div>
+    <span class="tag">152-point inspection</span>
+    <h2>We check it. You see the results.</h2>
+    <p>Our engineers test engine, hybrid battery, gearbox, underbody, paint thickness and electronics before a car goes on sale. The full report is on the listing, good and bad.</p>
+    <p class="bn" style="margin-top:16px;font-size:20px;color:#14171b">প্রতিটি রিপোর্ট আমরা বাংলায়ও বুঝিয়ে দিই।</p>
+    <div class="grades">
+      <div><b>S / 6</b><span>As new, under 1 year</span></div>
+      <div><b>5</b><span>Near perfect condition</span></div>
+      <div><b>4.5</b><span>Very good, tiny marks</span></div>
+      <div><b>4</b><span>Good, small repairs</span></div>
+    </div>
+  </div>
+  <div class="sheet">
+    <div class="sheet-h"><div><span class="tag" style="color:#6b7280">Report · CG-2291</span><br><b>Kazeo X 2.0 Hybrid</b></div><div class="score"><i>92</i></div></div>
+    <div class="bar" style="--w:96%"><div><span>Engine &amp; hybrid system</span><span>96%</span></div><s></s></div>
+    <div class="bar" style="--w:94%"><div><span>Gearbox &amp; drivetrain</span><span>94%</span></div><s></s></div>
+    <div class="bar" style="--w:88%"><div><span>Body &amp; paint (thickness test)</span><span>88%</span></div><s></s></div>
+    <div class="bar" style="--w:91%"><div><span>Suspension &amp; brakes</span><span>91%</span></div><s></s></div>
+    <div class="bar" style="--w:90%"><div><span>Interior &amp; electronics</span><span>90%</span></div><s></s></div>
+    <div class="bar" style="--w:97%;margin-bottom:0"><div><span>Hybrid battery health</span><span>97%</span></div><s></s></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="emi">
+    <div class="emi-l">
+      <span class="tag">Car loan calculator</span>
+      <h2>Know your monthly<br>payment before you visit.</h2>
+      <div class="slider"><div class="t"><span>Car price</span><b>৳ 48,50,000</b></div><div class="track"><i style="width:58%"></i><u style="left:58%"></u></div><div class="ticks"><span>৳ 5 lakh</span><span>৳ 80 lakh</span></div></div>
+      <div class="slider"><div class="t"><span>Down payment (30%)</span><b>৳ 14,55,000</b></div><div class="track"><i style="width:30%"></i><u style="left:30%"></u></div><div class="ticks"><span>20%</span><span>70%</span></div></div>
+      <div class="slider"><div class="t"><span>Loan tenure</span><b>48 months</b></div><div class="track"><i style="width:66%"></i><u style="left:66%"></u></div><div class="ticks"><span>12 mo</span><span>60 mo</span></div></div>
+      <div class="slider" style="margin-bottom:0"><div class="t"><span>Interest rate (yearly)</span><b>11.5%</b></div><div class="track"><i style="width:45%"></i><u style="left:45%"></u></div><div class="ticks"><span>9%</span><span>15%</span></div></div>
+    </div>
+    <div class="emi-r">
+      <small>Estimated monthly EMI</small>
+      <div class="big">৳ 88,690</div>
+      <div style="color:#9aa1ab">for 48 months at 11.5% yearly</div>
+      <table>
+        <tr><td>Loan amount</td><td>৳ 33,95,000</td></tr>
+        <tr><td>Total interest</td><td>৳ 8,62,120</td></tr>
+        <tr><td>Processing fee</td><td>0.5% (paid to bank)</td></tr>
+        <tr><td>Total payable</td><td>৳ 42,57,120</td></tr>
+      </table>
+      <a class="btn btn-lime">Check my eligibility &rarr;</a>
+      <div style="margin-top:28px;font-size:14px">Loans arranged with partner banks and NBFIs:</div>
+      <div class="banks"><span>Partner Bank A</span><span>Partner Bank B</span><span>Leasing Co. C</span><span>Islamic finance option</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sell">
+    <div class="sell-img"><img src="img/lot.jpg" alt="">
+      <div class="ov"><b>Sell or trade in, the same day</b><span style="color:#c9ccd1">Bring your car to any branch. We inspect it in 45 minutes and make a written offer valid for 7 days.</span>
+        <div class="steps3"><div><i>01</i>Share details &amp; photos</div><div><i>02</i>Free 45-min inspection</div><div><i>03</i>Get paid or swap</div></div>
+      </div>
+    </div>
+    <div class="form">
+      <span class="tag">Sell / Trade-in</span>
+      <h2>What is my car worth?</h2>
+      <p class="s">Fill this in and get a price range on WhatsApp within 2 working hours. <span class="bn">গাড়ির কাগজপত্রও আমরা ঠিক করে দিই।</span></p>
+      <div class="fgrid">
+        <div class="in"><label>Make</label><div>Japanese sedan</div></div>
+        <div class="in"><label>Model</label><div>Kazeo 1500</div></div>
+        <div class="in"><label>Model year</label><div>2016</div></div>
+        <div class="in"><label>Registration year</label><div>2018 · Dhaka Metro</div></div>
+        <div class="in"><label>Mileage (km)</label><div>72,000</div></div>
+        <div class="in"><label>Condition</label><div>Good, minor scratches</div></div>
+        <div class="in"><label>Your name</label><div>Rafiqul H.</div></div>
+        <div class="in"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+        <div class="in full"><label>I want to</label><div>Trade in for a 2019–2021 SUV</div></div>
+        <div class="upl"><b>+ Upload up to 8 photos</b> · front, back, sides, dashboard, tyres</div>
+      </div>
+      <a class="btn btn-dark">Get my offer &rarr;</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Why buyers come back to Chakaghor</h2><p class="bn" style="font-size:20px;color:#14171b">বিশ্বাস করে কিনুন, নিশ্চিন্তে চালান।</p></div>
+  <div class="why">
+    <div><i>01</i><b>Real auction sheets</b><p>We show the original sheet with a plain-English translation. No edited copies.</p></div>
+    <div><i>02</i><b>7-day money-back</b><p>If the grade or mileage is not as stated, return the car within 7 days for a full refund.</p></div>
+    <div><i>03</i><b>Paperwork handled</b><p>BRTA registration, tax token, fitness and insurance done by our team.</p></div>
+    <div><i>04</i><b>6-month warranty</b><p>Engine, gearbox and hybrid battery covered for 6 months or 10,000 km.</p></div>
+    <div><i>05</i><b>Free first service</b><p>Oil, filter and a 40-point check at our partner workshop within 3 months.</p></div>
+    <div><i>06</i><b>Fixed prices</b><p>The price on the card is the price. Same for every buyer, every branch.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap td">
+  <div class="td-card">
+    <span class="tag lime">Test drive</span>
+    <h2>Drive it before<br>you decide.</h2>
+    <p>30-minute drive on a set route, with an engineer in the passenger seat to answer questions. Bring your driving licence.</p>
+    <p class="bn" style="color:#fff;margin-top:12px;font-size:19px">বাসায় গাড়ি পাঠিয়ে টেস্ট ড্রাইভও সম্ভব (ঢাকার ভিতরে)।</p>
+    <div class="road"><img src="img/road.jpg" alt=""></div>
+  </div>
+  <div class="td-form">
+    <div class="lab">1. Choose a car</div>
+    <div class="fgrid" style="margin:16px 0 26px">
+      <div class="in"><label>Car</label><div>Kazeo X 2.0 Hybrid · 2019</div></div>
+      <div class="in"><label>Branch</label><div>Bashundhara R/A</div></div>
+    </div>
+    <div class="lab">2. Pick a day — December 2026</div>
+    <div class="cal">
+      <div class="off"><small>Mon</small><b>14</b></div><div><small>Tue</small><b>15</b></div><div class="on"><small>Wed</small><b>16</b></div><div><small>Thu</small><b>17</b></div><div class="off"><small>Fri</small><b>18</b></div><div><small>Sat</small><b>19</b></div><div><small>Sun</small><b>20</b></div>
+    </div>
+    <div class="lab">3. Time slot</div>
+    <div class="slots" style="margin-top:16px"><span>10:30 am</span><span class="off">11:30 am</span><span class="on">12:30 pm</span><span>3:00 pm</span><span>4:00 pm</span><span class="off">5:00 pm</span><span>6:30 pm</span></div>
+    <div class="fgrid">
+      <div class="in"><label>Full name</label><div>Nusrat J.</div></div>
+      <div class="in"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+      <div class="in full"><label>Licence type</label><div>Smart card · Light vehicle</div></div>
+    </div>
+    <a class="btn btn-dark" style="margin-top:26px">Confirm test drive &rarr;</a>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><div><span class="tag">How import works</span><h2 style="margin-top:12px">Want a specific car? We bring it from Japan.</h2></div><p>Choose from live auction lists. We bid, ship and clear it. Typical time: 45–60 days.</p></div>
+  <div class="proc">
+    <div><b>Tell us the car</b><span>Model, year, colour, grade and your budget.</span><span class="bn">চাহিদা জানান</span></div>
+    <div><b>We bid at auction</b><span>You approve each car before we bid. Deposit ৳ 2 lakh.</span><span class="bn">নিলামে বিড</span></div>
+    <div><b>Shipping</b><span>Ro-Ro vessel to Chattogram or Mongla port.</span><span class="bn">জাহাজে আসে</span></div>
+    <div><b>Customs &amp; duty</b><span>We clear the car and show you every duty receipt.</span><span class="bn">শুল্ক পরিশোধ</span></div>
+    <div><b>Handover</b><span>Inspection, registration and delivery to your door.</span><span class="bn">চাবি হাতে</span></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>What owners say</h2><p>4.8 average from 1,260 Google reviews across three branches.</p></div>
+  <div class="tests">
+    <div class="tcard big"><div><div class="stars">★★★★★</div><q>They showed me a small dent on the auction sheet before I even asked. That is why I bought from them.</q></div><div class="who"><div class="av">MR</div><div><b>M. Rahman</b><small>Bought a 2018 hybrid sedan · Uttara</small></div></div></div>
+    <div class="tcard"><div><div class="stars">★★★★★</div><q>Trade-in took one afternoon. They gave a fair price for my old car and the loan was approved in two days.</q></div><div class="who"><div class="av">SA</div><div><b>S. Akter</b><small>Traded in for a 7-seater · Mirpur</small></div></div></div>
+    <div class="tcard"><div><div class="stars">★★★★☆</div><q class="bn">রেজিস্ট্রেশনের সব কাজ ওরাই করেছে। আমাকে বিআরটিএ-তে একবারও যেতে হয়নি।</q></div><div class="who"><div class="av">TH</div><div><b>T. Hossain</b><small>SUV owner · Chattogram</small></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="sec-h"><h2>Visit a showroom</h2><p>Each branch has 60–90 cars on display, a lounge and its own inspection bay.</p></div>
+  <div class="br">
+    <div class="bcard"><div class="map"><div class="pin"><i></i></div></div><div class="b"><h3>Tejgaon Flagship</h3><p>Plot 18, Tejgaon I/A, Dhaka 1208</p><ul><li><span>Cars on display</span><b>92</b></li><li><span>Phone</span><b>09XXX-XXXXXX</b></li><li><span>Hours</span><b>10am – 8pm</b></li></ul></div></div>
+    <div class="bcard"><div class="map"><div class="pin"><i></i></div></div><div class="b"><h3>Bashundhara R/A</h3><p>Road 7, Block C, Bashundhara, Dhaka 1229</p><ul><li><span>Cars on display</span><b>74</b></li><li><span>Phone</span><b>09XXX-XXXXXX</b></li><li><span>Hours</span><b>10am – 8pm</b></li></ul></div></div>
+    <div class="bcard"><div class="map"><div class="pin"><i></i></div></div><div class="b"><h3>Agrabad, Chattogram</h3><p>Sheikh Mujib Road, Agrabad C/A, Chattogram</p><ul><li><span>Cars on display</span><b>48</b></li><li><span>Phone</span><b>09XXX-XXXXXX</b></li><li><span>Hours</span><b>10am – 7pm</b></li></ul></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap faq">
+  <div><span class="tag">FAQ</span><h2>Questions buyers ask us</h2><p style="color:#555c66">Still unsure? Call <b>09XXX-XXXXXX</b> or message us on WhatsApp.</p><p class="bn" style="margin-top:14px;font-size:19px">যেকোনো প্রশ্ন বাংলায় করুন।</p></div>
+  <div>
+    <div class="q open"><b>What does "reconditioned" mean?</b><p>A reconditioned car is a used car imported from Japan, usually 2–5 years old, that has never been registered in Bangladesh. It has an auction grade and verified mileage.</p></div>
+    <div class="q"><b>Can I see the original auction sheet?</b></div>
+    <div class="q"><b>How much is registration and tax?</b></div>
+    <div class="q"><b>Do you accept cars with bank loans for trade-in?</b></div>
+    <div class="q"><b>What does the 6-month warranty cover?</b></div>
+    <div class="q"><b>Can I pay with a bank transfer or pay order?</b></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta">
+  <div><h2>Find your next car <em>this weekend.</em></h2><p class="bn">শুক্রবার বিকেলেও শোরুম খোলা।</p></div>
+  <div style="display:flex;gap:14px"><a class="btn btn-lime">Browse cars</a><a class="btn" style="border:2px solid #fff;color:#fff">Call 09XXX-XXXXXX</a></div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="fgrid4">
+    <div><div class="logo"><div class="logo-mark" style="background:#c8f03c"><i style="border-color:#14171b;border-right-color:transparent"></i></div><div><b>CHAKAGHOR</b><small>Motors</small></div></div><p style="margin-top:20px;max-width:340px">Reconditioned and used cars with real auction sheets, fixed prices and paperwork done for you.</p></div>
+    <div><h4>Buy</h4><ul><li>All cars</li><li>Sedans</li><li>SUVs</li><li>Hybrids</li><li>Import on order</li></ul></div>
+    <div><h4>Services</h4><ul><li>Sell / Trade-in</li><li>Car loan</li><li>Inspection</li><li>Registration</li><li>Insurance</li></ul></div>
+    <div><h4>Company</h4><ul><li>About us</li><li>Branches</li><li>Careers</li><li>Blog</li><li>Contact</li></ul></div>
+    <div><h4>Price drop alerts</h4><p>Get new arrivals every Saturday.</p><div class="nl"><span>Your email</span><b>Subscribe</b></div></div>
+  </div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Warranty policy</span></div>
+</div></footer>
+
+<script>
+const icon=(d)=>`<svg viewBox="0 0 120 50" fill="none" stroke="#14171b" stroke-width="3.5" stroke-linejoin="round"><path d="${d}"/><circle cx="30" cy="40" r="7" fill="#fff"/><circle cx="90" cy="40" r="7" fill="#fff"/></svg>`;
+const T=[["Sedan","68 cars","M6 38 L10 28 L34 24 L48 12 L82 12 L96 24 L112 28 L114 38 Z"],["SUV","54 cars","M6 38 L8 22 L22 20 L32 8 L94 8 L104 20 L114 24 L114 38 Z"],["Hatchback","31 cars","M8 38 L10 26 L30 22 L44 10 L84 10 L100 24 L108 26 L110 38 Z"],["Microbus","22 cars","M6 38 L6 10 Q8 6 14 6 L96 6 L114 22 L114 38 Z"],["Crossover","27 cars","M6 38 L8 26 L28 22 L42 10 L86 10 L100 22 L114 26 L114 38 Z"],["Pickup","12 cars","M6 38 L6 22 L20 20 L30 8 L62 8 L64 22 L114 22 L114 38 Z"]];
+document.getElementById('types').innerHTML=T.map((t,i)=>`<div class="type${i==1?' on':''}">${icon(t[2])}<b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+const C=[
+["suv.jpg","Torana V 2.7 Full-size","7-seat SUV · Diesel","2018","41,200 km","Diesel","Auto","৳ 72,00,000","৳ 1.17 lakh","4.5","Unregistered","50% 70%"],
+["wagon.jpg","Kazeo Tourer 1.8","Estate wagon · Petrol","2017","58,900 km","Petrol","Auto","৳ 21,80,000","৳ 35,400","4","Registered 2019","55% 50%"],
+["road.jpg","Hamano Trail 2.0","Mid SUV · Hybrid","2020","22,100 km","Hybrid","CVT","৳ 39,90,000","৳ 64,800","4.5","Unregistered","50% 60%"],
+["white.jpg","Sorai E 1.5 Hybrid","Compact sedan · Hybrid","2019","31,700 km","Hybrid","CVT","৳ 19,50,000","৳ 31,700","5","Unregistered","40% 60%"],
+["dark.jpg","Midori GT 2.5","Executive sedan · Petrol","2018","36,500 km","Petrol","Auto","৳ 44,00,000","৳ 71,500","4.5","Registered 2020","60% 55%"],
+["dash.jpg","Kazeo Mini 1.3","City hatchback · Petrol","2019","19,800 km","Petrol","Auto","৳ 13,90,000","৳ 22,600","4.5","Unregistered","50% 45%"]];
+document.getElementById('inv').innerHTML=C.map(c=>`<div class="car"><div class="ph"><img src="img/${c[0]}" style="object-position:${c[11]}"><span class="badge">${c[10]}</span><span class="grade">Grade ${c[9]}</span></div><div class="body"><h3>${c[1]}</h3><div class="sub">${c[2]}</div><div class="specs"><div><small>Year</small><b>${c[3]}</b></div><div><small>Mileage</small><b>${c[4]}</b></div><div><small>Fuel</small><b>${c[5]}</b></div><div><small>Gear</small><b>${c[6]}</b></div></div><div class="pr"><div><b>${c[7]}</b><small>EMI from ${c[8]}/mo</small></div><span class="go">&rarr;</span></div></div></div>`).join('');
+</script>
+</body>
+</html>

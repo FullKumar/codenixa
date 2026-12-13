@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hishabi — Accounting & VAT for Bangladeshi Businesses</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#0c0f0e;color:#e8efe9;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.bn{font-family:"Nirmala UI",sans-serif}
+.mono{font-family:Consolas,"Courier New",monospace}
+.w{width:1680px;margin:0 auto}
+h1,h2,h3{font-family:"Segoe UI Semibold","Segoe UI";font-weight:600;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:68px}
+.lime{color:#c8f031}
+.mut{color:#8a978f}
+.tagl{font-family:Consolas,monospace;font-size:15px;color:#c8f031;letter-spacing:.06em}
+.tagl:before{content:"// "}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:18px;padding:17px 30px;border-radius:10px}
+.bl{background:#c8f031;color:#0c0f0e}.bg{border:1px solid #34413b;color:#e8efe9;background:#151a18}
+section{padding:85px 0;border-top:1px solid #1d2522}
+.hd2{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.hd2 h2{margin-top:16px}
+.hd2 p{max-width:560px;color:#8a978f;font-size:20px}
+
+nav{border-bottom:1px solid #1d2522}
+nav .w{display:flex;align-items:center;height:88px}
+.logo{display:flex;align-items:center;gap:12px;font-weight:700;font-size:26px;letter-spacing:-.03em}
+.logo i{width:36px;height:36px;border-radius:9px;background:#c8f031;color:#0c0f0e;display:grid;place-items:center;font-style:normal;font-family:Consolas;font-size:20px;font-weight:700}
+nav ul{display:flex;list-style:none;gap:36px;margin-left:80px;color:#a9b5ad;font-size:16px}
+nav .r{margin-left:auto;display:flex;gap:20px;align-items:center;font-size:16px}
+nav .btn{padding:12px 22px;font-size:16px}
+
+.hero{padding:100px 0 0;border:0;position:relative;overflow:hidden;background-image:linear-gradient(#141a17 1px,transparent 1px),linear-gradient(90deg,#141a17 1px,transparent 1px);background-size:60px 60px}
+.hero:after{content:"";position:absolute;left:50%;top:380px;transform:translateX(-50%);width:1400px;height:700px;background:radial-gradient(ellipse,rgba(200,240,49,.16),transparent 65%);pointer-events:none}
+.hero .c{text-align:center;position:relative;z-index:2}
+.pilltop{display:inline-flex;gap:10px;align-items:center;border:1px solid #34413b;border-radius:99px;padding:7px 8px 7px 18px;font-size:15px;color:#c4cfc8;background:#111614;margin-bottom:34px}
+.pilltop b{background:#c8f031;color:#0c0f0e;border-radius:99px;padding:3px 12px;font-size:13px}
+.hero h1{font-size:118px;max-width:1400px;margin:0 auto}
+.hero p.l{font-size:23px;color:#a9b5ad;max-width:900px;margin:30px auto 10px}
+.hero p.b{font-size:22px;color:#c8f031;margin-bottom:40px}
+.hero .ctas{display:flex;gap:14px;justify-content:center;margin-bottom:22px}
+.hero .sm{font-size:15px;color:#6f7c74;margin-bottom:70px}
+
+.scr{position:relative;z-index:2;background:#111614;border:1px solid #2a3530;border-radius:20px 20px 0 0;border-bottom:0;padding:14px 14px 0;box-shadow:0 -10px 80px rgba(200,240,49,.08)}
+.scr .in{background:#0f1311;border:1px solid #222b27;border-bottom:0;border-radius:12px 12px 0 0;display:grid;grid-template-columns:240px 1fr;height:740px;overflow:hidden}
+.sb{border-right:1px solid #222b27;padding:22px 16px;font-size:14px;color:#8a978f}
+.sb .co{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid #222b27;border-radius:10px;margin-bottom:22px;color:#e8efe9}
+.sb .co span{width:30px;height:30px;border-radius:8px;background:#2a3530;display:grid;place-items:center;font-size:12px;font-weight:700}
+.sb div.n{padding:9px 12px;border-radius:8px;margin-bottom:2px}
+.sb div.on{background:#1b2420;color:#c8f031}
+.sb small{display:block;margin:18px 12px 8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#56625b}
+.mn{padding:26px 30px;font-size:14px}
+.mn .tp{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.mn .tp b{font-size:24px;letter-spacing:-.02em}
+.seg{display:flex;border:1px solid #2a3530;border-radius:8px;overflow:hidden;font-size:13px}
+.seg span{padding:6px 14px;color:#8a978f}.seg span.on{background:#1f2925;color:#e8efe9}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kp div{background:#141a17;border:1px solid #222b27;border-radius:12px;padding:16px 18px}
+.kp small{color:#8a978f;font-size:12px;display:block}
+.kp b{font-family:Consolas;font-size:26px;font-weight:400;display:block;margin:4px 0}
+.up{color:#c8f031;font-size:12px}.dn{color:#ff7a6b;font-size:12px}
+.gg{display:grid;grid-template-columns:1.7fr 1fr;gap:14px}
+.pn{background:#141a17;border:1px solid #222b27;border-radius:12px;padding:18px}
+.pn h6{font-size:13px;color:#a9b5ad;font-weight:600;margin-bottom:12px;display:flex;justify-content:space-between}
+.vat{background:#c8f031;color:#0c0f0e;border-radius:12px;padding:20px}
+.vat small{font-weight:600}
+.vat b{font-family:Consolas;font-size:40px;display:block;font-weight:400;margin:4px 0 8px}
+.vat .cd{display:flex;gap:8px;margin:12px 0}
+.vat .cd span{background:#0c0f0e;color:#c8f031;border-radius:8px;padding:8px 10px;font-family:Consolas;font-size:18px;text-align:center;flex:1}
+.vat .cd span small{display:block;font-size:10px;color:#8a978f}
+.tx{width:100%;border-collapse:collapse;font-size:13px}
+.tx th{text-align:left;color:#6f7c74;font-weight:600;padding:8px 6px;border-bottom:1px solid #222b27;font-size:12px}
+.tx td{padding:10px 6px;border-bottom:1px solid #1a211e}
+.tx td.n{font-family:Consolas;text-align:right}
+.st{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:700}
+.s1{background:#26331a;color:#c8f031}.s2{background:#3a2a1a;color:#ffb35c}.s3{background:#3a1f1c;color:#ff7a6b}.s4{background:#1f2925;color:#a9b5ad}
+
+/* trusted */
+.tr{padding:70px 0;border-top:1px solid #1d2522}
+.tr p{text-align:center;color:#6f7c74;font-size:15px;margin-bottom:34px;font-family:Consolas;letter-spacing:.06em}
+.tr .row{display:flex;justify-content:space-between;align-items:center;color:#6f7c74;font-size:27px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:18px}
+.bx{background:#111614;border:1px solid #222b27;border-radius:22px;padding:34px;position:relative;overflow:hidden}
+.bx h3{font-size:30px;margin-bottom:10px}
+.bx p{color:#8a978f;font-size:17px;max-width:420px}
+.bx .ix{font-family:Consolas;color:#c8f031;font-size:14px;margin-bottom:40px}
+.b2{grid-column:span 2}.r2{grid-row:span 2}
+.bx.lm{background:#c8f031;color:#0c0f0e;border:0}.bx.lm p{color:#2f3a12}.bx.lm .ix{color:#0c0f0e}
+.mini{position:absolute;left:34px;right:34px;bottom:30px}
+.spark{display:flex;align-items:flex-end;gap:6px;height:110px}
+.spark i{flex:1;background:#2a3530;border-radius:4px 4px 0 0}
+.spark i.h{background:#c8f031}
+
+/* deep */
+.dv{display:grid;grid-template-columns:600px 1fr;gap:100px;align-items:center;padding:40px 0}
+.dv.rv{grid-template-columns:1fr 600px}
+.dv h2{font-size:58px;margin:16px 0 24px}
+.dv p.l{font-size:20px;color:#a9b5ad;margin-bottom:30px}
+.chk{list-style:none}
+.chk li{padding:14px 0;border-top:1px solid #1d2522;display:flex;gap:14px;font-size:18px}
+.chk li:before{content:"→";color:#c8f031;font-family:Consolas}
+.win{background:#111614;border:1px solid #2a3530;border-radius:20px;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.4)}
+.win .tb{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid #222b27;font-size:13px;color:#6f7c74}
+.win .tb i{width:11px;height:11px;border-radius:50%;background:#2a3530;display:block}
+.win .tb span{margin-left:14px;font-family:Consolas}
+.win .bd{padding:30px}
+.inv{background:#f4f6f1;color:#1a1f1c;border-radius:12px;padding:34px;font-size:14px}
+.inv .ih{display:flex;justify-content:space-between;border-bottom:2px solid #1a1f1c;padding-bottom:16px;margin-bottom:16px}
+.inv table{width:100%;border-collapse:collapse}
+.inv th{text-align:left;font-size:12px;color:#666;padding:8px 4px;border-bottom:1px solid #ccc}
+.inv td{padding:9px 4px;border-bottom:1px solid #e2e5de}
+.inv td.n,.inv th.n{text-align:right;font-family:Consolas}
+.inv .tot{display:flex;justify-content:flex-end;gap:40px;margin-top:14px;font-family:Consolas}
+.inv .tot b{font-size:22px}
+.qr{width:84px;height:84px;background:repeating-linear-gradient(90deg,#1a1f1c 0 6px,transparent 6px 10px),repeating-linear-gradient(0deg,#1a1f1c 0 6px,transparent 6px 11px);background-blend-mode:multiply;border:4px solid #1a1f1c}
+.form91{font-size:14px}
+.form91 .ln{display:grid;grid-template-columns:60px 1fr 160px;padding:12px 0;border-bottom:1px solid #1d2522;align-items:center}
+.form91 .ln span:first-child{font-family:Consolas;color:#6f7c74}
+.form91 .ln span:last-child{font-family:Consolas;text-align:right;font-size:16px}
+.form91 .ln.t{border-top:1px solid #c8f031;border-bottom:0;margin-top:6px}
+.form91 .ln.t span:last-child{color:#c8f031;font-size:22px}
+.steps91{display:flex;gap:8px;margin-bottom:22px}
+.steps91 span{flex:1;font-size:12px;padding:8px 10px;border-radius:8px;background:#1a211e;color:#8a978f}
+.steps91 span.d{background:#26331a;color:#c8f031}
+.steps91 span.a{background:#c8f031;color:#0c0f0e;font-weight:700}
+.rec{display:grid;grid-template-columns:1fr 60px 1fr;gap:0;align-items:stretch;font-size:13px}
+.rec .col h6{font-size:12px;color:#6f7c74;margin-bottom:10px;letter-spacing:.08em;text-transform:uppercase}
+.rec .it{background:#141a17;border:1px solid #222b27;border-radius:10px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between}
+.rec .it b{font-family:Consolas;font-weight:400}
+.rec .it.m{border-color:#4a5e22}
+.rec .it.u{border-color:#5a3a1c}
+.rec .mid{display:flex;flex-direction:column;align-items:center;padding-top:30px;gap:10px}
+.rec .mid span{height:44px;display:grid;place-items:center;color:#c8f031;font-family:Consolas;margin-bottom:0}
+
+/* photo split */
+.pho{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.pho .im{height:560px;border-radius:22px;background-size:cover;background-position:center;filter:grayscale(.35) contrast(1.05)}
+.pho .q{background:#111614;border:1px solid #222b27;border-radius:22px;padding:60px;display:flex;flex-direction:column;justify-content:center}
+.pho .q h2{font-size:56px;margin:16px 0 22px}
+
+/* how */
+.hw{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.hs{border:1px solid #222b27;border-radius:20px;padding:34px;background:#111614}
+.hs .n{font-family:Consolas;font-size:14px;color:#0c0f0e;background:#c8f031;display:inline-block;padding:4px 12px;border-radius:6px;margin-bottom:60px}
+.hs h3{font-size:28px;margin-bottom:10px}
+.hs p{color:#8a978f;font-size:17px}
+.hs code{display:block;margin-top:22px;font-family:Consolas;font-size:13px;color:#a9b5ad;background:#0c0f0e;border:1px solid #222b27;border-radius:8px;padding:10px 12px}
+
+/* integrations */
+.ig{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid #222b27;border-radius:22px;overflow:hidden}
+.ig div{padding:30px 28px;border-right:1px solid #222b27;border-bottom:1px solid #222b27}
+.ig div:nth-child(5n){border-right:0}
+.ig div:nth-child(n+11){border-bottom:0}
+.ig b{font-size:21px;display:block}
+.ig small{font-family:Consolas;color:#6f7c74;font-size:13px}
+.ig em{font-style:normal;font-family:Consolas;font-size:12px;color:#c8f031;display:block;margin-bottom:22px}
+
+/* mobile */
+.mo{display:grid;grid-template-columns:1fr 820px;gap:80px;align-items:center}
+.mo h2{font-size:70px;margin:16px 0 22px}
+.mo p{font-size:20px;color:#a9b5ad;margin-bottom:28px}
+.mo .bul div{display:flex;gap:16px;padding:16px 0;border-top:1px solid #1d2522;font-size:18px}
+.mo .bul div span{font-family:Consolas;color:#c8f031}
+.phw{display:flex;gap:36px;justify-content:center;position:relative}
+.phw:before{content:"";position:absolute;inset:60px 40px;background:radial-gradient(circle,rgba(200,240,49,.22),transparent 65%)}
+.ph{width:300px;height:620px;border-radius:46px;background:#1f2925;padding:11px;position:relative;flex:none}
+.ph:nth-child(2){margin-top:70px}
+.ph .s{background:#0f1311;border-radius:36px;height:100%;overflow:hidden;padding:44px 20px 20px;font-size:13px}
+.ph .s small{color:#8a978f}
+.ph .s .big{font-family:Consolas;font-size:34px;display:block;margin:4px 0 16px}
+.ph .card{background:#141a17;border:1px solid #222b27;border-radius:14px;padding:14px;margin-bottom:10px}
+.ph .card b{display:block}
+.ph .cam{height:200px;border-radius:14px;border:2px dashed #c8f031;display:grid;place-items:center;color:#c8f031;font-family:Consolas;margin:10px 0 14px;background:#141a17}
+
+/* stats */
+.stx{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.stx div{border-left:2px solid #c8f031;padding:10px 0 10px 30px}
+.stx b{font-family:Consolas;font-size:72px;font-weight:400;line-height:1;display:block}
+.stx span{color:#8a978f;font-size:18px}
+
+/* pricing */
+.tgl{display:inline-flex;border:1px solid #2a3530;border-radius:10px;padding:5px;background:#111614;font-size:16px;font-weight:600}
+.tgl span{padding:10px 24px;border-radius:7px;color:#8a978f}
+.tgl .on{background:#c8f031;color:#0c0f0e}
+.tgl em{font-style:normal;font-size:12px;margin-left:6px}
+.pp{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.pc{background:#111614;border:1px solid #222b27;border-radius:22px;padding:36px 32px}
+.pc .nm{font-family:Consolas;color:#c8f031;font-size:15px}
+.pc h3{font-size:30px;margin:6px 0 4px}
+.pc .d{color:#8a978f;font-size:16px;min-height:52px}
+.pc .pr{font-family:Consolas;font-size:52px;margin:22px 0 4px;line-height:1}
+.pc .pr small{font-size:16px;color:#8a978f;font-family:"Segoe UI"}
+.pc .y{color:#6f7c74;font-size:14px;margin-bottom:26px}
+.pc .btn{width:100%;justify-content:center;margin-bottom:26px}
+.pc ul{list-style:none;font-size:16px}
+.pc li{padding:8px 0;color:#c4cfc8}
+.pc li:before{content:"+ ";color:#c8f031;font-family:Consolas}
+.pc.hot{border:2px solid #c8f031;background:#151b13;position:relative}
+.pc.hot:after{content:"Recommended";position:absolute;top:-14px;left:32px;background:#c8f031;color:#0c0f0e;font-size:13px;font-weight:700;padding:4px 12px;border-radius:6px}
+
+/* compare */
+.cm{width:100%;border-collapse:collapse;font-size:18px;border:1px solid #222b27}
+.cm th{padding:22px 26px;text-align:left;font-weight:600;border-bottom:1px solid #2a3530;background:#111614}
+.cm th.u{background:#c8f031;color:#0c0f0e}
+.cm td{padding:18px 26px;border-bottom:1px solid #1d2522;color:#a9b5ad}
+.cm td.u{background:#131a12;color:#c8f031;font-family:Consolas}
+.cm td:first-child{color:#e8efe9}
+
+/* security */
+.sec{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.term{background:#0a0d0c;border:1px solid #2a3530;border-radius:18px;padding:30px;font-family:Consolas;font-size:15px;line-height:2;color:#8a978f}
+.term .g{color:#c8f031}.term .w2{color:#e8efe9}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.sl div{border:1px solid #222b27;border-radius:16px;padding:22px;background:#111614}
+.sl b{display:block;font-size:19px}
+.sl span{color:#8a978f;font-size:15px}
+
+/* stories */
+.ss{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sy{background:#111614;border:1px solid #222b27;border-radius:22px;padding:40px;display:flex;flex-direction:column}
+.sy .mt{display:flex;gap:30px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid #222b27}
+.sy .mt b{font-family:Consolas;font-size:34px;font-weight:400;color:#c8f031;display:block}
+.sy .mt span{font-size:13px;color:#8a978f}
+.sy p{font-size:20px;flex:1;margin-bottom:28px;color:#d6dfd9}
+.sy .who{display:flex;gap:14px;align-items:center}
+.av{width:54px;height:54px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:18px;font-family:Consolas}
+.sy .who small{display:block;color:#8a978f;font-size:15px}
+
+/* faq */
+.fq{display:grid;grid-template-columns:520px 1fr;gap:100px}
+.qq{border-top:1px solid #222b27;padding:24px 0}
+.qq b{font-size:21px;font-weight:600;display:flex;justify-content:space-between}
+.qq b:after{content:"+";font-family:Consolas;color:#c8f031}
+.qq p{color:#8a978f;margin-top:10px}
+
+/* cta */
+.ct{padding:0 0 110px;border:0}
+.ct .bx2{background:#c8f031;color:#0c0f0e;border-radius:30px;padding:90px;display:grid;grid-template-columns:1fr 520px;gap:80px;align-items:center;position:relative;overflow:hidden}
+.ct .bx2:before{content:"৳";position:absolute;right:-40px;bottom:-200px;font-size:700px;font-family:Consolas;opacity:.08;line-height:1}
+.ct h2{font-size:82px}
+.ct p{font-size:22px;margin:22px 0 0;color:#2f3a12}
+.ct .fm{background:#0c0f0e;border-radius:20px;padding:34px;color:#e8efe9;position:relative}
+.ct .fm .i{border:1px solid #2a3530;border-radius:10px;padding:14px 16px;color:#6f7c74;margin-bottom:12px;font-size:16px}
+.ct .fm .btn{width:100%;justify-content:center;margin-top:6px}
+
+footer{border-top:1px solid #1d2522;padding:80px 0 40px;color:#8a978f;font-size:16px}
+footer .g{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr 1fr;gap:50px;margin-bottom:60px}
+footer h4{color:#e8efe9;font-size:16px;margin-bottom:14px;font-family:Consolas;font-weight:400}
+footer li{list-style:none;padding:5px 0}
+footer .fb{border-top:1px solid #1d2522;padding-top:28px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <div class="logo"><i>৳</i>hishabi</div>
+  <ul><li>Product</li><li>VAT & Mushak</li><li>For accountants</li><li>Pricing</li><li>Changelog</li></ul>
+  <div class="r"><span class="mut">Sign in</span><a class="btn bl">Start free →</a></div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div class="c">
+    <div class="pilltop">Mushak 9.1 auto-fill is here <b>New</b></div>
+    <h1>Accounting & VAT that <span class="lime">closes itself</span>.</h1>
+    <p class="l">Hishabi keeps your books, sends NBR-format invoices and prepares your monthly VAT return — for Bangladeshi SMEs, importers and the accountants who serve them.</p>
+    <p class="b bn">হিসাব, ভ্যাট, রিটার্ন — সব এক জায়গায়, ঝামেলা ছাড়া।</p>
+    <div class="ctas"><a class="btn bl">Start 21-day free trial</a><a class="btn bg">Book a walkthrough</a></div>
+    <p class="sm">No card required · Bangla & English · Data hosted in Bangladesh</p>
+  </div>
+  <div class="scr"><div class="in">
+    <div class="sb">
+      <div class="co"><span>JT</span><div><b style="font-size:13px">Jamuna Tiles & Sanitary</b><br><small style="margin:0;letter-spacing:0;text-transform:none;font-size:11px">BIN 00XXXXXXX-0101</small></div></div>
+      <div class="n on">▦ Overview</div><div class="n">⇄ Bank & cash</div><div class="n">⎙ Sales invoices</div><div class="n">⇣ Bills & expenses</div><div class="n">◫ Inventory</div>
+      <small>Tax</small><div class="n">% VAT & Mushak</div><div class="n">⧉ TDS / VDS</div><div class="n">⚑ Returns</div>
+      <small>Reports</small><div class="n">P&L</div><div class="n">Balance sheet</div><div class="n">Ledger</div>
+    </div>
+    <div class="mn">
+      <div class="tp"><b>Overview · FY 2026–27</b><div class="seg"><span>Month</span><span class="on">Quarter</span><span>Year</span></div></div>
+      <div class="kp">
+        <div><small>Revenue</small><b>৳2,48,60,000</b><span class="up">▲ 18.4% QoQ</span></div>
+        <div><small>Expenses</small><b>৳1,91,22,400</b><span class="dn">▲ 9.1% QoQ</span></div>
+        <div><small>Net profit</small><b>৳57,37,600</b><span class="up">23.1% margin</span></div>
+        <div><small>Cash in bank</small><b>৳84,15,230</b><span class="up">4 accounts synced</span></div>
+      </div>
+      <div class="gg">
+        <div class="pn"><h6><span>Income vs expense · last 12 months</span><span class="mono" style="color:#c8f031">■ income <span style="color:#56625b">■ expense</span></span></h6>
+          <svg width="100%" height="250" viewBox="0 0 900 250" preserveAspectRatio="none">
+            <g stroke="#1d2522"><line x1="0" y1="50" x2="900" y2="50"/><line x1="0" y1="110" x2="900" y2="110"/><line x1="0" y1="170" x2="900" y2="170"/><line x1="0" y1="230" x2="900" y2="230"/></g>
+            <path d="M0,180 L75,170 L150,176 L225,150 L300,140 L375,146 L450,118 L525,104 L600,110 L675,80 L750,66 L825,58 L900,40 L900,230 L0,230Z" fill="rgba(200,240,49,.10)"/>
+            <polyline fill="none" stroke="#c8f031" stroke-width="3" points="0,180 75,170 150,176 225,150 300,140 375,146 450,118 525,104 600,110 675,80 750,66 825,58 900,40"/>
+            <polyline fill="none" stroke="#56625b" stroke-width="3" stroke-dasharray="6 6" points="0,196 75,192 150,190 225,182 300,176 375,178 450,166 525,158 600,160 675,148 750,140 825,136 900,128"/>
+          </svg>
+          <table class="tx" style="margin-top:10px"><tr><th>Recent</th><th>Party</th><th>Status</th><th style="text-align:right">Amount</th></tr>
+            <tr><td>INV-2026-0912</td><td>Padma Builders Ltd.</td><td><span class="st s1">Paid</span></td><td class="n">৳4,82,500</td></tr>
+            <tr><td>BILL-0418</td><td>Chattogram Port clearing</td><td><span class="st s2">Due 3d</span></td><td class="n">৳1,16,200</td></tr>
+            <tr><td>INV-2026-0911</td><td>Rupsha Homes</td><td><span class="st s3">Overdue</span></td><td class="n">৳2,09,750</td></tr>
+          </table>
+        </div>
+        <div>
+          <div class="vat"><small>VAT payable · November return</small><b>৳6,48,210</b><span style="font-size:14px">Output ৳9,72,300 − Input ৳3,24,090</span>
+            <div class="cd"><span>01<small>days</small></span><span>14<small>hrs</small></span><span>32<small>min</small></span></div>
+            <a class="btn" style="background:#0c0f0e;color:#c8f031;width:100%;justify-content:center;padding:13px;font-size:15px">Review Mushak 9.1 →</a></div>
+          <div class="pn" style="margin-top:14px"><h6><span>Bank reconciliation</span><span class="lime mono">96%</span></h6>
+            <div style="height:8px;border-radius:8px;background:#1f2925;overflow:hidden"><div style="width:96%;height:100%;background:#c8f031"></div></div>
+            <p style="color:#8a978f;margin-top:10px;font-size:13px">412 of 428 transactions matched automatically. 16 need a look.</p></div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div></header>
+
+<div class="tr"><div class="w">
+  <p>4,300+ BUSINESSES AND 380 ACCOUNTING FIRMS CLOSE THEIR BOOKS ON HISHABI</p>
+  <div class="row">
+    <span style="font-family:Georgia;font-style:italic">Jamuna Tiles</span>
+    <span style="font-family:'Arial Black';letter-spacing:-.05em">NORTHBAY</span>
+    <span style="font-family:Bahnschrift;letter-spacing:.24em;font-size:22px">KARNAPHULI CO.</span>
+    <span class="bn" style="font-weight:700">বটতলা ট্রেডার্স</span>
+    <span style="font-family:Impact;letter-spacing:.06em">AXIS&amp;OAK</span>
+    <span style="font-family:Cambria;font-weight:700">Rahman Chowdhury &amp; Co.</span>
+  </div>
+</div></div>
+
+<section><div class="w">
+  <div class="hd2"><div><span class="tagl">features</span><h2>Everything between a sale<br>and a filed return.</h2></div><p>Built around Bangladesh's VAT and Supplementary Duty Act 2012 and the way local businesses actually get paid.</p></div>
+  <div class="bento">
+    <div class="bx b2 r2 lm"><div class="ix">01 / VAT</div><h3 style="font-size:44px">Mushak forms, filled for you.</h3><p>Every sale and purchase is tagged with the right VAT rate. At month end, Hishabi drafts Mushak 6.1, 6.2, 6.3 and 9.1 — you check and submit.</p>
+      <div class="mini"><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;font-family:Consolas;font-size:15px">
+        <div style="background:#0c0f0e;color:#c8f031;border-radius:12px;padding:18px">6.1<br><small style="color:#8a978f">Purchase book</small></div>
+        <div style="background:#0c0f0e;color:#c8f031;border-radius:12px;padding:18px">6.2<br><small style="color:#8a978f">Sales book</small></div>
+        <div style="background:#0c0f0e;color:#c8f031;border-radius:12px;padding:18px">6.3<br><small style="color:#8a978f">Tax invoice</small></div>
+        <div style="background:#0c0f0e;color:#c8f031;border-radius:12px;padding:18px">9.1<br><small style="color:#8a978f">Monthly return</small></div></div></div></div>
+    <div class="bx"><div class="ix">02</div><h3>Invoices</h3><p>Branded, numbered, with QR and payment link.</p></div>
+    <div class="bx"><div class="ix">03</div><h3>Bank feeds</h3><p>Statements import and match on their own.</p></div>
+    <div class="bx"><div class="ix">04</div><h3>Expenses</h3><p>Snap a receipt; we read it and book it.</p></div>
+    <div class="bx"><div class="ix">05</div><h3>TDS & VDS</h3><p>Deduct at source, issue certificates, track credit.</p></div>
+    <div class="bx b2"><div class="ix">06 / Reports</div><h3>Live P&L, balance sheet, cash flow.</h3><p>Ready for your auditor at any moment — not three weeks after year end.</p>
+      <div class="mini" style="left:auto;width:300px;bottom:34px"><div class="spark"><i style="height:30%"></i><i style="height:42%"></i><i style="height:38%"></i><i style="height:55%"></i><i style="height:61%"></i><i style="height:58%"></i><i style="height:74%"></i><i class="h" style="height:92%"></i></div></div></div>
+    <div class="bx"><div class="ix">07</div><h3>Inventory</h3><p>Stock value, COGS and import landed cost.</p></div>
+    <div class="bx"><div class="ix">08</div><h3>Multi-company</h3><p>One login for every client or sister concern.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="dv">
+    <div><span class="tagl">invoicing</span><h2>Mushak 6.3 invoices<br>in <span class="lime">ten seconds</span>.</h2><p class="l">Pick the customer, add items, done. Hishabi applies the right VAT and SD, numbers the invoice, adds a verification QR and sends it by email, SMS or WhatsApp with a bKash or bank payment link.</p>
+      <ul class="chk"><li>Standard 15%, reduced and truncated VAT rates</li><li>Supplementary duty and AIT lines</li><li>Credit notes (Mushak 6.7) and debit notes (6.8)</li><li>Automatic payment reminders</li></ul></div>
+    <div class="win"><div class="tb"><i></i><i></i><i></i><span>invoices / INV-2026-0913</span></div><div class="bd">
+      <div class="inv">
+        <div class="ih"><div><b style="font-size:22px">Jamuna Tiles & Sanitary</b><br>BIN 00XXXXXXX-0101 · Tejgaon I/A, Dhaka<br><span style="color:#666">Mushak 6.3 · Tax invoice</span></div><div style="text-align:right"><b style="font-size:18px">INV-2026-0913</b><br>14 Dec 2026<br>Due 28 Dec 2026</div></div>
+        <p style="margin-bottom:12px"><b>Bill to:</b> Padma Builders Ltd. · BIN 00XXXXXXX-0302</p>
+        <table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">VAT</th><th class="n">Amount</th></tr>
+          <tr><td>Floor tiles 60×60, matte</td><td class="n">420 sft</td><td class="n">৳95</td><td class="n">15%</td><td class="n">৳39,900</td></tr>
+          <tr><td>Wall tiles 30×60, glossy</td><td class="n">310 sft</td><td class="n">৳82</td><td class="n">15%</td><td class="n">৳25,420</td></tr>
+          <tr><td>Commode set, white</td><td class="n">6</td><td class="n">৳7,800</td><td class="n">15%</td><td class="n">৳46,800</td></tr>
+          <tr><td>Delivery & unloading</td><td class="n">1</td><td class="n">৳2,500</td><td class="n">—</td><td class="n">৳2,500</td></tr></table>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px"><div class="qr"></div>
+          <div style="text-align:right;font-family:Consolas"><div>Subtotal ৳1,14,620</div><div>VAT 15% ৳16,818</div><b style="font-size:24px">Total ৳1,31,438</b></div></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="dv rv">
+    <div class="win"><div class="tb"><i></i><i></i><i></i><span>vat / returns / 2026-11 / mushak-9.1</span></div><div class="bd">
+      <div class="steps91"><span class="d">✓ Sales booked</span><span class="d">✓ Purchases booked</span><span class="d">✓ Adjustments</span><span class="a">Review</span><span>Submit</span></div>
+      <div class="form91">
+        <div class="ln"><span>Note 1</span><span>Taxable supply (standard rate)</span><span>৳64,82,000</span></div>
+        <div class="ln"><span>Note 9</span><span>Output tax (15%)</span><span>৳9,72,300</span></div>
+        <div class="ln"><span>Note 14</span><span>Input tax credit — local purchases</span><span>৳2,11,640</span></div>
+        <div class="ln"><span>Note 15</span><span>Input tax credit — imports</span><span>৳1,12,450</span></div>
+        <div class="ln"><span>Note 24</span><span>VDS deducted by buyers</span><span>৳0</span></div>
+        <div class="ln"><span>Note 26</span><span>Increasing / decreasing adjustment</span><span>৳0</span></div>
+        <div class="ln t"><span>Note 34</span><span><b>Net VAT payable</b></span><span>৳6,48,210</span></div>
+      </div>
+      <div style="display:flex;gap:12px;margin-top:22px"><a class="btn bl" style="flex:1;justify-content:center;padding:14px">Approve & export for e-filing</a><a class="btn bg" style="padding:14px 20px">Download PDF</a></div>
+    </div></div>
+    <div><span class="tagl">vat returns</span><h2>Your monthly return,<br>ready on the 1st.</h2><p class="l">Because every invoice and bill is already tagged, the return is mostly done before the month ends. Hishabi shows each note with the transactions behind it, flags anything unusual and exports a file ready for online filing.</p>
+      <ul class="chk"><li>Line-by-line drill-down to source documents</li><li>Deadline reminders on the 10th and 14th</li><li>Treasury challan tracking</li><li>Multi-BIN support for branches</li></ul></div>
+  </div>
+
+  <div class="dv">
+    <div><span class="tagl">bank reconciliation</span><h2>Reconcile 400 lines<br>before your tea cools.</h2><p class="l">Upload bank statements or connect a feed. Hishabi matches deposits to invoices and withdrawals to bills, including bKash and Nagad settlements, and learns your patterns over time.</p>
+      <ul class="chk"><li>Statement import from all scheduled banks</li><li>MFS settlement matching</li><li>Rules for recurring payments</li><li>Cheque register and PDC tracking</li></ul></div>
+    <div class="win"><div class="tb"><i></i><i></i><i></i><span>bank / current-ac-0042 / december</span></div><div class="bd">
+      <div class="rec">
+        <div class="col"><h6>Bank statement</h6>
+          <div class="it m"><span>BEFTN CR · PADMA BLD</span><b>৳4,82,500</b></div>
+          <div class="it m"><span>MFS SETTLEMENT</span><b>৳38,240</b></div>
+          <div class="it m"><span>CHQ 004471</span><b>−৳1,16,200</b></div>
+          <div class="it u"><span>CHARGES Q4</span><b>−৳1,150</b></div>
+          <div class="it m"><span>NPSB CR · RUPSHA</span><b>৳1,00,000</b></div></div>
+        <div class="mid"><span>⇄</span><span>⇄</span><span>⇄</span><span style="color:#ffb35c">?</span><span>⇄</span></div>
+        <div class="col"><h6>Hishabi</h6>
+          <div class="it m"><span>INV-0912 · Padma Builders</span><b>৳4,82,500</b></div>
+          <div class="it m"><span>bKash sales · 1–7 Dec</span><b>৳38,240</b></div>
+          <div class="it m"><span>BILL-0418 · Port clearing</span><b>−৳1,16,200</b></div>
+          <div class="it u" style="color:#ffb35c"><span>+ Create bank charge entry</span><b></b></div>
+          <div class="it m"><span>INV-0911 · part payment</span><b>৳1,00,000</b></div></div>
+      </div>
+    </div></div>
+  </div>
+</div></section>
+
+<section><div class="w pho">
+  <div class="im" style="background-image:url(img/laptop.jpg)"></div>
+  <div class="q"><span class="tagl">built with accountants</span><h2>Made with the people who file the returns.</h2><p style="font-size:20px;color:#a9b5ad;margin-bottom:20px">Hishabi was designed alongside 40 chartered and cost accountants in Dhaka and Chattogram. Every screen had to pass one test: would they trust it with a client's books?</p><p class="bn lime" style="font-size:22px">"ভ্যাট রিটার্নের রাতগুলো এখন শুধুই স্মৃতি।"</p></div>
+</div></section>
+
+<section><div class="w">
+  <div class="hd2"><div><span class="tagl">how it works</span><h2>From shoebox to<br>clean books in a week.</h2></div><p>Our onboarding team imports your opening balances and past data so you start with a full year of history.</p></div>
+  <div class="hw">
+    <div class="hs"><span class="n">01</span><h3>Create company</h3><p>Add your BIN, TIN, fiscal year and VAT type.</p><code>bin: 00XXXXXXX-0101 ✓</code></div>
+    <div class="hs"><span class="n">02</span><h3>Import data</h3><p>Opening balances, customers, suppliers and items from Excel.</p><code>imported 1,284 rows ✓</code></div>
+    <div class="hs"><span class="n">03</span><h3>Connect banks</h3><p>Upload statements or link feeds. bKash and Nagad too.</p><code>4 accounts synced ✓</code></div>
+    <div class="hs"><span class="n">04</span><h3>Invoice & file</h3><p>Send invoices daily, approve your return monthly.</p><code>mushak 9.1 ready ✓</code></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="hd2"><div><span class="tagl">integrations</span><h2>Connects to your money,<br>wherever it moves.</h2></div><p>Plain connections to the banks, wallets and tools Bangladeshi businesses use every day.</p></div>
+  <div class="ig">
+    <div><em>payments</em><b>bKash</b><small>merchant settlements</small></div>
+    <div><em>payments</em><b>Nagad</b><small>merchant settlements</small></div>
+    <div><em>payments</em><b>Card gateway</b><small>online invoice payment</small></div>
+    <div><em>banking</em><b>Bank statements</b><small>CSV, Excel & PDF</small></div>
+    <div><em>banking</em><b>BEFTN / NPSB</b><small>payment files</small></div>
+    <div><em>tax</em><b>VAT e-filing</b><small>export in filing format</small></div>
+    <div><em>tax</em><b>Treasury challan</b><small>payment tracking</small></div>
+    <div><em>sales</em><b>POS systems</b><small>daily sales sync</small></div>
+    <div><em>sales</em><b>Online store</b><small>orders → invoices</small></div>
+    <div><em>payroll</em><b>HR & payroll</b><small>salary journals</small></div>
+    <div><em>messaging</em><b>SMS & WhatsApp</b><small>invoices & reminders</small></div>
+    <div><em>files</em><b>Excel</b><small>import & export</small></div>
+    <div><em>dev</em><b>REST API</b><small>webhooks included</small></div>
+    <div><em>auth</em><b>Google sign-in</b><small>SSO for teams</small></div>
+    <div><em>storage</em><b>Cloud backup</b><small>daily, encrypted</small></div>
+  </div>
+</div></section>
+
+<section><div class="w mo">
+  <div><span class="tagl">mobile app</span><h2>Your books in<br>your pocket.</h2><p>Check cash, approve bills and photograph receipts from the factory floor or a client's office. The Hishabi app works on any Android or iPhone.</p>
+    <div class="bul"><div><span>01</span>Receipt capture with auto-read</div><div><span>02</span>Approve bills & payments</div><div><span>03</span>Daily cash position alert</div><div><span>04</span><span class="bn" style="color:#e8efe9;font-family:'Nirmala UI'">বাংলা ও ইংরেজি</span></div></div>
+    <div style="display:flex;gap:14px;margin-top:30px"><a class="btn bg">Play Store</a><a class="btn bg">App Store</a></div></div>
+  <div class="phw">
+    <div class="ph"><div class="s"><small>Cash position · today</small><span class="big">৳84,15,230</span>
+      <div class="card"><b>Current a/c ••0042</b><small>৳61,20,400</small></div>
+      <div class="card"><b>Savings a/c ••1180</b><small>৳19,80,000</small></div>
+      <div class="card"><b>bKash merchant</b><small>৳2,74,830</small></div>
+      <div class="card" style="border-color:#c8f031"><b class="lime">VAT due in 1 day</b><small>৳6,48,210 · Mushak 9.1</small></div></div></div>
+    <div class="ph"><div class="s"><small>New expense</small><span class="big" style="font-size:26px">Scan receipt</span>
+      <div class="cam">[ receipt detected ]</div>
+      <div class="card"><b>Supplier · Karnaphuli Hardware</b><small>Read automatically</small></div>
+      <div class="card"><b>Amount ৳18,400 · VAT ৳2,400</b><small>Input credit eligible ✓</small></div>
+      <a class="btn bl" style="width:100%;justify-content:center;padding:12px;font-size:15px">Save to books</a></div></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="stx">
+    <div><b>4,300+</b><span>businesses keep their books here</span></div>
+    <div><b>৳9,800cr</b><span>invoiced through Hishabi in 2026</span></div>
+    <div><b>61,000</b><span>VAT returns prepared</span></div>
+    <div><b>3 days</b><span>faster month-end close, on average</span></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="hd2"><div><span class="tagl">pricing</span><h2>Simple plans.<br>VAT included, ironically.</h2></div><div style="text-align:right"><p style="margin-bottom:20px">Start free for 21 days on any plan. Switch or cancel any time.</p><div class="tgl"><span>Monthly</span><span class="on">Yearly <em>−20%</em></span></div></div></div>
+  <div class="pp">
+    <div class="pc"><span class="nm">starter</span><h3>Shuru</h3><p class="d">Freelancers and small traders.</p><div class="pr">৳790<small> /month</small></div><p class="y">৳990 billed monthly</p><a class="btn bg">Start free</a><ul><li>1 company, 2 users</li><li>Invoices & expenses</li><li>1 bank account</li><li>Basic reports</li></ul></div>
+    <div class="pc hot"><span class="nm">growth</span><h3>Byabsa</h3><p class="d">VAT-registered SMEs.</p><div class="pr">৳1,990<small> /month</small></div><p class="y">৳2,490 billed monthly</p><a class="btn bl">Start free</a><ul><li>5 users</li><li>Full Mushak suite & 9.1</li><li>Unlimited bank accounts</li><li>TDS / VDS</li><li>Inventory & COGS</li><li>Mobile app</li></ul></div>
+    <div class="pc"><span class="nm">scale</span><h3>Corporate</h3><p class="d">Importers, manufacturers, groups.</p><div class="pr">৳4,990<small> /month</small></div><p class="y">৳6,240 billed monthly</p><a class="btn bg">Start free</a><ul><li>Unlimited users</li><li>Multi-BIN branches</li><li>Import landed cost</li><li>Approval workflows</li><li>API access</li></ul></div>
+    <div class="pc"><span class="nm">partners</span><h3>Accountant</h3><p class="d">Firms managing many clients.</p><div class="pr">৳0<small> /seat</small></div><p class="y">Client plans billed at 25% off</p><a class="btn bg">Join partner program</a><ul><li>Practice dashboard</li><li>Bulk VAT deadlines view</li><li>Client document requests</li><li>Free training & CPD</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="hd2"><div><span class="tagl">compare</span><h2>Hishabi vs. the usual stack.</h2></div><p>Most SMEs we meet use a mix of Excel, an old desktop ledger and a VAT consultant at month end.</p></div>
+  <table class="cm">
+    <tr><th style="width:34%">Task</th><th class="u">Hishabi</th><th>Excel + desktop ledger</th><th>Foreign cloud accounting</th></tr>
+    <tr><td>Mushak 6.3 invoice format</td><td class="u">built in</td><td>manual template</td><td>not supported</td></tr>
+    <tr><td>Monthly VAT return (9.1)</td><td class="u">auto-drafted</td><td>consultant, 2–3 days</td><td>not supported</td></tr>
+    <tr><td>bKash / Nagad reconciliation</td><td class="u">automatic</td><td>by hand</td><td>—</td></tr>
+    <tr><td>Access from phone</td><td class="u">yes</td><td>no</td><td>yes</td></tr>
+    <tr><td>Bangla interface & support</td><td class="u">yes</td><td>—</td><td>no</td></tr>
+    <tr><td>Price, 5 users / month</td><td class="u">৳1,990</td><td>৳0 + consultant fees</td><td>৳6,500+</td></tr>
+  </table>
+</div></section>
+
+<section><div class="w sec">
+  <div><span class="tagl">security</span><h2 style="margin:16px 0 22px">Bank-grade, because<br>it's bank data.</h2><p style="font-size:20px;color:#a9b5ad">Your ledgers are hosted in Bangladesh, encrypted, backed up and locked behind role-based access. Auditors get read-only links that expire.</p>
+    <div class="sl"><div><b>AES-256 at rest</b><span>TLS 1.3 in transit</span></div><div><b>Two-factor login</b><span>OTP on every new device</span></div><div><b>Period locking</b><span>Closed months can't be edited</span></div><div><b>Full audit trail</b><span>Who changed what, and when</span></div></div></div>
+  <div class="term">
+    <span class="g">$</span> <span class="w2">hishabi security --status</span><br>
+    encryption ........... <span class="g">AES-256 / TLS 1.3</span><br>
+    data region .......... <span class="g">Bangladesh (2 sites)</span><br>
+    last backup .......... <span class="g">14 Dec 2026, 03:00 · ok</span><br>
+    2FA enforced ......... <span class="g">12 / 12 users</span><br>
+    locked periods ....... <span class="g">Jul–Oct 2026</span><br>
+    auditor access ....... <span class="g">1 link · expires 31 Dec</span><br>
+    <span class="g">$</span> <span class="w2">_</span>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="hd2"><div><span class="tagl">customers</span><h2>Fewer late nights.<br>Cleaner books.</h2></div><p>Results reported by customers after six months on Hishabi.</p></div>
+  <div class="ss">
+    <div class="sy"><div class="mt"><div><b>−80%</b><span>time on VAT return</span></div><div><b>0</b><span>late filings</span></div></div><p>"Our VAT return used to take my team three days and a consultant. Now I review it on the 2nd and we're done before lunch."</p><div class="who"><span class="av" style="background:#c8f031;color:#0c0f0e">SI</span><div><b>S. Islam</b><small>Finance manager, tiles importer, Tejgaon</small></div></div></div>
+    <div class="sy"><div class="mt"><div><b>62</b><span>clients managed</span></div><div><b>1</b><span>dashboard</span></div></div><p>"I see every client's VAT deadline on one screen. My juniors stopped working Friday nights."</p><div class="who"><span class="av" style="background:#2a3530;color:#c8f031">MH</span><div><b>M. Haque, ACA</b><small>Partner, accounting firm, Motijheel</small></div></div></div>
+    <div class="sy"><div class="mt"><div><b>৳4.2L</b><span>input credit recovered</span></div></div><p class="bn" style="font-size:21px">"আগে অনেক ইনপুট ভ্যাট বাদ পড়ে যেত। হিসাবি সব রসিদ ধরে রাখে, তাই এখন প্রতিটি টাকা ফেরত পাই।"</p><div class="who"><span class="av" style="background:#1f2925;color:#e8efe9">TR</span><div><b>T. Roy</b><small>Owner, packaging factory, Narayanganj</small></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="w fq">
+  <div><span class="tagl">faq</span><h2 style="margin:16px 0 22px;font-size:60px">Questions finance teams ask.</h2><p class="mut" style="font-size:19px">Talk to a VAT specialist: 09XXX-XXXXXX</p></div>
+  <div>
+    <div class="qq"><b>Is Hishabi compliant with the VAT and SD Act 2012?</b><p>Yes. Our forms follow the current Mushak formats and rules, and we update them whenever NBR changes a rate or form.</p></div>
+    <div class="qq"><b>Can I file my return directly from Hishabi?</b><p>Hishabi prepares the full return and exports it in the format used for online filing, so submission takes a few minutes.</p></div>
+    <div class="qq"><b>We already use a POS system. Will it connect?</b></div>
+    <div class="qq"><b>Can my outside accountant access our books?</b></div>
+    <div class="qq"><b>Where is our data stored?</b></div>
+    <div class="qq"><b>Can we move from our old desktop software?</b></div>
+  </div>
+</div></section>
+
+<section class="ct"><div class="w"><div class="bx2">
+  <div><h2>Close this month's books on Hishabi.</h2><p>21 days free, every feature. Our team imports your data for you.</p><p class="bn" style="font-size:26px;font-weight:700;color:#0c0f0e">আজই শুরু করুন — কোনো কার্ড লাগবে না।</p></div>
+  <div class="fm"><b style="font-size:22px;display:block;margin-bottom:18px">Start your free trial</b><div class="i">Company name</div><div class="i">Work email</div><div class="i">Mobile · 01XXX-XXXXXX</div><a class="btn bl">Create my account →</a></div>
+</div></div></section>
+
+<footer><div class="w">
+  <div class="g">
+    <div><div class="logo" style="color:#e8efe9;margin-bottom:18px"><i>৳</i>hishabi</div><p>Accounting & VAT software for Bangladesh.<br>Level 9, House 7, Road 36, Gulshan 2, Dhaka.</p><p style="margin-top:12px">09XXX-XXXXXX · hello@hishabi.com.bd</p></div>
+    <div><h4>product</h4><li>Invoicing</li><li>VAT & Mushak</li><li>Bank feeds</li><li>Reports</li></div>
+    <div><h4>for</h4><li>SMEs</li><li>Importers</li><li>Accountants</li><li>Manufacturers</li></div>
+    <div><h4>resources</h4><li>VAT guide</li><li>Mushak templates</li><li>Webinars</li><li>Changelog</li></div>
+    <div><h4>company</h4><li>About</li><li>Careers</li><li>Security</li><li>Contact</li></div>
+  </div>
+  <div class="fb"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · DPA</span></div>
+</div></footer>
+</body>
+</html>

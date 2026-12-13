@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Turongo Motors - Motorcycles &amp; Scooters</title>
+<style>
+@font-face{font-family:Taka;src:local("Nirmala UI");unicode-range:U+09F3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f6efe2;color:#1a1612;font-family:Taka,Arial,sans-serif;font-size:17px;line-height:1.55}
+.wrap{width:1680px;margin:0 auto}
+.bn{font-family:"Nirmala UI",sans-serif}
+.imp{font-family:Taka,Impact,"Arial Black",sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+.or{color:#ff4f1a}
+.btn{display:inline-flex;align-items:center;gap:10px;height:58px;padding:0 32px;font-family:"Arial Black",Arial;font-size:15px;text-transform:uppercase;letter-spacing:.05em;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.btn-or{background:#ff4f1a;color:#fff}
+.btn-ink{background:#1a1612;color:#fff}
+.btn-cr{background:#f6efe2;color:#1a1612}
+.kick{font-family:"Arial Black",Arial;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:#ff4f1a;display:flex;align-items:center;gap:12px}
+.kick:before{content:"";width:34px;height:4px;background:#ff4f1a;display:block}
+.sec{padding:110px 0}
+.h2{font-size:96px;margin-top:16px}
+.head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:54px}
+.head p{max-width:500px;color:#5f564c;font-size:18px}
+/* nav */
+.top{background:#ff4f1a;color:#fff;font-weight:700;font-size:15px}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:42px}
+.nav{background:#1a1612;color:#fff}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:92px}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .m{width:54px;height:54px;background:#ff4f1a;clip-path:polygon(25% 0,100% 0,75% 100%,0 100%);display:grid;place-items:center;font-family:Impact;font-size:34px;color:#1a1612}
+.logo b{font-family:Impact;font-size:36px;letter-spacing:.04em;line-height:1;display:block}
+.logo small{font-size:12px;letter-spacing:.3em;color:#bfb4a6}
+.nav ul{display:flex;gap:38px;list-style:none;font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.nav ul .on{color:#ff4f1a}
+/* hero */
+.hero{position:relative;height:1090px;background:#1a1612;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,12,.92) 0%,rgba(20,16,12,.6) 45%,rgba(20,16,12,0) 75%)}
+.hero .wrap{position:relative;padding-top:120px}
+.hero h1{font-size:176px}
+.hero h1 span{color:#ff4f1a}
+.hero p{font-size:22px;max-width:640px;color:#e6ddd0;margin:28px 0 12px}
+.hero .bn{font-size:24px;color:#fff;margin-bottom:36px}
+.hero .ribbon{position:absolute;right:-60px;top:70px;background:#ff4f1a;color:#fff;transform:rotate(8deg);padding:16px 120px;font-family:Impact;font-size:30px;letter-spacing:.04em}
+/* finder */
+.finder{position:relative;z-index:3;margin-top:-110px;background:#fff;display:grid;grid-template-columns:repeat(4,1fr) 260px;box-shadow:0 20px 50px rgba(0,0,0,.15)}
+.finder .f{padding:28px 30px;border-right:1px solid #eadfce}
+.finder label{display:block;font-family:"Arial Black";font-size:12px;letter-spacing:.16em;color:#9c8f80;text-transform:uppercase}
+.finder div div{font-size:22px;font-weight:700;margin-top:6px;display:flex;justify-content:space-between}
+.finder div div:after{content:"\25BC";font-size:12px;color:#ff4f1a;margin-top:8px}
+.finder .go{background:#ff4f1a;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Impact;font-size:34px;letter-spacing:.04em}
+/* category */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:3px solid #1a1612}
+.cat{padding:36px 30px;border-right:3px solid #1a1612;position:relative;min-height:240px}
+.cat:last-child{border-right:0}
+.cat b{font-family:Impact;font-size:44px;text-transform:uppercase;display:block;line-height:1}
+.cat span{color:#5f564c;display:block;margin-top:10px}
+.cat i{position:absolute;right:26px;bottom:22px;font-style:normal;font-family:Impact;font-size:72px;color:#eadfce;line-height:1}
+.cat.on{background:#1a1612;color:#fff}
+.cat.on span{color:#bfb4a6}.cat.on i{color:#ff4f1a}
+/* inventory */
+.bikes{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.bike{background:#fff;position:relative}
+.bike .ph{height:300px;overflow:hidden;position:relative;background:#ddd}
+.bike .ph img{width:100%;height:100%;object-fit:cover}
+.bike .st{position:absolute;left:0;top:18px;background:#ff4f1a;color:#fff;font-family:"Arial Black";font-size:12px;letter-spacing:.1em;padding:6px 14px;text-transform:uppercase}
+.bike .st.used{background:#1a1612}
+.bike .b{padding:22px 24px 24px}
+.bike h3{font-family:Impact;font-size:34px;font-weight:400;text-transform:uppercase;line-height:1}
+.bike .t{color:#8a7e70;font-size:14px;margin-top:4px}
+.bike .sp{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0;border-top:2px solid #1a1612;border-bottom:2px solid #1a1612}
+.bike .sp div{padding:10px 0;text-align:center;border-right:1px solid #eadfce}
+.bike .sp div:last-child{border-right:0}
+.bike .sp small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#9c8f80}
+.bike .sp b{font-size:15px}
+.bike .pr{display:flex;justify-content:space-between;align-items:center}
+.bike .pr b{font-family:Impact;font-size:34px;font-weight:400;color:#1a1612}
+.bike .pr small{display:block;font-size:13px;color:#8a7e70}
+.bike .pr span{width:50px;height:50px;background:#1a1612;color:#ff4f1a;display:grid;place-items:center;font-size:22px;font-weight:700}
+/* spotlight */
+.spot{background:#1a1612;color:#fff}
+.spot-g{display:grid;grid-template-columns:900px 1fr;gap:70px;align-items:start}
+.spot .pic{position:relative;height:640px}
+.spot .pic img{width:100%;height:100%;object-fit:cover}
+.spot .pic .cc{position:absolute;left:-30px;bottom:40px;background:#ff4f1a;padding:20px 34px;font-family:Impact;font-size:64px;line-height:1}
+.spot .pic .cc small{display:block;font-family:Arial;font-size:14px;letter-spacing:.2em}
+.spot h2{font-size:84px}
+.spot .price{display:flex;gap:40px;margin:26px 0;padding:20px 0;border-top:1px solid #3b332b;border-bottom:1px solid #3b332b}
+.spot .price b{font-family:Impact;font-size:54px;font-weight:400;color:#ff4f1a;line-height:1}
+.spot .price small{display:block;color:#bfb4a6;font-size:14px;text-transform:uppercase;letter-spacing:.12em;margin-bottom:6px}
+table.tb{width:100%;border-collapse:collapse;font-size:16px}
+table.tb td{padding:12px 0;border-bottom:1px solid #3b332b}
+table.tb td:first-child{color:#bfb4a6;width:50%}
+table.tb td:last-child{text-align:right;font-weight:700}
+.colors{display:flex;gap:12px;margin:26px 0}
+.colors i{width:40px;height:40px;border-radius:50%;display:block;border:3px solid #1a1612;outline:2px solid #3b332b}
+.colors i.on{outline-color:#ff4f1a}
+/* emi */
+.emi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;background:#fff;border:3px solid #1a1612}
+.emi>div{padding:50px}
+.emi>div+div{border-left:3px solid #1a1612}
+.pill-row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 30px}
+.pill-row span{border:2px solid #1a1612;padding:8px 18px;font-weight:700}
+.pill-row span.on{background:#1a1612;color:#fff}
+.lbl{font-family:"Arial Black";font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#9c8f80}
+.bigval{font-family:Impact;font-size:52px;line-height:1;margin-top:6px}
+.rng{height:8px;background:#eadfce;margin:18px 0 6px;position:relative}
+.rng i{position:absolute;left:0;top:0;bottom:0;background:#ff4f1a}
+.rng u{position:absolute;top:50%;width:26px;height:26px;background:#1a1612;transform:translate(-50%,-50%) rotate(45deg)}
+.emi .res{background:#ff4f1a;color:#fff}
+.emi .res .bigval{font-size:110px}
+.emi .res table{width:100%;border-collapse:collapse;margin:26px 0}
+.emi .res td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.emi .res td:last-child{text-align:right;font-weight:700}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.cards div{border:2px solid #1a1612;padding:14px;font-size:14px}
+.cards b{display:block;font-family:Impact;font-size:24px;font-weight:400}
+/* exchange */
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.ex-pic{position:relative;height:640px}
+.ex-pic img{width:100%;height:100%;object-fit:cover}
+.ex-pic .tag{position:absolute;right:-24px;top:40px;background:#1a1612;color:#fff;padding:24px 30px}
+.ex-pic .tag b{font-family:Impact;font-size:52px;font-weight:400;color:#ff4f1a;display:block;line-height:1}
+.fm{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.ip{background:#fff;border-bottom:3px solid #1a1612;padding:14px 18px}
+.ip label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9c8f80;font-weight:700}
+.ip div{font-size:18px;font-weight:700;margin-top:2px}
+.ip.w{grid-column:1/-1}
+/* service */
+.svc{background:#1a1612;color:#fff}
+.svc .head p{color:#bfb4a6}
+.pk{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.p{border:2px solid #3b332b;padding:36px 32px;position:relative}
+.p.hot{background:#ff4f1a;border-color:#ff4f1a}
+.p .nm{font-family:Impact;font-size:40px;text-transform:uppercase;line-height:1}
+.p .for{color:#bfb4a6;margin:6px 0 22px;font-size:15px}
+.p.hot .for{color:#ffe2d6}
+.p .amt{font-family:Impact;font-size:70px;line-height:1}
+.p .amt small{font-family:Arial;font-size:16px;color:#bfb4a6}
+.p.hot .amt small{color:#ffe2d6}
+.p ul{list-style:none;margin:24px 0 30px;font-size:16px}
+.p li{padding:9px 0;border-top:1px solid #3b332b;display:flex;gap:10px}
+.p.hot li{border-color:rgba(255,255,255,.35)}
+.p li:before{content:"\2713";color:#ff4f1a;font-weight:700}
+.p.hot li:before{color:#1a1612}
+.p .flag{position:absolute;top:-16px;right:24px;background:#f6efe2;color:#1a1612;font-family:"Arial Black";font-size:12px;letter-spacing:.12em;padding:6px 12px}
+.free{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #3b332b}
+.free div{padding:24px 0}
+.free b{font-family:Impact;font-size:34px;font-weight:400;color:#ff4f1a;display:block}
+.free span{color:#bfb4a6}
+/* booking */
+.book{display:grid;grid-template-columns:1.15fr .85fr;gap:0;background:#fff}
+.book .l{padding:60px}
+.book .r{position:relative}
+.book .r img{width:100%;height:100%;object-fit:cover}
+.book .r .over{position:absolute;inset:auto 0 0 0;background:#1a1612;color:#fff;padding:34px 40px}
+.tabs{display:flex;margin:24px 0 30px;border:3px solid #1a1612}
+.tabs span{flex:1;text-align:center;padding:14px;font-family:"Arial Black";font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.tabs .on{background:#1a1612;color:#fff}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:12px 0 22px}
+.days div{border:2px solid #eadfce;text-align:center;padding:10px 0}
+.days small{display:block;font-size:12px;color:#9c8f80;text-transform:uppercase}
+.days b{font-family:Impact;font-size:28px;font-weight:400}
+.days .on{background:#ff4f1a;border-color:#ff4f1a;color:#fff}.days .on small{color:#fff}
+/* why */
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.wy{background:#fff;padding:36px 30px;border-top:8px solid #ff4f1a}
+.wy .n{font-family:Impact;font-size:66px;line-height:1}
+.wy b{display:block;font-family:"Arial Black";font-size:19px;margin:14px 0 8px;text-transform:uppercase}
+.wy p{color:#5f564c}
+/* test ride */
+.tr{position:relative;height:620px;color:#fff;overflow:hidden;background:#1a1612}
+.tr img{position:absolute;left:0;top:0;width:1250px;height:100%;object-fit:cover;object-position:60% 70%}
+.tr .shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(20,16,12,1) 0%,rgba(20,16,12,1) 36%,rgba(20,16,12,0) 58%)}
+.tr .wrap{position:relative;display:flex;justify-content:flex-end;padding-top:80px}
+.tr .box{width:720px}
+.tr .fm .ip{background:rgba(255,255,255,.08);border-color:#ff4f1a}
+.tr .fm .ip label{color:#bfb4a6}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.rv{background:#fff;padding:40px;position:relative}
+.rv:before{content:"\201C";font-family:Impact;font-size:140px;line-height:.8;color:#ff4f1a;display:block;height:70px}
+.rv p{font-size:20px}
+.rv .who{display:flex;gap:14px;align-items:center;margin-top:28px;padding-top:22px;border-top:2px solid #1a1612}
+.av{width:56px;height:56px;background:#1a1612;color:#ff4f1a;display:grid;place-items:center;font-family:Impact;font-size:24px;clip-path:polygon(20% 0,100% 0,80% 100%,0 100%);flex:none}
+.rv .who small{display:block;color:#8a7e70}
+/* showrooms */
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:3px solid #1a1612}
+.sr>div{padding:34px 30px;border-right:3px solid #1a1612;background:#fff}
+.sr>div:last-child{border-right:0}
+.sr h3{font-family:Impact;font-size:38px;font-weight:400;text-transform:uppercase}
+.sr p{color:#5f564c;margin:8px 0 18px}
+.sr .ln{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid #eadfce;font-size:15px}
+.sr .ln b{font-weight:700}
+.sr .ty{display:inline-block;background:#ff4f1a;color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;padding:4px 10px;text-transform:uppercase;margin-bottom:14px}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;gap:0 60px}
+.qq{padding:26px 0;border-top:3px solid #1a1612}
+.qq b{font-family:"Arial Black";font-size:19px;display:flex;justify-content:space-between;gap:20px}
+.qq b:after{content:"+";color:#ff4f1a;font-size:26px;line-height:.9}
+.qq p{color:#5f564c;margin-top:10px}
+/* footer */
+footer{background:#1a1612;color:#bfb4a6;padding:90px 0 0}
+.fbig{font-family:Impact;font-size:200px;line-height:.85;color:#ff4f1a;text-transform:uppercase;letter-spacing:.01em}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1.2fr;gap:50px;margin-top:70px}
+footer h4{color:#fff;font-family:"Arial Black";font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+footer ul{list-style:none;line-height:2.1}
+.copy{border-top:1px solid #3b332b;margin-top:70px;padding:28px 0;display:flex;justify-content:space-between;font-size:15px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>0% EMI up to 12 months on selected bikes · Free helmet with every new bike</span><span class="bn">শীতের অফার চলছে — ৩১ ডিসেম্বর পর্যন্ত</span><span>Hotline 09XXX-XXXXXX</span></div></div>
+<div class="nav"><div class="wrap">
+  <div class="logo"><div class="m">T</div><div><b>TURONGO</b><small>MOTORS · BIKES &amp; SCOOTERS</small></div></div>
+  <ul><li class="on">New bikes</li><li>Used bikes</li><li>Scooters</li><li>EMI</li><li>Exchange</li><li>Service</li><li>Showrooms</li></ul>
+  <a class="btn btn-or">Book a test ride</a>
+</div></div>
+
+<section class="hero">
+  <img src="img/hero.jpg" alt="">
+  <div class="shade"></div>
+  <div class="ribbon">NEW 2027 STOCK IN</div>
+  <div class="wrap">
+    <div class="kick">Motorcycles · Scooters · Since 2009</div>
+    <h1 class="imp" style="margin-top:22px">Ride<br>more,<br><span>pay less.</span></h1>
+    <p>New and certified used bikes from 100cc commuters to 400cc tourers. Easy EMI, fair exchange prices, and a service bay you can trust.</p>
+    <p class="bn">অফিস, ডেলিভারি বা লং রাইড — আপনার বাইক এখানে।</p>
+    <div style="display:flex;gap:16px"><a class="btn btn-or">Find my bike</a><a class="btn btn-cr">Exchange my old bike</a></div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="finder">
+    <div class="f"><label>Budget</label><div>৳ 1.5 – 3 lakh</div></div>
+    <div class="f"><label>Type</label><div>Commuter / Sport</div></div>
+    <div class="f"><label>Engine</label><div>125 – 165 cc</div></div>
+    <div class="f"><label>Year (used)</label><div>2022 or newer</div></div>
+    <div class="go">SEARCH &rarr;</div>
+  </div>
+</div>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Shop by style</div><h2 class="imp h2">Pick your ride</h2></div><p>Over 180 bikes and scooters across 4 showrooms. Filter by what you ride every day.</p></div>
+  <div class="cats">
+    <div class="cat"><b>Commuter</b><span>100–125cc · 55–70 km/l</span><i>62</i></div>
+    <div class="cat on"><b>Sport</b><span>150–165cc · fairing &amp; ABS</span><i>38</i></div>
+    <div class="cat"><b>Scooter</b><span>110–160cc · auto gear</span><i>41</i></div>
+    <div class="cat"><b>Classic</b><span>250–350cc · retro styling</span><i>17</i></div>
+    <div class="cat"><b>Electric</b><span>Up to 90 km per charge</span><i>22</i></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kick">In stock now</div><h2 class="imp h2">New &amp; certified used</h2></div><p>All prices include registration support. Used bikes come with a 120-point check and 3-month engine warranty.</p></div>
+  <div class="bikes" id="bikes"></div>
+  <div style="text-align:center;margin-top:50px"><a class="btn btn-ink">View all 180 bikes</a></div>
+</div></section>
+
+<section class="sec spot"><div class="wrap spot-g">
+  <div class="pic"><img src="img/sport.jpg" alt="" style="object-position:50% 60%"><div class="cc"><small>ENGINE</small>165 CC</div></div>
+  <div>
+    <div class="kick">Bike of the month</div>
+    <h2 class="imp" style="margin-top:16px">Ronak RS 165<br><span class="or">Dual ABS</span></h2>
+    <div class="price"><div><small>Cash price</small><b>৳ 3,49,000</b></div><div><small>EMI from</small><b style="color:#fff">৳ 9,700/mo</b></div></div>
+    <table class="tb">
+      <tr><td>Engine</td><td>165cc, single cylinder, liquid cooled</td></tr>
+      <tr><td>Power / Torque</td><td>19.5 PS / 14.6 Nm</td></tr>
+      <tr><td>Gearbox</td><td>6-speed with slipper clutch</td></tr>
+      <tr><td>Mileage (claimed)</td><td>42 km/l</td></tr>
+      <tr><td>Brakes</td><td>Disc front &amp; rear, dual-channel ABS</td></tr>
+      <tr><td>Fuel tank</td><td>13 litres</td></tr>
+      <tr><td>Weight</td><td>142 kg</td></tr>
+      <tr><td>Warranty</td><td>2 years or 30,000 km</td></tr>
+    </table>
+    <div class="colors"><i class="on" style="background:#e9e9e4"></i><i style="background:#ff4f1a"></i><i style="background:#1d1d1d"></i><i style="background:#2a4a7a"></i></div>
+    <div style="display:flex;gap:16px"><a class="btn btn-or">Book a test ride</a><a class="btn btn-cr">Compare</a></div>
+  </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">EMI calculator</div><h2 class="imp h2">Own it from ৳ 5,900/month</h2></div><p class="bn" style="font-size:20px;color:#1a1612">ক্রেডিট কার্ডে ০% ইএমআই, ব্যাংক লোন ও নিজস্ব কিস্তি — তিনভাবেই কেনা যায়।</p></div>
+  <div class="emi">
+    <div>
+      <div class="lbl">Bike price</div><div class="bigval">৳ 3,49,000</div>
+      <div class="rng"><i style="width:55%"></i><u style="left:55%"></u></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#9c8f80"><span>৳ 80k</span><span>৳ 6 lakh</span></div>
+      <div class="lbl" style="margin-top:34px">Down payment</div><div class="bigval">৳ 70,000</div>
+      <div class="rng"><i style="width:20%"></i><u style="left:20%"></u></div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;color:#9c8f80"><span>20%</span><span>60%</span></div>
+    </div>
+    <div>
+      <div class="lbl">Pay with</div>
+      <div class="pill-row"><span class="on">Credit card 0%</span><span>Bank loan</span><span>In-house kisti</span></div>
+      <div class="lbl">Tenure</div>
+      <div class="pill-row"><span>3 mo</span><span>6 mo</span><span>9 mo</span><span class="on">12 mo</span><span>18 mo</span><span>24 mo</span></div>
+      <div class="lbl">Cards with 0% EMI</div>
+      <div class="cards"><div><b>22 banks</b>Visa / Mastercard</div><div><b>Up to 12 mo</b>No extra charge</div><div><b>18–36 mo</b>Bank loan, 9–12%</div><div><b>Kisti</b>NID + 2 guarantors</div></div>
+    </div>
+    <div class="res">
+      <div class="lbl" style="color:#ffe2d6">Your monthly payment</div>
+      <div class="bigval">৳ 23,250</div>
+      <div>for 12 months · 0% interest</div>
+      <table><tr><td>Financed amount</td><td>৳ 2,79,000</td></tr><tr><td>Interest</td><td>৳ 0</td></tr><tr><td>Bank processing</td><td>As per bank</td></tr><tr><td>Total payable</td><td>৳ 3,49,000</td></tr></table>
+      <a class="btn btn-ink">Apply for EMI</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap ex">
+  <div class="ex-pic"><img src="img/garage.jpg" alt="" style="object-position:50% 50%"><div class="tag"><small style="letter-spacing:.14em">EXCHANGE BONUS</small><b>+ ৳ 8,000</b>on top of valuation</div></div>
+  <div>
+    <div class="kick">Exchange / Sell</div>
+    <h2 class="imp h2">Old bike in.<br>New bike out.</h2>
+    <p style="color:#5f564c;font-size:19px;margin-top:20px">Bring your current bike to any showroom. Our technician checks it in 30 minutes and gives a written price. Use it as down payment or take cash.</p>
+    <p class="bn" style="font-size:20px;margin-top:10px">কাগজ হারিয়ে গেলেও সমস্যা নেই — আমরা সাহায্য করব।</p>
+    <div class="fm">
+      <div class="ip"><label>Bike type</label><div>Commuter 150cc</div></div>
+      <div class="ip"><label>Model year</label><div>2020</div></div>
+      <div class="ip"><label>Odometer</label><div>34,500 km</div></div>
+      <div class="ip"><label>Papers</label><div>Reg. card + tax token</div></div>
+      <div class="ip"><label>Your name</label><div>Arif M.</div></div>
+      <div class="ip"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+      <div class="ip w"><label>I want</label><div>Exchange for a new 165cc sport bike</div></div>
+    </div>
+    <a class="btn btn-ink" style="margin-top:28px">Get exchange price</a>
+  </div>
+</div></section>
+
+<section class="sec svc"><div class="wrap">
+  <div class="head"><div><div class="kick">Service centre</div><h2 class="imp h2">Service packages</h2></div><p>Certified mechanics, genuine parts and a written job card. Most services done while you wait with tea.</p></div>
+  <div class="pk">
+    <div class="p"><div class="nm">Quick Check</div><div class="for">Any bike · 30 minutes</div><div class="amt">৳ 450</div><ul><li>Chain clean &amp; lube</li><li>Brake &amp; tyre check</li><li>Air pressure</li><li>Light &amp; horn test</li></ul><a class="btn btn-cr">Book</a></div>
+    <div class="p hot"><span class="flag">MOST BOOKED</span><div class="nm">Regular Service</div><div class="for">Up to 165cc · 1.5 hours</div><div class="amt">৳ 1,250 <small>+ parts</small></div><ul><li>Engine oil change</li><li>Air &amp; oil filter clean</li><li>Carburettor / FI tune</li><li>Clutch &amp; brake adjust</li><li>Free wash</li></ul><a class="btn btn-ink">Book</a></div>
+    <div class="p"><div class="nm">Full Service</div><div class="for">Up to 165cc · 4 hours</div><div class="amt">৳ 2,800 <small>+ parts</small></div><ul><li>Everything in Regular</li><li>Valve clearance</li><li>Fork oil change</li><li>Wheel bearing check</li><li>Engine diagnostic scan</li></ul><a class="btn btn-cr">Book</a></div>
+    <div class="p"><div class="nm">Big Bike Care</div><div class="for">250–400cc · 5 hours</div><div class="amt">৳ 4,900 <small>+ parts</small></div><ul><li>Synthetic oil change</li><li>Coolant top-up</li><li>Spark plug change</li><li>ABS sensor check</li><li>Pickup &amp; drop in Dhaka</li></ul><a class="btn btn-cr">Book</a></div>
+  </div>
+  <div class="free"><div><b>4 free services</b><span>with every new bike</span></div><div><b>৳ 150</b><span>bike wash, any day</span></div><div><b>৳ 600</b><span>home pickup inside Dhaka</span></div><div><b>Same day</b><span>for 9 out of 10 jobs</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap book">
+  <div class="l">
+    <div class="kick">Book a service</div>
+    <h2 class="imp h2" style="font-size:80px">Reserve your slot</h2>
+    <div class="tabs"><span class="on">At showroom</span><span>Home pickup</span><span>Emergency</span></div>
+    <div class="fm" style="margin-top:0">
+      <div class="ip"><label>Bike</label><div>Scooter 125cc · 2023</div></div>
+      <div class="ip"><label>Package</label><div>Regular Service · ৳ 1,250</div></div>
+      <div class="ip"><label>Showroom</label><div>Mirpur 10</div></div>
+      <div class="ip"><label>Reg. number</label><div>Dhaka Metro-HA 12-XXXX</div></div>
+    </div>
+    <div class="lbl" style="margin-top:26px">Choose a day</div>
+    <div class="days"><div><small>Tue</small><b>15</b></div><div class="on"><small>Wed</small><b>16</b></div><div><small>Thu</small><b>17</b></div><div><small>Sat</small><b>19</b></div><div><small>Sun</small><b>20</b></div><div><small>Mon</small><b>21</b></div></div>
+    <div class="fm" style="margin-top:0">
+      <div class="ip"><label>Time</label><div>11:00 am</div></div>
+      <div class="ip"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+      <div class="ip w"><label>Problem (optional)</label><div>Front brake makes noise, self-start slow in the morning</div></div>
+    </div>
+    <a class="btn btn-or" style="margin-top:28px">Confirm booking</a>
+  </div>
+  <div class="r"><img src="img/detail.jpg" alt=""><div class="over"><div class="kick">Live job tracking</div><p style="margin-top:10px;font-size:19px">Get SMS updates when your bike is checked, repaired and ready. Pay by bKash, card or cash.</p><p class="bn" style="margin-top:8px;color:#bfb4a6">সার্ভিস শেষে বিল ও জব কার্ড এসএমএস-এ পাবেন।</p></div></div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kick">Why Turongo</div><h2 class="imp h2">Riders trust us</h2></div><p>Fifteen years selling bikes in Dhaka and Chattogram. Here is what we promise every buyer.</p></div>
+  <div class="why">
+    <div class="wy"><div class="n">01</div><b>Fixed prices</b><p>Same price online and in showroom. No bargaining needed.</p></div>
+    <div class="wy"><div class="n">02</div><b>Papers in 7 days</b><p>Registration, number plate and tax token done for you.</p></div>
+    <div class="wy"><div class="n">03</div><b>Checked used bikes</b><p>120-point check, clear papers and a 3-month engine warranty.</p></div>
+    <div class="wy"><div class="n">04</div><b>Genuine parts</b><p>Original spare parts with bill. We show you the old parts too.</p></div>
+  </div>
+</div></section>
+
+<section class="tr">
+  <img src="img/scrambler.jpg" alt="">
+  <div class="shade"></div>
+  <div class="wrap"><div class="box">
+    <div class="kick">Test ride</div>
+    <h2 class="imp" style="font-size:96px;margin-top:14px">Try before<br>you buy</h2>
+    <p style="font-size:19px;color:#e6ddd0;margin-top:16px">15-minute ride on our practice track. Helmet and gloves provided. Bring your licence.</p>
+    <div class="fm">
+      <div class="ip"><label>Bike</label><div>Kestrel 250 Scrambler</div></div>
+      <div class="ip"><label>Showroom &amp; day</label><div>Mirpur · Sat 19 Dec</div></div>
+      <div class="ip"><label>Name</label><div>Tanvir A.</div></div>
+      <div class="ip"><label>Mobile</label><div>01XXX-XXXXXX</div></div>
+    </div>
+    <a class="btn btn-or" style="margin-top:24px">Book test ride</a>
+  </div></div>
+</section>
+
+<section class="sec"><div class="wrap">
+  <div class="head"><div><div class="kick">Reviews</div><h2 class="imp h2">From our riders</h2></div><p>4.7 out of 5 from 2,300+ buyers and service customers.</p></div>
+  <div class="revs">
+    <div class="rv"><p>I exchanged my old 100cc and paid the rest in 12-month card EMI. Whole thing took one evening.</p><div class="who"><div class="av">RK</div><div><b>R. Karim</b><small>Food delivery rider · Mirpur</small></div></div></div>
+    <div class="rv"><p class="bn">সার্ভিসের সময় পুরোনো পার্টস দেখিয়ে দেয়, বিলও পরিষ্কার। তাই এখানেই আসি।</p><div class="who"><div class="av">FS</div><div><b>F. Sultana</b><small>Scooter owner · Dhanmondi</small></div></div></div>
+    <div class="rv"><p>Bought a used 250cc with 9,000 km. Papers were clean and they fixed a small leak for free in the first month.</p><div class="who"><div class="av">NI</div><div><b>N. Islam</b><small>Weekend tourer · Chattogram</small></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kick">Showrooms</div><h2 class="imp h2">Find us</h2></div><p>Every showroom has a service bay. Open 7 days, 10am to 9pm.</p></div>
+  <div class="sr">
+    <div><span class="ty">Flagship + Service</span><h3>Mirpur 10</h3><p>Begum Rokeya Sarani, Mirpur, Dhaka 1216</p><div class="ln"><span>Bikes</span><b>64</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div>
+    <div><span class="ty">Showroom + Service</span><h3>Moghbazar</h3><p>Outer Circular Road, Moghbazar, Dhaka 1217</p><div class="ln"><span>Bikes</span><b>48</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div>
+    <div><span class="ty">Used bikes hub</span><h3>Jatrabari</h3><p>Dhaka–Chattogram Hwy, Jatrabari, Dhaka</p><div class="ln"><span>Bikes</span><b>39</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div>
+    <div><span class="ty">Showroom + Service</span><h3>GEC, Ctg</h3><p>CDA Avenue, GEC Circle, Chattogram</p><div class="ln"><span>Bikes</span><b>31</b></div><div class="ln"><span>Phone</span><b>09XXX-XXXXXX</b></div></div>
+  </div>
+</div></section>
+
+<section class="sec" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><div class="kick">FAQ</div><h2 class="imp h2">Good to know</h2></div><p class="bn" style="font-size:20px;color:#1a1612">আরও প্রশ্ন? হটলাইনে কল করুন।</p></div>
+  <div class="fq">
+    <div class="qq"><b>How long does registration take?</b><p>Usually 5–7 working days. You can ride with a temporary paper from day one.</p></div>
+    <div class="qq"><b>Can I buy on EMI without a credit card?</b><p>Yes. Choose a bank loan (18–36 months) or our in-house kisti with NID and two guarantors.</p></div>
+    <div class="qq"><b>Do used bikes have a warranty?</b></div>
+    <div class="qq"><b>What do I need for a test ride?</b></div>
+    <div class="qq"><b>Do you service bikes bought elsewhere?</b></div>
+    <div class="qq"><b>Can I get the bike delivered home?</b></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="fbig">Turongo</div>
+  <div class="fcols">
+    <div><p>New and certified used motorcycles and scooters, easy EMI, exchange and service under one roof.</p><p class="bn" style="margin-top:10px;color:#fff">নিরাপদে চালান, হেলমেট পরুন।</p></div>
+    <div><h4>Bikes</h4><ul><li>Commuter</li><li>Sport</li><li>Scooter</li><li>Classic</li><li>Electric</li></ul></div>
+    <div><h4>Buy &amp; sell</h4><ul><li>EMI</li><li>Exchange</li><li>Sell your bike</li><li>Used bikes</li></ul></div>
+    <div><h4>Service</h4><ul><li>Packages</li><li>Book a slot</li><li>Home pickup</li><li>Genuine parts</li></ul></div>
+    <div><h4>Contact</h4><ul><li>09XXX-XXXXXX</li><li>hello@turongo.com.bd</li><li>Open 7 days, 10am–9pm</li></ul></div>
+  </div>
+  <div class="copy"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Warranty</span></div>
+</div></footer>
+
+<script>
+const B=[
+["sport.jpg","New","Ronak RS 165","Sport · Dual ABS","2026","0 km","42 km/l","165cc","৳ 3,49,000","৳ 9,700","50% 60%"],
+["scrambler.jpg","New","Kestrel 250","Scrambler · Retro","2026","0 km","32 km/l","250cc","৳ 5,85,000","৳ 16,200","50% 60%"],
+["classic.jpg","Used","Old Raja 350","Classic · Kick + self","2021","12,400 km","35 km/l","350cc","৳ 3,10,000","৳ 8,600","50% 65%"],
+["maxi.jpg","Used","Pathik 160 Max","Maxi scooter","2022","18,900 km","40 km/l","160cc","৳ 2,15,000","৳ 6,000","40% 70%"],
+["scootred.jpg","New","Chhoto 125 Deluxe","Scooter · Top box","2026","0 km","50 km/l","125cc","৳ 2,28,000","৳ 6,300","50% 55%"],
+["scoot2.jpg","New","Lira 110 Classic","Scooter · Retro","2026","0 km","55 km/l","110cc","৳ 1,96,000","৳ 5,900","50% 70%"],
+["scootw.jpg","Used","Lira 150 Sport","Scooter · ABS","2023","7,800 km","45 km/l","150cc","৳ 2,40,000","৳ 6,700","40% 60%"],
+["adv.jpg","Used","Dhulo 400 ADV","Adventure tourer","2022","21,300 km","28 km/l","400cc","৳ 7,90,000","৳ 21,900","50% 55%"]];
+document.getElementById('bikes').innerHTML=B.map(b=>`<div class="bike"><div class="ph"><img src="img/${b[0]}" style="object-position:${b[10]}"><span class="st ${b[1]=='Used'?'used':''}">${b[1]=='Used'?'Certified used':'Brand new'}</span></div><div class="b"><h3>${b[2]}</h3><div class="t">${b[3]}</div><div class="sp"><div><small>Year</small><b>${b[4]}</b></div><div><small>Run</small><b>${b[5]}</b></div><div><small>Mileage</small><b>${b[6]}</b></div><div><small>Engine</small><b>${b[7]}</b></div></div><div class="pr"><div><b>${b[8]}</b><small>EMI from ${b[9]}/mo</small></div><span>&rarr;</span></div></div></div>`).join('');
+</script>
+</body>
+</html>

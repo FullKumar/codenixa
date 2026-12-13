@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kormojog — HR & Payroll for Bangladesh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;background:#f3f1ec;color:#111;font-family:"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.55}
+.bn{font-family:"Nirmala UI",sans-serif}
+.w{width:1680px;margin:0 auto}
+h1,h2,h3,.dsp{font-family:Bahnschrift,"Segoe UI",sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1}
+.red{color:#ff4a1c}
+.lab{font-family:Bahnschrift;font-size:15px;letter-spacing:.16em;text-transform:uppercase;display:flex;gap:18px;align-items:center}
+.lab b{color:#ff4a1c;font-weight:600}
+.lab:after{content:"";flex:1;height:1px;background:#111}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:Bahnschrift;font-size:19px;padding:20px 32px;letter-spacing:.02em}
+.bk{background:#111;color:#fff}.rd{background:#ff4a1c;color:#fff}.ol{border:1.5px solid #111}
+section{padding:80px 0;border-top:1px solid #111}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin:30px 0 50px;align-items:end}
+.sh h2{font-size:78px}
+.sh p{font-size:21px;color:#4a4a45;max-width:640px}
+
+nav{border-bottom:1px solid #111}
+nav .w{display:flex;align-items:center;height:96px}
+.logo{font-family:Bahnschrift;font-size:32px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.logo i{width:38px;height:38px;background:#ff4a1c;display:block;position:relative}
+.logo i:after{content:"";position:absolute;inset:10px;background:#f3f1ec;border-radius:50%}
+nav ul{display:flex;list-style:none;gap:44px;margin-left:90px;font-size:17px}
+nav .r{margin-left:auto;display:flex;gap:28px;align-items:center;font-size:17px}
+nav .btn{padding:14px 24px;font-size:17px}
+
+.hero{padding:80px 0 0;border:0}
+.hero .tp{display:grid;grid-template-columns:1.35fr 1fr;gap:80px;align-items:end;margin-bottom:70px}
+.hero h1{font-size:150px;letter-spacing:-.045em;line-height:.92}
+.hero .rt p{font-size:22px;color:#3a3a36;margin-bottom:16px}
+.hero .rt .bn{font-size:22px;color:#ff4a1c;margin-bottom:34px}
+.hero .rt .ctas{display:flex;gap:14px}
+.meta{display:flex;gap:40px;margin-top:28px;font-size:15px;color:#555}
+.meta b{color:#111;font-family:Bahnschrift;font-size:20px;display:block}
+
+/* app frame */
+.frame{background:#111;padding:14px;position:relative}
+.ui{background:#fff;display:grid;grid-template-columns:230px 1fr;font-size:14px;color:#222}
+.ui .sd{background:#fafaf7;border-right:1px solid #e6e4dd;padding:24px 18px}
+.ui .sd .lg{font-family:Bahnschrift;font-weight:700;font-size:20px;margin-bottom:28px;display:flex;gap:8px;align-items:center}
+.ui .sd .lg i{width:20px;height:20px;background:#ff4a1c;display:block}
+.ui .sd div.n{padding:10px 12px;margin-bottom:2px;color:#555}
+.ui .sd div.on{background:#111;color:#fff}
+.ui .sd small{display:block;margin:20px 12px 8px;color:#999;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.ui .mn{padding:28px 32px}
+.ui .mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.ui .mh b{font-family:Bahnschrift;font-size:26px;font-weight:600}
+.chip{display:inline-block;font-size:12px;padding:3px 10px;border:1px solid #ddd;margin-left:6px}
+.chip.g{background:#e7f3e4;border-color:#bcd9b5;color:#2d6a24}
+.chip.o{background:#fff0e9;border-color:#ffc6b0;color:#c2410c}
+.chip.k{background:#111;color:#fff;border-color:#111}
+.ks{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e6e4dd;margin-bottom:22px}
+.ks div{padding:18px 20px;border-right:1px solid #e6e4dd}
+.ks div:last-child{border:0}
+.ks small{color:#888;display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.ks b{font-family:Bahnschrift;font-size:30px;font-weight:600}
+.g2{display:grid;grid-template-columns:1.6fr 1fr;gap:22px}
+.bx{border:1px solid #e6e4dd;padding:18px}
+.bx h5{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#666;margin-bottom:12px;font-weight:600}
+table.t{width:100%;border-collapse:collapse}
+table.t th{text-align:left;font-weight:600;color:#888;font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:8px 6px;border-bottom:1px solid #111}
+table.t td{padding:11px 6px;border-bottom:1px solid #eeece6}
+.av{width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:#fff;vertical-align:middle;margin-right:8px}
+.donut{width:170px;height:170px;border-radius:50%;background:conic-gradient(#111 0 58%,#ff4a1c 58% 76%,#c9c4b5 76% 90%,#e6e4dd 90%);margin:6px auto 16px;position:relative}
+.donut:after{content:"";position:absolute;inset:34px;background:#fff;border-radius:50%}
+.lgd div{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}
+.lgd i{display:inline-block;width:10px;height:10px;margin-right:8px}
+.float{position:absolute;background:#fff;border:1.5px solid #111;padding:18px 22px;box-shadow:10px 10px 0 #ff4a1c;font-size:15px}
+
+/* trust */
+.trust{padding:60px 0;border-top:0}
+.trust .row{display:grid;grid-template-columns:260px repeat(6,1fr);border-top:1px solid #111;border-bottom:1px solid #111}
+.trust .row div{padding:36px 10px;text-align:center;border-left:1px solid #cfccc2;font-size:26px;color:#55544f;display:flex;align-items:center;justify-content:center}
+.trust .row div:first-child{border:0;text-align:left;font-size:15px;justify-content:flex-start;color:#111}
+
+/* features */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #111;border-left:1px solid #111}
+.fc{border-right:1px solid #111;border-bottom:1px solid #111;padding:44px 44px 50px;background:#f3f1ec;min-height:330px}
+.fc .num{font-family:Bahnschrift;color:#ff4a1c;font-size:16px;margin-bottom:60px;display:flex;justify-content:space-between}
+.fc .num span{color:#111;font-size:30px}
+.fc h3{font-size:36px;margin-bottom:14px}
+.fc p{color:#4a4a45}
+.fc.dk{background:#111;color:#f3f1ec}.fc.dk p{color:#b9b6ac}.fc.dk .num span{color:#fff}
+
+/* deep */
+.dp{display:grid;grid-template-columns:560px 1fr;gap:90px;align-items:start;padding:60px 0;border-top:1px solid #cfccc2}
+.dp:first-of-type{border-top:0;padding-top:0}
+.dp h3{font-size:58px;margin:22px 0 24px}
+.dp p{font-size:20px;color:#4a4a45;margin-bottom:28px}
+.dp dl{border-top:1px solid #111}
+.dp dt{font-family:Bahnschrift;font-size:21px;padding-top:16px}
+.dp dd{color:#5a5a55;padding-bottom:16px;border-bottom:1px solid #cfccc2;font-size:17px}
+.cal{display:grid;grid-template-columns:150px repeat(22,1fr);gap:4px;font-size:12px;align-items:center}
+.cal span.c{height:26px;background:#e7f3e4}
+.cal span.l{background:#ff4a1c}.cal span.h{background:#e6e4dd}.cal span.a{background:#111}.cal span.t{background:#ffc6b0}
+.cal em{font-style:normal;color:#444}
+.slip{background:#fff;border:1px solid #111;padding:40px;font-size:15px;position:relative}
+.slip .hd{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:18px;margin-bottom:18px}
+.slip .two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.slip .ln{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dotted #ccc}
+.slip .net{background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 22px;margin-top:22px}
+.slip .net b{font-family:Bahnschrift;font-size:36px}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.kc{background:#e9e6de;padding:16px}
+.kc h6{font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;display:flex;justify-content:space-between}
+.tk{background:#fff;padding:14px;margin-bottom:10px;border-left:4px solid #111;font-size:14px}
+.tk b{display:block;font-size:15px}
+.tk small{color:#777}
+.tk.o{border-color:#ff4a1c}.tk.g{border-color:#5aa04c}
+
+/* photo */
+.ph2{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #111;padding:0}
+.ph2 .im{background:url(img/team.jpg) center/cover;min-height:620px}
+.ph2 .tx{padding:100px 120px 100px 100px;background:#ff4a1c;color:#fff;display:flex;flex-direction:column;justify-content:center}
+.ph2 h2{font-size:76px;margin:30px 0}
+.ph2 p{font-size:21px;margin-bottom:20px;color:#fff3ee}
+.ph2 .lab:after{background:#fff}.ph2 .lab b{color:#111}
+
+/* how */
+.how{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #111}
+.hw{padding:40px 40px 10px 0;margin-right:30px;position:relative}
+.hw:before{content:"";position:absolute;top:-8px;left:0;width:15px;height:15px;background:#ff4a1c;border-radius:50%}
+.hw .d{font-family:Bahnschrift;font-size:15px;color:#777;letter-spacing:.1em;text-transform:uppercase}
+.hw h3{font-size:34px;margin:14px 0}
+.hw p{color:#4a4a45}
+
+/* integrations */
+.il{display:grid;grid-template-columns:1fr 1fr;column-gap:80px}
+.ir{display:grid;grid-template-columns:70px 1fr auto;align-items:center;padding:22px 0;border-bottom:1px solid #cfccc2;gap:20px}
+.ir .sq{width:56px;height:56px;border:1.5px solid #111;display:grid;place-items:center;font-family:Bahnschrift;font-weight:700;font-size:18px}
+.ir b{font-family:Bahnschrift;font-size:24px;font-weight:600}
+.ir small{display:block;color:#666;font-size:15px}
+.ir em{font-style:normal;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#ff4a1c}
+
+/* mobile */
+.mob{background:#111;color:#f3f1ec;border:0}
+.mob .lab:after{background:#f3f1ec}
+.mob .g{display:grid;grid-template-columns:620px 1fr;gap:80px;align-items:center;margin-top:50px}
+.mob h2{font-size:84px;margin-bottom:30px}
+.mob p{font-size:21px;color:#b9b6ac;margin-bottom:30px}
+.mob .lst div{padding:16px 0;border-top:1px solid #333;display:flex;justify-content:space-between;font-size:19px}
+.mob .lst div span{color:#ff4a1c;font-family:Bahnschrift}
+.phs{display:flex;gap:40px;justify-content:flex-end}
+.pn{width:300px;height:620px;background:#2a2a28;border-radius:44px;padding:12px;flex:none}
+.pn:nth-child(2){margin-top:60px}
+.pn .s{background:#f3f1ec;height:100%;border-radius:34px;overflow:hidden;color:#111;font-size:14px}
+.pn .top{padding:40px 22px 20px;background:#fff;border-bottom:1px solid #e6e4dd}
+.pn .top small{color:#888}
+.pn .top b{display:block;font-family:Bahnschrift;font-size:28px;font-weight:600;margin-top:4px}
+.pn .bd{padding:18px 22px}
+.pn .big{background:#ff4a1c;color:#fff;padding:22px;text-align:center;font-family:Bahnschrift;font-size:22px;margin-bottom:16px}
+.pn .rw{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #dcd9d0}
+
+/* stats */
+.stt{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #111}
+.stt div{padding:50px 30px 20px 0;border-right:1px solid #cfccc2;margin-right:30px}
+.stt div:last-child{border:0}
+.stt b{font-family:Bahnschrift;font-size:110px;font-weight:600;letter-spacing:-.04em;line-height:1;display:block}
+.stt b sup{font-size:40px;color:#ff4a1c;vertical-align:top}
+.stt span{color:#4a4a45;font-size:19px}
+
+/* pricing */
+.tg{display:inline-flex;border:1.5px solid #111;font-family:Bahnschrift;font-size:18px}
+.tg span{padding:14px 30px}.tg span.on{background:#111;color:#fff}
+.tg em{font-style:normal;color:#ff4a1c;margin-left:8px}
+.pl{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #111;margin-top:40px}
+.pc{padding:50px 46px;border-right:1px solid #111;position:relative}
+.pc:last-child{border:0}
+.pc .nm{font-family:Bahnschrift;font-size:18px;letter-spacing:.14em;text-transform:uppercase}
+.pc .pr{font-family:Bahnschrift;font-size:96px;font-weight:600;letter-spacing:-.04em;margin:26px 0 4px;line-height:1}
+.pc .pr small{font-size:20px;letter-spacing:0;color:#666;font-weight:400}
+.pc .note{color:#666;font-size:16px;margin-bottom:30px}
+.pc .btn{width:100%;justify-content:center;margin-bottom:34px}
+.pc ul{list-style:none}
+.pc li{padding:11px 0;border-top:1px solid #cfccc2;font-size:17px}
+.pc li:before{content:"+ ";color:#ff4a1c;font-weight:700}
+.pc.hot{background:#111;color:#fff}
+.pc.hot .pr small,.pc.hot .note{color:#aaa}
+.pc.hot li{border-color:#333}
+.pc .tag{position:absolute;top:0;right:0;background:#ff4a1c;color:#fff;font-family:Bahnschrift;font-size:14px;padding:8px 16px;letter-spacing:.1em}
+
+/* compare */
+table.cp{width:100%;border-collapse:collapse;font-size:18px}
+table.cp th{font-family:Bahnschrift;font-weight:600;font-size:20px;text-align:left;padding:20px 18px;border-bottom:2px solid #111}
+table.cp th.us{background:#ff4a1c;color:#fff}
+table.cp td{padding:18px;border-bottom:1px solid #cfccc2}
+table.cp td.us{background:#fff;font-weight:600}
+table.cp .x{color:#aaa}
+
+/* security */
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.badges{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid #111;border-left:1px solid #111}
+.badges div{border-right:1px solid #111;border-bottom:1px solid #111;padding:34px}
+.badges b{font-family:Bahnschrift;font-size:26px;font-weight:600;display:block;margin-bottom:8px}
+.badges p{color:#555;font-size:16px}
+.lock{background:#fff;border:1px solid #111;padding:34px;font-family:Consolas,monospace;font-size:15px;line-height:1.9;margin-top:40px}
+.lock .k{color:#ff4a1c}
+
+/* stories */
+.st3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:0;border-top:1px solid #111}
+.sy{padding:44px 44px 44px 0;border-right:1px solid #cfccc2;margin-right:44px;display:flex;flex-direction:column}
+.sy:last-child{border:0;margin:0}
+.sy .q{font-family:Bahnschrift;font-size:30px;line-height:1.25;flex:1;margin-bottom:34px}
+.sy:first-child .q{font-size:42px}
+.sy .who{display:flex;gap:16px;align-items:center}
+.sy .who .av{width:56px;height:56px;font-size:18px;margin:0}
+.sy .who small{color:#666;display:block}
+.sy .met{font-family:Bahnschrift;color:#ff4a1c;font-size:18px;margin-bottom:18px}
+
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;border-top:1px solid #111}
+.fq div{padding:28px 0;border-bottom:1px solid #cfccc2}
+.fq b{font-family:Bahnschrift;font-size:23px;font-weight:600;display:flex;justify-content:space-between}
+.fq b:after{content:"+";color:#ff4a1c}
+.fq p{color:#555;margin-top:10px;font-size:17px}
+
+/* cta */
+.cta{display:grid;grid-template-columns:1fr 760px;padding:0;border-top:1px solid #111}
+.cta .l{padding:90px 80px 110px calc((1920px - 1680px)/2)}
+.cta h2{font-size:110px;letter-spacing:-.04em;margin:30px 0}
+.cta p{font-size:22px;color:#3a3a36;margin-bottom:36px}
+.cta .r{background:url(img/lounge.jpg) center/cover}
+
+footer{background:#111;color:#b9b6ac;padding:90px 0 40px;font-size:16px}
+footer .big{font-family:Bahnschrift;font-size:220px;font-weight:700;color:#f3f1ec;letter-spacing:-.05em;line-height:.85;margin-bottom:70px}
+footer .big span{color:#ff4a1c}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:40px;border-top:1px solid #333;padding-top:40px;margin-bottom:60px}
+footer h4{color:#fff;font-family:Bahnschrift;font-weight:600;margin-bottom:14px;font-size:17px}
+footer li{list-style:none;padding:5px 0}
+footer .bt{display:flex;justify-content:space-between;border-top:1px solid #333;padding-top:28px}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <div class="logo"><i></i>kormojog</div>
+  <ul><li>Product</li><li>Payroll</li><li>Attendance</li><li>Pricing</li><li>Customers</li><li>Resources</li></ul>
+  <div class="r"><span>09XXX-XXXXXX</span><span>Sign in</span><a class="btn bk">Book a demo</a></div>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div class="tp">
+    <h1>Payroll<br>day, <span class="red">done</span><br>by lunch.</h1>
+    <div class="rt">
+      <p>Kormojog is the HR and payroll platform for Bangladeshi companies with 10 to 5,000 people. Attendance, leave, salary, tax and provident fund — calculated the way the Labour Act says, paid straight to bank or bKash.</p>
+      <p class="bn">হাজিরা থেকে বেতন — এক জায়গায়, নির্ভুলভাবে।</p>
+      <div class="ctas"><a class="btn rd">Start 30-day free trial →</a><a class="btn ol">See it in 3 minutes</a></div>
+      <div class="meta"><div><b>1,240</b>companies</div><div><b>3.1 lakh</b>payslips / month</div><div><b>৳0</b>setup fee</div></div>
+    </div>
+  </div>
+  <div class="frame">
+    <div class="ui">
+      <div class="sd">
+        <div class="lg"><i></i>kormojog</div>
+        <small>People</small><div class="n">Employees</div><div class="n">Attendance</div><div class="n">Leave</div>
+        <small>Money</small><div class="n on">Payroll run</div><div class="n">Loans & advance</div><div class="n">Tax & PF</div><div class="n">Bonuses</div>
+        <small>Company</small><div class="n">Reports</div><div class="n">Settings</div>
+      </div>
+      <div class="mn">
+        <div class="mh"><b>December 2026 payroll <span class="chip o">Review</span></b><span style="color:#888">Meghna Knit Composite Ltd. · 486 employees</span></div>
+        <div class="ks">
+          <div><small>Gross payroll</small><b>৳1,42,36,800</b></div>
+          <div><small>Net to pay</small><b>৳1,31,05,420</b></div>
+          <div><small>Overtime</small><b>৳8,41,200</b></div>
+          <div><small>Tax deducted</small><b>৳3,92,150</b></div>
+        </div>
+        <div class="g2">
+          <div class="bx"><h5>Employees · showing 6 of 486</h5>
+            <table class="t"><tr><th>Name</th><th>Department</th><th>Days</th><th>OT hrs</th><th>Net pay</th><th>Pay via</th><th>Status</th></tr>
+              <tr><td><span class="av" style="background:#111">SA</span>Sadia Afrin</td><td>Merchandising</td><td>26/26</td><td>4</td><td>৳68,400</td><td>Bank</td><td><span class="chip g">Ready</span></td></tr>
+              <tr><td><span class="av" style="background:#ff4a1c">MR</span>Mahfuz Rahman</td><td>Production</td><td>25/26</td><td>22</td><td>৳24,910</td><td>bKash</td><td><span class="chip g">Ready</span></td></tr>
+              <tr><td><span class="av" style="background:#8a8577">TI</span>Taslima Islam</td><td>Quality</td><td>24/26</td><td>12</td><td>৳21,350</td><td>Nagad</td><td><span class="chip o">Late ×3</span></td></tr>
+              <tr><td><span class="av" style="background:#111">NC</span>Nabil Chowdhury</td><td>Finance</td><td>26/26</td><td>0</td><td>৳92,000</td><td>Bank</td><td><span class="chip g">Ready</span></td></tr>
+              <tr><td><span class="av" style="background:#ff4a1c">RB</span>Rumana Begum</td><td>Sewing L-4</td><td>26/26</td><td>30</td><td>৳19,880</td><td>bKash</td><td><span class="chip g">Ready</span></td></tr>
+              <tr><td><span class="av" style="background:#8a8577">AH</span>Arif Hossain</td><td>Logistics</td><td>21/26</td><td>6</td><td>৳28,140</td><td>Bank</td><td><span class="chip k">Loan EMI</span></td></tr>
+            </table>
+          </div>
+          <div class="bx"><h5>Where the money goes</h5>
+            <div class="donut"></div>
+            <div class="lgd"><div><span><i style="background:#111"></i>Basic + house rent</span><b>58%</b></div><div><span><i style="background:#ff4a1c"></i>Overtime & allowance</span><b>18%</b></div><div><span><i style="background:#c9c4b5"></i>Festival bonus</span><b>14%</b></div><div><span><i style="background:#e6e4dd"></i>Tax, PF, loans</span><b>10%</b></div></div>
+            <a class="btn rd" style="width:100%;justify-content:center;margin-top:16px;font-size:16px;padding:14px">Approve & pay 486 people</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="float" style="right:-30px;top:-60px"><b>✓ Salary sent</b><br><span style="color:#666">482 of 486 paid · 11:42 am</span></div>
+  </div>
+</div></header>
+
+<div class="trust" style="padding-top:110px"><div class="w"><div class="row">
+  <div>Trusted by teams<br>across Bangladesh</div>
+  <div style="font-family:Georgia;font-style:italic">Meghna Knit</div>
+  <div style="font-family:'Arial Black';letter-spacing:-.05em">BRIDGEWAVE</div>
+  <div class="bn" style="font-weight:700">সোনালু গ্রুপ</div>
+  <div style="font-family:Impact;letter-spacing:.08em">ORBIT/9</div>
+  <div style="font-family:Bahnschrift;letter-spacing:.3em;font-size:22px">KAPTAI</div>
+  <div style="font-family:Cambria;font-weight:700">Halda Foods</div>
+</div></div></div>
+
+<section><div class="w">
+  <div class="lab"><b>§01</b>Platform</div>
+  <div class="sh"><h2>Six tools you were<br>juggling. Now one.</h2><p>Stop exporting attendance from one machine, salary sheets from another Excel file and tax from a third. Everything in Kormojog talks to everything else.</p></div>
+  <div class="fg">
+    <div class="fc"><div class="num">01<span>◷</span></div><h3>Attendance</h3><p>Fingerprint devices, face check-in on mobile, GPS for field staff and shift rosters for factories.</p></div>
+    <div class="fc dk"><div class="num">02<span>৳</span></div><h3>Payroll</h3><p>Salary, overtime, Eid bonus, arrears and loans — calculated in minutes, paid to bank, bKash or Nagad.</p></div>
+    <div class="fc"><div class="num">03<span>☰</span></div><h3>Leave</h3><p>Casual, sick, earned and maternity leave with balances that follow the Bangladesh Labour Act.</p></div>
+    <div class="fc"><div class="num">04<span>%</span></div><h3>Tax & PF</h3><p>Monthly income tax deduction, provident fund, gratuity and year-end tax certificates.</p></div>
+    <div class="fc"><div class="num">05<span>◎</span></div><h3>Employee app</h3><p>Payslips, leave requests and check-in on each person's own phone, in Bangla or English.</p></div>
+    <div class="fc dk"><div class="num">06<span>▤</span></div><h3>Reports</h3><p>Headcount, cost per department, turnover and 40+ ready reports for management and auditors.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§02</b>A closer look</div>
+  <div style="height:20px"></div>
+  <div class="dp">
+    <div><span class="chip k">Attendance</span><h3>See who's in, from any office or line.</h3><p>Kormojog pulls punches from your existing fingerprint machines every five minutes. Late, absent and on-leave are marked on their own — no more evening Excel.</p>
+      <dl><dt>Works with your devices</dt><dd>Most common fingerprint and face terminals, via a small connector.</dd><dt>Shifts & rosters</dt><dd>Night shift, rotating shift, Friday half-day — all supported.</dd></dl></div>
+    <div class="frame"><div class="ui" style="grid-template-columns:1fr"><div class="mn">
+      <div class="mh"><b>Attendance · Dec 1–22</b><span><span class="chip g">Present</span><span class="chip o">Leave</span><span class="chip">Holiday</span><span class="chip k">Absent</span></span></div>
+      <div class="cal" id="cal"></div>
+      <div class="ks" style="margin:22px 0 0"><div><small>On time today</small><b>94.2%</b></div><div><small>Late</small><b>21</b></div><div><small>On leave</small><b>14</b></div><div><small>Absent</small><b>3</b></div></div>
+    </div></div></div>
+  </div>
+
+  <div class="dp">
+    <div><span class="chip k">Payroll</span><h3>A salary sheet you never have to check twice.</h3><p>Set the rules once — basic, house rent, medical, conveyance, overtime rate. Kormojog does the rest every month and shows you exactly what changed since last time.</p>
+      <dl><dt>Pay in one click</dt><dd>Bank advice file for any local bank, or direct bKash / Nagad disbursement.</dd><dt>Payslips in Bangla</dt><dd>Every employee gets an SMS and a PDF payslip on payday.</dd></dl></div>
+    <div style="display:grid;grid-template-columns:1fr 360px;gap:30px;align-items:start">
+      <div class="slip">
+        <div class="hd"><div><b class="dsp" style="font-size:28px">Payslip · December 2026</b><br><span style="color:#777">Meghna Knit Composite Ltd. · Gazipur</span></div><div style="text-align:right"><b>Rumana Begum</b><br><span style="color:#777">ID MK-04127 · Sewing L-4</span></div></div>
+        <div class="two">
+          <div><b style="font-size:13px;letter-spacing:.1em">EARNINGS</b>
+            <div class="ln"><span>Basic</span><span>৳9,200</span></div><div class="ln"><span>House rent</span><span>৳4,600</span></div><div class="ln"><span>Medical</span><span>৳750</span></div><div class="ln"><span>Conveyance</span><span>৳450</span></div><div class="ln"><span>Food</span><span>৳1,250</span></div><div class="ln"><span>Overtime 30 h</span><span>৳3,540</span></div><div class="ln"><span>Attendance bonus</span><span>৳500</span></div></div>
+          <div><b style="font-size:13px;letter-spacing:.1em">DEDUCTIONS</b>
+            <div class="ln"><span>Provident fund</span><span>৳0</span></div><div class="ln"><span>Advance recovery</span><span>৳300</span></div><div class="ln"><span>Stamp</span><span>৳10</span></div><div class="ln"><span>Absent (0 days)</span><span>৳0</span></div><div class="ln"><span class="bn">মোট কর্তন</span><span>৳310</span></div></div>
+        </div>
+        <div class="net"><span>Net pay · bKash 01XXX-XXXXXX</span><b>৳20,180</b></div>
+      </div>
+      <div class="bx" style="background:#fff;border-color:#111"><h5>Changes vs November</h5>
+        <div class="lgd" style="font-size:14px"><div><span>New joiners</span><b>+12</b></div><div><span>Resigned</span><b>−5</b></div><div><span>Increments applied</span><b>38</b></div><div><span>Overtime</span><b class="red">+22%</b></div><div><span>Net payroll</span><b>+৳4.1 lakh</b></div></div>
+        <div style="margin-top:20px;height:120px;display:flex;align-items:flex-end;gap:8px"><div style="flex:1;height:60%;background:#c9c4b5"></div><div style="flex:1;height:66%;background:#c9c4b5"></div><div style="flex:1;height:63%;background:#c9c4b5"></div><div style="flex:1;height:72%;background:#c9c4b5"></div><div style="flex:1;height:80%;background:#c9c4b5"></div><div style="flex:1;height:96%;background:#ff4a1c"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:6px"><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dp">
+    <div><span class="chip k">Leave & approvals</span><h3>Approvals that don't wait in an inbox.</h3><p>Leave, overtime, loans and expense claims move through a clear approval chain. Managers approve from their phone; HR sees everything on one board.</p>
+      <dl><dt>Labour Act built in</dt><dd>10 casual, 14 sick, earned leave at 1 day per 18 worked, 16 weeks maternity.</dd><dt>Holiday calendar</dt><dd>Govt. holidays including Eid dates pre-loaded each year.</dd></dl></div>
+    <div class="frame"><div class="ui" style="grid-template-columns:1fr"><div class="mn">
+      <div class="mh"><b>Requests board</b><span style="color:#888">This week · 23 open</span></div>
+      <div class="kan">
+        <div class="kc"><h6>Waiting <span>9</span></h6>
+          <div class="tk o"><b>Sick leave · 2 days</b><small>Taslima I. · Quality · Dec 15–16</small></div>
+          <div class="tk o"><b>Salary advance ৳8,000</b><small>Arif H. · Logistics · 4 EMIs</small></div>
+          <div class="tk"><b>Overtime 6 h</b><small>Line 4 · 18 workers · Fri</small></div></div>
+        <div class="kc"><h6>With manager <span>8</span></h6>
+          <div class="tk"><b>Earned leave · 7 days</b><small>Nabil C. · Finance · Jan 4–10</small></div>
+          <div class="tk"><b>Expense ৳3,450</b><small>Sadia A. · buyer visit taxi</small></div>
+          <div class="tk o"><b>Shift swap</b><small>Mahfuz R. ↔ Kamrul H.</small></div></div>
+        <div class="kc"><h6>Approved <span>6</span></h6>
+          <div class="tk g"><b>Maternity · 16 weeks</b><small>Nusrat J. · Sampling · from Jan 2</small></div>
+          <div class="tk g"><b>Casual leave · 1 day</b><small>Rumana B. · Dec 12</small></div>
+          <div class="tk g"><b>Laptop loan ৳45,000</b><small>Tanvir A. · IT · 12 EMIs</small></div></div>
+      </div>
+    </div></div></div>
+  </div>
+</div></section>
+
+<section class="ph2">
+  <div class="im"></div>
+  <div class="tx"><div class="lab"><b>§03</b>Why we built it</div>
+    <h2>HR teams should spend time on people.</h2>
+    <p>We met HR officers in Gazipur and Motijheel who spent the last week of every month copying numbers between three spreadsheets. Kormojog started as a tool to give them that week back.</p>
+    <p class="bn" style="font-size:24px">"মানুষের কাজ মানুষ করবে, হিসাবের কাজ সফটওয়্যার।"</p>
+  </div>
+</section>
+
+<section><div class="w">
+  <div class="lab"><b>§04</b>How it works</div>
+  <div class="sh"><h2>Live in two weeks.<br>Not two quarters.</h2><p>A named onboarding manager moves your data, connects devices and runs a parallel payroll with you before you switch.</p></div>
+  <div class="how">
+    <div class="hw"><div class="d">Day 1–3</div><h3>Import people</h3><p>Upload your employee Excel. We map grades, departments and salary structures for you.</p></div>
+    <div class="hw"><div class="d">Day 4–6</div><h3>Connect devices</h3><p>Plug in the connector for your attendance machines. Punches start flowing the same day.</p></div>
+    <div class="hw"><div class="d">Day 7–12</div><h3>Parallel run</h3><p>Run one month side by side with your old sheet. We match every taka before go-live.</p></div>
+    <div class="hw"><div class="d">Day 14</div><h3>Pay with confidence</h3><p>First real payroll. Payslips go out, bank file is ready, HR goes home on time.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§05</b>Integrations</div>
+  <div class="sh"><h2>Connects to banks,<br>wallets and devices.</h2><p>No logos, no lock-in — just the connections Bangladeshi payroll teams actually need.</p></div>
+  <div class="il">
+    <div class="ir"><div class="sq">bK</div><div><b>bKash disbursement</b><small>Send salary to thousands of wallets at once</small></div><em>Payments</em></div>
+    <div class="ir"><div class="sq">Ng</div><div><b>Nagad disbursement</b><small>Wallet payroll with delivery report</small></div><em>Payments</em></div>
+    <div class="ir"><div class="sq">BK</div><div><b>Bank advice files</b><small>BEFTN format for all scheduled banks</small></div><em>Payments</em></div>
+    <div class="ir"><div class="sq">FP</div><div><b>Fingerprint terminals</b><small>Auto-sync punches every 5 minutes</small></div><em>Devices</em></div>
+    <div class="ir"><div class="sq">SMS</div><div><b>Bulk SMS gateway</b><small>Payslip and leave alerts in Bangla</small></div><em>Messaging</em></div>
+    <div class="ir"><div class="sq">AC</div><div><b>Accounting export</b><small>Journal entries for your ledger or Excel</small></div><em>Finance</em></div>
+    <div class="ir"><div class="sq">API</div><div><b>Open REST API</b><small>Connect your ERP or in-house tools</small></div><em>Developers</em></div>
+    <div class="ir"><div class="sq">SSO</div><div><b>Google & Microsoft sign-in</b><small>One login for office staff</small></div><em>Security</em></div>
+  </div>
+</div></section>
+
+<section class="mob"><div class="w">
+  <div class="lab"><b>§06</b>Employee app</div>
+  <div class="g">
+    <div><h2>HR in every<br>pocket.</h2><p>Each employee gets the Kormojog app — check in, see their payslip, ask for leave. Fewer questions at the HR desk, fewer papers on it.</p>
+      <div class="lst"><div>Face + GPS check-in<span>01</span></div><div>Payslip on payday<span>02</span></div><div>Leave in three taps<span>03</span></div><div class="bn">সম্পূর্ণ বাংলায়<span>04</span></div><div>Works on low-end Android<span>05</span></div></div></div>
+    <div class="phs">
+      <div class="pn"><div class="s"><div class="top"><small>Good morning</small><b>Rumana Begum</b><small>Sewing L-4 · Shift A</small></div><div class="bd"><div class="big">Check in · 7:52 am</div><div class="rw"><span>This month</span><b>22 / 22 days</b></div><div class="rw"><span>Overtime</span><b>30 h</b></div><div class="rw"><span>Leave left</span><b>8 days</b></div><div class="rw"><span>Next holiday</span><b>Dec 16</b></div></div></div></div>
+      <div class="pn"><div class="s"><div class="top"><small>December payslip</small><b>৳20,180</b><small>Paid to bKash · Dec 31</small></div><div class="bd"><div class="rw"><span>Gross</span><b>৳20,490</b></div><div class="rw"><span>Deductions</span><b>৳310</b></div><div class="rw"><span>Overtime</span><b>৳3,540</b></div><div class="rw"><span>Bonus</span><b>৳500</b></div><div class="big" style="background:#111;margin-top:18px;font-size:18px">Download PDF</div></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§07</b>By the numbers</div>
+  <div style="height:30px"></div>
+  <div class="stt">
+    <div><b>1,240<sup>+</sup></b><span>companies running payroll</span></div>
+    <div><b>3.1<sup>L</sup></b><span>payslips every month</span></div>
+    <div><b>৳480<sup>cr</sup></b><span>salary paid through Kormojog in 2026</span></div>
+    <div><b>6<sup>days</sup></b><span>saved per payroll cycle, on average</span></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§08</b>Pricing</div>
+  <div class="sh"><h2>Pay per person.<br>Nothing hidden.</h2><div><p style="margin-bottom:26px">Billed per active employee. Minimum 10 employees. Prices exclude VAT.</p><div class="tg"><span>Monthly</span><span class="on">Yearly<em>–20%</em></span></div></div></div>
+  <div class="pl">
+    <div class="pc"><div class="nm">Shuru</div><div class="pr">৳60<small> /employee/month</small></div><div class="note">For offices up to 50 people. ৳75 billed monthly.</div><a class="btn ol">Start free trial</a><ul><li>Employee records</li><li>Leave management</li><li>Mobile check-in</li><li>Basic payroll & payslips</li><li>Email support</li></ul></div>
+    <div class="pc hot"><span class="tag">MOST CHOSEN</span><div class="nm">Pro</div><div class="pr">৳110<small style="color:#aaa"> /employee/month</small></div><div class="note">For growing companies. ৳135 billed monthly.</div><a class="btn rd">Start free trial</a><ul><li>Everything in Shuru</li><li>Fingerprint device sync</li><li>Overtime & shift rosters</li><li>Tax, PF & loans</li><li>bKash / Nagad salary</li><li>Phone support in Bangla</li></ul></div>
+    <div class="pc"><div class="nm">Enterprise</div><div class="pr">Custom</div><div class="note">For factories & groups with 1,000+ people.</div><a class="btn bk">Talk to sales</a><ul><li>Everything in Pro</li><li>Multi-company & multi-factory</li><li>Compliance audit reports</li><li>On-site onboarding</li><li>API & SSO</li><li>Dedicated success manager</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§09</b>Compare</div>
+  <div class="sh"><h2>Kormojog vs.<br>the usual way.</h2><p>What HR teams in Bangladesh told us they were doing before they switched.</p></div>
+  <table class="cp">
+    <tr><th style="width:34%"></th><th class="us">Kormojog</th><th>Excel + attendance machine</th><th>Imported global HR tool</th></tr>
+    <tr><td>Bangladesh Labour Act leave rules</td><td class="us">Built in</td><td class="x">Manual</td><td class="x">Not supported</td></tr>
+    <tr><td>Overtime by shift</td><td class="us">Automatic</td><td class="x">Formula errors</td><td>Partly</td></tr>
+    <tr><td>Salary to bKash / Nagad</td><td class="us">One click</td><td class="x">—</td><td class="x">—</td></tr>
+    <tr><td>Income tax & PF</td><td class="us">NBR rules</td><td class="x">Manual</td><td class="x">Foreign rules</td></tr>
+    <tr><td>Bangla payslips</td><td class="us">Yes</td><td>Possible</td><td class="x">No</td></tr>
+    <tr><td>Local phone support</td><td class="us">Yes, 9am–9pm</td><td class="x">—</td><td class="x">Email, other timezone</td></tr>
+    <tr><td>Price for 200 people / month</td><td class="us">৳22,000</td><td>Staff time</td><td>৳90,000+</td></tr>
+  </table>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§10</b>Security & compliance</div>
+  <div class="sc" style="margin-top:50px">
+    <div><h2 style="font-size:78px;margin-bottom:28px">Salary data is<br>the most private<br>data you have.</h2><p style="font-size:20px;color:#4a4a45">So we lock it down: encrypted, role-based, logged and backed up every hour.</p>
+      <div class="lock"><span class="k">audit.log</span><br>11:42:07 &nbsp;payroll.approve &nbsp;by n.chowdhury &nbsp;ip 103.x.x.x<br>11:42:09 &nbsp;bank_file.generate &nbsp;486 rows &nbsp;sha256 ok<br>11:44:31 &nbsp;salary.view &nbsp;MK-04127 &nbsp;<span class="k">denied: role=line_supervisor</span></div></div>
+    <div class="badges">
+      <div><b>AES-256</b><p>Encryption at rest and TLS 1.3 in transit.</p></div>
+      <div><b>Role-based access</b><p>Supervisors see attendance, never salaries.</p></div>
+      <div><b>Hourly backups</b><p>Two data centres, 90-day retention.</p></div>
+      <div><b>Two-step login</b><p>OTP for every admin and finance user.</p></div>
+      <div><b>Full audit trail</b><p>Every view, edit and approval logged.</p></div>
+      <div><b>Your data, your exit</b><p>Export everything any time, in Excel.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§11</b>Customers</div>
+  <div style="height:30px"></div>
+  <div class="st3">
+    <div class="sy"><div class="met">2,100 workers · 3 factories</div><p class="q">"Our payroll used to take six days and two people. Now it's one afternoon, and the bKash payments go out before the workers finish lunch."</p><div class="who"><span class="av" style="background:#ff4a1c">FK</span><div><b>F. Kabir</b><small>Head of HR, knitwear manufacturer, Gazipur</small></div></div></div>
+    <div class="sy"><div class="met">85 people · software firm</div><p class="q">"Leave balances finally match what the law says. No more arguments in December."</p><div class="who"><span class="av" style="background:#111">SJ</span><div><b>S. Jahan</b><small>People Ops, Banani</small></div></div></div>
+    <div class="sy"><div class="met">340 staff · 22 outlets</div><p class="q bn">"আউটলেটের হাজিরা এখন মোবাইলেই। মাসের শেষে আর কোনো কাগজ আসে না।"</p><div class="who"><span class="av" style="background:#8a8577">RU</span><div><b>R. Uddin</b><small>Operations, retail chain, Chattogram</small></div></div></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="lab"><b>§12</b>FAQ</div>
+  <div style="height:30px"></div>
+  <div class="fq">
+    <div><b>Does Kormojog follow the Bangladesh Labour Act?</b><p>Yes. Leave types, overtime rates, maternity benefit and festival bonus rules are set up to match the Act and its amendments.</p></div>
+    <div><b>Can we keep our fingerprint machines?</b><p>In most cases, yes. Our connector works with the common devices used in Bangladeshi offices and factories.</p></div>
+    <div><b>How does salary through bKash work?</b></div>
+    <div><b>Can we run two companies in one account?</b></div>
+    <div><b>Is our data stored in Bangladesh?</b></div>
+    <div><b>What if an employee has no smartphone?</b></div>
+    <div><b>Do you calculate income tax?</b></div>
+    <div><b>How long is the free trial?</b></div>
+  </div>
+</div></section>
+
+<section class="cta">
+  <div class="l"><div class="lab"><b>§13</b>Get started</div>
+    <h2>Run next month's payroll on Kormojog.</h2>
+    <p>30 days free with all Pro features. A real person helps you set it up.</p>
+    <p class="bn red" style="font-size:24px">আজই ফ্রি ট্রায়াল শুরু করুন।</p>
+    <div style="display:flex;gap:14px"><a class="btn rd">Start free trial →</a><a class="btn ol">Call 09XXX-XXXXXX</a></div>
+  </div>
+  <div class="r"></div>
+</section>
+
+<footer><div class="w">
+  <div class="big">kormojog<span>.</span></div>
+  <div class="cols">
+    <div><p>HR & payroll software for Bangladesh.<br>Level 6, House 48, Road 11, Banani, Dhaka.</p><p style="margin-top:14px">09XXX-XXXXXX · hello@kormojog.com.bd</p></div>
+    <div><h4>Product</h4><li>Attendance</li><li>Payroll</li><li>Leave</li><li>Employee app</li></div>
+    <div><h4>Industries</h4><li>Garments</li><li>Retail</li><li>Software</li><li>NGOs</li></div>
+    <div><h4>Company</h4><li>About</li><li>Careers</li><li>Partners</li><li>Press</li></div>
+    <div><h4>Help</h4><li>Docs</li><li>Labour law guide</li><li>Status</li><li>Contact</li></div>
+  </div>
+  <div class="bt"><span>© 2026 CodeNixa. All rights reserved.</span><span>Privacy · Terms · Data processing</span></div>
+</div></footer>
+<script>
+var c=document.getElementById('cal'),names=['Sadia A.','Mahfuz R.','Taslima I.','Nabil C.','Rumana B.','Arif H.','Kamrul H.','Nusrat J.'];
+var pat=['cccccchccccccchcccccch'.split(''),'ccccchcccccccchcccccch'.split('')];
+names.forEach(function(n,i){var h='<em>'+n+'</em>';for(var d=0;d<22;d++){var k=(d%7==5)?'h':'c';if(i==2&&(d==3||d==10||d==14))k='t';if(i==5&&d>16&&d<21)k='l';if(i==7&&d>12)k='l';if(i==1&&d==8)k='a';if(i==3&&d==19)k='l';h+='<span class="c '+k+'"></span>';}c.innerHTML+=h;});
+</script>
+</body>
+</html>
