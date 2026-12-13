@@ -201,11 +201,11 @@ p {
   flex: none;
 }
 .logo img {
-  height: 48px;
+  height: 38px;
   width: auto;
 }
 .footer .logo img {
-  height: 52px;
+  height: 44px;
 }
 .menu {
   display: flex;
@@ -1925,7 +1925,7 @@ p {
 
 @media (max-width: 640px) {
   .logo img {
-    height: 40px;
+    height: 32px;
   }
   .container {
     width: min(1200px, 100% - 36px);
