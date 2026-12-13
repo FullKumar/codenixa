@@ -3,19 +3,44 @@ import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { company, services } from "@/data/site";
 
-// এখন ফর্মটি ইমেইল অ্যাপ খুলে দেয়। পরে API / Formspree যুক্ত করা যাবে।
+// ফর্ম জমা দিলে /api/quote (Cloudflare Pages Function) ডেটাবেসে সেভ করে।
+// সার্ভার না পেলে (যেমন npm run dev-এ) ইমেইল অ্যাপ খুলে দেয়।
 export default function ContactForm() {
   const params = useSearchParams();
   const plan = params.get("plan");
   const service = params.get("service");
-  const [sent, setSent] = useState(false);
+  const [state, setState] = useState("idle"); // idle | sending | sent | mailto | error
+  const [error, setError] = useState("");
 
-  const onSubmit = (e) => {
+  const openMail = (d) => {
+    const body = `Name: ${d.name}\nPhone: ${d.phone}\nEmail: ${d.email}\nCompany: ${d.company}\nService: ${d.service}\nBudget: ${d.budget}\n\n${d.message}`;
+    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent("Project inquiry: " + d.service)}&body=${encodeURIComponent(body)}`;
+    setState("mailto");
+  };
+
+  const onSubmit = async (e) => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const body = `Name: ${d.get("name")}\nPhone: ${d.get("phone")}\nEmail: ${d.get("email")}\nCompany: ${d.get("company")}\nService: ${d.get("service")}\nBudget: ${d.get("budget")}\n\n${d.get("message")}`;
-    window.location.href = `mailto:${company.email}?subject=${encodeURIComponent("Project inquiry: " + d.get("service"))}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    const form = e.currentTarget;
+    const d = Object.fromEntries(new FormData(form));
+    d.source = window.location.pathname + window.location.search;
+    setState("sending");
+    setError("");
+    let res;
+    try {
+      res = await fetch("/api/quote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(d) });
+    } catch {
+      return openMail(d);
+    }
+    const out = await res.json().catch(() => null);
+    if (res.ok && out?.ok) {
+      form.reset();
+      return setState("sent");
+    }
+    if (res.status === 400 && out?.error) {
+      setError(out.error);
+      return setState("error");
+    }
+    openMail(d);
   };
 
   const defService = services.find((s) => s.slug === service)?.title || (plan === "E-commerce" ? "E-commerce development" : services[0].title);
@@ -68,10 +93,13 @@ export default function ContactForm() {
         About your project <em>*</em>
         <textarea name="message" rows={5} required placeholder="What do you need, and when would you like it done?" />
       </label>
-      <button className="btn btn-primary" type="submit">
-        Send inquiry
+      <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <button className="btn btn-primary" type="submit" disabled={state === "sending"}>
+        {state === "sending" ? "Sending..." : "Send inquiry"}
       </button>
-      {sent && <p className="form-msg">Your email app should open with the message ready. If it doesn't, email us at {company.email}.</p>}
+      {state === "sent" && <p className="form-msg form-msg--ok">Thank you! Your request has been received. We will contact you within one working day.</p>}
+      {state === "mailto" && <p className="form-msg">Your email app should open with the message ready. If it doesn&apos;t, email us at {company.email}.</p>}
+      {state === "error" && <p className="form-msg form-msg--err">{error}</p>}
     </form>
   );
 }
